@@ -243,6 +243,48 @@ button.saveme{font:inherit;font-size:14px;font-weight:700;background:var(--surfa
 .metag{font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 8px;margin-left:6px}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px 20px;text-align:center;color:var(--muted);margin-top:24px}
 @media (max-width:560px){.rec{grid-template-columns:auto minmax(0,1fr)}.rec .acts{grid-column:1/-1;justify-content:flex-start}}
+button.saveme.pdfbtn{margin-left:0}
+button.saveme:disabled{opacity:.6;cursor:progress}
+/* PDF用のページ（画面外に作って画像化する。テーマに関係なく明るい配色で固定） */
+.pdf-root{position:fixed;left:-20000px;top:0;width:794px;color-scheme:light;
+  --bg:#f3f2f8; --surface:#ffffff; --sunk:#ebe9f3; --ink:#1c1a3a; --muted:#625f7e; --line:#dcd9e8;
+  --accent:#3b3796; --accent-ink:#ffffff; --gold:#a07a2c;
+  --fire:#c0432e; --earth:#467233; --air:#a7750c; --water:#2b64a3;
+  --fire-t:#f8e4df; --earth-t:#e3eedc; --air-t:#f6ecd2; --water-t:#dde8f5;
+  --soft:#2b64a3; --hard:#c0432e; --minor:#3f8a6a;
+  color:var(--ink);font-family:var(--f-body);font-size:12.5px;line-height:1.65}
+.pdf-page{width:794px;height:1123px;background:#fff;position:relative;padding:40px 46px 54px;box-sizing:border-box}
+.pdf-body{height:1029px;overflow:hidden;display:flex;flex-direction:column;gap:9px}
+.pdf-body>*{flex:none}
+.pdf-foot{position:absolute;left:46px;right:46px;bottom:20px;display:flex;justify-content:space-between;font-size:10px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.pdf-title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid var(--accent);padding-bottom:10px}
+.pdf-title .eb{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.pdf-title .tt{font-family:var(--f-display);font-size:26px;font-weight:700;letter-spacing:.06em}
+.pdf-title .who{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:var(--muted)}
+.pdf-title .who b{font-family:var(--f-display);font-size:18px;color:var(--ink)}
+.pdf-root .big3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pdf-root .b3{padding:10px 12px}
+.pdf-root .b3 .big{width:48px;height:48px;font-size:30px}
+.pdf-root .b3 .sg{font-size:17px}
+.pdf-chart{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;align-items:center}
+.pdf-wheel img{width:330px;height:330px;display:block}
+.pdf-root .angles{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;gap:6px}
+.pdf-root .angles div{font-size:12px;padding:6px 10px}
+.pdf-root .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pdf-root .read{padding:10px 12px}
+.pdf-root .read p{max-width:none}
+.pdf-root .lead{padding:12px 14px;margin-bottom:0}
+.pdf-root .asp{padding:7px 12px}
+.pdf-root .asp p,.pdf-root .events p{font-size:12px}
+.pdf-root .day .dt{font-size:12.5px}
+.pdf-root table.data{font-size:12.5px}
+.pdf-root table.data th,.pdf-root table.data td{padding:4px 6px}
+.pdf-h{font-family:var(--f-display);font-size:19px;margin:8px 0 0;padding:4px 0 4px 12px;border-left:5px solid var(--accent);background:var(--sunk);border-radius:0 8px 8px 0}
+.pdf-root .sectionlabel{margin:6px 0 0}
+.pdf-root .read,.pdf-root .asp,.pdf-root .day,.pdf-root .today,.pdf-root .panel{break-inside:avoid}
+.pdf-root .today{grid-template-columns:auto minmax(0,1fr)}
+.pdf-root .day{grid-template-columns:96px 36px minmax(0,1fr);padding:7px 12px}
+.pdf-root .tabpane{border:0;padding:0;margin:0}
 footer{margin-top:40px;font-size:12px;color:var(--muted)}
 .err{color:var(--hard);font-size:13px;grid-column:1/-1}
 @media (prefers-reduced-motion:no-preference){.tabpane{animation:fade .25s ease}}
@@ -287,7 +329,7 @@ footer{margin-top:40px;font-size:12px;color:var(--muted)}
 
 <section id="result" aria-live="polite">
   <div class="profile"><h2 id="pName"></h2><span id="pDate" class="num"></span><span id="pPlace"></span>
-    <span class="saved-msg" id="savedMsg" role="status"></span><button class="saveme" type="button" id="saveBtn">☆ この星を保存</button></div>
+    <span class="saved-msg" id="savedMsg" role="status"></span><button class="saveme" type="button" id="saveBtn">☆ この星を保存</button><button class="saveme pdfbtn" type="button" id="pdfBtn">PDFで保存</button></div>
   <section class="digest" id="digest" aria-label="今日と今週の運勢"></section>
   <div class="big3" id="big3"></div>
 
@@ -1189,6 +1231,90 @@ document.getElementById('tabs').addEventListener('click',e=>{
   const b=e.target.closest('button[data-tab]'); if(b) showTab(b.dataset.tab);
 });
 document.getElementById('tabSelect').addEventListener('change',e=>showTab(e.target.value));
+/* ---------- PDF保存（画面の内容をA4のPDFにまとめてダウンロード） ---------- */
+const PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+function loadScript(src){ return new Promise((ok,ng)=>{ if([...document.scripts].some(s=>s.src===src)) return ok(); const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>ng(new Error('load')); document.head.appendChild(s); }); }
+async function wheelPNG(root){
+  const svg=document.querySelector('#wheel svg'); if(!svg) return null;
+  const cs=getComputedStyle(root);
+  let str=new XMLSerializer().serializeToString(svg).replace(/var\((--[\w-]+)\)/g,(m,v)=>(cs.getPropertyValue(v).trim()||'#000').replace(/"/g,"'"));
+  if(!/xmlns=/.test(str)) str=str.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+  const img=new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str);
+  await new Promise((ok,ng)=>{ img.onload=ok; img.onerror=ng; });
+  const c=document.createElement('canvas'); c.width=1400; c.height=1400;
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,1400,1400); x.drawImage(img,0,0,1400,1400);
+  const out=new Image(); out.src=c.toDataURL('image/png'); await new Promise(ok=>{ out.onload=ok; });
+  return out;
+}
+function pdfBlocks(el){
+  if(el.matches('.cards,.transit-row')){ const kids=[...el.children], out=[]; for(let i=0;i<kids.length;i+=2){ const row=document.createElement('div'); row.className='cards pdf-pair'; kids.slice(i,i+2).forEach(k=>row.appendChild(k)); out.push(row); } return out; }
+  if(el.matches('.asplist,.week,.aspwrap,.bal')) return [...el.children].flatMap(pdfBlocks);
+  if(el.parentElement && el.parentElement.matches('.aspwrap') && !el.matches('.panel')) return [...el.children].flatMap(pdfBlocks);
+  if(el.matches('ul.events')) return [...el.children].map(li=>{ const u=document.createElement('ul'); u.className='events'; u.appendChild(li); return u; });
+  return [el];
+}
+function cleanClone(el){ const c=el.cloneNode(true); c.removeAttribute('hidden'); c.removeAttribute('id'); c.querySelectorAll('button,select,[id]').forEach(n=>{ if(n.matches('button,select')) n.remove(); else n.removeAttribute('id'); }); return c; }
+
+async function makePDF(){
+  const btn=$('pdfBtn'), msg=$('savedMsg');
+  btn.disabled=true; const label=btn.textContent; btn.textContent='PDFを作成中…'; msg.textContent='';
+  let root=null;
+  try{
+    for(const src of PDF_LIBS) await loadScript(src);
+    await document.fonts.ready;
+    root=document.createElement('div'); root.className='pdf-root'; document.body.appendChild(root);
+    const pages=[]; let body=null;
+    const newPage=()=>{ const p=document.createElement('div'); p.className='pdf-page'; body=document.createElement('div'); body.className='pdf-body'; p.appendChild(body); root.appendChild(p); pages.push(p); };
+    const add=(el,keep)=>{ body.appendChild(el); if(body.scrollHeight>body.clientHeight+1 && body.children.length>1){ el.remove(); if(keep&&keep.isConnected){ keep.remove(); newPage(); body.appendChild(keep); } else newPage(); body.appendChild(el); } };
+    const heading=t=>{ const h=document.createElement('h2'); h.className='pdf-h'; h.textContent=t; return h; };
+    const section=(title,els)=>{ const h=heading(title); add(h); let keep=h; els.forEach(e=>{ add(e,keep); keep = e.matches('.sectionlabel') ? e : null; }); };
+    newPage();
+    // 表紙部分
+    const head=document.createElement('div'); head.className='pdf-title';
+    head.innerHTML=`<div><div class="eb">HOROSCOPE NOTE</div><div class="tt">星読みノート</div></div><div class="who"><b></b><span></span><span></span></div>`;
+    const w=head.querySelector('.who'); w.children[0].textContent=$('pName').textContent; w.children[1].textContent=$('pDate').textContent; w.children[2].textContent=$('pPlace').textContent;
+    add(head);
+    add(cleanClone($('big3')));
+    const wimg=await wheelPNG(root);
+    const chartRow=document.createElement('div'); chartRow.className='pdf-chart';
+    if(wimg){ const box=document.createElement('div'); box.className='pdf-wheel'; wimg.alt=''; box.appendChild(wimg); chartRow.appendChild(box); }
+    chartRow.appendChild(cleanClone($('ptable').closest('.tscroll')));
+    add(chartRow);
+    if($('angles').children.length) add(cleanClone($('angles')));
+    const fromPane=id=>{ let kids=[...$(id).children]; const cut=kids.findIndex(k=>k.textContent.trim().startsWith('現在の天体位置')); if(cut>=0) kids=kids.slice(0,cut); return kids.map(cleanClone).flatMap(pdfBlocks); };
+    section('今日と今週の運勢', fromPane('pane-now'));
+    section('性格を読む', fromPane('pane-read'));
+    section('アスペクト', fromPane('pane-aspect'));
+    section('バランス', fromPane('pane-balance'));
+    section('ハウス', fromPane('pane-house'));
+    const today=new Date(), made=`${today.getFullYear()}/${today.getMonth()+1}/${today.getDate()} 作成`;
+    pages.forEach((p,i)=>{ const f=document.createElement('div'); f.className='pdf-foot'; f.innerHTML=`<span>星読みノート　${made}</span><span>${i+1} / ${pages.length}</span>`; p.appendChild(f); });
+
+    const { jsPDF } = window.jspdf;
+    const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+    for(let i=0;i<pages.length;i++){
+      btn.textContent=`PDFを作成中…（${i+1}/${pages.length}）`;
+      const canvas=await window.html2canvas(pages[i],{scale:1.8,backgroundColor:'#ffffff',logging:false,useCORS:true});
+      if(i>0) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.86),'JPEG',0,0,210,297,undefined,'FAST');
+    }
+    const nm=($('pName').textContent||'').replace(/\s*さん$/,'').replace(/[\\/:*?"<>|]/g,'').trim();
+    const filename=`星読みノート_${nm||'ホロスコープ'}_${(lastState&&lastState.date)||''}.pdf`.replace('_.pdf','.pdf');
+    const blob=pdf.output('blob');
+    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if(dl){
+      try{ await dl.save({filename,data:blob}); msg.textContent='PDFを保存しました'; }
+      catch(e){ msg.textContent = e&&e.code==='declined' ? '' : e&&e.code==='host_unavailable' ? 'このアプリでは保存できません。ブラウザやパソコンで開いて保存してください' : 'PDFを保存できませんでした'; }
+    } else { pdf.save(filename); msg.textContent='PDFを保存しました'; }
+  }catch(e){
+    msg.textContent='PDFを作成できませんでした。通信状態を確認して、もう一度お試しください';
+  }finally{
+    if(root) root.remove();
+    btn.disabled=false; btn.textContent=label;
+  }
+}
+$('pdfBtn').addEventListener('click',makePDF);
+
 load();
 Saved.items=localItems(); renderSaved();
 autoOpenMe();
