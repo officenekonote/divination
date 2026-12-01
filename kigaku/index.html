@@ -331,21 +331,6 @@ details.howto .inner p{margin:0 0 10px}
           <span class="lbl">その日の日盤中宮</span>
           <div id="dayStarAuto" style="height:44px;display:flex;align-items:center;font-size:17px;color:var(--accent);font-weight:700;font-family:var(--f-display);">-</div>
         </div>
-        <div class="field">
-          <label for="dayStarOverride">手動で修正する場合はこちら</label>
-          <select id="dayStarOverride">
-            <option value="">自動算出の値を使う</option>
-            <option value="1">一白水星</option>
-            <option value="2">二黒土星</option>
-            <option value="3">三碧木星</option>
-            <option value="4">四緑木星</option>
-            <option value="5">五黄土星</option>
-            <option value="6">六白金星</option>
-            <option value="7">七赤金星</option>
-            <option value="8">八白土星</option>
-            <option value="9">九紫火星</option>
-          </select>
-        </div>
       </div>
       <div class="note">あなたの調べたい日を入力してください。特に指示がない場合は、調べたタイミング（今日この時間）の盤面が表示されます。旅行やイベントなど、事前に日が分かっている場合は、その日の日付でみてください。盤面の詳しい読み方は、盤面（日盤・月盤・年盤・後天定位盤）の下に記載されています。</div>
     </div>
@@ -922,7 +907,8 @@ function renderBoardSVG(center, boardData){
     // Everything (direction label, 吉方位, 天道, NG marks) shares this same stack, moving
     // away from the ring (up for the top half, down for the bottom half) so it never
     // collides with the ring — and never collapses sideways at exact E/W either.
-    const anchorFull = polar(angle, ringOut+18, cx, cy);
+    // 東・西は文字が横に広がって盤の縁にかかるので、外側へ離す
+    const anchorFull = polar(angle, ringOut + ((dir==="E"||dir==="W") ? 46 : 18), cx, cy);
     const anchorA = isCorner ? polar(angle-15, ringOut+18, cx, cy) : anchorFull;
     const anchorB = isCorner ? polar(angle+15, ringOut+18, cx, cy) : anchorFull;
     const lineOffsets = {full:0, a:0, b:0};
@@ -1098,8 +1084,7 @@ function computeState(){
     const kigakuYear = kigakuYearOf(ty,tm,td);
     const {honmei: yearCenter, tsukimei: monthCenter} = calcStars(ty,tm,td);
     const dayResult = lookupDayStar(ty,tm,td);
-    const overrideVal = document.getElementById('dayStarOverride').value;
-    const dayCenter = overrideVal ? parseInt(overrideVal,10) : dayResult.star;
+    const dayCenter = dayResult.star;
     const yearBranch = yearBranchIndex(kigakuYear);
     const monthBranch = monthBranchIndex(ty,tm,td);
     const dayBranch = dayBranchIndex(ty,tm,td);
@@ -1338,16 +1323,23 @@ function getHome(){
 function saveHome(lat,lng){ try{ localStorage.setItem(HOME_KEY, JSON.stringify({lat,lng})); }catch(e){} }
 function clearHome(){ try{ localStorage.removeItem(HOME_KEY); }catch(e){} }
 
+// 地図（メルカトル図）の上でまっすぐな線＝同じ角度を保つ線で、方位と距離を扱う
+// （地図に自宅を合わせて、そこから見る村山流の見方に合わせる）
+function mercY(phi){ return Math.log(Math.tan(Math.PI/4 + phi/2)); }
 function destPoint(lat,lng,bearingDeg,distM){
-  const R=6371000, br=bearingDeg*Math.PI/180, la=lat*Math.PI/180, lo=lng*Math.PI/180, dr=distM/R;
-  const la2 = Math.asin(Math.sin(la)*Math.cos(dr)+Math.cos(la)*Math.sin(dr)*Math.cos(br));
-  const lo2 = lo + Math.atan2(Math.sin(br)*Math.sin(dr)*Math.cos(la), Math.cos(dr)-Math.sin(la)*Math.sin(la2));
-  return [la2*180/Math.PI, lo2*180/Math.PI];
+  const R=6371000, th=bearingDeg*Math.PI/180, p1=lat*Math.PI/180, d=distM/R;
+  let p2 = p1 + d*Math.cos(th);
+  const lim = 85*Math.PI/180; if(p2>lim) p2=lim; if(p2<-lim) p2=-lim;
+  const dPsi = mercY(p2) - mercY(p1);
+  const q = Math.abs(dPsi) > 1e-12 ? (p2-p1)/dPsi : Math.cos(p1);
+  const dLam = d*Math.sin(th)/q;
+  return [p2*180/Math.PI, lng + dLam*180/Math.PI];
 }
 function bearingTo(a,b){
-  const la1=a.lat*Math.PI/180, la2=b.lat*Math.PI/180, dl=(b.lng-a.lng)*Math.PI/180;
-  const y=Math.sin(dl)*Math.cos(la2), x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dl);
-  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+  const p1=a.lat*Math.PI/180, p2=b.lat*Math.PI/180;
+  let dLam=(b.lng-a.lng)*Math.PI/180;
+  if(Math.abs(dLam)>Math.PI) dLam = dLam>0 ? -(2*Math.PI-dLam) : (2*Math.PI+dLam);
+  return (Math.atan2(dLam, mercY(p2)-mercY(p1))*180/Math.PI+360)%360;
 }
 function northOffset(){ return 0; } // 村山流：真北（地図の上）で見る
 // 盤上の角度（北=0）→ {dir, half}
@@ -1427,7 +1419,7 @@ function drawSectors(){
   const h = homeMarker.getLatLng();
   const board = currentMapBoard();
   const off = northOffset();
-  const R = 30000; // 色塗りと方位線の長さ（30km）
+  const R = 3000000; // 色塗りと方位線の長さ（3000km：日本中どこへ行く場合も届く長さ）
   const arcPts = (from,to,r)=>{ const pts=[]; for(let a=from; a<=to+0.001; a+=2) pts.push(destPoint(h.lat,h.lng,a+off,r)); return pts; };
 
   DIR_ORDER.forEach(k=>{
@@ -1625,7 +1617,6 @@ document.getElementById('targetDate').value = localDateStr(defaultDate);
 
 document.getElementById('birth').addEventListener('input', render);
 document.getElementById('targetDate').addEventListener('input', render);
-document.getElementById('dayStarOverride').addEventListener('change', render);
 document.getElementById('saveMyStarBtn').addEventListener('click', ()=>{
   const birthVal = document.getElementById('birth').value;
   if(!birthVal) return;
