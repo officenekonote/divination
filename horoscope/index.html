@@ -83,6 +83,22 @@ button.go:hover{filter:brightness(1.1)}
 .profile{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:30px 0 14px}
 .profile h2{font-size:24px}
 .profile span{color:var(--muted)}
+.digest{margin-bottom:12px;background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+.dg-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dg-head h3{font-size:18px;margin:0}
+.dg-head .small{margin-left:auto}
+.dg-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:14px;align-items:center}
+@media (max-width:760px){.dg-body{grid-template-columns:minmax(0,1fr)}}
+.dg-today{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.dg-today .mk{width:58px;height:58px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;align-content:center;font-size:26px;line-height:1}
+.dg-today .mk small{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.dg-today b{font-family:var(--f-display);font-size:16px;line-height:1.5}
+.dg-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dg-day{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:10px;background:var(--bg);font-size:12px;line-height:1.2}
+.dg-day.is-today{outline:1.5px solid var(--accent)}
+.dg-day .m{font-size:20px}
+.dg-day .w{color:var(--muted)}
+.dg-note{margin:0;font-size:14px;color:var(--muted)}
 .big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .b3{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
 .b3 .big{grid-row:span 3;font-size:40px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
@@ -116,6 +132,10 @@ table.data tr:last-child td{border-bottom:0}
 /* tabs */
 .tabs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:36px 0 10px}
 .tabs-head h3{font-size:20px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tab-select-wrap{display:none}
+.tab-select{width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--accent-ink);background:var(--accent);border:0;border-radius:14px;padding:14px 16px;appearance:auto}
+@media (max-width:600px){#tabs{display:none}.tab-select-wrap{display:block}.tabs-head .note{display:none}.tabs-head::after{content:"下のメニューで項目を切り替えられます";font-size:12px;color:var(--muted);width:100%}}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .tabs button{font:inherit;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;
   background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
@@ -268,6 +288,7 @@ footer{margin-top:40px;font-size:12px;color:var(--muted)}
 <section id="result" aria-live="polite">
   <div class="profile"><h2 id="pName"></h2><span id="pDate" class="num"></span><span id="pPlace"></span>
     <span class="saved-msg" id="savedMsg" role="status"></span><button class="saveme" type="button" id="saveBtn">☆ この星を保存</button></div>
+  <section class="digest" id="digest" aria-label="今日と今週の運勢"></section>
   <div class="big3" id="big3"></div>
 
   <div class="chartrow">
@@ -284,15 +305,23 @@ footer{margin-top:40px;font-size:12px;color:var(--muted)}
   </div>
 
   <div class="tabs-head"><h3>くわしく読む</h3><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
+  <label class="tab-select-wrap" for="tabSelect"><span class="visually-hidden">表示する項目</span>
+    <select id="tabSelect" class="tab-select">
+      <option value="now">☽ いまの運勢（今日と今週）</option>
+      <option value="read">☉ 性格を読む（生まれ持った性質）</option>
+      <option value="aspect">△ アスペクト（星どうしの関係）</option>
+      <option value="balance">火 バランス（火地風水の割合）</option>
+      <option value="house">12 ハウス（人生の12の分野）</option>
+    </select></label>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" aria-selected="true" data-tab="read" id="tab-read"><span class="ti gl">☉&#xFE0E;</span><span class="tl">性格を読む</span><span class="ts">生まれ持った性質</span></button>
-    <button role="tab" aria-selected="false" data-tab="now" id="tab-now"><span class="ti gl">☽&#xFE0E;</span><span class="tl">いまの運勢</span><span class="ts">今日と今週</span></button>
+    <button role="tab" aria-selected="true" data-tab="now" id="tab-now"><span class="ti gl">☽&#xFE0E;</span><span class="tl">いまの運勢</span><span class="ts">今日と今週</span></button>
+    <button role="tab" aria-selected="false" data-tab="read" id="tab-read"><span class="ti gl">☉&#xFE0E;</span><span class="tl">性格を読む</span><span class="ts">生まれ持った性質</span></button>
     <button role="tab" aria-selected="false" data-tab="aspect" id="tab-aspect"><span class="ti gl">△&#xFE0E;</span><span class="tl">アスペクト</span><span class="ts">星どうしの関係</span></button>
     <button role="tab" aria-selected="false" data-tab="balance" id="tab-balance"><span class="ti">火</span><span class="tl">バランス</span><span class="ts">火地風水の割合</span></button>
     <button role="tab" aria-selected="false" data-tab="house" id="tab-house"><span class="ti num" style="font-size:14px;font-weight:700">12</span><span class="tl">ハウス</span><span class="ts">人生の12の分野</span></button>
   </div>
-  <div class="tabpane" id="pane-read"></div>
-  <div class="tabpane" id="pane-now" hidden></div>
+  <div class="tabpane" id="pane-now"></div>
+  <div class="tabpane" id="pane-read" hidden></div>
   <div class="tabpane" id="pane-aspect" hidden></div>
   <div class="tabpane" id="pane-balance" hidden></div>
   <div class="tabpane" id="pane-house" hidden></div>
@@ -918,6 +947,12 @@ function renderNow(ch,P,hasH,solarCusps){
   }).join('')+'</div>';
   h+=`<div class="sectionlabel">現在の天体位置</div><div class="panel"><div class="tscroll"><table class="data"><tbody>${today.chart.planets.map(p=>`<tr><td><span class="pg">${g(PL[p.key].g)}</span>${PL[p.key].n}</td><td>${signTag(p.lon)}</td><td class="deg">${degStr(p.lon)}${p.retro?'<span class="retro">逆行</span>':''}</td><td class="num">あなたの${A.houseOf(p.lon,cusps)}${hname}</td></tr>`).join('')}</tbody></table></div></div>`;
   document.getElementById('pane-now').innerHTML=h;
+  // 上部の「今日と今週の運勢」ダイジェスト（タブを開かなくても見えるように）
+  document.getElementById('digest').innerHTML=`<div class="dg-head"><h3>今日と今週の運勢</h3><button class="small" type="button" id="dgMore">くわしく見る →</button></div>
+    <div class="dg-body"><div class="dg-today"><div class="mk ${markCls(today.mark)}">${today.mark}<small>今日</small></div><b>${esc(today.head)}</b></div>
+    <div class="dg-week">${days.map((d,i)=>`<div class="dg-day${i===0?' is-today':''}"><span class="num">${d.date.getMonth()+1}/${d.date.getDate()}</span><span class="w">${WD[d.date.getDay()]}</span><span class="m ${markCls(d.mark)}">${d.mark}</span></div>`).join('')}</div></div>
+    <p class="dg-note">${best.length?`動きやすいのは ${best.map(d=>dayLabel(d.date)).join('・')}。`:''}${care.length?`${care.map(d=>dayLabel(d.date)).join('・')} は無理をせずに。`:''}<br>◎ 追い風の日　○ ふつうの日　△ 慎重に過ごしたい日</p>`;
+  document.getElementById('dgMore').onclick=()=>{ showTab('now'); document.querySelector('.tabs-head').scrollIntoView({behavior:'smooth',block:'start'}); };
 }
 
 /* ---------- hero illustration ---------- */
@@ -1145,11 +1180,15 @@ $('f').addEventListener('submit',e=>{
   e.preventDefault();
   touched=true; run(true);
 });
+function showTab(name){
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===name?'true':'false'));
+  document.querySelectorAll('.tabpane').forEach(p=>p.hidden = p.id!=='pane-'+name);
+  document.getElementById('tabSelect').value=name;
+}
 document.getElementById('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-tab]'); if(!b) return;
-  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
-  document.querySelectorAll('.tabpane').forEach(p=>p.hidden = p.id!=='pane-'+b.dataset.tab);
+  const b=e.target.closest('button[data-tab]'); if(b) showTab(b.dataset.tab);
 });
+document.getElementById('tabSelect').addEventListener('change',e=>showTab(e.target.value));
 load();
 Saved.items=localItems(); renderSaved();
 autoOpenMe();
