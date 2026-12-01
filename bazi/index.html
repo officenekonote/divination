@@ -2,7 +2,20 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173328"><meta name="description" content="生年月日と出生時刻から、四柱推命の命式、通変星、十二運、大運を読み解く暦帖。日本標準時と節入りの分に対応。">
+  <meta name="theme-color" content="#173328">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="四柱の暦帖">
+  <meta property="og:title" content="四柱の暦帖｜四柱推命の命式をつくる">
+  <meta property="og:description" content="生年月日と出生時刻から、四柱推命の命式・通変星・十二運・大運と、今日・今週の運勢を表示します。">
+  <meta property="og:url" content="https://officenekonote.github.io/divination/bazi/">
+  <meta property="og:image" content="https://officenekonote.github.io/divination/bazi/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image"><meta name="description" content="生年月日と出生時刻から、四柱推命の命式・通変星・十二運・大運と、今日・今週の運勢を表示します。">
   <title>四柱の暦帖｜四柱推命の命式をつくる</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -436,6 +449,36 @@ dialog::backdrop{background:#0d1a14a6}
   .wd-pair{font-size:19px}
 }
 @media print{#today-panel{display:none!important}}
+
+/* 保存した命式 */
+.hero{margin-top:20px}
+.entry-layout{padding-bottom:16px}
+.saved{margin:0 0 36px}
+.saved-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:10px}
+.saved-head h2{font-size:18px;margin:0}
+.note{font-size:12px;color:var(--muted)}
+.saved-list{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.rec.me{border-color:var(--gold)}
+.rec .star{font-size:20px;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;line-height:1}
+.rec.me .star{color:var(--gold)}
+.rec .who{min-width:0}.rec .who b{font-size:15px}
+.rec .meta{font-size:12px;color:var(--muted)}
+.rec .pillars{font-family:var(--f-display);font-size:15px;letter-spacing:.04em;margin-top:2px}
+.rec .pillars b{color:var(--accent)}.rec .pillars .sep{color:var(--line);margin:0 4px}
+.rec .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.metag{font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 8px;margin-left:6px}
+button.small{font:inherit;font-size:13px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+button.small:hover{border-color:var(--accent);color:var(--accent)}
+button.small.danger{color:var(--hard)}button.small.danger.armed{background:var(--hard);color:var(--surface);border-color:var(--hard)}
+.save-button{border:1.5px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent);padding:6px 14px;font-size:13px;font-weight:700;min-height:36px}
+.save-button:hover{background:var(--accent);color:var(--accent-ink)}
+.saved-msg{font-size:13px;color:var(--good);font-weight:700}
+.saved-msg:empty{display:none}
+@media(max-width:560px){.rec{grid-template-columns:auto minmax(0,1fr)}.rec .acts{grid-column:1/-1;justify-content:flex-start}}
+@media print{.saved,.save-button,.saved-msg{display:none!important}}
+.report-head{flex-wrap:wrap}.report-head>div:first-child{flex:1 1 300px}.result-actions{justify-content:flex-end}
+@media(max-width:660px){.result-actions{justify-content:flex-start}}
 </style>
   <style id="koyomi-reading-style">
 .reading-document {line-height:1.7}
@@ -477,9 +520,6 @@ dialog::backdrop{background:#0d1a14a6}
 </head>
 <body>
 <a href="#main" class="skip">本文へ</a>
-<header class="sitehead"><div class="shell headrow">
-  <a class="brand" id="portable-home" href="#home" aria-label="四柱の暦帖 ホーム"><span class="brand-seal" aria-hidden="true">暦</span><span>四柱の暦帖</span></a>
-</div></header>
 <main class="shell" id="main">
 <div id="home">
   <section class="hero" aria-labelledby="home-title"><svg viewBox="0 0 1200 280" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10261d"/><stop offset=".55" stop-color="#1d4234"/><stop offset="1" stop-color="#2f5d48"/></linearGradient><radialGradient id="hglow" cx=".8" cy=".45" r=".5"><stop offset="0" stop-color="#e3c27c" stop-opacity=".18"/><stop offset="1" stop-color="#e3c27c" stop-opacity="0"/></radialGradient><linearGradient id="hfade" x1="0" x2="1"><stop offset="0" stop-color="#10261d" stop-opacity=".85"/><stop offset=".55" stop-color="#10261d" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="280" fill="url(#hg)"/><rect width="1200" height="280" fill="url(#hglow)"/><line x1="0" y1="30" x2="1200" y2="30" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="60" x2="1200" y2="60" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="90" x2="1200" y2="90" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="120" x2="1200" y2="120" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="150" x2="1200" y2="150" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="180" x2="1200" y2="180" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="210" x2="1200" y2="210" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="240" x2="1200" y2="240" stroke="#fff" stroke-width=".5" opacity=".05"/><line x1="0" y1="270" x2="1200" y2="270" stroke="#fff" stroke-width=".5" opacity=".05"/><rect width="1200" height="280" fill="url(#hfade)"/><g class="sheet" transform="translate(968 140) scale(.8) rotate(-4) translate(-972 -143)"><rect x="776" y="16" width="392" height="254" rx="3" fill="#000" opacity=".22" transform="translate(6 8)"/><rect x="776" y="16" width="392" height="254" rx="3" fill="#f5f0e2"/><rect x="920" y="64" width="78" height="192" fill="#efe2c2"/><rect x="790" y="30" width="364" height="226" fill="none" stroke="#3a4a40" stroke-width="1.4" opacity=".7"/><line x1="790" y1="64" x2="1154" y2="64" stroke="#3a4a40" stroke-width="1.3" opacity=".55"/><line x1="790" y1="126" x2="1154" y2="126" stroke="#3a4a40" stroke-width="1" opacity=".55"/><line x1="790" y1="188" x2="1154" y2="188" stroke="#3a4a40" stroke-width="1" opacity=".55"/><line x1="842" y1="30" x2="842" y2="256" stroke="#3a4a40" stroke-width="1" opacity=".55"/><line x1="920" y1="30" x2="920" y2="256" stroke="#3a4a40" stroke-width="1" opacity=".55"/><line x1="998" y1="30" x2="998" y2="256" stroke="#3a4a40" stroke-width="1" opacity=".55"/><line x1="1076" y1="30" x2="1076" y2="256" stroke="#3a4a40" stroke-width="1" opacity=".55"/><text x="816" y="86" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#4a5a50">天</text><text x="816" y="104" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#4a5a50">干</text><text x="816" y="148" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#4a5a50">地</text><text x="816" y="166" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#4a5a50">支</text><text x="816" y="213" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#4a5a50">蔵</text><text x="816" y="231" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#4a5a50">干</text><text x="881" y="47" text-anchor="middle" dominant-baseline="central" font-size="15" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3a4a40">時柱</text><text x="881" y="95" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#b5452f">丁</text><text x="881" y="157" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3f7a3a">卯</text><text x="881" y="222" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3f7a3a">乙</text><text x="959" y="47" text-anchor="middle" dominant-baseline="central" font-size="15" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3a4a40">日柱</text><text x="959" y="95" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#b5452f">丙</text><text x="959" y="157" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3f7a3a">寅</text><text x="959" y="203" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#9a6d1a">戊</text><text x="959" y="222" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#b5452f">丙</text><text x="959" y="241" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3f7a3a">甲</text><text x="1037" y="47" text-anchor="middle" dominant-baseline="central" font-size="15" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3a4a40">月柱</text><text x="1037" y="95" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3f7a3a">乙</text><text x="1037" y="157" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#9a6d1a">丑</text><text x="1037" y="203" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#2b5f93">癸</text><text x="1037" y="222" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#6d7279">辛</text><text x="1037" y="241" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#9a6d1a">己</text><text x="1115" y="47" text-anchor="middle" dominant-baseline="central" font-size="15" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3a4a40">年柱</text><text x="1115" y="95" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#3f7a3a">甲</text><text x="1115" y="157" text-anchor="middle" dominant-baseline="central" font-size="38" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#2b5f93">子</text><text x="1115" y="222" text-anchor="middle" dominant-baseline="central" font-size="16" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif" font-weight="700" fill="#2b5f93">癸</text></g></svg>
@@ -505,6 +545,7 @@ dialog::backdrop{background:#0d1a14a6}
           </div><label class="check-label"><input type="checkbox" id="unknown"> 時刻不明</label></div>
           <p class="field-help" id="time-hint">日本国内の出生に対応しています。</p>
         </fieldset>
+        <label class="home-job stack" for="home-name">お名前 <small>任意・保存したときの表示名</small><input type="text" id="home-name" maxlength="30" placeholder="ニックネームでも可" autocomplete="off"></label>
         <label class="home-job stack" for="home-role">今の仕事・主な活動 <small>任意</small><input type="text" id="home-role" maxlength="60" placeholder="例　会社員（営業）、看護師、ラジオの司会" autocomplete="off"></label>
         <p class="field-help">入力すると、その仕事で持ち味を使う場面も読めます。</p>
         <details class="preferences" id="preferences"><summary>大運・時刻の設定 <small>任意</small></summary><div class="prefs-inner">
@@ -526,10 +567,14 @@ dialog::backdrop{background:#0d1a14a6}
       <button id="demo" class="sample-button" type="button">この命式を詳しく読む</button><button id="demo-pattern" class="sample-secondary" type="button">官殺混雑のある別の見本を見る</button>
     </div><div class="sample-foot"><span class="little-seal" aria-hidden="true">日</span><p>日柱の上の文字が「日主」。<br>この一文字を中心に、ほかの星を読みます。</p></div></aside>
   </div>
+  <section class="result-block saved" id="saved-panel" aria-labelledby="saved-title">
+    <div class="saved-head"><h2 id="saved-title">保存した命式</h2><span class="note">このブラウザに保存しています</span></div>
+    <div class="saved-list" id="saved-list"></div>
+  </section>
 </div>
 <section id="result" hidden aria-labelledby="result-title">
   <div class="report-head"><div><div class="sec-kicker"><span class="square-mark"></span><span id="result-mode">鑑定結果</span></div><h1 id="result-title" tabindex="-1">あなたの命式</h1><p id="result-date"></p></div>
-    <div class="result-actions"><button class="outline-button" id="edit" type="button">入力に戻る</button><button class="outline-button" id="print" type="button">印刷</button><button class="outline-button" id="download-html" type="button">鑑定書をHTMLで保存</button><button class="pdf-button" id="download-pdf" type="button">鑑定書をPDFで保存</button></div></div>
+    <div class="result-actions"><span class="saved-msg" id="save-msg" role="status"></span><button class="save-button" id="save-chart" type="button">☆ この命式を保存</button><button class="outline-button" id="edit" type="button">入力に戻る</button><button class="outline-button" id="print" type="button">印刷</button><button class="outline-button" id="download-html" type="button">鑑定書をHTMLで保存</button><button class="pdf-button" id="download-pdf" type="button">鑑定書をPDFで保存</button></div></div>
   <p id="pdf-status" class="pdf-status" role="status" aria-live="polite"></p>
   <div id="variants" hidden></div><div id="precision-note" hidden></div>
   <label class="tab-select-wrap" for="tab-select"><span class="visually-hidden">表示する項目</span><select id="tab-select" class="tab-select"><option value="chart">命式表（四柱と蔵干）</option><option value="today">今日・今週の運勢（日運）</option><option value="reading">基本性質（持ち味と五行）</option><option value="stars">通変星（星の意味と位置）</option><option value="pattern">命式の特徴（空亡・組み合わせ）</option><option value="luck">10年の運勢（大運・歳運）</option><option value="work">7日間の実践メモ（今週の行動）</option></select></label><p class="tab-hint">上のメニューで項目を切り替えられます</p>
@@ -3077,7 +3122,7 @@ function showReport(input,example,occupation=''){
   state.input={...input};state.example=example;state.ranges=charts(input);state.index=0;state.occupation=cleanRole(occupation);state.jobType='auto';state.goal=occupationMatch(state.occupation)?.context.goal??DEFAULT_GOAL;
   state.direction=0;$('pdf-status').textContent='';state.annual=currentYear;state.checked.clear();state.lastGoal.clear();
   $('report-role').value=state.occupation;$('job-type').value=state.jobType;
-  $('home').hidden=true;$('result').hidden=false;$('result-title').textContent=example?'見本の命式':'あなたの命式';$('result-mode').textContent=example?'命式の見本':'鑑定結果';
+  $('home').hidden=true;$('result').hidden=false;state.name=example?'':$('home-name').value.normalize('NFKC').trim().slice(0,30);$('result-title').textContent=example?'見本の命式':state.name?state.name+'さんの命式':'あなたの命式';$('save-chart').hidden=example;$('save-msg').textContent='';$('result-mode').textContent=example?'命式の見本':'鑑定結果';
   if(location.hash!=='#meishiki')try{history.pushState({report:true},'','#meishiki');}catch{}
   draw();selectTab('chart');window.scrollTo(0,0);$('result-title').focus({preventScroll:true});
 }
@@ -3438,8 +3483,64 @@ function downloadReadingHtml() {
 }
 $('download-html').addEventListener('click', downloadReadingHtml);
 
-$('portable-home').addEventListener('click',event=>{event.preventDefault();returnHome();});
+
+/* ===== 保存した命式（このブラウザの localStorage） ===== */
+const SAVE_KEY='koyomi-saved';
+const escHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let savedItems=[];
+function loadSaved(){try{savedItems=JSON.parse(localStorage.getItem(SAVE_KEY))||[];}catch{savedItems=[];}}
+function writeSaved(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(savedItems));return true;}catch{return false;}}
+const inputKey=(name,v)=>[name,v.year,v.month,v.day,v.unknown?'':v.hour+':'+v.minute,v.rule,v.boundary,v.solar,v.solar==='standard'?'':v.longitude,v.summer?1:0].join('|');
+function pillarsText(input){
+  try{const p=charts(input)[0].chart.pillars;return DISPLAY_ORDER.map(i=>p[i]?(i===2?'<b>'+p[i].label+'</b>':p[i].label):'－').join('<span class="sep">｜</span>');}catch{return '';}
+}
+function renderSaved(){
+  const list=$('saved-list');
+  const items=[...savedItems].sort((a,b)=>(b.isMe?1:0)-(a.isMe?1:0)||(b.savedAt||0)-(a.savedAt||0));
+  if(!items.length){list.innerHTML='<p class="note" style="margin:0">まだ保存した命式はありません。命式を作成して「☆ この命式を保存」を押すと、ここに記録されます。★を付けた人は「わたし」として、次に開いたときに最初に表示されます。</p>';return;}
+  list.innerHTML=items.map(r=>{const v=r.input;
+    return '<div class="rec'+(r.isMe?' me':'')+'" data-id="'+escHtml(r.id)+'">'
+      +'<button class="star" type="button" data-act="me" aria-label="'+(r.isMe?'「わたし」を解除':'「わたし」に設定')+'" title="'+(r.isMe?'「わたし」を解除':'「わたし」に設定')+'">★</button>'
+      +'<div class="who"><b>'+escHtml(r.name||'名前なし')+'</b>'+(r.isMe?'<span class="metag">わたし</span>':'')
+      +'<div class="meta">'+v.year+'年'+v.month+'月'+v.day+'日　'+(v.unknown?'時刻不明':pad(v.hour)+':'+pad(v.minute))+(r.occupation?'　'+escHtml(r.occupation):'')+'</div>'
+      +'<div class="pillars">'+pillarsText(v)+'</div></div>'
+      +'<div class="acts"><button class="small" type="button" data-act="open">表示する</button><button class="small danger" type="button" data-act="del">削除</button></div></div>';
+  }).join('');
+}
+function setForm(r){
+  const v=r.input;
+  $('year').value=v.year;$('month').value=v.month;updateDays();$('day').value=v.day;syncSummer();
+  $('unknown').checked=!!v.unknown;syncTime();
+  if(!v.unknown){$('hour').value=v.hour;$('minute').value=v.minute;}
+  $('luck-rule').value=v.rule;$('boundary').value=String(v.boundary);$('solar').value=v.solar;syncSolar();
+  $('longitude').value=v.solar==='standard'?'':v.longitude;
+  if(!$('summer-box').hidden)$('summer').checked=!!v.summer;
+  $('home-name').value=r.name||'';$('home-role').value=r.occupation||'';
+}
+function openSaved(r){setForm(r);showReport({...r.input},false,r.occupation||'');}
+$('save-chart').addEventListener('click',()=>{
+  if(!state.input||state.example)return;
+  loadSaved();
+  const key=inputKey(state.name,state.input), old=savedItems.find(x=>x.key===key);
+  const rec={id:old?old.id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),key,name:state.name,occupation:state.occupation,input:{...state.input},isMe:old?!!old.isMe:savedItems.length===0,savedAt:Date.now()};
+  savedItems=savedItems.filter(x=>x.id!==rec.id);savedItems.push(rec);
+  const ok=writeSaved();renderSaved();
+  $('save-msg').textContent=ok?(old?'保存した内容を更新しました':'保存しました'):'保存できませんでした（このブラウザでは保存領域が使えません）';
+});
+$('saved-list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const id=b.closest('.rec').dataset.id, r=savedItems.find(x=>x.id===id);if(!r)return;
+  if(b.dataset.act==='open')openSaved(r);
+  if(b.dataset.act==='del'){
+    if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='削除する';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='削除';}},4000);return;}
+    savedItems=savedItems.filter(x=>x.id!==id);writeSaved();renderSaved();
+  }
+  if(b.dataset.act==='me'){const makeMe=!r.isMe;savedItems.forEach(x=>x.isMe=makeMe&&x.id===id);writeSaved();renderSaved();}
+});
+loadSaved();renderSaved();
+
 init();
+{const me=savedItems.find(x=>x.isMe);if(me&&!location.hash)openSaved(me);}
 
 return {};
 })();
