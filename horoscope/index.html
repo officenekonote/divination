@@ -59,7 +59,13 @@ header.top p{margin:0;color:var(--muted);font-size:13px}
 
 /* form */
 form.input{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 16px;align-items:start}
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr);gap:14px 16px;align-items:start}
+@media (max-width:960px){form.input{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){form.input{grid-template-columns:minmax(0,1fr);padding:16px}}
+.ymd{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.hm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.ymd{grid-template-columns:repeat(2,minmax(0,1fr))}.ymd #by{grid-column:1/-1}}
+.field select{padding-right:4px}
 .field.submit{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
@@ -108,10 +114,45 @@ table.data tr:last-child td{border-bottom:0}
 .angles b{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em}
 
 /* tabs */
-.tabs{display:flex;gap:4px;margin:28px 0 0;overflow-x:auto;border-bottom:1px solid var(--line)}
-.tabs button{font:inherit;font-weight:700;font-size:14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
-.tabpane{padding-top:18px}
+.tabs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:36px 0 10px}
+.tabs-head h3{font-size:20px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tabs button{font:inherit;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.tabs button:hover{border-color:var(--accent)}
+.tabs .ti{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:var(--sunk);color:var(--accent)}
+.tabs .tl{font-weight:700;font-size:15px;line-height:1.4}
+.tabs .ts{font-size:12px;color:var(--muted);line-height:1.4}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs button[aria-selected="true"] .ts{color:var(--accent-ink);opacity:.85}
+.tabs button[aria-selected="true"] .ti{background:var(--accent-ink);color:var(--accent)}
+.tabs button[aria-selected="true"]::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--accent);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+@media (max-width:860px){.tabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(168px,1fr);overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.tabs button{scroll-snap-align:start}}
+.tabpane{margin-top:14px;padding-top:20px;border-top:2px solid var(--accent)}
+.today{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+.today-mark{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;align-content:center;background:var(--sunk)}
+.today-mark span{font-size:34px;line-height:1}
+.today-mark small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.today-body h4{font-family:var(--f-display);font-size:20px;margin:0 0 4px}
+.today-body .sub{font-size:13px;color:var(--muted);margin:0 0 8px}
+.today-body p{margin:6px 0 0}
+.moonasps{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.mk-good{color:var(--earth)} .mk-mid{color:var(--muted)} .mk-hard{color:var(--hard)}
+.week-sum{background:var(--sunk);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.week-sum>p{margin:0;max-width:46em}
+.events{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.events li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.events .ev-ic{font-size:18px;text-align:center;color:var(--gold)}
+.events p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.week{display:grid;gap:6px}
+.day{display:grid;grid-template-columns:96px 36px minmax(0,1fr);gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.day.is-today{border-color:var(--accent);border-width:1.5px}
+.day .dl{font-weight:700;font-size:14px;display:flex;flex-direction:column;line-height:1.3}
+.day .dl small{font-size:11px;color:var(--accent)}
+.day .dm{font-size:24px;text-align:center}
+.day .dt{font-size:14px;min-width:0}
+.day .dmoon{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.today{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:72px 28px minmax(0,1fr);padding:10px}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .read{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
 .read .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
@@ -121,7 +162,7 @@ table.data tr:last-child td{border-bottom:0}
 .read p{margin:6px 0 0;max-width:62ch}
 .lead{background:var(--sunk);border-radius:14px;padding:18px 20px;margin-bottom:14px}
 .lead h4{font-family:var(--f-display);font-size:19px;margin:0 0 6px}
-.lead p{margin:0;max-width:70ch}
+.lead p{margin:0;max-width:46em}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
 .sectionlabel{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.12em;margin:22px 0 10px}
@@ -198,8 +239,12 @@ footer{margin-top:40px;font-size:12px;color:var(--muted)}
 
 <form class="input" id="f" novalidate>
   <div class="field"><label for="name">お名前</label><input id="name" autocomplete="off" placeholder="ニックネームでも可"></div>
-  <div class="field"><label for="date">生年月日</label><input id="date" type="date" min="1900-01-01" max="2099-12-31" required></div>
-  <div class="field"><label for="time">生まれた時刻</label><input id="time" type="time" required>
+  <div class="field"><label for="by">生年月日</label>
+    <div class="ymd"><select id="by" aria-label="生まれた年"></select><select id="bm" aria-label="生まれた月"></select><select id="bd" aria-label="生まれた日"></select></div>
+    <input type="hidden" id="date"></div>
+  <div class="field"><label for="th">生まれた時刻</label>
+    <div class="hm"><select id="th" aria-label="生まれた時"></select><select id="tmin" aria-label="生まれた分"></select></div>
+    <input type="hidden" id="time">
     <label class="check" for="unknown"><input type="checkbox" id="unknown"> 時刻がわからない</label></div>
   <div class="field"><label for="country">生まれた場所</label>
     <div class="place-sel"><select id="country" aria-label="国"></select><select id="city" aria-label="都道府県・都市"></select></div>
@@ -238,12 +283,13 @@ footer{margin-top:40px;font-size:12px;color:var(--muted)}
     </div>
   </div>
 
+  <div class="tabs-head"><h3>くわしく読む</h3><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" aria-selected="true" data-tab="read" id="tab-read">性格を読む</button>
-    <button role="tab" aria-selected="false" data-tab="now" id="tab-now">いまの運勢</button>
-    <button role="tab" aria-selected="false" data-tab="aspect" id="tab-aspect">アスペクト</button>
-    <button role="tab" aria-selected="false" data-tab="balance" id="tab-balance">バランス</button>
-    <button role="tab" aria-selected="false" data-tab="house" id="tab-house">ハウス</button>
+    <button role="tab" aria-selected="true" data-tab="read" id="tab-read"><span class="ti gl">☉&#xFE0E;</span><span class="tl">性格を読む</span><span class="ts">生まれ持った性質</span></button>
+    <button role="tab" aria-selected="false" data-tab="now" id="tab-now"><span class="ti gl">☽&#xFE0E;</span><span class="tl">いまの運勢</span><span class="ts">今日と今週</span></button>
+    <button role="tab" aria-selected="false" data-tab="aspect" id="tab-aspect"><span class="ti gl">△&#xFE0E;</span><span class="tl">アスペクト</span><span class="ts">星どうしの関係</span></button>
+    <button role="tab" aria-selected="false" data-tab="balance" id="tab-balance"><span class="ti">火</span><span class="tl">バランス</span><span class="ts">火地風水の割合</span></button>
+    <button role="tab" aria-selected="false" data-tab="house" id="tab-house"><span class="ti num" style="font-size:14px;font-weight:700">12</span><span class="tl">ハウス</span><span class="ts">人生の12の分野</span></button>
   </div>
   <div class="tabpane" id="pane-read"></div>
   <div class="tabpane" id="pane-now" hidden></div>
@@ -689,42 +735,188 @@ function renderHouses(ch,hasH){
   document.getElementById('pane-house').innerHTML=h;
 }
 
-function nowChart(){
-  const n=new Date();
-  return A.chart({y:n.getUTCFullYear(),m:n.getUTCMonth()+1,day:n.getUTCDate(),hour:n.getUTCHours(),minute:n.getUTCMinutes(),tz:0,timeKnown:false});
+function chartAt(date){
+  return A.chart({y:date.getUTCFullYear(),m:date.getUTCMonth()+1,day:date.getUTCDate(),hour:date.getUTCHours(),minute:date.getUTCMinutes(),tz:0,timeKnown:false});
 }
+function nowChart(){ return chartAt(new Date()); }
+
+/* 月がその人の天体と作る角度ごとの一言（good=調和・吉, hard=緊張） */
+const MOON_ASP = {
+ sun:{good:'自分らしさを出しやすく、何をしてもスムーズに運ぶ日。',hard:'気持ちと行動がちぐはぐになりがち。予定は詰め込みすぎずに。'},
+ moon:{good:'心が落ち着き、くつろげる日。家族や身近な人との時間も◎。',hard:'気分が揺れやすい日。ひとりの時間で心を整えて。'},
+ mercury:{good:'話し合い・連絡・書きものがはかどる日。',hard:'言葉の行き違いに注意。大事な連絡は送る前に見直しを。'},
+ venus:{good:'人付き合いや楽しみごとに恵まれる日。おしゃれや買い物も吉。',hard:'甘いものや衝動買いに注意。人に合わせすぎないで。'},
+ mars:{good:'やる気が出て、動いたことが結果につながる日。',hard:'イライラしやすい日。言い争いや急ぎの運転に注意。'},
+ jupiter:{good:'幸運の追い風。チャンスには思い切って手を挙げて。',hard:'楽観しすぎに注意。食べすぎ・使いすぎに気をつけて。'},
+ saturn:{good:'地道な作業がはかどる日。計画を立てるのにも向いています。',hard:'少し重たく感じる日。無理せず、やるべきことを一つずつ。'},
+ asc:{good:'あなたの魅力が自然と伝わる日。第一印象も好調です。',hard:'周りの目が気になりやすい日。マイペースを大切に。'},
+ mc:{good:'仕事や役割で評価されやすい日。',hard:'仕事のプレッシャーを感じやすい日。優先順位を整理して。'},
+};
+/* 月が通るハウスごとの過ごし方 */
+const HOUSE_DAY = [
+ '自分のための時間を大切に。身だしなみを整えると気分も上向きます。',
+ 'お金や持ち物を見直すのに良い日。自分の得意を活かして。',
+ '連絡・調べもの・近場へのお出かけに向く日。',
+ '家でゆっくり過ごすのが吉。家族や身近な人との時間を大切に。',
+ '好きなことを楽しむ日。趣味や遊び、恋愛にも◎。',
+ '片づけや用事をこなすのに向く日。体調管理も意識して。',
+ '人との約束や話し合いに向く日。パートナーを大切に。',
+ '深い話や、ひとつのことに集中するのに向く日。',
+ '学びや遠出など、新しい世界に触れると良い日。',
+ '仕事や目標に力を注ぐと成果が出やすい日。',
+ '友人や仲間と過ごすと運気アップ。先の計画を立てるのも◎。',
+ 'ひと休みの日。早めに休んで心と体をリセット。',
+];
+/* 速い星（太陽・水星・金星・火星）が1週間のうちに作る角度 */
+const FAST = {
+ sun:{good:'注目が集まり、自信を持って動けます。',hard:'張り切りすぎや意地の張り合いに注意。'},
+ mercury:{good:'話し合いや情報集めがスムーズに進みます。',hard:'誤解や行き違いが起きやすいので確認を。'},
+ venus:{good:'楽しい出来事や人とのご縁に恵まれます。',hard:'甘えや浪費に注意。ほどほどを心がけて。'},
+ mars:{good:'行動力が高まり、物事が前に進みます。',hard:'焦りや衝突に注意。ひと呼吸おいてから動いて。'},
+};
+const RETRO_TXT = {
+ mercury:'連絡ミスや機械トラブル、予定変更が起きやすい時期。新しく始めるより、見直し・やり直しに向いています。',
+ venus:'恋愛や人間関係、お金の価値観を見直す時期。昔の縁が戻ってくることも。',
+ mars:'物事が思うように進みにくい時期。無理に押し切らず、準備と立て直しに力を。',
+};
+const WD='日月火水木金土';
+const dayLabel = d => `${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
+const isGood = (asp,key) => asp.a===0 ? !['mars','saturn'].includes(key) : asp.cls==='a-soft';
+
+function natalPoints(ch,P,hasH){
+  const pts=['sun','moon','mercury','venus','mars','jupiter','saturn'].map(k=>({key:k,lon:P[k].lon,label:PL[k].n,g:PL[k].g}));
+  if(hasH) pts.push({key:'asc',lon:ch.houses.asc,label:'ASC',g:''},{key:'mc',lon:ch.houses.mc,label:'MC',g:''});
+  return pts;
+}
+function aspectsTo(lon,pts,orbMax){
+  const out=[];
+  pts.forEach(nt=>{ const d=angDist(lon,nt.lon);
+    for(const asp of ASPECTS){ if(asp.a===150) continue; const orb=Math.abs(d-asp.a); if(orb<=orbMax){ out.push({nt,asp,orb}); break; } } });
+  return out.sort((a,b)=>a.orb-b.orb);
+}
+function dayReading(date,pts,cusps){
+  const c=chartAt(date), moon=c.planets.find(p=>p.key==='moon').lon;
+  const asps=aspectsTo(moon,pts,6);
+  let score=0;
+  asps.forEach(x=>{ const w=['venus','jupiter','mars','saturn'].includes(x.nt.key)?2:1; score += isGood(x.asp,x.nt.key)?w:-w; });
+  const mark = score>=2?'◎':score>=0?'○':'△';
+  const house=A.houseOf(moon,cusps);
+  const top=asps[0];
+  const head = top ? MOON_ASP[top.nt.key][isGood(top.asp,top.nt.key)?'good':'hard'] : HOUSE_DAY[house-1];
+  return {date,chart:c,moon,house,asps,score,mark,head};
+}
+function moonEvents(start,end,cusps){
+  const X=window.Astronomy, out=[]; if(!X||!X.SearchMoonQuarter) return out;
+  try{
+    let q=X.SearchMoonQuarter(start);
+    while(q.time.date<end){
+      const lon=chartAt(q.time.date).planets.find(p=>p.key==='moon').lon;
+      out.push({quarter:q.quarter,date:q.time.date,lon,house:A.houseOf(lon,cusps)});
+      q=X.NextMoonQuarter(q);
+    }
+  }catch(e){}
+  return out;
+}
+function markCls(m){ return m==='◎'?'mk-good':m==='△'?'mk-hard':'mk-mid'; }
+
 function renderNow(ch,P,hasH,solarCusps){
-  const now=nowChart(), NP=Object.fromEntries(now.planets.map(p=>[p.key,p]));
   const cusps = hasH ? ch.houses.cusps : solarCusps;
   const hname = hasH ? 'ハウス' : 'ソーラーハウス';
-  const today = new Date();
-  const ju=A.houseOf(NP.jupiter.lon,cusps), sa=A.houseOf(NP.saturn.lon,cusps), mo=A.houseOf(NP.moon.lon,cusps);
-  const moS=SIGNS[signOf(NP.moon.lon)];
-  let h=`<div class="lead"><h4>${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日の星まわり</h4><p>いま空にある星（トランジット）と、あなたの出生図を重ねて読みます。${hasH?'':'時刻不明のため、太陽のサインを1ハウスとするソーラーハウスで読んでいます。'}</p></div><div class="transit-row">`;
-  h+=readCard(PL.moon.g,'el-'+moS.el,`今日の月：${moS.n}`,`あなたの${mo}${hname}を通過中`,`今日は${moS.manner}過ごすと気分よく過ごせそう。「${HOUSES[mo-1][0]}」に関わることに意識が向きやすい日です。`);
-  h+=readCard(PL.jupiter.g,'el-'+SIGNS[signOf(NP.jupiter.lon)].el,`木星：${SIGNS[signOf(NP.jupiter.lon)].n}（${ju}${hname}）`,'いまの幸運テーマ・約1年',`幸運の星・木星があなたの${ju}${hname}「${HOUSES[ju-1][0]}」を通過中。この分野で可能性が広がり、チャンスや支援が集まりやすい時期です。`);
-  h+=readCard(PL.saturn.g,'el-'+SIGNS[signOf(NP.saturn.lon)].el,`土星：${SIGNS[signOf(NP.saturn.lon)].n}（${sa}${hname}）`,'いまの課題テーマ・約2〜3年',`試練と成熟の星・土星があなたの${sa}${hname}「${HOUSES[sa-1][0]}」を通過中。この分野では責任や課題と向き合うことで、長く続く実力が身につきます。`);
-  h+='</div>';
-  // transit aspects
-  const natal = ['sun','moon','mercury','venus','mars'].map(k=>({key:k,lon:P[k].lon,label:PL[k].n,g:PL[k].g}));
-  if(hasH){ natal.push({key:'asc',lon:ch.houses.asc,label:'ASC',g:''}); natal.push({key:'mc',lon:ch.houses.mc,label:'MC',g:''}); }
-  const hits=[];
-  ['jupiter','saturn','uranus','neptune','pluto'].forEach(t=>{
-    natal.forEach(nt=>{
-      const d=angDist(NP[t].lon,nt.lon);
-      for(const asp of ASPECTS){ if(asp.a===150) continue; const orb=Math.abs(d-asp.a); const max = t==='jupiter'?3:2;
-        if(orb<=max){ hits.push({t,nt,asp,orb}); break; } }
+  const pts = natalPoints(ch,P,hasH);
+  const now=new Date(), today=dayReading(now,pts,cusps);
+  const NP=Object.fromEntries(today.chart.planets.map(p=>[p.key,p]));
+  const moS=SIGNS[signOf(today.moon)];
+
+  let h=`<div class="lead"><h4>${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日の星まわり</h4><p>いま空にある星（トランジット）と、あなたの出生図を重ねて読みます。月は1日に約13°進むので、今日と今週の運勢は人によって、日によって変わります。${hasH?'':'時刻不明のため、太陽のサインを1ハウスとするソーラーハウスで読んでいます。'}</p></div>`;
+
+  // 今日
+  h+=`<div class="today"><div class="today-mark ${markCls(today.mark)}"><span>${today.mark}</span><small>今日</small></div>
+    <div class="today-body"><h4>${esc(today.head)}</h4>
+    ${today.asps[0]?`<p class="sub">今日いちばん強いのは、月があなたの${today.asps[0].nt.label}と${today.asps[0].asp.n}になる配置です。</p>`:''}
+    <p class="sub">${g(PL.moon.g)} 月は<span class="el-${moS.el}">${g(moS.g)}</span>${moS.n}・あなたの${today.house}${hname}「${HOUSES[today.house-1][0]}」を通過中</p>
+    ${today.asps.length>1?`<ul class="moonasps">${today.asps.slice(1,3).map(x=>`<li><span class="${x.asp.cls}">${g(x.asp.g)}</span> 月 → あなたの${x.nt.g?g(x.nt.g)+' ':''}${x.nt.label}（${x.asp.n}）：${MOON_ASP[x.nt.key][isGood(x.asp,x.nt.key)?'good':'hard']}</li>`).join('')}</ul>`:''}
+    <p>${HOUSE_DAY[today.house-1]}過ごし方のコツは、${moS.manner}動くこと。</p></div></div>`;
+
+  // 今週
+  const days=[]; for(let i=0;i<7;i++){ const d=new Date(now); d.setDate(d.getDate()+i); d.setHours(12,0,0,0); days.push(i===0?today:dayReading(d,pts,cusps)); }
+  const end=new Date(days[6].date); end.setHours(23,59,59,999);
+  const start=new Date(now); start.setHours(0,0,0,0);
+  const evs=[];
+  // 月の満ち欠け
+  const QN=['新月','上弦の月','満月','下弦の月'];
+  moonEvents(start,end,cusps).forEach(q=>{
+    const s=SIGNS[signOf(q.lon)], th=HOUSES[q.house-1][0];
+    const txt = q.quarter===0 ? `あなたの${q.house}${hname}「${th}」で新しいことを始めるのにぴったりのタイミング。願いごとを書き出すのもおすすめです。`
+      : q.quarter===2 ? `あなたの${q.house}${hname}「${th}」で、これまでの成果が見えたり、一区切りがついたりしそうです。`
+      : q.quarter===1 ? `「${th}」の分野で、始めたことを一歩進める後押しがあります。` : `「${th}」の分野で、いらないものを手放し、整理するのに向いています。`;
+    evs.push({date:q.date, icon:q.quarter===0?'●':q.quarter===2?'○':'◐', title:`${QN[q.quarter]}（${s.n}）`, txt});
+  });
+  // 逆行
+  ['mercury','venus','mars'].forEach(k=>{
+    const flags=days.map(d=>d.chart.planets.find(p=>p.key===k).retro);
+    if(!flags.some(Boolean)) return;
+    let when='今週ずっと';
+    const i=flags.findIndex((f,j)=>j>0&&f!==flags[j-1]);
+    if(i>0) when = flags[i] ? `${dayLabel(days[i].date)}ごろから` : `${dayLabel(days[i].date)}ごろまで`;
+    evs.push({date:i>0?days[i].date:days[0].date, icon:g(PL[k].g), title:`${PL[k].n}逆行（${when}）`, txt:RETRO_TXT[k]});
+  });
+  // 速い星のアスペクト
+  const fast=[];
+  ['sun','mercury','venus','mars'].forEach(t=>{
+    pts.filter(nt=>NATAL_POINTS[nt.key]).forEach(nt=>{
+      let best=null;
+      days.forEach(d=>{ const lon=d.chart.planets.find(p=>p.key===t).lon, dd=angDist(lon,nt.lon);
+        for(const asp of ASPECTS){ if(asp.a===150) continue; const orb=Math.abs(dd-asp.a); if(orb<=1.2 && (!best||orb<best.orb)) best={orb,asp,date:d.date}; } });
+      if(best) fast.push({t,nt,...best});
     });
   });
+  fast.sort((a,b)=>a.orb-b.orb).slice(0,4).forEach(x=>{
+    const good = x.asp.a===0 ? (x.t!=='mars' && x.nt.key!=='saturn') : x.asp.cls==='a-soft';
+    evs.push({date:x.date, icon:`<span class="${x.asp.cls}">${g(x.asp.g)}</span>`, title:`${PL[x.t].n} → あなたの${x.nt.label}（${x.asp.n}）`, txt:`「${NATAL_POINTS[x.nt.key]}」の分野で、${FAST[x.t][good?'good':'hard']}`});
+  });
+  evs.sort((a,b)=>a.date-b.date);
+
+  const best=days.filter(d=>d.mark==='◎'), care=days.filter(d=>d.mark==='△');
+  const half=(a)=>{ const c={}; a.forEach(d=>c[d.house]=(c[d.house]||0)+1); return +Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]; };
+  const h1=half(days.slice(0,3)), h2=half(days.slice(4));
+  let summary = h1===h2 ? `今週は月があなたの${h1}${hname}を中心に動き、「${HOUSES[h1-1][0]}」がテーマになります。`
+    : `週の前半は「${HOUSES[h1-1][0]}」、後半は「${HOUSES[h2-1][0]}」がテーマになります。`;
+  if(best.length) summary+=`<br>動きやすいのは <b>${best.map(d=>dayLabel(d.date)).join('・')}</b>。大事な予定や新しいことはこの日に。`;
+  if(care.length) summary+=`<br><b>${care.map(d=>dayLabel(d.date)).join('・')}</b> は無理をせず、ゆっくり過ごすのがおすすめです。`;
+
+  h+=`<div class="sectionlabel">今週の過ごし方（${dayLabel(days[0].date)}〜${dayLabel(days[6].date)}）</div>
+    <div class="week-sum"><p>${summary}</p></div>
+    <div class="week">${days.map((d,i)=>{ const s=SIGNS[signOf(d.moon)]; return `<div class="day${i===0?' is-today':''}">
+      <div class="dl num">${dayLabel(d.date)}${i===0?'<small>今日</small>':''}</div>
+      <div class="dm ${markCls(d.mark)}">${d.mark}</div>
+      <div class="dt"><div class="dmoon"><span class="el-${s.el}">${g(s.g)}</span> ${s.n}・${d.house}${hname}</div><div>${esc(d.head)}</div></div></div>`; }).join('')}</div>
+    <p class="hint">◎ 追い風の日　○ ふつうの日　△ 慎重に過ごしたい日。毎日正午の月の位置で読んでいます。</p>
+    ${evs.length?`<div class="sectionlabel">今週の星の動き</div><ul class="events">${evs.map(e=>`<li><span class="ev-ic">${e.icon}</span><div><b>${dayLabel(e.date)} ${e.title}</b><p>${e.txt}</p></div></li>`).join('')}</ul>`:''}`;
+
+  // 長期テーマ
+  const ju=A.houseOf(NP.jupiter.lon,cusps), sa=A.houseOf(NP.saturn.lon,cusps);
+  h+='<div class="sectionlabel">今年のテーマ</div><div class="transit-row">';
+  h+=readCard(PL.jupiter.g,'el-'+SIGNS[signOf(NP.jupiter.lon)].el,`木星：${SIGNS[signOf(NP.jupiter.lon)].n}（${ju}${hname}）`,'幸運のテーマ・約1年',`幸運の星・木星があなたの${ju}${hname}「${HOUSES[ju-1][0]}」を通過中。この分野で可能性が広がり、チャンスや支援が集まりやすい時期です。`);
+  h+=readCard(PL.saturn.g,'el-'+SIGNS[signOf(NP.saturn.lon)].el,`土星：${SIGNS[signOf(NP.saturn.lon)].n}（${sa}${hname}）`,'課題のテーマ・約2〜3年',`試練と成熟の星・土星があなたの${sa}${hname}「${HOUSES[sa-1][0]}」を通過中。この分野では責任や課題と向き合うことで、長く続く実力が身につきます。`);
+  h+='</div>';
+
+  // ゆっくり動く星
+  const natal = pts.filter(nt=>NATAL_POINTS[nt.key]);
+  const hits=[];
+  ['jupiter','saturn','uranus','neptune','pluto'].forEach(t=>{
+    natal.forEach(nt=>{ const d=angDist(NP[t].lon,nt.lon);
+      for(const asp of ASPECTS){ if(asp.a===150) continue; const orb=Math.abs(d-asp.a); const max=t==='jupiter'?3:2;
+        if(orb<=max){ hits.push({t,nt,asp,orb}); break; } } });
+  });
   hits.sort((a,b)=>a.orb-b.orb);
-  h+='<div class="sectionlabel">いま強く影響している星</div>';
+  h+='<div class="sectionlabel">いま強く影響している星（数か月〜数年単位）</div>';
   if(!hits.length) h+='<p class="note">現在、ゆっくり動く星（木星〜冥王星）とあなたの個人天体との間に、強いアスペクトはありません。穏やかに自分のペースで進める時期です。</p>';
   else h+='<div class="asplist">'+hits.map(x=>{
     const good = x.asp.cls==='a-soft' || (x.asp.a===0 && x.t==='jupiter');
     const txt=TRANSIT[x.t][good?'good':'hard'].replace('{t}',`「${NATAL_POINTS[x.nt.key]}」`);
     return `<div class="asp"><span class="sym ${x.asp.cls}">${g(x.asp.g)}</span><div class="t">いまの${g(PL[x.t].g)} ${PL[x.t].n} → あなたの${x.nt.g?g(x.nt.g)+' ':''}${x.nt.label}<small>${x.asp.n}・orb ${degStr(x.orb)}</small></div><p>${txt}</p></div>`;
   }).join('')+'</div>';
-  h+=`<div class="sectionlabel">現在の天体位置</div><div class="panel"><div class="tscroll"><table class="data"><tbody>${now.planets.map(p=>`<tr><td><span class="pg">${g(PL[p.key].g)}</span>${PL[p.key].n}</td><td>${signTag(p.lon)}</td><td class="deg">${degStr(p.lon)}${p.retro?'<span class="retro">逆行</span>':''}</td><td class="num">あなたの${A.houseOf(p.lon,cusps)}${hname}</td></tr>`).join('')}</tbody></table></div></div>`;
+  h+=`<div class="sectionlabel">現在の天体位置</div><div class="panel"><div class="tscroll"><table class="data"><tbody>${today.chart.planets.map(p=>`<tr><td><span class="pg">${g(PL[p.key].g)}</span>${PL[p.key].n}</td><td>${signTag(p.lon)}</td><td class="deg">${degStr(p.lon)}${p.retro?'<span class="retro">逆行</span>':''}</td><td class="num">あなたの${A.houseOf(p.lon,cusps)}${hname}</td></tr>`).join('')}</tbody></table></div></div>`;
   document.getElementById('pane-now').innerHTML=h;
 }
 
@@ -759,6 +951,43 @@ function heroSVG(){
 /* ---------- form ---------- */
 const $=id=>document.getElementById(id);
 $('country').innerHTML = COUNTRIES.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('')+'<option value="custom">その他（緯度・経度を入力）</option>';
+/* 生年月日・時刻はプルダウン（スマホのカレンダーで何十年も戻らなくて済むように） */
+const pad2 = n => String(n).padStart(2,'0');
+function eraLabel(y){
+  const e = y>=2019?['令和',2018]:y>=1989?['平成',1988]:y>=1926?['昭和',1925]:y>=1912?['大正',1911]:['明治',1867];
+  const n=y-e[1], cur=`${e[0]}${n===1?'元':n}`;
+  const prev = y===2019?'平成31':y===1989?'昭和64':y===1926?'大正15':y===1912?'明治45':'';
+  return prev?`${prev}／${cur}`:cur;
+}
+(function initDateSelects(){
+  const thisYear=new Date().getFullYear();
+  let o='<option value="">年</option>'; for(let y=thisYear;y>=1900;y--) o+=`<option value="${y}">${y}年（${eraLabel(y)}）</option>`;
+  $('by').innerHTML=o;
+  o='<option value="">月</option>'; for(let m=1;m<=12;m++) o+=`<option value="${m}">${m}月</option>`; $('bm').innerHTML=o;
+  o='<option value="">時</option>'; for(let h=0;h<24;h++) o+=`<option value="${h}">${h}時</option>`; $('th').innerHTML=o;
+  o='<option value="">分</option>'; for(let mi=0;mi<60;mi++) o+=`<option value="${mi}">${pad2(mi)}分</option>`; $('tmin').innerHTML=o;
+  syncDays();
+})();
+function syncDays(){
+  const y=+$('by').value||2000, m=+$('bm').value||1, n=new Date(y,m,0).getDate(), cur=$('bd').value;
+  let o='<option value="">日</option>'; for(let d=1;d<=n;d++) o+=`<option value="${d}">${d}日</option>`;
+  $('bd').innerHTML=o; if(cur) $('bd').value=String(Math.min(+cur,n));
+}
+function selToHidden(){
+  const y=$('by').value, m=$('bm').value, d=$('bd').value, h=$('th').value, mi=$('tmin').value;
+  $('date').value = y&&m&&d ? `${y}-${pad2(m)}-${pad2(d)}` : '';
+  $('time').value = h!==''&&mi!=='' ? `${pad2(h)}:${pad2(mi)}` : '';
+  updateTzNote();
+}
+function hiddenToSel(){
+  const [y,m,d]=($('date').value||'').split('-').map(Number);
+  $('by').value=y||''; $('bm').value=m||''; syncDays(); $('bd').value=d||'';
+  const t=$('time').value; if(t){ const [h,mi]=t.split(':').map(Number); $('th').value=h; $('tmin').value=mi; } else { $('th').value=''; $('tmin').value=''; }
+  const off=$('unknown').checked; $('th').disabled=off; $('tmin').disabled=off;
+}
+['by','bm'].forEach(id=>$(id).addEventListener('change',()=>{ syncDays(); selToHidden(); }));
+['bd','th','tmin'].forEach(id=>$(id).addEventListener('change',selToHidden));
+
 function fillCities(sel){
   const v=$('country').value, custom=v==='custom';
   $('city').hidden=custom; $('customLoc').hidden=!custom;
@@ -776,15 +1005,15 @@ function updateTzNote(){
 }
 $('country').addEventListener('change',()=>fillCities(0));
 ['city','date','time'].forEach(id=>$(id).addEventListener('change',updateTzNote));
-$('unknown').addEventListener('change',()=>{$('time').disabled=$('unknown').checked; updateTzNote();});
+$('unknown').addEventListener('change',()=>{const off=$('unknown').checked; $('time').disabled=off; $('th').disabled=off; $('tmin').disabled=off; updateTzNote();});
 
 function readForm(){
   const [y,m,day]=($('date').value||'').split('-').map(Number);
-  if(!y||!m||!day) throw new Error('生年月日を入力してください。');
+  if(!y||!m||!day) throw new Error('生年月日の年・月・日を選んでください。');
   if(y<1900||y>2099) throw new Error('1900年〜2099年の日付を入力してください。');
   const timeKnown=!$('unknown').checked;
   let hour=12, minute=0;
-  if(timeKnown){ if(!$('time').value) throw new Error('生まれた時刻を入力するか、「時刻がわからない」にチェックしてください。'); [hour,minute]=$('time').value.split(':').map(Number); }
+  if(timeKnown){ if(!$('time').value) throw new Error('生まれた時刻の「時」と「分」を選ぶか、「時刻がわからない」にチェックしてください。'); [hour,minute]=$('time').value.split(':').map(Number); }
   let lat,lon,tz,place;
   if($('country').value==='custom'){
     lat=parseFloat($('lat').value); lon=parseFloat($('lng').value); tz=parseFloat($('tz').value);
@@ -807,6 +1036,7 @@ function setFormState(v){
   if(v.lat) $('lat').value=v.lat; if(v.lng) $('lng').value=v.lng; if(v.tz) $('tz').value=v.tz;
   $('country').value=v.country; if($('country').value==='') $('country').value='0';
   $('time').disabled=$('unknown').checked;
+  hiddenToSel();
   fillCities(v.city);
   if($('city').value==='' && $('country').value!=='custom') $('city').value='0';
 }
@@ -828,7 +1058,7 @@ $('reset').addEventListener('click',()=>{
   setFormState({name:'',date:'',time:'',unknown:false,country:'0',city:'12'});
   $('err').hidden=true; $('result').hidden=true; $('emptyState').hidden=false; lastState=null; touched=true;
   try{ localStorage.removeItem('hs-input'); }catch(e){}
-  $('date').focus();
+  $('by').focus();
 });
 
 /* ---------- saved stars (db: private per person / fallback: this browser) ---------- */
