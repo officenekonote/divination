@@ -26,6 +26,8 @@
 |---|---|
 | `index.html` | ページ本体（画面・読み解きの文章・保存機能） |
 | `astro.js` | 天体位置とハウスの計算 |
+| `favicon.svg` / `favicon-32.png` / `apple-touch-icon.png` | ブラウザのタブやスマホのホーム画面に出るアイコン |
+| `og-image.png` | SNSやLINEでURLを送ったときに出るプレビュー画像（1200×630） |
 
 ビルドは不要です。`index.html` をブラウザで開くか、GitHub Pages などに置くだけで動きます。
 
