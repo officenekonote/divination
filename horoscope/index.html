@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星読みノート</title>
+<meta name="description" content="生まれた日時と場所から、ホロスコープと星の読み解き・いまの運勢を表示します。">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+Symbols:wght@400;600&family=Noto+Sans+Symbols+2&display=swap">
+<style>
+/* Layout: one reading column; chart wheel + data table side by side on wide screens, readings below in tabs */
+:root{
+  --bg:#f3f2f8; --surface:#ffffff; --sunk:#ebe9f3; --ink:#1c1a3a; --muted:#625f7e; --line:#dcd9e8;
+  --accent:#3b3796; --accent-ink:#ffffff; --gold:#a07a2c;
+  --fire:#c0432e; --earth:#467233; --air:#a7750c; --water:#2b64a3;
+  --fire-t:#f8e4df; --earth-t:#e3eedc; --air-t:#f6ecd2; --water-t:#dde8f5;
+  --soft:#2b64a3; --hard:#c0432e; --minor:#3f8a6a;
+  --f-display:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-sym:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121122; --surface:#1b1a30; --sunk:#232240; --ink:#ecebf7; --muted:#a3a0bf; --line:#33315a;
+  --accent:#a9a5ff; --accent-ink:#14132a; --gold:#d8b36a;
+  --fire:#f08a72; --earth:#93c27a; --air:#e5bd5c; --water:#7fb2ee;
+  --fire-t:#3a2326; --earth-t:#22311f; --air-t:#352d18; --water-t:#1d2b40;
+  --soft:#7fb2ee; --hard:#f08a72; --minor:#7fcfa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121122; --surface:#1b1a30; --sunk:#232240; --ink:#ecebf7; --muted:#a3a0bf; --line:#33315a;
+  --accent:#a9a5ff; --accent-ink:#14132a; --gold:#d8b36a;
+  --fire:#f08a72; --earth:#93c27a; --air:#e5bd5c; --water:#7fb2ee;
+  --fire-t:#3a2326; --earth-t:#22311f; --air-t:#352d18; --water-t:#1d2b40;
+  --soft:#7fb2ee; --hard:#f08a72; --minor:#7fcfa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1120px;margin:0 auto}
+.gl{font-family:var(--f-sym);font-style:normal;font-weight:600;line-height:1}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.35}
+header.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-block:28px 18px}
+header.top h1{font-size:28px;letter-spacing:.06em}
+header.top p{margin:0;color:var(--muted);font-size:13px}
+
+/* form */
+form.input{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 16px;align-items:start}
+.field.submit{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.field input,.field select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+.field input:focus-visible,.field select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:4px}
+.check input{width:auto}
+.place-sel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px}
+.custom-loc{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+button.go{font:inherit;font-weight:700;font-size:16px;letter-spacing:.06em;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+button.go:hover{filter:brightness(1.1)}
+.note{font-size:12px;color:var(--muted)}
+
+/* profile & big three */
+.profile{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:30px 0 14px}
+.profile h2{font-size:24px}
+.profile span{color:var(--muted)}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.b3{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.b3 .big{grid-row:span 3;font-size:40px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+.b3 .lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.b3 .sg{font-family:var(--f-display);font-size:22px;font-weight:700}
+.b3 .kw{font-size:13px;color:var(--muted)}
+.el-fire{color:var(--fire)} .el-earth{color:var(--earth)} .el-air{color:var(--air)} .el-water{color:var(--water)}
+.bg-fire{background:var(--fire-t)} .bg-earth{background:var(--earth-t)} .bg-air{background:var(--air-t)} .bg-water{background:var(--water-t)}
+
+/* chart + table */
+.chartrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+@media (max-width:860px){.chartrow{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.panel h3{font-size:17px;margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
+.panel h3 small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:400}
+#wheel svg{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);justify-content:center;margin-top:8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:4px}
+.tscroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px}
+table.data th,table.data td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.data th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+table.data td.deg{font-variant-numeric:tabular-nums}
+table.data tr:last-child td{border-bottom:0}
+.pg{display:inline-block;width:1.4em;text-align:center;font-size:17px}
+.retro{font-size:11px;font-weight:700;color:var(--hard);margin-left:3px}
+.angles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.angles div{background:var(--sunk);border-radius:10px;padding:8px 12px;font-size:14px}
+.angles b{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin:28px 0 0;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:700;font-size:14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabpane{padding-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.read{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.read .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.read .hd .gl{font-size:22px}
+.read h4{margin:0;font-family:var(--f-display);font-size:17px}
+.read .sub{font-size:12px;color:var(--muted)}
+.read p{margin:6px 0 0;max-width:62ch}
+.lead{background:var(--sunk);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.lead h4{font-family:var(--f-display);font-size:19px;margin:0 0 6px}
+.lead p{margin:0;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface)}
+.sectionlabel{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.12em;margin:22px 0 10px}
+
+/* aspects */
+.aspgrid{border-collapse:collapse;font-size:15px}
+.aspgrid td,.aspgrid th{width:34px;height:30px;text-align:center;border:1px solid var(--line);padding:0}
+.aspgrid th{background:var(--sunk);font-weight:400}
+.aspgrid td.blank{border:0}
+.a-soft{color:var(--soft)} .a-hard{color:var(--hard)} .a-conj{color:var(--gold)} .a-minor{color:var(--minor)}
+.asplist{display:grid;gap:8px}
+.asp{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.asp .sym{font-size:20px;grid-row:span 2;align-self:center;width:28px;text-align:center}
+.asp .t{font-weight:700}
+.asp .t small{font-weight:400;color:var(--muted);margin-left:6px}
+.asp p{margin:0;font-size:14px;color:var(--muted)}
+.aspwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.aspwrap{grid-template-columns:minmax(0,1fr)}}
+
+/* balance */
+.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bar{display:grid;grid-template-columns:52px 1fr 26px;align-items:center;gap:10px;margin:8px 0}
+.bar .track{height:12px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px}
+.bar .who{grid-column:2/4;font-size:13px;color:var(--muted);margin-top:-4px}
+.fill.fire{background:var(--fire)} .fill.earth{background:var(--earth)} .fill.air{background:var(--air)} .fill.water{background:var(--water)} .fill.mode{background:var(--accent)}
+
+.transit-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+/* hero banner (an illustration: fixed night-sky colors in both themes) */
+.hero{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;background:#1d1a46;color:#f4f1ff;min-height:210px;display:flex;align-items:flex-end}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .txt{position:relative;padding:28px 28px 26px;display:flex;flex-direction:column;gap:6px;max-width:640px}
+.hero h1{font-size:clamp(28px,5vw,40px);letter-spacing:.08em;color:#fff}
+.hero p{margin:0;font-size:14px;color:#d9d4f5}
+.hero .eyebrow{font-size:12px;letter-spacing:.2em;color:#e3c27c;font-weight:700}
+@media (max-width:560px){.hero{min-height:180px}.hero .txt{padding:20px}}
+button.ghost{font:inherit;font-size:14px;font-weight:700;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
+button.ghost:hover{color:var(--ink);border-color:var(--muted)}
+button.small{font:inherit;font-size:13px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+button.small:hover{border-color:var(--accent);color:var(--accent)}
+button.small.danger{color:var(--hard)} button.small.danger.armed{background:var(--hard);color:var(--surface);border-color:var(--hard)}
+button.saveme{font:inherit;font-size:14px;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:6px 16px;cursor:pointer;margin-left:auto}
+.profile .saved-msg{font-size:13px;color:var(--earth);font-weight:700}
+.saved{margin-top:16px}
+.saved-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px}
+.saved-head h3{margin:0}
+.saved-list{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.rec.me{border-color:var(--gold)}
+.rec .star{font-size:20px;background:none;border:0;cursor:pointer;color:var(--line);padding:2px 4px;line-height:1}
+.rec.me .star{color:var(--gold)}
+.rec .who{min-width:0}
+.rec .who b{font-size:15px}
+.rec .who .meta{font-size:12px;color:var(--muted)}
+.rec .who .signs{font-size:13px;display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.rec .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.metag{font-size:11px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 8px;margin-left:6px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px 20px;text-align:center;color:var(--muted);margin-top:24px}
+@media (max-width:560px){.rec{grid-template-columns:auto minmax(0,1fr)}.rec .acts{grid-column:1/-1;justify-content:flex-start}}
+footer{margin-top:40px;font-size:12px;color:var(--muted)}
+.err{color:var(--hard);font-size:13px;grid-column:1/-1}
+@media (prefers-reduced-motion:no-preference){.tabpane{animation:fade .25s ease}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" id="hero">
+  <div class="txt"><span class="eyebrow">HOROSCOPE NOTE</span><h1>星読みノート</h1>
+  <p>生まれた日時と場所から、あなたのホロスコープと星の読み解きを作ります</p></div>
+</header>
+<div style="height:16px"></div>
+
+<form class="input" id="f" novalidate>
+  <div class="field"><label for="name">お名前</label><input id="name" autocomplete="off" placeholder="ニックネームでも可"></div>
+  <div class="field"><label for="date">生年月日</label><input id="date" type="date" min="1900-01-01" max="2099-12-31" required></div>
+  <div class="field"><label for="time">生まれた時刻</label><input id="time" type="time" required>
+    <label class="check" for="unknown"><input type="checkbox" id="unknown"> 時刻がわからない</label></div>
+  <div class="field"><label for="country">生まれた場所</label>
+    <div class="place-sel"><select id="country" aria-label="国"></select><select id="city" aria-label="都道府県・都市"></select></div>
+    <span class="note" id="tzNote"></span></div>
+  <div class="custom-loc" id="customLoc" hidden>
+    <div class="field"><label for="lat">緯度（北緯は＋）</label><input id="lat" type="number" step="0.01" min="-89" max="89" value="35.68"></div>
+    <div class="field"><label for="lng">経度（東経は＋）</label><input id="lng" type="number" step="0.01" min="-180" max="180" value="139.69"></div>
+    <div class="field"><label for="tz">時差（UTC＋時間・サマータイム込み）</label><input id="tz" type="number" step="0.5" min="-12" max="14" value="9"></div>
+  </div>
+  <div class="field submit"><button class="go" type="submit">ホロスコープを作成</button><button class="ghost" type="button" id="reset">リセット</button></div>
+  <p class="err" id="err" hidden></p>
+</form>
+
+<section class="panel saved" id="savedPanel" aria-labelledby="savedTitle">
+  <div class="saved-head"><h3 id="savedTitle">保存した星</h3><span class="note" id="storeNote">このブラウザに保存しています</span></div>
+  <div class="saved-list" id="savedList"></div>
+</section>
+
+<div class="empty" id="emptyState" hidden>生年月日・時刻・場所を入力して「ホロスコープを作成」を押してください。</div>
+
+<section id="result" aria-live="polite">
+  <div class="profile"><h2 id="pName"></h2><span id="pDate" class="num"></span><span id="pPlace"></span>
+    <span class="saved-msg" id="savedMsg" role="status"></span><button class="saveme" type="button" id="saveBtn">☆ この星を保存</button></div>
+  <div class="big3" id="big3"></div>
+
+  <div class="chartrow">
+    <div class="panel">
+      <h3>ホロスコープ <small id="wheelNote"></small></h3>
+      <div id="wheel"></div>
+      <div class="legend"><span><i style="border-color:var(--soft)"></i>調和（120°・60°）</span><span><i style="border-color:var(--hard)"></i>緊張（90°・180°）</span><span><i style="border-color:var(--minor);border-top-style:dashed"></i>調整（150°）</span></div>
+    </div>
+    <div class="panel">
+      <h3>天体 <small>サイン・度数・ハウス</small></h3>
+      <div class="tscroll"><table class="data" id="ptable"></table></div>
+      <div class="angles" id="angles"></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-tab="read" id="tab-read">性格を読む</button>
+    <button role="tab" aria-selected="false" data-tab="now" id="tab-now">いまの運勢</button>
+    <button role="tab" aria-selected="false" data-tab="aspect" id="tab-aspect">アスペクト</button>
+    <button role="tab" aria-selected="false" data-tab="balance" id="tab-balance">バランス</button>
+    <button role="tab" aria-selected="false" data-tab="house" id="tab-house">ハウス</button>
+  </div>
+  <div class="tabpane" id="pane-read"></div>
+  <div class="tabpane" id="pane-now" hidden></div>
+  <div class="tabpane" id="pane-aspect" hidden></div>
+  <div class="tabpane" id="pane-balance" hidden></div>
+  <div class="tabpane" id="pane-house" hidden></div>
+</section>
+
+<footer>トロピカル方式・プラシーダスハウス。天体位置は高精度天文計算（VSOP87・ELP）によるもので、分未満は切り捨てて表示しています。出生地は都道府県庁所在地・各都市の座標を使い、時差とサマータイムは生まれた日時から自動で判定します。</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="astro.js"></script>
+<script>
+const A = window.Astro;
+const VS = '︎';
+const g = ch => `<span class="gl">${ch}${VS}</span>`;
+const EL = {fire:'火',earth:'地',air:'風',water:'水'};
+const MODE = {cardinal:'活動',fixed:'不動',mutable:'柔軟'};
+
+const SIGNS = [
+ {n:'牡羊座',g:'♈',el:'fire',md:'cardinal',ruler:'mars',kw:'情熱・行動力・開拓',manner:'率直に、スピーディーに',color:'レッド',stone:'ルビー',
+  sun:'何事も自分が先陣を切ることで輝く人。思い立ったらすぐ動ける行動力と、まっすぐな情熱が持ち味です。新しいことを始める場面で運が開けます。',
+  moon:'感情の切り替えが早く、気持ちがすぐ顔や行動に出ます。我慢を重ねるより、体を動かしたり挑戦したりすることで心が満たされます。',
+  asc:'エネルギッシュで率直な第一印象。初対面でも物おじせず、「頼もしい人」「元気な人」と見られやすいでしょう。'},
+ {n:'牡牛座',g:'♉',el:'earth',md:'fixed',ruler:'venus',kw:'安定・感性・持続力',manner:'ゆっくり確実に、五感を大切にして',color:'グリーン',stone:'エメラルド',
+  sun:'自分のペースで着実に積み上げていく人。五感が鋭く、美しいもの・心地よいものを見分ける力があります。焦らず続けたことが、やがて大きな財産になります。',
+  moon:'安心できる環境と、変わらない習慣が心の支え。おいしい食事や手触りのよいものに囲まれると、気持ちが落ち着きます。',
+  asc:'おっとりとして穏やかな雰囲気。落ち着きと品のよさがあり、「一緒にいると安心する人」という印象を与えます。'},
+ {n:'双子座',g:'♊',el:'air',md:'mutable',ruler:'mercury',kw:'知性・好奇心・言葉',manner:'軽やかに、言葉や情報を通して',color:'イエロー',stone:'シトリン',
+  sun:'好奇心旺盛で、情報と言葉を軽やかに操る人。いくつものことを並行してこなす器用さがあり、人と人、知識と知識をつなぐ役割で力を発揮します。',
+  moon:'話すこと、知ること、新しい刺激で心が満たされます。退屈が苦手なので、気分転換の手段をいくつも持っておくと安定します。',
+  asc:'明るく話しやすい雰囲気で、若々しく見られがち。会話の反応がよく、「話していて楽しい人」という印象を残します。'},
+ {n:'蟹座',g:'♋',el:'water',md:'cardinal',ruler:'moon',kw:'共感・保護・家族愛',manner:'情緒豊かに、身近な人を守るように',color:'シルバー',stone:'ムーンストーン',
+  sun:'身近な人を大切にし、守り育てることに喜びを感じる人。共感力が高く、相手の気持ちを察して自然と寄り添えます。安心できる居場所づくりがあなたの使命です。',
+  moon:'心の安全基地が何より大切。気心の知れた人と過ごす時間や、家でくつろぐ時間が、感情をやさしく整えてくれます。',
+  asc:'やわらかく親しみやすい印象。面倒見がよく、初対面の人にも「気にかけてくれる人」と感じさせます。'},
+ {n:'獅子座',g:'♌',el:'fire',md:'fixed',ruler:'sun',kw:'自己表現・誇り・創造性',manner:'堂々と、ドラマチックに',color:'ゴールド',stone:'ペリドット',
+  sun:'自分らしさを堂々と表現することで輝く人。華やかさと温かさを併せ持ち、周りを明るく照らします。創造的な活動や、人前に立つ場面で本領を発揮します。',
+  moon:'認められること、褒められることで心が満たされます。好きなことに夢中になる時間が、何よりのエネルギー補給になります。',
+  asc:'華やかで存在感のある第一印象。自然と人目を引き、「堂々としている」「明るいリーダー」と見られやすいでしょう。'},
+ {n:'乙女座',g:'♍',el:'earth',md:'mutable',ruler:'mercury',kw:'分析・誠実・実務力',manner:'丁寧に、細部まで気を配って',color:'ネイビー',stone:'サファイア',
+  sun:'細やかな観察眼と誠実さで、物事をよりよく整えていく人。人の役に立つことに喜びを感じ、実務能力の高さで信頼を集めます。',
+  moon:'生活が整っていると心も整います。片づけやルーティンが気持ちを落ち着かせる一方、完璧を求めすぎて疲れないよう気をつけて。',
+  asc:'清潔感があり、きちんとした印象。控えめながら知的で、「しっかりしている人」「丁寧な人」と見られます。'},
+ {n:'天秤座',g:'♎',el:'air',md:'cardinal',ruler:'venus',kw:'調和・美意識・社交性',manner:'エレガントに、相手とのバランスを取りながら',color:'ピンク',stone:'ローズクォーツ',
+  sun:'バランス感覚と美的センスに優れた人。人と人との関係を調整し、場を心地よく保つ力があります。パートナーシップを通じて人生が大きく開けます。',
+  moon:'争いのない穏やかな関係が心の安定剤。美しいものに触れたり、誰かと気持ちを分かち合ったりすると元気を取り戻せます。',
+  asc:'感じがよく洗練された第一印象。人当たりがやわらかく、「センスのいい人」「感じのいい人」と好感を持たれます。'},
+ {n:'蠍座',g:'♏',el:'water',md:'fixed',ruler:'pluto',kw:'洞察・集中・深い絆',manner:'深く、一途に',color:'ボルドー',stone:'ガーネット',
+  sun:'一つのことに深く入り込み、本質を見抜く力を持つ人。表面的な付き合いより、心から信頼できる深い絆を求めます。粘り強さと集中力で、困難を乗り越えて生まれ変わる力があります。',
+  moon:'感情は深く、簡単には人に見せません。信頼した相手には一途で、心から打ち解けられる少数の関係が支えになります。',
+  asc:'ミステリアスで落ち着いた雰囲気。静かな迫力があり、「何を考えているのか気になる人」という印象を与えます。'},
+ {n:'射手座',g:'♐',el:'fire',md:'mutable',ruler:'jupiter',kw:'探求・自由・楽観',manner:'おおらかに、理想を追いかけて',color:'パープル',stone:'ターコイズ',
+  sun:'自由と理想を求めて、遠くへ視野を広げていく人。学びや旅を通じて成長し、おおらかな楽観性で周囲を前向きにします。',
+  moon:'束縛されない自由な時間が心の栄養。新しい知識や未知の場所に触れることで、気持ちがぱっと明るくなります。',
+  asc:'開放的でフレンドリーな印象。ユーモアがあり、「楽しそうな人」「気さくな人」と見られやすいでしょう。'},
+ {n:'山羊座',g:'♑',el:'earth',md:'cardinal',ruler:'saturn',kw:'責任感・計画性・達成',manner:'着実に、目標を見据えて',color:'ブラウン',stone:'オニキス',
+  sun:'目標に向かって計画的に努力を重ね、確かな成果を出す人。責任感が強く、年齢を重ねるほど実力と信頼が増していく大器晩成型です。',
+  moon:'役割を果たし、きちんと結果を出せたときに安心します。弱音を吐くのが苦手なので、意識して肩の力を抜く時間を作りましょう。',
+  asc:'落ち着いていて大人びた印象。真面目で信頼でき、「頼れる人」「しっかり者」と見られます。'},
+ {n:'水瓶座',g:'♒',el:'air',md:'fixed',ruler:'uranus',kw:'独創性・自由・博愛',manner:'自由に、独自のスタイルで',color:'スカイブルー',stone:'アメジスト',
+  sun:'常識にとらわれず、自分なりの視点で物事を見る人。フラットな人間関係を好み、仲間やコミュニティの中で新しい価値を生み出します。',
+  moon:'適度な距離感と自由が心地よい人。ひとりの時間と、志を同じくする仲間との交流の両方が心のバランスを保ちます。',
+  asc:'個性的でクールな第一印象。誰に対しても分け隔てなく接し、「ちょっと不思議で面白い人」と思われることも。'},
+ {n:'魚座',g:'♓',el:'water',md:'mutable',ruler:'neptune',kw:'共感・想像力・癒やし',manner:'やさしく、直感と想像力を頼りに',color:'マリンブルー',stone:'アクアマリン',
+  sun:'豊かな感受性と想像力を持ち、人の痛みに寄り添える人。芸術や目に見えない世界と縁が深く、言葉にならないものを感じ取る力があります。',
+  moon:'周囲の感情を受け取りやすい繊細な心。音楽や水辺、ひとりで夢想する時間が、心をやさしく浄化してくれます。',
+  asc:'やさしく柔らかい雰囲気。どこか夢見るような魅力があり、「癒やされる人」「話しかけやすい人」と感じさせます。'},
+];
+
+const PL = {
+ sun:{n:'太陽',g:'☉',th:'自分らしさ',role:'人生の目的・本質'},
+ moon:{n:'月',g:'☽',th:'心・感情',role:'素の自分・安心のもと'},
+ mercury:{n:'水星',g:'☿',th:'知性・言葉',role:'考え方・話し方',tpl:m=>`${m}考え、伝えるタイプ。学び方や話し方にもこの個性がにじみます。`},
+ venus:{n:'金星',g:'♀',th:'愛・美意識',role:'恋愛・好み・楽しみ',tpl:m=>`${m}愛し、楽しむ人。ときめくもの、心地よいと感じるものもこのサインの色を帯びます。`},
+ mars:{n:'火星',g:'♂',th:'行動力・情熱',role:'やる気・戦い方',tpl:m=>`${m}行動し、目標に向かっていく力の持ち主。怒りやエネルギーの出し方にも表れます。`},
+ jupiter:{n:'木星',g:'♃',th:'幸運・寛容さ',role:'幸運・発展のかたち',tpl:m=>`${m}動くときに幸運と発展が巡ってきます。おおらかに伸ばしたい才能の方向です。`},
+ saturn:{n:'土星',g:'♄',th:'責任・忍耐',role:'人生の課題・試練',tpl:m=>`${m}取り組むことが人生の課題。苦手意識があっても、時間をかけるほど確かな実力に変わります。`},
+ uranus:{n:'天王星',g:'♅',th:'変革・独創性',role:'改革・ひらめき'},
+ neptune:{n:'海王星',g:'♆',th:'夢・直感',role:'理想・インスピレーション'},
+ pluto:{n:'冥王星',g:'♇',th:'変容・底力',role:'再生・極限の力'},
+};
+const KEYS = A.PLANETS;
+
+const HOUSES = [
+ ['自分自身・外見・生き方','あなた自身の個性や生き方そのものに強く表れます。'],
+ ['お金・才能・価値観','お金の稼ぎ方や、生まれ持った才能の活かし方に関わります。'],
+ ['学び・コミュニケーション','日々の学び、会話、身近な移動や兄弟姉妹との関係に表れます。'],
+ ['家庭・ルーツ・心の基盤','家族や住まい、心の拠りどころに関わります。'],
+ ['恋愛・創造・楽しみ','恋愛、趣味、創作、子どもとの関わりに表れます。'],
+ ['仕事の仕方・健康・日課','日々の働き方や体調管理、誰かの役に立つ場面に表れます。'],
+ ['パートナー・結婚・対人','結婚やビジネスパートナーなど、一対一の関係に表れます。'],
+ ['深い絆・継承・共有財産','深い信頼関係や、人から受け継ぐもの・共有するものに関わります。'],
+ ['探求・海外・高等教育','専門的な学び、海外、旅、人生哲学に表れます。'],
+ ['天職・キャリア・社会的立場','仕事での評価や、社会の中で果たす役割に表れます。'],
+ ['友人・仲間・未来の希望','友人や仲間、所属するコミュニティ、将来の夢に関わります。'],
+ ['潜在意識・癒やし・秘めた世界','ひとりの時間や、目に見えない心の深い部分に表れます。'],
+];
+
+const ASPECTS = [
+ {k:'conj',a:0,n:'コンジャンクション',g:'☌',cls:'a-conj',verb:'一体となって強く働きます。良くも悪くも、この組み合わせがあなたの個性の核になります。'},
+ {k:'sext',a:60,n:'セクスタイル',g:'⚹',cls:'a-soft',verb:'協力し合い、チャンスを生みます。意識して使うほど伸びる才能です。'},
+ {k:'squ',a:90,n:'スクエア',g:'□',cls:'a-hard',verb:'ぶつかり合って葛藤を生みます。その摩擦が、あなたを成長させる原動力になります。'},
+ {k:'tri',a:120,n:'トライン',g:'△',cls:'a-soft',verb:'自然に調和し、努力せずとも発揮できる才能になっています。'},
+ {k:'qcx',a:150,n:'インコンジャンクト',g:'⚻',cls:'a-minor',verb:'噛み合いにくく、微調整が必要な組み合わせ。うまく折り合いをつけると独特の強みになります。'},
+ {k:'opp',a:180,n:'オポジション',g:'☍',cls:'a-hard',verb:'引っ張り合い、バランスを求めます。他者との関わりを通じて両方を活かす道が見つかります。'},
+];
+function orbFor(asp, a, b){
+  const lum = a==='sun'||a==='moon'||b==='sun'||b==='moon';
+  if(asp.a===60) return 3; if(asp.a===150) return 2;
+  return lum ? 8 : 6;
+}
+
+const PREFS = [
+ ['北海道',43.06,141.35],['青森県',40.82,140.74],['岩手県',39.70,141.15],['宮城県',38.27,140.87],['秋田県',39.72,140.10],['山形県',38.24,140.36],['福島県',37.75,140.47],
+ ['茨城県',36.34,140.45],['栃木県',36.57,139.88],['群馬県',36.39,139.06],['埼玉県',35.86,139.65],['千葉県',35.61,140.12],['東京都',35.69,139.69],['神奈川県',35.45,139.64],
+ ['新潟県',37.90,139.02],['富山県',36.70,137.21],['石川県',36.59,136.63],['福井県',36.07,136.22],['山梨県',35.66,138.57],['長野県',36.65,138.18],['岐阜県',35.39,136.72],
+ ['静岡県',34.98,138.38],['愛知県',35.18,136.91],['三重県',34.73,136.51],['滋賀県',35.00,135.87],['京都府',35.02,135.76],['大阪府',34.69,135.52],['兵庫県',34.69,135.18],
+ ['奈良県',34.69,135.83],['和歌山県',34.23,135.17],['鳥取県',35.50,134.24],['島根県',35.47,133.05],['岡山県',34.66,133.93],['広島県',34.40,132.46],['山口県',34.19,131.47],
+ ['徳島県',34.07,134.56],['香川県',34.34,134.04],['愛媛県',33.84,132.77],['高知県',33.56,133.53],['福岡県',33.61,130.42],['佐賀県',33.25,130.30],['長崎県',32.74,129.87],
+ ['熊本県',32.79,130.74],['大分県',33.24,131.61],['宮崎県',31.91,131.42],['鹿児島県',31.56,130.56],['沖縄県',26.21,127.68],
+];
+
+/* 国・都市：[名前, 緯度, 経度, IANAタイムゾーン]。時差とサマータイムは生まれた日時から自動判定 */
+const COUNTRIES = [
+ {n:'日本', c:PREFS.map(p=>[p[0],p[1],p[2],'Asia/Tokyo'])},
+ {n:'アメリカ', c:[['ニューヨーク',40.71,-74.01,'America/New_York'],['ロサンゼルス',34.05,-118.24,'America/Los_Angeles'],['サンフランシスコ',37.77,-122.42,'America/Los_Angeles'],['シアトル',47.61,-122.33,'America/Los_Angeles'],['サンディエゴ',32.72,-117.16,'America/Los_Angeles'],['ポートランド',45.52,-122.68,'America/Los_Angeles'],['ラスベガス',36.17,-115.14,'America/Los_Angeles'],['シカゴ',41.88,-87.63,'America/Chicago'],['ヒューストン',29.76,-95.37,'America/Chicago'],['ダラス',32.78,-96.80,'America/Chicago'],['ボストン',42.36,-71.06,'America/New_York'],['ワシントンD.C.',38.91,-77.04,'America/New_York'],['フィラデルフィア',39.95,-75.17,'America/New_York'],['アトランタ',33.75,-84.39,'America/New_York'],['マイアミ',25.76,-80.19,'America/New_York'],['デトロイト',42.33,-83.05,'America/Detroit'],['デンバー',39.74,-104.99,'America/Denver'],['フェニックス',33.45,-112.07,'America/Phoenix'],['アンカレッジ',61.22,-149.90,'America/Anchorage'],['ホノルル（ハワイ）',21.31,-157.86,'Pacific/Honolulu'],['グアム',13.47,144.75,'Pacific/Guam']]},
+ {n:'カナダ', c:[['トロント',43.65,-79.38,'America/Toronto'],['モントリオール',45.50,-73.57,'America/Toronto'],['バンクーバー',49.28,-123.12,'America/Vancouver'],['カルガリー',51.05,-114.07,'America/Edmonton']]},
+ {n:'メキシコ', c:[['メキシコシティ',19.43,-99.13,'America/Mexico_City']]},
+ {n:'ブラジル', c:[['サンパウロ',-23.55,-46.63,'America/Sao_Paulo'],['リオデジャネイロ',-22.91,-43.17,'America/Sao_Paulo']]},
+ {n:'アルゼンチン', c:[['ブエノスアイレス',-34.60,-58.38,'America/Argentina/Buenos_Aires']]},
+ {n:'ペルー', c:[['リマ',-12.05,-77.04,'America/Lima']]},
+ {n:'イギリス', c:[['ロンドン',51.51,-0.13,'Europe/London'],['マンチェスター',53.48,-2.24,'Europe/London'],['エディンバラ',55.95,-3.19,'Europe/London']]},
+ {n:'アイルランド', c:[['ダブリン',53.35,-6.26,'Europe/Dublin']]},
+ {n:'フランス', c:[['パリ',48.86,2.35,'Europe/Paris'],['リヨン',45.76,4.84,'Europe/Paris'],['マルセイユ',43.30,5.37,'Europe/Paris'],['ニース',43.70,7.27,'Europe/Paris']]},
+ {n:'ドイツ', c:[['ベルリン',52.52,13.40,'Europe/Berlin'],['ミュンヘン',48.14,11.58,'Europe/Berlin'],['フランクフルト',50.11,8.68,'Europe/Berlin'],['ハンブルク',53.55,9.99,'Europe/Berlin'],['デュッセルドルフ',51.23,6.77,'Europe/Berlin']]},
+ {n:'イタリア', c:[['ローマ',41.90,12.50,'Europe/Rome'],['ミラノ',45.46,9.19,'Europe/Rome'],['フィレンツェ',43.77,11.26,'Europe/Rome']]},
+ {n:'スペイン', c:[['マドリード',40.42,-3.70,'Europe/Madrid'],['バルセロナ',41.39,2.17,'Europe/Madrid']]},
+ {n:'ポルトガル', c:[['リスボン',38.72,-9.14,'Europe/Lisbon']]},
+ {n:'オランダ', c:[['アムステルダム',52.37,4.90,'Europe/Amsterdam']]},
+ {n:'ベルギー', c:[['ブリュッセル',50.85,4.35,'Europe/Brussels']]},
+ {n:'スイス', c:[['チューリッヒ',47.38,8.54,'Europe/Zurich'],['ジュネーブ',46.20,6.14,'Europe/Zurich']]},
+ {n:'オーストリア', c:[['ウィーン',48.21,16.37,'Europe/Vienna']]},
+ {n:'スウェーデン', c:[['ストックホルム',59.33,18.07,'Europe/Stockholm']]},
+ {n:'ノルウェー', c:[['オスロ',59.91,10.75,'Europe/Oslo']]},
+ {n:'デンマーク', c:[['コペンハーゲン',55.68,12.57,'Europe/Copenhagen']]},
+ {n:'フィンランド', c:[['ヘルシンキ',60.17,24.94,'Europe/Helsinki']]},
+ {n:'ポーランド', c:[['ワルシャワ',52.23,21.01,'Europe/Warsaw']]},
+ {n:'チェコ', c:[['プラハ',50.08,14.44,'Europe/Prague']]},
+ {n:'ギリシャ', c:[['アテネ',37.98,23.73,'Europe/Athens']]},
+ {n:'トルコ', c:[['イスタンブール',41.01,28.98,'Europe/Istanbul']]},
+ {n:'ロシア', c:[['モスクワ',55.76,37.62,'Europe/Moscow'],['ウラジオストク',43.12,131.89,'Asia/Vladivostok']]},
+ {n:'韓国', c:[['ソウル',37.57,126.98,'Asia/Seoul'],['釜山',35.18,129.08,'Asia/Seoul'],['仁川',37.46,126.71,'Asia/Seoul'],['大邱',35.87,128.60,'Asia/Seoul'],['済州',33.50,126.53,'Asia/Seoul']]},
+ {n:'中国', c:[['北京',39.90,116.41,'Asia/Shanghai'],['上海',31.23,121.47,'Asia/Shanghai'],['天津',39.13,117.20,'Asia/Shanghai'],['大連',38.91,121.61,'Asia/Shanghai'],['瀋陽',41.81,123.43,'Asia/Shanghai'],['ハルビン',45.80,126.53,'Asia/Shanghai'],['広州',23.13,113.26,'Asia/Shanghai'],['深圳',22.54,114.06,'Asia/Shanghai'],['成都',30.57,104.07,'Asia/Shanghai'],['重慶',29.56,106.55,'Asia/Shanghai'],['西安',34.34,108.94,'Asia/Shanghai']]},
+ {n:'香港・マカオ', c:[['香港',22.32,114.17,'Asia/Hong_Kong'],['マカオ',22.20,113.54,'Asia/Macau']]},
+ {n:'台湾', c:[['台北',25.03,121.57,'Asia/Taipei'],['台中',24.15,120.67,'Asia/Taipei'],['高雄',22.63,120.30,'Asia/Taipei']]},
+ {n:'モンゴル', c:[['ウランバートル',47.89,106.91,'Asia/Ulaanbaatar']]},
+ {n:'フィリピン', c:[['マニラ',14.60,120.98,'Asia/Manila'],['セブ',10.32,123.89,'Asia/Manila']]},
+ {n:'ベトナム', c:[['ホーチミン',10.82,106.63,'Asia/Ho_Chi_Minh'],['ハノイ',21.03,105.85,'Asia/Ho_Chi_Minh']]},
+ {n:'タイ', c:[['バンコク',13.76,100.50,'Asia/Bangkok']]},
+ {n:'マレーシア', c:[['クアラルンプール',3.14,101.69,'Asia/Kuala_Lumpur']]},
+ {n:'シンガポール', c:[['シンガポール',1.35,103.82,'Asia/Singapore']]},
+ {n:'インドネシア', c:[['ジャカルタ',-6.21,106.85,'Asia/Jakarta'],['バリ（デンパサール）',-8.65,115.22,'Asia/Makassar']]},
+ {n:'インド', c:[['ニューデリー',28.61,77.21,'Asia/Kolkata'],['ムンバイ',19.08,72.88,'Asia/Kolkata']]},
+ {n:'ネパール', c:[['カトマンズ',27.72,85.32,'Asia/Kathmandu']]},
+ {n:'アラブ首長国連邦', c:[['ドバイ',25.20,55.27,'Asia/Dubai']]},
+ {n:'イスラエル', c:[['エルサレム',31.77,35.21,'Asia/Jerusalem']]},
+ {n:'エジプト', c:[['カイロ',30.04,31.24,'Africa/Cairo']]},
+ {n:'ケニア', c:[['ナイロビ',-1.29,36.82,'Africa/Nairobi']]},
+ {n:'南アフリカ', c:[['ヨハネスブルグ',-26.20,28.05,'Africa/Johannesburg']]},
+ {n:'オーストラリア', c:[['シドニー',-33.87,151.21,'Australia/Sydney'],['メルボルン',-37.81,144.96,'Australia/Melbourne'],['ブリスベン',-27.47,153.03,'Australia/Brisbane'],['ゴールドコースト',-28.02,153.40,'Australia/Brisbane'],['ケアンズ',-16.92,145.77,'Australia/Brisbane'],['アデレード',-34.93,138.60,'Australia/Adelaide'],['パース',-31.95,115.86,'Australia/Perth']]},
+ {n:'ニュージーランド', c:[['オークランド',-36.85,174.76,'Pacific/Auckland'],['クライストチャーチ',-43.53,172.64,'Pacific/Auckland']]},
+];
+
+/* 指定タイムゾーンでの、その現地日時のUTCオフセット（分）。歴史的なサマータイムも反映 */
+function tzOffsetMin(tz,y,m,d,h,mi){
+  const fmt=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+  const off=ms=>{const p=Object.fromEntries(fmt.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));
+    return (Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-ms)/60000;};
+  const local=Date.UTC(y,m-1,d,h,mi); let o=off(local); o=off(local-o*60000); return o;
+}
+function utcLabel(min){ const s=min<0?'−':'+', a=Math.abs(min), h=Math.floor(a/60), mm=Math.round(a%60); return `UTC${s}${h}${mm?':'+String(mm).padStart(2,'0'):''}`; }
+function zoneInfo(tz,y,m,d,h,mi){
+  const o=tzOffsetMin(tz,y,m,d,h,mi);
+  const std=Math.min(tzOffsetMin(tz,y,1,15,12,0),tzOffsetMin(tz,y,7,15,12,0));
+  return {offset:o, dst:o>std};
+}
+
+const ELTXT = {
+ fire:['情熱的で行動派。直感で動き、周りに勢いとエネルギーを与えます。','エンジンがかかりにくいことも。小さな目標を立て、達成感で自分を奮い立たせましょう。'],
+ earth:['現実的で着実。形あるものを積み上げる力に優れ、信頼される人です。','地に足をつけるのが苦手な面も。お金・体調・予定の管理を意識すると安定します。'],
+ air:['知的で社交的。情報や人をつなぎ、物事を客観的に考えるのが得意です。','物事を客観視しにくいことも。人と話したり書き出したりして、考えを整理しましょう。'],
+ water:['感受性が豊かで共感力の高い人。人の気持ちに寄り添い、深い絆を育てます。','気持ちを表に出すのが苦手かもしれません。感情を言葉にする練習が関係を深めます。'],
+};
+const MDTXT = {
+ cardinal:'自分から始める力が強いタイプ。スタートダッシュと決断の速さが武器です。',
+ fixed:'粘り強く、一度決めたことをやり抜くタイプ。継続と集中が武器です。',
+ mutable:'状況に合わせて柔軟に形を変えられるタイプ。適応力と器用さが武器です。',
+};
+const PHASES = [
+ ['新月','本能のままに新しいことを始める開拓者。理屈より先に体が動き、ゼロから何かを生み出す力があります。'],
+ ['三日月','古い殻を破り、自分の道を切り開こうとする人。周囲の影響を振り切って、自分らしさを確立していきます。'],
+ ['上弦の月','行動と決断の人。困難にぶつかっても、それを乗り越えて形にしていく実行力があります。'],
+ ['十三夜の月','完成を目指して磨き上げる、向上心の人。分析し改善を重ねることで、物事を高いレベルへ導きます。'],
+ ['満月','人との関わりの中で自分を知る人。客観性と表現力があり、関係を通じて人生が実ります。'],
+ ['ディセミネイティング・ムーン','学んだことを人に伝え、広める人。経験から得た知恵を分かち合うことに使命を感じます。'],
+ ['下弦の月','価値観を見直し、新しい意味を見いだす改革者。古い考えにとらわれず、内面から変化を起こします。'],
+ ['バルサミック・ムーン','直感と洞察に優れ、ひとつの時代を締めくくり次へ橋渡しをする人。目に見えない流れを感じ取ります。'],
+];
+const TRANSIT = {
+ jupiter:{good:'拡大と幸運の追い風。{t}の分野で可能性が広がり、チャンスをつかみやすい時期です。',hard:'成長のチャンスが来ていますが、広げすぎ・楽観しすぎには注意。{t}の分野で無理のない拡大を。'},
+ saturn:{good:'これまでの努力が形になる時期。{t}の分野が安定し、信頼や成果として実を結びます。',hard:'{t}の分野で責任や課題と向き合う時期。ここで地道に取り組んだことが、長く続く力になります。'},
+ uranus:{good:'思いがけない変化が良い方向に働く時期。{t}の分野で新しい扉が開きます。',hard:'{t}の分野に急な変化や転機が訪れやすい時期。執着を手放すと、自由な道が見えてきます。'},
+ neptune:{good:'直感やインスピレーションが冴える時期。{t}の分野に夢や癒やしがもたらされます。',hard:'{t}の分野で迷いや曖昧さが出やすい時期。理想と現実を見極め、焦らず進みましょう。'},
+ pluto:{good:'{t}の分野で深いところから力が湧いてくる時期。根本的な底上げが起こります。',hard:'{t}の分野で大きな変容が起きる時期。古いものを手放すことで、生まれ変わるような再生が訪れます。'},
+};
+const NATAL_POINTS = {sun:'自分らしさ・生き方',moon:'心・暮らし・家族',mercury:'学び・コミュニケーション',venus:'恋愛・人間関係・楽しみ',mars:'行動・仕事への意欲',asc:'自分自身・人生の方向性',mc:'仕事・キャリア・社会的立場'};
+
+/* helpers */
+const norm = A.norm;
+const signOf = lon => Math.floor(norm(lon)/30);
+function dm(lon){ let t=Math.floor(norm(lon)*60+1e-9)%21600; /* 分未満は切り捨て（一般的なホロスコープサイトと同じ表記） */ const w=t%1800; return {s:Math.floor(t/1800),d:Math.floor(w/60),m:w%60}; }
+const degStr = lon => { const x=dm(lon); return `${x.d}°${String(x.m).padStart(2,'0')}′`; };
+const signTag = lon => { const s=SIGNS[signOf(lon)]; return `<span class="el-${s.el}">${g(s.g)}</span> ${s.n}`; };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const angDist = (a,b) => { const d=Math.abs(norm(a-b)); return d>180?360-d:d; };
+
+function findAspects(points, orbFn){
+  const out=[];
+  for(let i=0;i<points.length;i++) for(let j=i+1;j<points.length;j++){
+    const d=angDist(points[i].lon,points[j].lon);
+    for(const asp of ASPECTS){
+      const orb=Math.abs(d-asp.a), max=orbFn(asp,points[i].key,points[j].key);
+      if(orb<=max){ out.push({a:points[i],b:points[j],asp,orb}); break; }
+    }
+  }
+  return out.sort((x,y)=>x.orb-y.orb);
+}
+
+/* ---------- wheel ---------- */
+function drawWheel(ch, aspects){
+  const C=320, R0=300, R1=258, R2=150, R3=124;
+  const hasH = !!ch.houses, base = hasH ? ch.houses.asc : 0;
+  const ang = lon => (180 + lon - base) * Math.PI/180;
+  const P = (r,lon) => [C + r*Math.cos(ang(lon)), C - r*Math.sin(ang(lon))];
+  const f = n => n.toFixed(1);
+  let s = `<svg viewBox="-34 -34 708 708" role="img" aria-label="ホロスコープの円形チャート" font-family="var(--f-body)">`;
+  // zodiac ring
+  SIGNS.forEach((sg,i)=>{
+    const a=i*30, b=a+30, [x1,y1]=P(R0,a),[x2,y2]=P(R0,b),[x3,y3]=P(R1,b),[x4,y4]=P(R1,a);
+    s+=`<path d="M${f(x1)} ${f(y1)}A${R0} ${R0} 0 0 0 ${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}A${R1} ${R1} 0 0 1 ${f(x4)} ${f(y4)}Z" fill="var(--${sg.el}-t)" stroke="var(--line)" stroke-width="1"/>`;
+    const [gx,gy]=P((R0+R1)/2,a+15);
+    s+=`<text x="${f(gx)}" y="${f(gy)}" text-anchor="middle" dominant-baseline="central" font-size="24" font-family="var(--f-sym)" font-weight="600" fill="var(--${sg.el})">${sg.g}${VS}</text>`;
+  });
+  for(let d=0; d<360; d++){
+    const len = d%10===0?10:(d%5===0?7:3.5); const [x1,y1]=P(R1,d),[x2,y2]=P(R1-len,d);
+    s+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="var(--muted)" stroke-width="${d%5===0?1:.6}" opacity=".7"/>`;
+  }
+  s+=`<circle cx="${C}" cy="${C}" r="${R1}" fill="var(--surface)" stroke="var(--line)"/>`;
+  s+=`<circle cx="${C}" cy="${C}" r="${R2}" fill="var(--bg)" stroke="var(--line)"/>`;
+  s+=`<circle cx="${C}" cy="${C}" r="${R3}" fill="var(--surface)" stroke="var(--line)"/>`;
+  // houses
+  if(hasH){
+    const cu=ch.houses.cusps;
+    cu.forEach((c,i)=>{
+      const axis = i%3===0;
+      const [x1,y1]=P(axis?R0+12:R1,c),[x2,y2]=P(R3,c);
+      s+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${axis?'var(--ink)':'var(--muted)'}" stroke-width="${axis?2:1}" ${axis?'':'stroke-dasharray="3 3"'} opacity="${axis?.85:.7}"/>`;
+      const mid = c + norm(cu[(i+1)%12]-c)/2; const [hx,hy]=P((R2+R3)/2,mid);
+      s+=`<text x="${f(hx)}" y="${f(hy)}" text-anchor="middle" dominant-baseline="central" font-size="13" fill="var(--muted)" font-weight="700">${i+1}</text>`;
+    });
+    [['ASC',ch.houses.asc],['DES',norm(ch.houses.asc+180)],['MC',ch.houses.mc],['IC',norm(ch.houses.mc+180)]].forEach(([t,l])=>{
+      const [x,y]=P(R0+24,l); s+=`<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="var(--ink)">${t}</text>`;
+    });
+  }
+  // aspects
+  aspects.forEach(x=>{
+    if(x.asp.a===0) return;
+    const [x1,y1]=P(R3,x.a.lon),[x2,y2]=P(R3,x.b.lon);
+    const col = x.asp.cls==='a-soft'?'var(--soft)':x.asp.cls==='a-hard'?'var(--hard)':'var(--minor)';
+    const w = Math.max(.8, 2.2 - x.orb*0.25);
+    s+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${col}" stroke-width="${w.toFixed(2)}" ${x.asp.a===150?'stroke-dasharray="5 4"':''} opacity=".85"/>`;
+  });
+  // planets with spreading
+  const pts = ch.planets.map(p=>({...p, disp:p.lon})).sort((a,b)=>a.lon-b.lon);
+  const MIN=9;
+  for(let it=0; it<80; it++){
+    let moved=false;
+    for(let i=0;i<pts.length;i++){
+      const a=pts[i], b=pts[(i+1)%pts.length];
+      let gap = norm(b.disp - a.disp); if(pts.length===1) break;
+      if(gap<MIN){ const push=(MIN-gap)/2+.01; a.disp=norm(a.disp-push); b.disp=norm(b.disp+push); moved=true; }
+    }
+    if(!moved) break;
+  }
+  pts.forEach(p=>{
+    const sg=SIGNS[signOf(p.lon)];
+    const [tx1,ty1]=P(R1,p.lon),[tx2,ty2]=P(R1-12,p.lon),[lx,ly]=P(R1-20,p.disp);
+    s+=`<line x1="${f(tx1)}" y1="${f(ty1)}" x2="${f(tx2)}" y2="${f(ty2)}" stroke="var(--ink)" stroke-width="2"/>`;
+    s+=`<line x1="${f(tx2)}" y1="${f(ty2)}" x2="${f(lx)}" y2="${f(ly)}" stroke="var(--muted)" stroke-width=".8"/>`;
+    const [gx,gy]=P(R1-38,p.disp);
+    s+=`<text x="${f(gx)}" y="${f(gy)}" text-anchor="middle" dominant-baseline="central" font-size="24" font-family="var(--f-sym)" font-weight="600" fill="var(--ink)"><title>${PL[p.key].n} ${sg.n} ${degStr(p.lon)}${p.retro?' 逆行':''}</title>${PL[p.key].g}${VS}</text>`;
+    const x=dm(p.lon); const [dx,dy]=P(R1-66,p.disp);
+    s+=`<text x="${f(dx)}" y="${f(dy)}" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="var(--muted)" font-weight="700">${x.d}°${p.retro?'<tspan fill="var(--hard)">R</tspan>':''}</text>`;
+    const [sx,sy]=P(R1-86,p.disp);
+    s+=`<text x="${f(sx)}" y="${f(sy)}" text-anchor="middle" dominant-baseline="central" font-size="13" font-family="var(--f-sym)" font-weight="600" fill="var(--${sg.el})">${sg.g}${VS}</text>`;
+  });
+  s+='</svg>';
+  return s;
+}
+
+/* ---------- render ---------- */
+let state=null, lastSummary=null, lastState=null, touched=false;
+function render(inp){
+  const ch = A.chart(inp);
+  const hasH = !!ch.houses;
+  const P = Object.fromEntries(ch.planets.map(p=>[p.key,p]));
+  if(hasH) ch.planets.forEach(p=>p.house=A.houseOf(p.lon,ch.houses.cusps));
+  const solarCusps = Array.from({length:12},(_,i)=>norm(signOf(P.sun.lon)*30+i*30));
+  const aspects = findAspects(ch.planets, orbFor);
+  lastSummary = {sun:signOf(P.sun.lon), moon:signOf(P.moon.lon), asc: hasH?signOf(ch.houses.asc):null};
+  $('result').hidden=false; $('emptyState').hidden=true; $('savedMsg').textContent='';
+
+  // profile
+  document.getElementById('pName').textContent = inp.name ? `${inp.name} さん` : 'あなた';
+  document.getElementById('pDate').textContent = `${inp.y}年${inp.m}月${inp.day}日 ${inp.timeKnown?`${inp.hour}時${String(inp.minute).padStart(2,'0')}分`:'（時刻不明）'}`;
+  document.getElementById('pPlace').textContent = inp.place;
+
+  // big three
+  const b3 = [['太陽','sun',P.sun.lon,'本質・生きる目的'],['月','moon',P.moon.lon,'心・素顔'],hasH?['アセンダント','asc',ch.houses.asc,'第一印象・外側の顔']:null].filter(Boolean);
+  document.getElementById('big3').innerHTML = b3.map(([lbl,k,lon,sub])=>{const sg=SIGNS[signOf(lon)];return `
+    <div class="b3"><div class="big bg-${sg.el} el-${sg.el}">${g(sg.g)}</div>
+      <div class="lbl">${lbl}｜${sub}</div><div class="sg">${sg.n} <span class="num" style="font-size:15px;font-family:var(--f-body);font-weight:500">${degStr(lon)}</span></div>
+      <div class="kw">${sg.kw}</div></div>`;}).join('') + (hasH?'':`<div class="b3"><div class="big bg-water">?</div><div class="lbl">アセンダント</div><div class="sg" style="font-size:16px">時刻がわかると表示されます</div><div class="kw">ハウスとASCは出生時刻が必要です</div></div>`);
+
+  // wheel
+  document.getElementById('wheel').innerHTML = drawWheel(ch, aspects);
+  document.getElementById('wheelNote').textContent = hasH ? '左がASC（東の地平線）' : '時刻不明のため牡羊座0°を左に配置';
+
+  // planet table
+  document.getElementById('ptable').innerHTML = `<thead><tr><th>天体</th><th>サイン</th><th>度数</th><th>${hasH?'ハウス':''}</th></tr></thead><tbody>`+
+    ch.planets.map(p=>`<tr><td><span class="pg">${g(PL[p.key].g)}</span>${PL[p.key].n}</td><td>${signTag(p.lon)}</td><td class="deg">${degStr(p.lon)}${p.retro?'<span class="retro">逆行</span>':''}</td><td class="num">${hasH?p.house:''}</td></tr>`).join('')+'</tbody>';
+  document.getElementById('angles').innerHTML = hasH ? [['ASC（上昇点）',ch.houses.asc],['MC（天頂）',ch.houses.mc],['DES（下降点）',norm(ch.houses.asc+180)],['IC（天底）',norm(ch.houses.mc+180)]]
+    .map(([t,l])=>`<div><b>${t}</b>${signTag(l)} <span class="num">${degStr(l)}</span></div>`).join('') : '';
+
+  renderRead(ch,P,hasH,aspects);
+  renderNow(ch,P,hasH,solarCusps);
+  renderAspects(ch,aspects);
+  renderBalance(ch);
+  renderHouses(ch,hasH);
+}
+
+function readCard(gl, cls, title, sub, text){
+  return `<div class="read"><div class="hd"><span class="${cls}">${g(gl)}</span><div><h4>${title}</h4><div class="sub">${sub}</div></div></div><p>${text}</p></div>`;
+}
+
+function renderRead(ch,P,hasH,aspects){
+  const sS=SIGNS[signOf(P.sun.lon)], mS=SIGNS[signOf(P.moon.lon)];
+  const phaseAng = norm(P.moon.lon-P.sun.lon), ph = PHASES[Math.floor(phaseAng/45)];
+  let h = `<div class="lead"><h4>${sS.n}の太陽 × ${mS.n}の月</h4><p>表向きは「${sS.kw.split('・')[0]}」を大切にする${sS.n}らしさで生き、心の奥では「${mS.kw.split('・')[0]}」を求める${mS.n}の感性を持つ人。${EL[sS.el]===EL[mS.el]?`太陽と月が同じ「${EL[sS.el]}」のエレメントなので、やりたいことと心の欲求が一致しやすく、迷いの少ない生き方ができます。`:`太陽は「${EL[sS.el]}」、月は「${EL[mS.el]}」のエレメント。外で見せる顔と内側の気持ちに違いがあり、その両面を持つことが奥行きのある魅力になります。`}</p>
+  <div class="chips"><span class="chip">ラッキーカラー：${sS.color}</span><span class="chip">守護石：${sS.stone}</span><span class="chip">守護星：${PL[sS.ruler].n}</span><span class="chip">${EL[sS.el]}のサイン・${MODE[sS.md]}宮</span></div></div>`;
+  h += '<div class="cards">';
+  h += readCard(PL.sun.g,'el-'+sS.el,`太陽：${sS.n}`,`あなたの本質・人生の目的${hasH?`　｜　${P.sun.house}ハウス`:''}`, sS.sun + (hasH?`<br>人生の主な舞台は「${HOUSES[P.sun.house-1][0]}」の分野。ここで自分らしさを発揮すると輝きます。`:''));
+  h += readCard(PL.moon.g,'el-'+mS.el,`月：${mS.n}`,`心・感情・安心のもと${hasH?`　｜　${P.moon.house}ハウス`:''}`, mS.moon + (hasH?`<br>心が安らぐのは「${HOUSES[P.moon.house-1][0]}」に関わる場面です。`:''));
+  if(hasH){
+    const aS=SIGNS[signOf(ch.houses.asc)], ruler=P[aS.ruler], rS=SIGNS[signOf(ruler.lon)];
+    h += readCard(aS.g,'el-'+aS.el,`アセンダント：${aS.n}`,'第一印象・人生への向き合い方', aS.asc + `<br>あなたのチャートの支配星は${PL[aS.ruler].n}。${rS.n}・${ruler.house}ハウスにあり、「${HOUSES[ruler.house-1][0]}」の分野が人生のかじ取り役になります。`);
+    const mcS=SIGNS[signOf(ch.houses.mc)];
+    h += readCard(mcS.g,'el-'+mcS.el,`MC：${mcS.n}`,'天職・社会での役割', `社会の中では「${mcS.kw}」を活かす役割が似合います。${mcS.manner}仕事に取り組むと評価され、キャリアの到達点が見えてきます。`);
+  }
+  h += readCard('☽','',`生まれたときの月相：${ph[0]}`,`太陽と月の角度 ${Math.round(phaseAng)}°`, ph[1]);
+  h += '</div><div class="sectionlabel">個人天体のサイン</div><div class="cards">';
+  ['mercury','venus','mars','jupiter','saturn'].forEach(k=>{
+    const p=P[k], sg=SIGNS[signOf(p.lon)];
+    h += readCard(PL[k].g,'el-'+sg.el,`${PL[k].n}：${sg.n}`,`${PL[k].role}${hasH?`　｜　${p.house}ハウス`:''}${p.retro?'　｜　逆行':''}`,
+      PL[k].tpl(sg.manner) + (hasH?`<br>特に「${HOUSES[p.house-1][0]}」の分野でこの力が使われます。`:'') + (p.retro?'<br>逆行中に生まれたため、この星の力は内面でじっくり熟成されてから外に出てきます。':''));
+  });
+  h += '</div>';
+  // strongest aspects
+  const top = aspects.filter(x=>['sun','moon','mercury','venus','mars'].includes(x.a.key)||['sun','moon'].includes(x.b.key)).slice(0,4);
+  if(top.length){
+    h += '<div class="sectionlabel">性格に強く出る星の組み合わせ</div><div class="asplist">'+top.map(aspRow).join('')+'</div>';
+  }
+  document.getElementById('pane-read').innerHTML = h;
+}
+
+function aspRow(x){
+  return `<div class="asp"><span class="sym ${x.asp.cls}">${g(x.asp.g)}</span>
+    <div class="t">${g(PL[x.a.key].g)} ${PL[x.a.key].n} と ${g(PL[x.b.key].g)} ${PL[x.b.key].n}<small>${x.asp.n}（${x.asp.a}°）・orb ${degStr(x.orb)}</small></div>
+    <p>${PL[x.a.key].th}と${PL[x.b.key].th}が${x.asp.verb}</p></div>`;
+}
+
+function renderAspects(ch,aspects){
+  const keys=KEYS; const map={};
+  aspects.forEach(x=>{map[x.a.key+'|'+x.b.key]=x; map[x.b.key+'|'+x.a.key]=x;});
+  let t='<table class="aspgrid"><tbody>';
+  keys.forEach((r,i)=>{
+    t+='<tr>';
+    for(let j=0;j<i;j++){ const x=map[r+'|'+keys[j]]; t+=`<td title="${x?`${PL[r].n}-${PL[keys[j]].n} ${x.asp.n}`:''}">${x?`<span class="${x.asp.cls}">${g(x.asp.g)}</span>`:''}</td>`; }
+    t+=`<th title="${PL[r].n}">${g(PL[r].g)}</th>`;
+    for(let j=i+1;j<keys.length;j++) t+='<td class="blank"></td>';
+    t+='</tr>';
+  });
+  t+='</tbody></table>';
+  let list='';
+  ASPECTS.forEach(asp=>{
+    const xs=aspects.filter(x=>x.asp===asp);
+    list+=`<div class="sectionlabel"><span class="${asp.cls}">${g(asp.g)}</span> ${asp.n}（${asp.a}°）　${xs.length?xs.length+'件':'なし'}</div>`;
+    if(xs.length) list+='<div class="asplist">'+xs.map(aspRow).join('')+'</div>';
+  });
+  document.getElementById('pane-aspect').innerHTML = `<div class="aspwrap"><div class="panel"><h3>アスペクト表</h3><div class="tscroll">${t}</div>
+    <p class="hint">オーブ：太陽・月を含む場合 0°/90°/120°/180°は8°まで、含まない場合は6°まで。60°は3°、150°は2°まで。</p></div><div style="min-width:0">${list}</div></div>`;
+}
+
+function renderBalance(ch){
+  const els={fire:[],earth:[],air:[],water:[]}, mds={cardinal:[],fixed:[],mutable:[]};
+  ch.planets.forEach(p=>{const s=SIGNS[signOf(p.lon)]; els[s.el].push(p.key); mds[s.md].push(p.key);});
+  const bar=(lbl,arr,cls)=>`<div class="bar"><b>${lbl}</b><div class="track"><div class="fill ${cls}" style="width:${arr.length*10}%"></div></div><span class="num">${arr.length}</span><div class="who">${arr.map(k=>`${g(PL[k].g)}${PL[k].n}`).join('　')||'—'}</div></div>`;
+  const elSorted=Object.entries(els).sort((a,b)=>b[1].length-a[1].length);
+  const mdSorted=Object.entries(mds).sort((a,b)=>b[1].length-a[1].length);
+  const most=elSorted[0], least=elSorted[elSorted.length-1];
+  let h=`<div class="bal"><div class="panel"><h3>4区分（エレメント）</h3>${Object.entries(els).map(([k,a])=>bar(EL[k],a,k)).join('')}</div>
+    <div class="panel"><h3>3区分（クオリティ）</h3>${Object.entries(mds).map(([k,a])=>bar(MODE[k],a,'mode')).join('')}</div></div>
+    <div class="cards" style="margin-top:14px">
+    ${readCard('','',`いちばん多いのは「${EL[most[0]]}」`,`${most[1].length}天体`,ELTXT[most[0]][0])}
+    ${least[1].length<=1?readCard('','',`少ないのは「${EL[least[0]]}」`,`${least[1].length}天体`,ELTXT[least[0]][1]):''}
+    ${readCard('','',`行動スタイルは「${MODE[mdSorted[0][0]]}」`,`${mdSorted[0][1].length}天体`,MDTXT[mdSorted[0][0]])}
+    </div>`;
+  document.getElementById('pane-balance').innerHTML=h;
+}
+
+function renderHouses(ch,hasH){
+  if(!hasH){ document.getElementById('pane-house').innerHTML='<div class="lead"><h4>ハウスは出生時刻が必要です</h4><p>生まれた時刻がわかると、12のハウス（人生の分野）とASC・MCが計算できます。母子手帳に記録されていることが多いので、確認してみてください。</p></div>'; return; }
+  const cu=ch.houses.cusps, byH={};
+  ch.planets.forEach(p=>(byH[p.house]=byH[p.house]||[]).push(p));
+  const busy=Object.entries(byH).sort((a,b)=>b[1].length-a[1].length).filter(e=>e[1].length>=2);
+  let h='';
+  if(busy.length){ const [hn,ps]=busy[0]; h+=`<div class="lead"><h4>星が集まるのは ${hn}ハウス「${HOUSES[hn-1][0]}」</h4><p>${ps.map(p=>PL[p.key].n).join('・')}がこのハウスにあります。${HOUSES[hn-1][1]}人生の中で特にエネルギーを注ぐ分野です。</p></div>`; }
+  h+='<div class="panel"><div class="tscroll"><table class="data"><thead><tr><th>ハウス</th><th>カスプ</th><th>度数</th><th>テーマ</th><th>天体</th></tr></thead><tbody>'+
+    cu.map((c,i)=>`<tr><td class="num"><b>${i+1}</b></td><td>${signTag(c)}</td><td class="deg">${degStr(c)}</td><td style="white-space:normal;min-width:160px">${HOUSES[i][0]}</td><td>${(byH[i+1]||[]).map(p=>`<span title="${PL[p.key].n}">${g(PL[p.key].g)}</span>`).join(' ')}</td></tr>`).join('')+
+    '</tbody></table></div><p class="hint">プラシーダス方式。1ハウスのカスプがASC、10ハウスのカスプがMCです。</p></div>';
+  document.getElementById('pane-house').innerHTML=h;
+}
+
+function nowChart(){
+  const n=new Date();
+  return A.chart({y:n.getUTCFullYear(),m:n.getUTCMonth()+1,day:n.getUTCDate(),hour:n.getUTCHours(),minute:n.getUTCMinutes(),tz:0,timeKnown:false});
+}
+function renderNow(ch,P,hasH,solarCusps){
+  const now=nowChart(), NP=Object.fromEntries(now.planets.map(p=>[p.key,p]));
+  const cusps = hasH ? ch.houses.cusps : solarCusps;
+  const hname = hasH ? 'ハウス' : 'ソーラーハウス';
+  const today = new Date();
+  const ju=A.houseOf(NP.jupiter.lon,cusps), sa=A.houseOf(NP.saturn.lon,cusps), mo=A.houseOf(NP.moon.lon,cusps);
+  const moS=SIGNS[signOf(NP.moon.lon)];
+  let h=`<div class="lead"><h4>${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日の星まわり</h4><p>いま空にある星（トランジット）と、あなたの出生図を重ねて読みます。${hasH?'':'時刻不明のため、太陽のサインを1ハウスとするソーラーハウスで読んでいます。'}</p></div><div class="transit-row">`;
+  h+=readCard(PL.moon.g,'el-'+moS.el,`今日の月：${moS.n}`,`あなたの${mo}${hname}を通過中`,`今日は${moS.manner}過ごすと気分よく過ごせそう。「${HOUSES[mo-1][0]}」に関わることに意識が向きやすい日です。`);
+  h+=readCard(PL.jupiter.g,'el-'+SIGNS[signOf(NP.jupiter.lon)].el,`木星：${SIGNS[signOf(NP.jupiter.lon)].n}（${ju}${hname}）`,'いまの幸運テーマ・約1年',`幸運の星・木星があなたの${ju}${hname}「${HOUSES[ju-1][0]}」を通過中。この分野で可能性が広がり、チャンスや支援が集まりやすい時期です。`);
+  h+=readCard(PL.saturn.g,'el-'+SIGNS[signOf(NP.saturn.lon)].el,`土星：${SIGNS[signOf(NP.saturn.lon)].n}（${sa}${hname}）`,'いまの課題テーマ・約2〜3年',`試練と成熟の星・土星があなたの${sa}${hname}「${HOUSES[sa-1][0]}」を通過中。この分野では責任や課題と向き合うことで、長く続く実力が身につきます。`);
+  h+='</div>';
+  // transit aspects
+  const natal = ['sun','moon','mercury','venus','mars'].map(k=>({key:k,lon:P[k].lon,label:PL[k].n,g:PL[k].g}));
+  if(hasH){ natal.push({key:'asc',lon:ch.houses.asc,label:'ASC',g:''}); natal.push({key:'mc',lon:ch.houses.mc,label:'MC',g:''}); }
+  const hits=[];
+  ['jupiter','saturn','uranus','neptune','pluto'].forEach(t=>{
+    natal.forEach(nt=>{
+      const d=angDist(NP[t].lon,nt.lon);
+      for(const asp of ASPECTS){ if(asp.a===150) continue; const orb=Math.abs(d-asp.a); const max = t==='jupiter'?3:2;
+        if(orb<=max){ hits.push({t,nt,asp,orb}); break; } }
+    });
+  });
+  hits.sort((a,b)=>a.orb-b.orb);
+  h+='<div class="sectionlabel">いま強く影響している星</div>';
+  if(!hits.length) h+='<p class="note">現在、ゆっくり動く星（木星〜冥王星）とあなたの個人天体との間に、強いアスペクトはありません。穏やかに自分のペースで進める時期です。</p>';
+  else h+='<div class="asplist">'+hits.map(x=>{
+    const good = x.asp.cls==='a-soft' || (x.asp.a===0 && x.t==='jupiter');
+    const txt=TRANSIT[x.t][good?'good':'hard'].replace('{t}',`「${NATAL_POINTS[x.nt.key]}」`);
+    return `<div class="asp"><span class="sym ${x.asp.cls}">${g(x.asp.g)}</span><div class="t">いまの${g(PL[x.t].g)} ${PL[x.t].n} → あなたの${x.nt.g?g(x.nt.g)+' ':''}${x.nt.label}<small>${x.asp.n}・orb ${degStr(x.orb)}</small></div><p>${txt}</p></div>`;
+  }).join('')+'</div>';
+  h+=`<div class="sectionlabel">現在の天体位置</div><div class="panel"><div class="tscroll"><table class="data"><tbody>${now.planets.map(p=>`<tr><td><span class="pg">${g(PL[p.key].g)}</span>${PL[p.key].n}</td><td>${signTag(p.lon)}</td><td class="deg">${degStr(p.lon)}${p.retro?'<span class="retro">逆行</span>':''}</td><td class="num">あなたの${A.houseOf(p.lon,cusps)}${hname}</td></tr>`).join('')}</tbody></table></div></div>`;
+  document.getElementById('pane-now').innerHTML=h;
+}
+
+/* ---------- hero illustration ---------- */
+function heroSVG(){
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const W=1200,H=280; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16143a"/><stop offset=".55" stop-color="#2a2668"/><stop offset="1" stop-color="#4b3a7e"/></linearGradient>
+  <radialGradient id="hglow" cx=".82" cy=".5" r=".45"><stop offset="0" stop-color="#e3c27c" stop-opacity=".22"/><stop offset="1" stop-color="#e3c27c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hfade" x1="0" x2="1"><stop offset="0" stop-color="#16143a" stop-opacity=".8"/><stop offset=".5" stop-color="#16143a" stop-opacity="0"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#hg)"/><rect width="${W}" height="${H}" fill="url(#hglow)"/>`;
+  for(let i=0;i<220;i++){ const x=rnd()*W,y=rnd()*H,big=rnd()>.92,r=big?rnd()*1.4+1.1:rnd()*1.1+.3; s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`; }
+  const spark=(x,y,k)=>`<path d="M${x} ${y-k}Q${x} ${y} ${x+k} ${y}Q${x} ${y} ${x} ${y+k}Q${x} ${y} ${x-k} ${y}Q${x} ${y} ${x} ${y-k}Z" fill="#f6e7c1"/>`;
+  [[640,52,9],[520,220,6],[880,26,7],[300,40,5],[1150,246,8],[760,256,5]].forEach(a=>s+=spark(...a));
+  const cst=[[380,70],[430,96],[470,88],[515,120],[560,104],[600,140]];
+  s+=`<polyline points="${cst.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#cfc8ff" stroke-width=".8" opacity=".45"/>`+cst.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('');
+  const cx=980, cy=150, R=[230,196,150,96];
+  R.forEach((r,i)=>s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e3c27c" stroke-width="${i===0?1.6:.9}" opacity="${i===0?.7:.45}"/>`);
+  for(let k=0;k<12;k++){ const a=(k*30-90)*Math.PI/180, c=Math.cos(a), sn=Math.sin(a);
+    s+=`<line x1="${(cx+R[3]*c).toFixed(1)}" y1="${(cy+R[3]*sn).toFixed(1)}" x2="${(cx+R[0]*c).toFixed(1)}" y2="${(cy+R[0]*sn).toFixed(1)}" stroke="#e3c27c" stroke-width=".8" opacity=".4"/>`;
+    const b=((k*30+15)-90)*Math.PI/180;
+    s+=`<text x="${(cx+213*Math.cos(b)).toFixed(1)}" y="${(cy+213*Math.sin(b)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="22" font-family="Noto Sans Symbols,Segoe UI Symbol,sans-serif" fill="#f1dca8" opacity=".85">${SIGNS[k].g}${VS}</text>`; }
+  for(let d=0;d<360;d+=5){ if(d%30===0) continue; const a=d*Math.PI/180, l=d%10===0?10:6;
+    s+=`<line x1="${(cx+R[1]*Math.cos(a)).toFixed(1)}" y1="${(cy+R[1]*Math.sin(a)).toFixed(1)}" x2="${(cx+(R[1]-l)*Math.cos(a)).toFixed(1)}" y2="${(cy+(R[1]-l)*Math.sin(a)).toFixed(1)}" stroke="#e3c27c" stroke-width=".7" opacity=".5"/>`; }
+  ['☉','☽','♀','♂','♃','♄'].forEach((p,i)=>{ const a=(i*57+20)*Math.PI/180; s+=`<text x="${(cx+122*Math.cos(a)).toFixed(1)}" y="${(cy+122*Math.sin(a)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17" font-family="Noto Sans Symbols,Segoe UI Symbol,sans-serif" fill="#fff" opacity=".8">${p}${VS}</text>`; });
+  s+=`<circle cx="${cx}" cy="${cy}" r="22" fill="#e3c27c" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="4" fill="#f6e7c1"/>`;
+  s+=`<circle cx="118" cy="62" r="26" fill="#f6e7c1" opacity=".92"/><circle cx="130" cy="54" r="24" fill="#1a1840"/>`;
+  s+=`<rect width="${W}" height="${H}" fill="url(#hfade)"/></svg>`;
+  return s;
+}
+
+/* ---------- form ---------- */
+const $=id=>document.getElementById(id);
+$('country').innerHTML = COUNTRIES.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('')+'<option value="custom">その他（緯度・経度を入力）</option>';
+function fillCities(sel){
+  const v=$('country').value, custom=v==='custom';
+  $('city').hidden=custom; $('customLoc').hidden=!custom;
+  if(!custom) $('city').innerHTML=COUNTRIES[+v].c.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+  if(sel!=null && !custom) $('city').value=sel;
+  updateTzNote();
+}
+function updateTzNote(){
+  const note=$('tzNote'); note.textContent='';
+  if($('country').value==='custom'){ note.textContent='時差はサマータイム分も含めて入力してください'; return; }
+  const [y,m,d]=($('date').value||'').split('-').map(Number); if(!y) return;
+  const [h,mi]=(!$('unknown').checked && $('time').value ? $('time').value.split(':').map(Number) : [12,0]);
+  try{ const c=COUNTRIES[+$('country').value].c[+$('city').value]; const z=zoneInfo(c[3],y,m,d,h,mi);
+    note.textContent=`時差 ${utcLabel(z.offset)}${z.dst?'（サマータイム）':''}・自動判定`; }catch(e){}
+}
+$('country').addEventListener('change',()=>fillCities(0));
+['city','date','time'].forEach(id=>$(id).addEventListener('change',updateTzNote));
+$('unknown').addEventListener('change',()=>{$('time').disabled=$('unknown').checked; updateTzNote();});
+
+function readForm(){
+  const [y,m,day]=($('date').value||'').split('-').map(Number);
+  if(!y||!m||!day) throw new Error('生年月日を入力してください。');
+  if(y<1900||y>2099) throw new Error('1900年〜2099年の日付を入力してください。');
+  const timeKnown=!$('unknown').checked;
+  let hour=12, minute=0;
+  if(timeKnown){ if(!$('time').value) throw new Error('生まれた時刻を入力するか、「時刻がわからない」にチェックしてください。'); [hour,minute]=$('time').value.split(':').map(Number); }
+  let lat,lon,tz,place;
+  if($('country').value==='custom'){
+    lat=parseFloat($('lat').value); lon=parseFloat($('lng').value); tz=parseFloat($('tz').value);
+    if([lat,lon,tz].some(Number.isNaN)) throw new Error('緯度・経度・時差を数字で入力してください。');
+    place=`緯度${lat} 経度${lon}（${utcLabel(tz*60)}）`;
+  } else {
+    const co=COUNTRIES[+$('country').value], c=co.c[+$('city').value];
+    lat=c[1]; lon=c[2];
+    let z; try{ z=zoneInfo(c[3],y,m,day,hour,minute); }catch(e){ throw new Error('この環境ではタイムゾーンを判定できません。「その他」から時差を入力してください。'); }
+    tz=z.offset/60;
+    const tzTxt=`${utcLabel(z.offset)}${z.dst?'・サマータイム':''}`;
+    place = co.n==='日本' ? c[0]+(z.dst?`（${tzTxt}）`:'') : `${c[0]}（${co.n}）　${tzTxt}`;
+  }
+  return {name:$('name').value.trim(),y,m,day,hour,minute,tz,lat,lon,timeKnown,place};
+}
+function formState(){ return {name:$('name').value,date:$('date').value,time:$('time').value,unknown:$('unknown').checked,country:$('country').value,city:$('city').value,lat:$('lat').value,lng:$('lng').value,tz:$('tz').value}; }
+function setFormState(v){
+  if(v.country==null){ v.country = v.pref==='custom'?'custom':'0'; v.city = v.pref==='custom'?'0':(v.pref??'12'); } // 旧形式の保存データ
+  $('name').value=v.name||''; $('date').value=v.date||''; $('time').value=v.time||''; $('unknown').checked=!!v.unknown;
+  if(v.lat) $('lat').value=v.lat; if(v.lng) $('lng').value=v.lng; if(v.tz) $('tz').value=v.tz;
+  $('country').value=v.country; if($('country').value==='') $('country').value='0';
+  $('time').disabled=$('unknown').checked;
+  fillCities(v.city);
+  if($('city').value==='' && $('country').value!=='custom') $('city').value='0';
+}
+function save(){ try{ localStorage.setItem('hs-input',JSON.stringify(formState())); }catch(e){} }
+let hadInput=false;
+function load(){
+  let v=null; try{ v=JSON.parse(localStorage.getItem('hs-input')); }catch(e){}
+  hadInput=!!v;
+  setFormState(v || {name:'サンプル',date:'1995-04-12',time:'07:30',unknown:false,country:'0',city:'12'});
+}
+function run(scroll){
+  try{ const inp=readForm(); $('err').hidden=true; render(inp); lastState=formState(); save();
+    if(scroll) $('result').scrollIntoView({behavior:'smooth',block:'start'}); }
+  catch(err){ $('err').textContent=err.message; $('err').hidden=false; }
+}
+
+/* ---------- reset ---------- */
+$('reset').addEventListener('click',()=>{
+  setFormState({name:'',date:'',time:'',unknown:false,country:'0',city:'12'});
+  $('err').hidden=true; $('result').hidden=true; $('emptyState').hidden=false; lastState=null; touched=true;
+  try{ localStorage.removeItem('hs-input'); }catch(e){}
+  $('date').focus();
+});
+
+/* ---------- saved stars (db: private per person / fallback: this browser) ---------- */
+const Saved = { mode:'local', items:[], col:null };
+const recKey = v => [String(v.name||'').trim(),v.date,v.unknown?'':v.time,v.country,v.country==='custom'?`${v.lat},${v.lng},${v.tz}`:v.city].join('|');
+function localItems(){ try{ return JSON.parse(localStorage.getItem('hs-saved'))||[]; }catch(e){ return []; } }
+function writeLocal(items){ try{ localStorage.setItem('hs-saved',JSON.stringify(items)); return true; }catch(e){ return false; } }
+function placeName(v){
+  if(v.country==='custom') return `緯度${v.lat} 経度${v.lng}`;
+  const co=COUNTRIES[+v.country]; const c=co&&co.c[+v.city]; if(!c) return '';
+  return co.n==='日本'?c[0]:`${c[0]}（${co.n}）`;
+}
+function renderSaved(){
+  const list=$('savedList'), items=[...Saved.items].sort((a,b)=>(b.isMe?1:0)-(a.isMe?1:0) || (b.savedAt||0)-(a.savedAt||0));
+  $('storeNote').textContent = Saved.mode==='cloud' ? 'あなたのClaudeアカウントに保存しています（ほかの端末でも見られ、ほかの人には見えません）' : 'このブラウザに保存しています';
+  if(!items.length){ list.innerHTML='<p class="note" style="margin:0">まだ保存した星はありません。ホロスコープを作成して「☆ この星を保存」を押すと、ここに記録されます。★を付けた人は「わたし」として、次に開いたときに最初に表示されます。</p>'; return; }
+  const sg=i=>(i==null||!SIGNS[i])?'':`<span class="el-${SIGNS[i].el}">${g(SIGNS[i].g)}</span>${SIGNS[i].n}`;
+  list.innerHTML=items.map(r=>{
+    const d=String(r.date||'').split('-');
+    return `<div class="rec${r.isMe?' me':''}" data-id="${esc(r.id)}">
+      <button class="star" type="button" data-act="me" aria-label="${r.isMe?'「わたし」を解除':'「わたし」に設定'}" title="${r.isMe?'「わたし」を解除':'「わたし」に設定'}">★</button>
+      <div class="who"><b>${esc(r.name||'名前なし')}</b>${r.isMe?'<span class="metag">わたし</span>':''}
+        <div class="meta num">${d.length===3?`${+d[0]}年${+d[1]}月${+d[2]}日`:''} ${r.unknown?'時刻不明':esc(r.time||'')}　${esc(placeName(r))}</div>
+        <div class="signs">${r.sum?`<span>☉ ${sg(r.sum.sun)}</span><span>☽ ${sg(r.sum.moon)}</span>${r.sum.asc!=null?`<span>ASC ${sg(r.sum.asc)}</span>`:''}`:''}</div></div>
+      <div class="acts"><button class="small" type="button" data-act="open">表示する</button><button class="small danger" type="button" data-act="del">削除</button></div></div>`;
+  }).join('');
+}
+async function putRec(rec){
+  if(Saved.mode==='cloud'){ try{ await Saved.col.doc(rec.id).set(rec); return true; }catch(e){ Saved.mode='local'; Saved.items=localItems(); } }
+  const items=localItems().filter(x=>x.id!==rec.id); items.push(rec); const ok=writeLocal(items); Saved.items=items; renderSaved(); return ok;
+}
+async function delRec(id){
+  if(Saved.mode==='cloud'){ try{ await Saved.col.doc(id).delete(); return; }catch(e){} }
+  const items=localItems().filter(x=>x.id!==id); writeLocal(items); Saved.items=items; renderSaved();
+}
+function openRec(r){ touched=true; setFormState({...r}); run(true); }
+$('saveBtn').addEventListener('click',async()=>{
+  if(!lastState) return;
+  const key=recKey(lastState), old=Saved.items.find(x=>x.key===key);
+  const rec={...lastState, id: old?old.id:('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), key, sum:lastSummary, isMe: old?!!old.isMe:Saved.items.length===0, savedAt: Date.now()};
+  const ok=await putRec(rec);
+  $('savedMsg').textContent = ok ? (old?'保存した内容を更新しました':'保存しました') : '保存できませんでした（このブラウザでは保存領域が使えません）';
+});
+$('savedList').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-act]'); if(!b) return;
+  const id=b.closest('.rec').dataset.id, r=Saved.items.find(x=>x.id===id); if(!r) return;
+  if(b.dataset.act==='open') openRec(r);
+  if(b.dataset.act==='del'){
+    if(!b.classList.contains('armed')){ b.classList.add('armed'); b.textContent='削除する'; setTimeout(()=>{ if(b.isConnected){ b.classList.remove('armed'); b.textContent='削除'; } },4000); return; }
+    await delRec(id);
+  }
+  if(b.dataset.act==='me'){
+    const makeMe=!r.isMe;
+    for(const x of [...Saved.items]){ const want = makeMe && x.id===id; if(!!x.isMe!==want) await putRec({...x,isMe:want}); }
+  }
+});
+function autoOpenMe(){
+  if(touched || hadInput) return;
+  const me=Saved.items.find(x=>x.isMe); if(me){ touched=true; setFormState({...me}); run(false); }
+}
+async function initCloud(){
+  if(!window.claude || !window.claude.use) return;
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  const uid = user ? await user.id() : null;
+  if(!db||!uid) return;
+  const col=db.collection('data/users/'+uid);
+  let first=true;
+  col.onSnapshot(async snap=>{
+    Saved.mode='cloud'; Saved.col=col;
+    Saved.items=snap.docs.map(d=>({...d.data(),id:d.id}));
+    renderSaved();
+    if(first && !snap.metadata.fromCache){
+      first=false;
+      // このブラウザだけに保存していた星を、アカウント側へ移す
+      const local=localItems().filter(x=>!Saved.items.some(y=>y.id===x.id||y.key===x.key));
+      let moved=true;
+      for(const x of local){ try{ await col.doc(x.id).set(x); }catch(e){ moved=false; break; } }
+      if(moved){ try{ localStorage.removeItem('hs-saved'); }catch(e){} }
+      autoOpenMe();
+    }
+  },()=>{ Saved.mode='local'; Saved.items=localItems(); renderSaved(); });
+}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  touched=true; run(true);
+});
+document.getElementById('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-tab]'); if(!b) return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+  document.querySelectorAll('.tabpane').forEach(p=>p.hidden = p.id!=='pane-'+b.dataset.tab);
+});
+load();
+Saved.items=localItems(); renderSaved();
+autoOpenMe();
+if(!touched) run(false);
+initCloud();
+$('hero').insertAdjacentHTML('afterbegin',heroSVG());
+</script>
+
+</body>
+</html>
