@@ -178,6 +178,19 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .shoi{margin-top:6px;font-size:12.5px;line-height:1.75;color:var(--ink)}
 .shoi span{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--good);border-radius:4px;padding:0 6px;margin-right:6px;line-height:1.6}
 .shoi div+div{margin-top:3px}
+.shoi-h{font-size:11.5px;font-weight:700;color:var(--muted)}
+.shoi-b{margin-top:6px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.shoi-bh{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.shoi-bh em{font-style:normal;font-size:11px;font-weight:700;color:var(--accent)}
+.shoi-bh b{font-family:var(--f-display);font-size:14px}
+.iro{margin-top:6px;padding:8px 10px;background:var(--surface);border-radius:8px;border:1px solid var(--line)}
+.iro-h{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.iro-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;margin:0}
+.iro-row+.iro-row{margin-top:3px}
+.iro-row em{font-style:normal;font-size:11px;font-weight:700;color:var(--accent);width:4.6em}
+.iro-row b{font-family:var(--f-display);min-width:2.4em}
+.shoi .iro-chip{display:inline-flex;align-items:center;gap:4px;background:none;color:var(--ink);font-size:12.5px;font-weight:500;padding:0;margin:0 4px 0 0;border-radius:0;line-height:1.6}
+.iro-chip i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.25)}
 .f-text{margin:6px 0 0;font-size:15px}
 .f-keys{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:640px){.f-keys{justify-content:center}}
@@ -383,7 +396,7 @@ details.howto .inner p{margin:0 0 10px}
       <div class="card">
         <h3 id="luckTitle">この日に取れる吉方位</h3>
         <div id="luckArea" class="luck-list"><div class="placeholder">あなたの星が分かると表示されます</div></div>
-        <div class="note">日盤のピンクの方位が、その日に取れる吉方位です。月盤で同じ方位に「天道」がある場合は特におすすめです。<br>各方位にある星の象意（場所・食べ物・色・数字）を取り入れると、吉を補強できます。行き先は象意の場所を、飲食は象意の食べ物を選んでみましょう。</div>
+        <div class="note">日盤のピンクの方位が、その日に取れる吉方位です。月盤で同じ方位に「天道」がある場合は特におすすめです。<br>吉を補強する象意は、その方位にある月盤・年盤・後天定位の星のものを取り入れます（日盤の星の象意は使いません）。行き先は象意の場所を、飲食は象意の食べ物を、身につけるものは象意の色を選んでみましょう。</div>
       </div>
     </div>
     <div class="card accent" id="groupCard" style="margin-top:14px;">
@@ -1042,12 +1055,27 @@ const STAR_SHOI = {
   8:{color:"アイボリー、ベージュ、オフホワイト", num:"5、0", food:"ステーキ・しゃぶしゃぶなど牛肉料理、イクラ、数の子、アワビなど一枚貝、たけのこ、ジャガイモ、ユリ根、最中", place:"山、橋、タワー、展望台、宿泊施設、ホームセンター"},
   9:{color:"赤、紫", num:"2、7", food:"海草、かに、えび、うに、トマト、ピーマン、二枚貝、苦いもの、漢方薬、アボカド、サンドイッチ", place:"美容院、エステティックサロン、競馬場、映画館、劇場、本屋、図書館、学校、役所"}
 };
-function shoiHtml(star){
-  const x = STAR_SHOI[star]; if(!x) return '';
+// 色の見本（象意の色名 → 表示色）
+const IRO_HEX = {"白":"#ffffff","黒":"#222222","黄色":"#e8c33a","茶色":"#8a5a2b","こげ茶色":"#5a3a1e","青":"#2f6fc0","緑":"#3d8a4f",
+  "ベージュ":"#e6d5b3","黄土色":"#c49a3a","パールホワイト":"#f6f2ea","シルバー":"#c0c0c8","プラチナ":"#dcdcd8","ゴールド":"#d4af37",
+  "ピンク":"#f2a0b8","オレンジ":"#f08a30","アイボリー":"#fff6dc","オフホワイト":"#f5f0e4","赤":"#d23a3a","紫":"#7b3fa0"};
+function iroChips(star){
+  return STAR_SHOI[star].color.split('、').map(c=>`<span class="iro-chip"><i style="background:${IRO_HEX[c]||'#ccc'}"></i>${c}</span>`).join('');
+}
+// 後天定位盤（固定）
+const BASE_POS = {N:1,NE:8,E:3,SE:4,S:9,SW:2,W:7,NW:6};
+// 吉方位の象意：日盤の星ではなく、同じ方位にある月盤・年盤・後天定位の星の象意を取り入れる
+function shoiHtml(star, day, dir){
+  if(!(day && dir)) return '';
+  const rows = [['月盤', day.monthBoard.positions[dir]], ['年盤', day.yearBoard.positions[dir]], ['後天定位', BASE_POS[dir]]];
   return `<div class="shoi">
-    <div><span>場所</span>${x.place}</div>
-    <div><span>食べ物</span>${x.food}</div>
-    <div><span>色</span>${x.color}　<span>数字</span>${x.num}</div>
+    <div class="shoi-h">取り入れる象意（${DIR_LABEL[dir]}にある月盤・年盤・後天定位の星）</div>
+    ${rows.map(([b,st])=>{ const x = STAR_SHOI[st]; return `<div class="shoi-b">
+      <div class="shoi-bh"><em>${b}</em><b>${STAR_NAME[st]}</b></div>
+      <div><span>色</span>${iroChips(st)}<span>数字</span>${x.num}</div>
+      <div><span>食べ物</span>${x.food}</div>
+      <div><span>場所</span>${x.place}</div>
+    </div>`; }).join('')}
   </div>`;
 }
 const STEMS = "甲乙丙丁戊己庚辛壬癸";
@@ -1287,7 +1315,7 @@ function renderGroup(st){
   const common = DIR_ORDER.filter(d=>g.board.goodDirs[d]);
   const summary = common.length
     ? `<div class="g-sum"><b>全員の吉方位</b>${common.map(d=>`<span class="tag">${DIR_LABEL[d]}${t&&t.dir===d?'（天道）':''}</span>`).join('')}</div>`
-      + common.map(d=>`<div class="luck"><div class="dir">${DIR_LABEL[d]}<small>${CORNER_DIRS.includes(d)?'60°':'30°'}</small></div><div><div class="t">${STAR_NAME[g.board.positions[d]]}${t&&t.dir===d?'<span class="tendou">天道</span>':''}</div>${shoiHtml(g.board.positions[d])}</div></div>`).join('')
+      + common.map(d=>`<div class="luck"><div class="dir">${DIR_LABEL[d]}<small>${CORNER_DIRS.includes(d)?'60°':'30°'}</small></div><div><div class="t">${STAR_NAME[g.board.positions[d]]}${t&&t.dir===d?'<span class="tendou">天道</span>':''}</div>${shoiHtml(g.board.positions[d], st.day, d)}</div></div>`).join('')
     : '<div class="g-sum none">選んだ全員に共通する吉方位は、この日の日盤にはありません。日付を変えて調べてみましょう。</div>';
   res.innerHTML = `${summary}
     <div class="gtable-wrap"><table class="gtable"><thead><tr><th>方位</th>${g.members.map(m=>`<th>${esc(nameOf(m))}<small>${STAR_SHORT[m.honmei]}</small></th>`).join('')}<th>全員</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -1371,7 +1399,7 @@ function renderFortune(st){
         <div class="dir">${DIR_LABEL[k]}<small>${CORNER_DIRS.includes(k)?'60°':'30°'}</small></div>
         <div>
           <div class="t">${kind}　${STAR_NAME[star]}${tendou?`<span class="tendou">天道${halfNote}</span>`:''}</div>
-          ${shoiHtml(star)}
+          ${shoiHtml(star, day, k)}
           ${ngNote}
         </div>
       </div>`;
