@@ -476,7 +476,7 @@ details.howto .inner p{margin:0 0 10px}
       自宅の位置を決めたあと地図をクリックすると、その地点が自宅からどの方位・何mかを表示します。自宅のピンはドラッグで微調整でき、位置はこのブラウザの中だけに保存されます（外部には送信されません。住所検索のときだけ、入力した住所が国土地理院の検索サービスに送られます）。<br>
       コンビニは <b style="color:#D63B6E;">●ピンク＝吉方位</b>・<b style="color:#8A8DA0;">●グレー＝凶方位</b>・<b style="color:#3E7FBF;">●青＝どちらでもない</b>で表示し、750m未満のお店は薄く表示します（吉方位の件数にも数えません）。お店をクリックすると「Googleマップで開く」から詳しい場所や営業時間を確認できます。コンビニの情報はOpenStreetMap（みんなで作る地図データ）から取得するため、新しいお店が載っていないこともあります。取得のときだけ、自宅付近の座標がOpenStreetMapの検索サービスに送られます。<br>
       ※地図は一般的な地図と同じく北が上です（盤面は「盤の向き」で南が上／北が上を切り替えられます）。<br>
-      地図：国土地理院 地理院タイル（右上で淡色地図・標準地図を切り替え）。</div>
+      地図：最初はOpenStreetMapで表示します。右上で国土地理院の淡色地図・標準地図に切り替えられます。</div>
     </div>
   </section>
 
@@ -1550,17 +1550,20 @@ function initMap(){
   map = L.map('map', {zoomControl:true}).setView(home ? [home.lat,home.lng] : [35.681, 139.767], home ? 15 : 12);
   const gsi = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
     maxZoom:18, attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>'
-  }).addTo(map);
+  });
   const gsiStd = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
     maxZoom:18, attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>'
   });
-  const bases = {'淡色地図':gsi, '標準地図':gsiStd};
-  // OpenStreetMapの地図はファイルを直接開いたときは表示が拒否されるため、公開ページ（https）でだけ選べるようにする
+  const bases = {};
+  // 最初はOpenStreetMap（お店も載っている地図）。ただしファイルを直接開いたときは表示が拒否されるので、淡色地図にする
   if(/^https?:$/.test(location.protocol)){
     bases['OpenStreetMap（お店も表示）'] = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'
     });
   }
+  bases['淡色地図'] = gsi;
+  bases['標準地図'] = gsiStd;
+  bases[Object.keys(bases)[0]].addTo(map);
   L.control.layers(bases, null, {collapsed:false}).addTo(map);
   conbiniLayer = L.layerGroup().addTo(map);
   sectorLayer = L.layerGroup().addTo(map);
