@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f5a52">
+<title>マヤ暦｜太陽の紋章・銀河の音・KIN</title>
+<meta name="description" content="生年月日からマヤ暦のKIN（キン）・太陽の紋章・銀河の音・ウェイブスペル、ガイド・類似・反対・神秘キンを出し、性格・今年の年回り・今日のキン・相性・ツォルキン表まで読み解きます。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="マヤ暦">
+<meta property="og:title" content="マヤ暦｜太陽の紋章・銀河の音・KIN">
+<meta property="og:description" content="生年月日からマヤ暦のKIN（キン）・太陽の紋章・銀河の音・ウェイブスペル、ガイド・類似・反対・神秘キンを出し、性格・今年の年回り・今日のキン・相性・ツォルキン表まで読み解きます。">
+<meta property="og:url" content="https://officenekonote.github.io/divination/maya/">
+<meta property="og:image" content="https://officenekonote.github.io/divination/maya/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+/* VOICE: 静かで品のある占いノート。数秘術・紫微斗数と同じシリーズ
+   IDEA: 13の音と20の紋章が噛み合う、ふたつの歯車（ツォルキン）
+   PICTURE: 夜のジャングルとピラミッドの上に金の歯車。結果ではキンを中心に5つのキンが十字に並ぶ「五つの力」
+   COLOUR and TYPE: 翡翠の緑を主役に金を差し色。紋章は赤・白・青・黄の4色。明朝見出し＋Playfairの数字
+   LAYOUT: 入力と五つの力を最初の一画面に、下にキンの構成、タブで読み解き・年回り・相性・ツォルキン表 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f6f2,#0f1714);--surface:light-dark(#ffffff,#16211d);--sunk:light-dark(#e6efe9,#1d2b26);
+  --ink:light-dark(#18302a,#e8f2ed);--muted:light-dark(#587068,#a3bab1);--line:light-dark(#d3e2da,#2d4139);
+  --accent:light-dark(#1d7262,#6fd1bd);--accent-ink:light-dark(#ffffff,#0b201b);--coral:light-dark(#9a742a,#d8b36a);
+  --coral-t:light-dark(#f6ecd2,#342c18);--teal-t:light-dark(#dcefe8,#1b3a32);
+  --c-red:#c4452f;--c-white:light-dark(#f7f4ec,#ece6d6);--c-blue:#2f6aa8;--c-yellow:#e1ae36;--gap:light-dark(#22312c,#d8cba6);--gap-ink:light-dark(#e8d6a8,#1a180f);
+  --f-display:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-num:"Playfair Display","Shippori Mincho B1",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{font-feature-settings:'lnum' 1;margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.35;text-wrap:balance}
+/* バナー（テーマに関係なく同じ配色） */
+.banner{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;background:#0e2a2a;color:#f1f7f2;min-height:230px;display:flex;align-items:flex-end}
+.banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.banner .txt{position:relative;padding:28px 28px 26px;display:flex;flex-direction:column;gap:6px;max-width:640px}
+.banner h1{font-size:clamp(30px,5vw,42px);letter-spacing:.1em;color:#fff;line-height:1.1}
+.banner p{margin:0;font-size:14px;color:#d4ebe0;max-width:30em}
+.banner .eyebrow{font-size:12px;letter-spacing:.2em;color:#e3c27c;font-weight:700}
+@media(max-width:560px){.banner{min-height:210px}.banner .txt{padding:20px}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 56px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:18px;margin-top:16px;position:relative}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.hero{order:-1}}
+form.input{display:grid;gap:14px;align-content:start}
+.field{display:grid;gap:5px}
+.field label,.lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+.ymd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer;min-height:44px}
+.go{font-weight:700;font-size:16px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 26px}
+.go:hover{filter:brightness(1.08)}
+.ghost{font-size:14px;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:8px 18px}
+.ghost:hover{background:var(--teal-t)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 8px;line-height:1.35}
+.seg button small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.seg button[aria-pressed=true] small{color:var(--accent-ink);opacity:.85}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.oracle{max-width:300px;margin:0 auto}}
+.oracle svg{width:100%;height:auto;display:block}
+.who{font-size:14px;color:var(--muted)}
+.who b{font-family:var(--f-display);font-size:18px;color:var(--ink);margin-right:8px}
+.sample{display:inline-block;font-size:12px;font-weight:700;color:var(--coral);border:1px solid var(--coral);border-radius:999px;padding:0 10px;margin-left:6px}
+.kinno{font:600 15px/1 var(--f-num);letter-spacing:.12em;color:var(--coral);margin-top:10px}
+.kinno b{font-size:30px;letter-spacing:.02em;margin-left:4px}
+.ttl{font-size:clamp(24px,3.4vw,32px);margin:4px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 12px;background:var(--bg)}
+.chip.gap{background:var(--gap);color:var(--gap-ink);border-color:var(--gap)}
+.calc{background:var(--sunk);border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.msg{font-size:13px;color:var(--accent);font-weight:700}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;margin-right:4px;border:1px solid rgba(0,0,0,.25)}
+.c1{background:var(--c-red)}.c2{background:var(--c-white)}.c3{background:var(--c-blue)}.c4{background:var(--c-yellow)}
+/* cores */
+.sec{margin-top:34px}
+.sec>h2{font-size:24px;margin-bottom:4px}
+.sec>.note{margin-bottom:14px}
+.cores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.cores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cores{grid-template-columns:minmax(0,1fr)}}
+.core{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.core .n{grid-row:span 3;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 26px/1 var(--f-display);border:1px solid rgba(0,0,0,.15)}
+.core .n.tone{background:var(--coral-t);color:var(--coral);font:600 32px/1 var(--f-num);border-color:transparent}
+.core h3{font-size:16px}
+.core .s{font-size:12px;color:var(--muted)}
+.core p{margin:2px 0 0;font-size:14px}
+.f1{background:var(--c-red);color:#fff}.f2{background:var(--c-white);color:#2b2a24}.f3{background:var(--c-blue);color:#fff}.f4{background:var(--c-yellow);color:#2b2208}
+/* saved */
+.saved-list{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:auto 52px minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.rec.me{border-color:var(--coral)}
+.rec .star{background:none;border:0;font-size:20px;color:var(--line);padding:0 4px;min-height:44px}
+.rec.me .star{color:var(--coral)}
+.rec .rn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 19px/1 var(--f-display);border:1px solid rgba(0,0,0,.15)}
+.rec .meta{font-size:13px;color:var(--muted)}
+.rec .acts{display:flex;gap:6px}
+.small{font-size:13px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.small:hover{border-color:var(--accent);color:var(--accent)}
+.small.armed{background:var(--coral);color:#fff;border-color:var(--coral)}
+@media(max-width:560px){.rec{grid-template-columns:auto 44px minmax(0,1fr)}.rec .acts{grid-column:1/-1}}
+/* tabs */
+.tabs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.tabs-head h2{font-size:24px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tabs button{text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;transition:border-color .15s,background .15s}
+.tabs button:hover{border-color:var(--accent)}
+.tabs .ti{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--f-display);background:var(--sunk);color:var(--accent)}
+.tabs .tl{font-weight:700;font-size:15px;line-height:1.4}
+.tabs .ts{font-size:12px;color:var(--muted);line-height:1.4}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs button[aria-selected=true] .ts{color:var(--accent-ink);opacity:.85}
+.tabs button[aria-selected=true] .ti{background:var(--accent-ink);color:var(--accent)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--accent);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+@media(max-width:960px){.tabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(168px,1fr);overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.tabs button{scroll-snap-align:start}}
+.pane{margin-top:14px;padding-top:20px;border-top:2px solid var(--accent)}
+.lead{background:var(--sunk);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.lead h3{font-size:20px;margin-bottom:6px}
+.lead p{margin:0;max-width:44em}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.reads{grid-template-columns:minmax(0,1fr)}}
+.read{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.read h4{font-size:17px;margin-bottom:4px}
+.read p{margin:0;max-width:62ch}
+/* year cycle */
+.cycle{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:6px 0 4px}
+.cy{display:grid;justify-items:center;gap:2px;padding:9px 1px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-align:center}
+.cy b{font:600 22px/1 var(--f-num);color:var(--accent)}
+.cy span{font-size:11px;color:var(--muted);line-height:1.3}
+.cy.now{background:var(--accent);border-color:var(--accent)}
+.cy.now b,.cy.now span{color:var(--accent-ink)}
+@media(max-width:760px){.cycle{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:440px){.cycle{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
+.pnum{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
+.pnum .sb{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 19px/1 var(--f-display);border:1px solid rgba(0,0,0,.15)}
+.pnum h4{font-size:16px}
+/* compat */
+.cmp-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:12px;align-items:end}
+@media(max-width:700px){.cmp-form{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:14px;align-items:center;margin-top:14px}
+.pair .bn{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 24px/1.05 var(--f-display);border:1px solid rgba(0,0,0,.15)}
+.pair .bn small{display:block;font:600 12px/1 var(--f-num);opacity:.85;margin-top:3px}
+.pair .x{font-size:22px;color:var(--muted)}
+.pair .mark{font-size:15px;font-weight:700;color:var(--coral)}
+@media(max-width:560px){.pair{grid-template-columns:auto auto auto}.pair .txt{grid-column:1/-1}}
+.rels{display:grid;gap:8px;margin-top:12px}
+.rel{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.rel b{color:var(--accent)}
+.matrix{border-collapse:collapse;font-size:14px;margin-top:6px}
+.matrix th,.matrix td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.matrix th{background:var(--sunk);font-weight:700}
+.scroll{overflow-x:auto}
+/* tzolkin board */
+.tz-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:start}
+@media(max-width:860px){.tz-wrap{grid-template-columns:minmax(0,1fr)}}
+.tz{display:grid;grid-template-columns:28px repeat(13,minmax(0,1fr));gap:2px;font-size:11px}
+.tz .rh{display:grid;place-items:center;font:700 12px/1 var(--f-display);border-radius:4px}
+.tz .ch{text-align:center;font:600 11px/1.6 var(--f-num);color:var(--muted)}
+.tz button{min-height:0;aspect-ratio:1.25;border:0;border-radius:4px;padding:0;font:600 10px/1 var(--f-num);color:var(--ink);background:var(--sunk);position:relative}
+.tz button.k1{background:color-mix(in srgb,var(--c-red) 22%,var(--surface))}
+.tz button.k2{background:color-mix(in srgb,#b8b2a0 22%,var(--surface))}
+.tz button.k3{background:color-mix(in srgb,var(--c-blue) 22%,var(--surface))}
+.tz button.k4{background:color-mix(in srgb,var(--c-yellow) 30%,var(--surface))}
+.tz button.gap{background:var(--gap);color:var(--gap-ink)}
+.tz button.rel{outline:2px solid var(--coral);outline-offset:-2px}
+.tz button.me{background:var(--accent);color:var(--accent-ink);outline:none}
+.tz button.today::after{content:"";position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--c-red);box-shadow:0 0 0 1.5px var(--surface)}
+.tz button.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.tz-detail{position:sticky;top:12px}
+.tz-detail .pnum .sb{width:52px;height:52px;font-size:22px}
+.lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.3}to{opacity:.75}}}
+</style></head><body>
+
+<main class="wrap">
+<header class="banner" id="banner">
+  <div class="txt"><span class="eyebrow">MAYAN CALENDAR · TZOLKIN</span><h1>マヤ暦</h1>
+  <p>生年月日から、あなたのKIN（キン）・太陽の紋章・銀河の音を出し、性格・今年の年回り・今日のエネルギー・相性を読み解きます</p></div>
+</header>
+
+<section class="stage">
+  <form class="card input" id="f" novalidate>
+    <div class="field"><label for="name">お名前</label><input id="name" autocomplete="off" placeholder="ニックネームでも可"></div>
+    <div class="field"><label for="by">生年月日</label>
+      <div class="ymd"><select id="by" aria-label="年"></select><select id="bm" aria-label="月"></select><select id="bd" aria-label="日"></select></div></div>
+    <div class="field"><span class="lbl" id="sysL">暦の数え方</span>
+      <div class="seg" id="sys" role="group" aria-labelledby="sysL"><button type="button" data-v="ds" aria-pressed="true">13の月の暦<small>日本で一般的なマヤ暦</small></button><button type="button" data-v="tr" aria-pressed="false">古代マヤの暦<small>グアテマラに続く数え方</small></button></div>
+      <p class="note" id="sysNote"></p></div>
+    <div class="btns"><button class="go" type="submit">KINを出す</button></div>
+  </form>
+
+  <section class="card hero" id="hero" aria-live="polite">
+    <div class="oracle" id="oracle"></div>
+    <div>
+      <div class="who" id="who"></div>
+      <div class="kinno">KIN<b id="kin"></b></div>
+      <h2 class="ttl" id="ttl"></h2>
+      <div class="chips" id="kw"></div>
+      <div class="calc" id="calc"></div>
+      <div class="btns"><button class="ghost" type="button" id="saveBtn">☆ 保存する</button><button class="ghost" type="button" id="copyBtn">結果をコピー</button><span class="msg" id="msg" role="status"></span></div>
+    </div>
+  </section>
+</section>
+
+<section class="sec">
+  <h2>あなたのKINの構成</h2>
+  <p class="note">マヤ暦では、260日でひと巡りするKINの中に、紋章・音・ウェイブスペルと、あなたを支える4つのキンが組み込まれています。左の十字の図は「五つの力」と呼ばれる配置です</p>
+  <div class="cores" id="cores"></div>
+</section>
+
+<section class="sec">
+  <div class="tabs-head"><h2>くわしく読む</h2><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-t="read"><span class="ti">紋</span><span class="tl">紋章と音を読む</span><span class="ts">性格・仕事・恋愛</span></button>
+    <button role="tab" aria-selected="false" data-t="now"><span class="ti">13</span><span class="tl">今年・今日</span><span class="ts">年回りと今日のキン</span></button>
+    <button role="tab" aria-selected="false" data-t="cmp"><span class="ti">縁</span><span class="tl">相性を見る</span><span class="ts">ふたりのキンの関係</span></button>
+    <button role="tab" aria-selected="false" data-t="tz"><span class="ti">260</span><span class="tl">ツォルキン表</span><span class="ts">260日の暦と黒キン</span></button>
+    <button role="tab" aria-selected="false" data-t="about"><span class="ti">?</span><span class="tl">マヤ暦とは</span><span class="ts">計算のしかた</span></button>
+  </div>
+  <div class="pane" id="p-read"></div>
+  <div class="pane" id="p-now" hidden></div>
+  <div class="pane" id="p-cmp" hidden>
+    <div class="card">
+      <form class="cmp-form" id="cf" novalidate>
+        <div class="field"><label for="cname">相手のお名前</label><input id="cname" autocomplete="off" placeholder="任意"></div>
+        <div class="field"><label for="cy">相手の生年月日</label><div class="ymd"><select id="cy" aria-label="年"></select><select id="cm" aria-label="月"></select><select id="cd" aria-label="日"></select></div></div>
+        <button class="go" type="submit">相性を見る</button>
+      </form>
+      <p class="note" style="margin-top:8px">保存した人の「相性」ボタンからも選べます</p>
+      <div id="cmpOut"></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3 style="font-size:18px">キンどうしの関係</h3>
+      <p class="note">マヤ暦では、ふたりのキンがどんな関係にあるかで相性を見ます。ひとつも当てはまらなくても相性が悪いわけではなく、紋章の色や音の組み合わせから関係を読みます</p>
+      <div class="scroll"><table class="matrix" id="relTable"></table></div></div>
+  </div>
+  <div class="pane" id="p-tz" hidden>
+    <div class="tz-wrap">
+      <div class="card" style="padding:16px">
+        <div class="tz" id="tz" aria-label="ツォルキン表"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>あなたのKIN</span><span><i style="outline:2px solid var(--coral);outline-offset:-2px;background:var(--surface)"></i>ガイド・類似・反対・神秘</span><span><i style="background:var(--gap)"></i>黒キン（銀河の活性化の門）</span><span><i style="background:var(--c-red);border-radius:50%;width:8px;height:8px"></i>今日</span></div>
+      </div>
+      <div class="card tz-detail" id="tzd"></div>
+    </div>
+  </div>
+  <div class="pane" id="p-about" hidden></div>
+</section>
+
+<section class="sec card" aria-labelledby="sv">
+  <h2 id="sv" style="font-size:20px">保存した人</h2>
+  <p class="note" style="margin-bottom:10px">このブラウザに保存しています。☆を付けた人が次回最初に表示されます</p>
+  <div class="saved-list" id="saved"></div>
+</section>
+
+<footer>マヤ暦のツォルキン（260日暦）にもとづく占いです。「13の月の暦」はホゼ・アグエイアス氏が提唱した数え方で、1987年7月26日をKIN34とし、2月29日は数えません（2月28日と同じKINになります）。「古代マヤの暦」は、グアテマラ高地で今も使われている数え方（GMT相関 584283）で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mod=(a,n)=>((a%n)+n)%n;
+
+/* ---- 20の太陽の紋章 ---- */
+const COLOR=['赤い','白い','青い','黄色い'];
+const CNAME=['赤','白','青','黄'];
+const CROLE=[['はじめる','東','物事を始め、生み出す力。行動の口火を切る役割'],['洗練する','北','余分なものを削ぎ落とし、整える力。純粋さと理性'],['変容させる','西','物事を変化させ、次の段階へ運ぶ力。内面の深まり'],['熟成させる','南','実らせ、花開かせる力。成果と豊かさ']];
+const S=[null,
+{n:'竜',k:'竜',y:'イミシュ',kw:['育む','誕生','存在'],
+ core:'命を生み、育てる母性のエネルギーを持つ人。面倒見がよく、一度引き受けたことは最後まで責任を持ちます。物事の「はじまり」に縁があり、新しい流れの源になる存在です。',
+ strong:'包容力、責任感、ゼロから生み出す力、人を育てる力。',
+ weak:'思い込みが強く、自分のやり方にこだわりがち。人の手を借りることを覚えると、さらに大きなものを育てられます。',
+ work:'起業・新規事業・教育・保育・食・ものづくりなど、何かを生み出し育てる仕事。',
+ love:'相手を守り、尽くす愛情深い人。家族やパートナーを何より大切にします。'},
+{n:'風',k:'風',y:'イク',kw:['伝える','精神','呼吸'],
+ core:'目に見えない想いを、言葉や音にのせて伝える人。感受性が鋭く、場の空気や人の気持ちを敏感に感じ取ります。風のように軽やかに、人と人の間にメッセージを運ぶ役割があります。',
+ strong:'共感力、表現力、言葉のセンス、人の心を動かす力。',
+ weak:'繊細で傷つきやすく、気分に波が出やすい面も。深呼吸してひとりになる時間をつくると、本来の感性が戻ります。',
+ work:'発信・広報・ライター・音楽・講師・カウンセラーなど、言葉や声で伝える仕事。',
+ love:'気持ちを言葉で伝え合うことが大切。共感し、話をじっくり聞いてくれる相手と安らげます。'},
+{n:'夜',k:'夜',y:'アクバル',kw:['夢見る','豊かさ','直観'],
+ core:'豊かな想像力で夢を描き、それを形にしていく人。自分だけの世界を大切にし、直観で物事の本質をつかみます。暮らしやお金の面でも豊かさを引き寄せる力があります。',
+ strong:'ヴィジョンを描く力、直観力、堅実な経済感覚、マイペースな集中力。',
+ weak:'自分の世界にこもりがちで、本音をなかなか見せない面も。夢を人に話すと、それが現実を動かすきっかけになります。',
+ work:'企画・経営・クリエイティブ・金融・研究など、構想と実行の両方がある仕事。',
+ love:'安心できる居場所を求める人。一緒に夢を語り、ふたりの空間を大切にできる相手が◎。'},
+{n:'種',k:'種',y:'カン',kw:['開花','目覚め','気づき'],
+ core:'可能性の種を見つけ、時間をかけて花開かせる人。好奇心と探究心が強く、納得するまで調べ、学び続けます。一度根を張ったことは、確かな成果に育てる粘り強さがあります。',
+ strong:'探究心、論理的な思考、継続して育てる力、気づきの鋭さ。',
+ weak:'理屈で納得できないと動けず、頑固になりがち。ときには感覚を信じて、まず種をまいてみることも大切です。',
+ work:'研究・教育・専門職・コンサルタント・農業や植物にかかわる仕事など、知識を深め育てる仕事。',
+ love:'時間をかけて関係を育てるタイプ。尊敬でき、一緒に学び合える相手と深い絆を結びます。'},
+{n:'蛇',k:'蛇',y:'チクチャン',kw:['生命力','本能','情熱'],
+ core:'体の感覚と本能で生きる、情熱的な人。好きなことには驚くほどの集中力を発揮し、とことんのめり込みます。生命力にあふれ、ピンチを乗り越えるたくましさがあります。',
+ strong:'集中力、行動力、五感の鋭さ、粘り強い生命力。',
+ weak:'好き嫌いがはっきりしていて、興味のないことには手が伸びにくい面も。体のサインに耳を傾け、休むことも忘れずに。',
+ work:'職人・スポーツ・美容・身体を使う仕事・営業など、体感と情熱を活かせる仕事。',
+ love:'一途で情熱的。好きになると相手に深くのめり込みます。互いに本音でぶつかれる相手が理想です。'},
+{n:'世界の橋渡し',k:'橋',y:'キミ',kw:['橋渡し','機会','手放す'],
+ core:'人と人、世界と世界をつなぐ橋のような人。立場や価値観の違う人の間に立ち、調整する力に優れています。古いものを手放すことで新しいチャンスが開ける、という生き方の達人です。',
+ strong:'調整力、社交性、おもてなしの心、物事を公平に見る目。',
+ weak:'人の期待に応えようとして抱え込みがち。執着を手放すほど、運が大きく開けます。',
+ work:'営業・外交・コーディネーター・人材・旅行・福祉など、人や場をつなぐ仕事。',
+ love:'相手の世界を尊重し、橋を架けるように歩み寄る人。互いの違いを楽しめる関係が長続きします。'},
+{n:'手',k:'手',y:'マニク',kw:['癒す','知る','達成'],
+ core:'手を動かし、経験を通して物事を「知る」人。人の役に立つことに喜びを感じ、困っている人がいれば自然と手を差し伸べます。癒しの力と、ひとつずつ達成していく実行力の持ち主です。',
+ strong:'実行力、奉仕の心、癒しの力、経験から学ぶ姿勢。',
+ weak:'頭で考えすぎて動けなくなったり、世話を焼きすぎたりする面も。まず手を動かすことで答えが見えてきます。',
+ work:'医療・治療・手仕事・料理・技術職・サービス業など、手と経験を活かす仕事。',
+ love:'言葉より行動で愛情を示すタイプ。手をつなぐ、一緒に作業するなど、触れ合いを大切にします。'},
+{n:'星',k:'星',y:'ラマト',kw:['美','芸術','優美'],
+ core:'美しいもの、調和のとれたものを愛する人。美意識が高く、仕事でも暮らしでも「より美しく、より上質に」を追い求めます。努力家で、品のある振る舞いが周りを惹きつけます。',
+ strong:'美的センス、向上心、努力を重ねる力、品格。',
+ weak:'完璧を求めすぎて、自分にも人にも厳しくなりがち。「これで十分きれい」と認めることも美しさのうちです。',
+ work:'デザイン・アート・美容・ファッション・品質管理・接客など、美と質を磨く仕事。',
+ love:'理想が高く、ロマンチック。互いを磨き合い、美しい時間を共有できる相手が◎。'},
+{n:'月',k:'月',y:'ムルク',kw:['流れ','浄化','宇宙の水'],
+ core:'新しい流れを生み出し、淀んだものを浄化する人。水のように感情豊かで、人の心に寄り添います。「これをやりたい」という使命感が湧くと、周りを巻き込んで流れを変えていきます。',
+ strong:'使命感、感受性、流れを読む力、場を清める力。',
+ weak:'感情の波が大きく、思い込みで突っ走ることも。水を飲む、お風呂に入るなど、水に触れると気持ちが整います。',
+ work:'改革・ヒーラー・医療・飲食・広報・水にかかわる仕事など、流れを生み出す仕事。',
+ love:'情が深く、相手のために尽くす人。感情を素直に受け止めてくれる、おおらかな相手と安らげます。'},
+{n:'犬',k:'犬',y:'オク',kw:['愛','忠実','心'],
+ core:'誠実で、家族や仲間をとことん大切にする人。一度信じた人には忠実で、どんなときも味方でいようとします。まっすぐな愛情が、周りの人の心をあたためます。',
+ strong:'誠実さ、仲間思い、献身、まっすぐな心。',
+ weak:'身内とそれ以外の線引きがはっきりしていて、心を開くまで時間がかかることも。自分の気持ちにも正直に。',
+ work:'チームで動く仕事・教育・福祉・医療・接客・組織を支える仕事。',
+ love:'一途で誠実。大切な人を守り抜く人です。信頼を積み重ねられる相手と深く結ばれます。'},
+{n:'猿',k:'猿',y:'チュエン',kw:['遊び','魔術','ひらめき'],
+ core:'遊び心とユーモアにあふれ、周りを楽しませる人。子どものような純粋さと、ひらめきの才能を持っています。重い空気も笑いに変えてしまう、場のムードメーカーです。',
+ strong:'ユーモア、発想力、器用さ、人を楽しませる力。',
+ weak:'飽きっぽく、寂しがりな面も。楽しさを入口に、ひとつのことを形になるまで続けると才能が開花します。',
+ work:'エンタメ・企画・クリエイター・子どもにかかわる仕事・広告など、遊び心を活かす仕事。',
+ love:'一緒にいて楽しいことが一番。笑い合い、ふざけ合える自由な関係が長続きします。'},
+{n:'人',k:'人',y:'エブ',kw:['自由意志','知恵','影響'],
+ core:'自分の道は自分で決める、自由意志の人。経験から得た知恵を大切にし、人に良い影響を与えます。誰かの言いなりになるのではなく、自分で選んで進むことで力を発揮します。',
+ strong:'判断力、知恵、自立心、人を導く影響力。',
+ weak:'束縛を嫌い、頑固になりがち。人の意見も「選ぶための材料」として取り入れると、知恵がさらに深まります。',
+ work:'講師・指導者・専門職・独立・企画など、自分の裁量と知恵を活かす仕事。',
+ love:'互いの自由を尊重できる関係が理想。対等に話し合えるパートナーと結ばれます。'},
+{n:'空歩く人',k:'空',y:'ベン',kw:['探求','空間','目覚め'],
+ core:'天と地をつなぎ、人の役に立つことに生きがいを感じる人。好奇心が強く、未知の世界を探検するように行動範囲を広げます。社会に貢献したいという志の高さが魅力です。',
+ strong:'奉仕の精神、好奇心、行動範囲の広さ、志の高さ。',
+ weak:'理想を追うあまり、身近なことが後回しになることも。足元を固めるほど、遠くまで歩いていけます。',
+ work:'教育・福祉・社会活動・旅行・国際関係・精神的な分野など、人と社会に貢献する仕事。',
+ love:'一緒に成長し、同じ方向を見て歩ける相手が理想。互いの世界を広げ合える関係です。'},
+{n:'魔法使い',k:'魔',y:'イシュ',kw:['受容','魅惑','時間を超える'],
+ core:'誠実でひたむき、人を惹きつける不思議な魅力を持つ人。相手をまるごと受け入れる包容力があり、一度決めたことには真剣に向き合います。時を超えて大切なものを守る力があります。',
+ strong:'誠実さ、受容力、ひたむきさ、人を魅了する力。',
+ weak:'真面目すぎて抱え込みがち。「許す」「受け入れる」を自分にも向けると、魔法のように物事が動き出します。',
+ work:'専門職・医療・接客・サービス・人を惹きつける表現の仕事など、誠実さが信頼につながる仕事。',
+ love:'一途で献身的。相手をまるごと受け止める深い愛の持ち主です。'},
+{n:'鷲',k:'鷲',y:'メン',kw:['ヴィジョン','創造','知性'],
+ core:'空高くから全体を見渡す、鷲のような視点を持つ人。先を読む力と分析力に優れ、物事の行く末を見通します。冷静な判断で、大きなヴィジョンを描くことができます。',
+ strong:'先見性、分析力、全体を俯瞰する力、創造性。',
+ weak:'見えすぎるぶん心配性になりやすく、繊細な面も。不安なときこそ、高い視点で未来を描き直して。',
+ work:'企画・戦略・IT・データ分析・経営の参謀・デザインなど、ヴィジョンと分析を活かす仕事。',
+ love:'慎重で、相手をよく観察してから心を開くタイプ。一度惚れると深く、長く愛します。'},
+{n:'戦士',k:'戦',y:'キブ',kw:['挑戦','知性','問いかけ'],
+ core:'困難に立ち向かう勇気と、物事の本質を問い続ける知性を持つ人。正義感が強く、「なぜ？」を突き詰めて道を切りひらきます。逆境に強く、挑戦するほど輝きます。',
+ strong:'勇気、行動力、粘り強さ、本質を問う知性。',
+ weak:'不器用で、ひとりで戦いすぎることも。仲間に頼ることも勇気のひとつです。',
+ work:'研究・技術・起業・法律・スポーツ・開拓的な仕事など、挑戦と探究を活かす仕事。',
+ love:'不器用でもまっすぐ。言葉より態度で誠実さを示します。同じ目標に挑める相手と結ばれます。'},
+{n:'地球',k:'地',y:'カバン',kw:['共時性','進化','導く'],
+ core:'人と心をひとつにし、仲間を導いていく人。シンクロ（偶然の一致）が起こりやすく、ご縁やタイミングに恵まれます。絆を大切にし、みんなで進化していくことに喜びを感じます。',
+ strong:'リーダーシップ、絆をつくる力、タイミングを読む力、粘り強さ。',
+ weak:'こだわりが強く、自分の決めた道筋を変えにくい面も。偶然のサインに柔軟に乗ると、流れが味方します。',
+ work:'まとめ役・プロデューサー・地域やコミュニティの仕事・チームを率いる仕事。',
+ love:'絆と一体感を大切にする人。心がつながっていると感じられる相手と深く結ばれます。'},
+{n:'鏡',k:'鏡',y:'エツナブ',kw:['秩序','映し出す','永遠'],
+ core:'物事をありのままに映し出す、鏡のような人。公平で正直、ごまかしや嘘を嫌います。秩序を大切にし、筋の通った判断で周りから信頼されます。',
+ strong:'公平さ、誠実さ、物事を見極める目、秩序をつくる力。',
+ weak:'白黒はっきりさせたい気持ちが強く、厳しくなりがち。人は自分を映す鏡と思うと、優しさが生まれます。',
+ work:'法律・経理・品質管理・医療・カウンセリング・研究など、正確さと誠実さを活かす仕事。',
+ love:'嘘のない誠実な関係を求めます。本音で向き合える相手と、揺るぎない信頼を築きます。'},
+{n:'嵐',k:'嵐',y:'カワク',kw:['変容','エネルギー','触媒'],
+ core:'周りを巻き込み、変化を起こすエネルギーの持ち主。嵐のようなパワーで、停滞した状況を一気に動かします。人を惹きつけ、新しい流れへと導く触媒の役割があります。',
+ strong:'エネルギッシュさ、巻き込む力、変化を起こす力、情熱。',
+ weak:'感情が嵐のように激しくなることも。エネルギーの使いどころを決めると、大きな変化を起こせます。',
+ work:'改革・営業・リーダー・イベント・変化の多い現場など、エネルギーを活かす仕事。',
+ love:'情熱的で一途。ドラマチックな恋をしやすい人です。どっしり受け止めてくれる相手と安らげます。'},
+{n:'太陽',k:'陽',y:'アハウ',kw:['生命','悟り','普遍の火'],
+ core:'太陽のように明るく、周りを照らす人。無条件の愛で人を包み、責任感をもってみんなを引っ張ります。存在そのものが人に安心感を与える、生まれながらのリーダーです。',
+ strong:'明るさ、包容力、責任感、人を導く力。',
+ weak:'プライドが高く、弱みを見せずに我慢しすぎることも。太陽も沈んで休むように、休息を大切に。',
+ work:'経営・リーダー・教育・人前に立つ仕事・人を育てる仕事など、中心で照らす仕事。',
+ love:'大きな愛で相手を包む人。尊敬し合え、互いの輝きを認め合える相手が理想です。'},
+];
+const sealName=s=>COLOR[(s-1)%4]+S[s].n;
+const colOf=s=>(s-1)%4+1;
+
+/* ---- 13の銀河の音 ---- */
+const T=[null,
+{n:'磁気',kw:['目的','統一','引き寄せる'],core:'目的を定め、人やものを引き寄せる音。物事を始めるエネルギーにあふれ、ブレない軸を持っています。',year:['目的を定める年','13年の新しい周期の始まり。これから何を大切にするか、目的を一つ決めると、必要な人や物事が引き寄せられます。'],day:'今日決めたことが、これから13日間の目的になります。'},
+{n:'月',kw:['挑戦','二極','安定'],core:'ふたつの間で揺れながら、課題を乗り越えていく音。試練を通して成長し、物事を安定させる力があります。',year:['課題に向き合う年','目的に対して課題や迷いが見えてくる年。ふたつの選択肢の間で揺れても、乗り越えた分だけ地に足がつきます。'],day:'迷いや障害は、方向を確かめるチャンス。'},
+{n:'電気',kw:['奉仕','活性化','結ぶ'],core:'人と人を結び、場を活性化する音。誰かのために動くことで、エネルギーが循環していきます。',year:['動き出す年','人とつながり、行動が活発になる年。誰かのために動くほど、自分にもエネルギーが返ってきます。'],day:'人のために動くと、流れがよくなる日。'},
+{n:'自己存在',kw:['形','定義','測る'],core:'物事を形にし、枠組みを整える音。基準をつくり、着実に積み上げる力があります。',year:['形を整える年','やりたいことに形と枠組みを与える年。計画を立て、ルールや基盤を整えると後の飛躍につながります。'],day:'形にする、整理する、測ることに向いた日。'},
+{n:'倍音',kw:['力','中心','輝き'],core:'中心となって力を集め、周りを輝かせる音。リーダーシップと、物事の核をつかむ力があります。',year:['力を集める年','自分が中心になって力を発揮する年。持っているものを総動員すると、大きな成果につながります。'],day:'自分の軸に立ち返り、力を出し切る日。'},
+{n:'律動',kw:['バランス','組織','平等'],core:'リズムとバランスを整える音。偏りを直し、物事を公平に保つ力があります。',year:['バランスを取る年','仕事と休息、自分と人など、さまざまなバランスを整える年。生活のリズムを見直すと運気が安定します。'],day:'リズムを整え、偏りを直す日。'},
+{n:'共振',kw:['調律','通過','内なる声'],core:'13の音のちょうど真ん中、天とつながる音。内なる声に耳を傾け、メッセージを受け取る力があります。',year:['内なる声を聴く年','13年周期の折り返し地点。立ち止まって心の声に耳を傾けると、本当に進みたい方向がはっきりします。'],day:'直感やひらめきを大切にしたい日。'},
+{n:'銀河',kw:['調和','整合性','模範'],core:'自分の信念と行動を一致させる音。調和を大切にし、人の手本となる誠実さがあります。',year:['調和を生む年','言っていることとやっていることを一致させる年。信念に沿って生きるほど、周りとの調和が生まれます。'],day:'言葉と行動をそろえると、信頼が深まる日。'},
+{n:'太陽',kw:['意図','脈動','実現'],core:'意図をはっきりと持ち、実現に向けて脈動する音。情熱と粘り強さで物事を形にします。',year:['意図を実現する年','これまでの取り組みに熱が入り、成果が見え始める年。意図をはっきりさせるほど、物事が力強く動きます。'],day:'意図をはっきりさせると、物事が動き出す日。'},
+{n:'惑星',kw:['現実化','完成','生み出す'],core:'思い描いたことを現実の形にする音。具体的な成果を生み出す実現力があります。',year:['現実化の年','思い描いてきたことが形になる年。仕事や暮らしで、具体的な成果を手にしやすい時期です。'],day:'アイデアを形にする、実行に移す日。'},
+{n:'スペクトル',kw:['解放','分解','手放す'],core:'古いものを手放し、解き放つ音。こだわりを外すことで、新しい可能性を開きます。',year:['手放す年','役目を終えたものを手放す年。物や人間関係、考え方を整理すると、新しい風が入ってきます。'],day:'不要なものを手放すと、身軽になれる日。'},
+{n:'水晶',kw:['協力','普遍化','分かち合う'],core:'人と協力し、知恵を分かち合う音。みんなの力を集め、物事を広げていく力があります。',year:['分かち合う年','人と協力し、得た知恵や経験を分かち合う年。仲間と一緒に取り組むほど、成果が大きくなります。'],day:'人と協力し、分かち合うことで運が開く日。'},
+{n:'宇宙',kw:['超越','持続','存在'],core:'13の音の最後、すべてを包み込み次へつなぐ音。物事を超越した広い視点と、存在そのものの力があります。',year:['完成と超越の年','13年周期の締めくくり。これまでの経験を振り返り、感謝とともに次の周期への準備をする年です。'],day:'振り返りと感謝で、次の流れへつなぐ日。'},
+];
+
+/* ---- KINの計算 ---- */
+const kinOf=(t,s)=>{for(let k=1;k<=260;k++)if((k-1)%13+1===t&&(k-1)%20+1===s)return k;};
+const toneOf=k=>(k-1)%13+1, sealOf=k=>(k-1)%20+1;
+const GUIDE={1:0,6:0,11:0,2:12,7:12,12:12,3:4,8:4,13:4,4:16,9:16,5:8,10:8};
+const GAP=new Set([1,20,22,39,43,50,51,58,64,69,72,77,85,88,93,96,106,107,108,109,110,111,112,113,114,115].flatMap(k=>[k,261-k]));
+function info(k){
+  const t=toneOf(k),s=sealOf(k),ws=k-(t-1);
+  const analogS=mod(19-s-1,20)+1, antiS=mod(s+10-1,20)+1, guideS=mod(s-1+GUIDE[t],20)+1;
+  return {k,t,s,ws:sealOf(ws),wsKin:ws,gap:GAP.has(k),
+    guide:kinOf(t,guideS),analog:kinOf(t,analogS),anti:kinOf(t,antiS),occult:261-k};
+}
+const kinName=k=>{const t=toneOf(k),s=sealOf(k);return `${COLOR[(s-1)%4]}${T[t].n}の${S[s].n}`;};
+const leapsBefore=y=>{y=y-1;return Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400);};
+const isLeap=y=>y%4===0&&(y%100!==0||y%400===0);
+const feb29s=(y,m)=>leapsBefore(y)+(isLeap(y)&&m>2?1:0);
+const dayNum=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5);
+let SYS=(()=>{try{return localStorage.getItem('maya-sys')==='tr'?'tr':'ds'}catch(e){return 'ds'}})();
+function kinAt(y,m,d,sys=SYS){
+  if(sys==='tr') return mod(159+dayNum(y,m,d)+2440588-584283,260)+1;
+  if(m===2&&d===29)d=28;
+  return mod(33+dayNum(y,m,d)-dayNum(1987,7,26)-(feb29s(y,m)-feb29s(1987,7)),260)+1;
+}
+const HAAB=['ポプ','ウオ','シップ','ソツ','セク','シュル','ヤシュキン','モル','チェン','ヤシュ','サク','ケフ','マク','カンキン','ムアン','パシュ','カヤブ','クムク','ワイエブ'];
+function longCount(y,m,d){
+  let n=dayNum(y,m,d)+2440588-584283;const h=mod(348+n,365);
+  const lc=[];n+=13*144000;for(const u of [144000,7200,360,20,1]){lc.push(Math.floor(n/u));n=mod(n,u);}
+  lc[0]=mod(lc[0],13)||13;
+  return {lc:lc.join('.'),haab:`${h%20}${HAAB[Math.floor(h/20)]}`};
+}
+
+/* ---- selects ---- */
+const today=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()};};
+function fillYMD(ys,ms,ds){
+  const now=today().y;
+  ys.innerHTML=Array.from({length:now-1899},(_,i)=>now-i).map(y=>`<option value="${y}">${y}年</option>`).join('');
+  ms.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join('');
+  const fixD=()=>{const keep=+ds.value||1,max=new Date(+ys.value,+ms.value,0).getDate();
+    ds.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1}日</option>`).join('');ds.value=Math.min(keep,max);};
+  ys.addEventListener('change',fixD);ms.addEventListener('change',fixD);
+  return (y,m,d)=>{ys.value=y;ms.value=m;fixD();ds.value=d;};
+}
+const setMain=fillYMD($('by'),$('bm'),$('bd'));
+const setCmp=fillYMD($('cy'),$('cm'),$('cd'));
+setCmp(1990,1,1);
+
+/* ---- 紋章の丸（色つき） ---- */
+const FILL=['','var(--c-red)','var(--c-white)','var(--c-blue)','var(--c-yellow)'];
+const INK=['','#fff','#2b2a24','#fff','#2b2208'];
+const badge=(s,cls='')=>`<span class="${cls} f${colOf(s)}" aria-hidden="true">${S[s].k}</span>`;
+/* マヤ数字（点＝1、棒＝5） */
+function mayaNum(n,cx,y,w,col){
+  const bars=Math.floor(n/5),dots=n%5,bh=w*.16,gap=w*.09;let s='',yy=y;
+  if(dots){const r=w*.085,sp=w*.25;for(let i=0;i<dots;i++)s+=`<circle cx="${(cx+(i-(dots-1)/2)*sp).toFixed(1)}" cy="${(yy+r).toFixed(1)}" r="${r.toFixed(1)}" fill="${col}"/>`;yy+=r*2+gap;}
+  for(let i=0;i<bars;i++){s+=`<rect x="${(cx-w/2).toFixed(1)}" y="${yy.toFixed(1)}" width="${w}" height="${bh.toFixed(1)}" rx="${(bh/2).toFixed(1)}" fill="${col}"/>`;yy+=bh+gap;}
+  return {s,h:yy-y-gap};
+}
+function sealCircle(k,cx,cy,r,big){
+  const s=sealOf(k),t=toneOf(k),c=colOf(s);
+  let o='';
+  if(big)o+=`<circle class="glow" cx="${cx}" cy="${cy}" r="${r+9}" fill="var(--accent)" opacity=".45"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FILL[c]}" stroke="${big?'var(--accent)':'rgba(0,0,0,.25)'}" stroke-width="${big?2.5:1}"/>`;
+  const num=mayaNum(t,cx,0,r*.62,INK[c]);
+  const top=cy-r*.62;
+  o+=`<g transform="translate(0 ${(top).toFixed(1)})">${num.s}</g>`;
+  o+=`<text x="${cx}" y="${(cy+r*.2).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="var(--f-display)" font-weight="700" font-size="${(r*.72).toFixed(1)}" fill="${INK[c]}">${S[s].k}</text>`;
+  return o;
+}
+function oracle(I){
+  const C=150,D=96;
+  const pts=[['guide',C,C-D,'ガイド'],['anti',C-D,C,'反対'],['analog',C+D,C,'類似'],['occult',C,C+D,'神秘']];
+  let s=`<svg viewBox="0 0 300 300" role="img" aria-label="五つの力 KIN${I.k} ${kinName(I.k)}">`;
+  s+=`<path d="M${C} ${C-D}V${C+D}M${C-D} ${C}H${C+D}" stroke="var(--line)" stroke-width="2"/>`;
+  s+=`<circle cx="${C}" cy="${C}" r="${D}" fill="none" stroke="var(--coral)" stroke-width="1.2" stroke-dasharray="3 5" opacity=".8"/>`;
+  for(const [key,x,y,lab] of pts){const k=I[key];s+=sealCircle(k,x,y,30,false);
+    const ly=key==='occult'?y+46:key==='guide'?y-44:y+46;
+    s+=`<text x="${x}" y="${ly}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">${lab}<tspan font-family="var(--f-num)" fill="var(--coral)"> ${k}</tspan></text>`;}
+  s+=sealCircle(I.k,C,C,44,true);
+  return s+'</svg>';
+}
+
+/* ---- render ---- */
+let cur=null;
+const birthdayKey=p=>`${p.y}年${p.m}月${p.d}日生まれ`;
+function render(p,isSample){
+  const k=kinAt(p.y,p.m,p.d),I=info(k);cur={p,I};
+  const s=S[I.s],t=T[I.t],c=colOf(I.s);
+  $('oracle').innerHTML=oracle(I);
+  $('who').innerHTML=`<b>${p.name?esc(p.name)+' さん':'あなた'}</b>${birthdayKey(p)}${isSample?'<span class="sample">サンプル表示</span>':''}`;
+  $('kin').textContent=k;
+  $('ttl').textContent=kinName(k);
+  $('kw').innerHTML=s.kw.map(x=>`<span class="chip">${x}</span>`).join('')+`<span class="chip">音 ${I.t}：${t.kw[0]}</span>`+(I.gap?'<span class="chip gap">黒キン</span>':'');
+  const leap=SYS==='ds'&&p.m===2&&p.d===29;
+  const lc=SYS==='tr'?longCount(p.y,p.m,p.d):null;
+  $('calc').innerHTML=`<div class="lbl">KIN ${k} の内訳</div>太陽の紋章 <b>${sealName(I.s)}</b>（${I.s}番）× 銀河の音 <b>${I.t}</b>（${t.n}）・ウェイブスペル <b>${sealName(I.ws)}</b>`+
+    `<div class="note" style="margin-top:4px">${SYS==='ds'?'13の月の暦（ドリームスペル）で計算':'古代マヤの暦で計算'}${leap?'。2月29日生まれは2月28日と同じKINになります':''}${lc?`。長期暦 ${lc.lc}／ハアブ暦 ${lc.haab}`:''}</div>`;
+  $('msg').textContent='';
+  const card=(h,sub,role,kk,txt,isTone)=>`<div class="core">${isTone?`<div class="n tone">${kk}</div>`:`<div class="n f${colOf(sealOf(kk))}">${S[sealOf(kk)].k}</div>`}<h3>${h}<span class="s">　${sub}</span></h3><div class="s">${role}</div><p>${txt}</p></div>`;
+  $('cores').innerHTML=[
+    card('太陽の紋章',`${I.s}番・${CNAME[c-1]}`,`表の顔・持って生まれた性質｜${sealName(I.s)}`,k,`「${s.kw.join('・')}」の人。${s.core.split('。')[0]}。`),
+    card('銀河の音',`音${I.t}`,`才能の使い方・行動のリズム｜${t.n}の音`,I.t,`${t.core}`,true),
+    card('ウェイブスペル',`KIN ${I.wsKin}から13日`,`潜在意識・人生の大きなテーマ｜${sealName(I.ws)}`,I.wsKin,`心の奥では「${S[I.ws].kw.join('・')}」を求めています。${I.ws===I.s?'紋章と同じなので、表の顔と心の奥が一致した人です。':''}`),
+    card('ガイドキン',`KIN ${I.guide}`,`人生を導く力・目指す姿｜${kinName(I.guide)}`,I.guide,I.guide===k?'ガイドが自分自身。自分の直感を信じて進むことが、いちばんの導きになります。':`迷ったときは「${S[sealOf(I.guide)].kw.join('・')}」を意識すると、進む道が照らされます。`),
+    card('類似キン',`KIN ${I.analog}`,`似た者・支え合う力｜${kinName(I.analog)}`,I.analog,`「${S[sealOf(I.analog)].kw[0]}」の力があなたを後押しします。この紋章の人とは、自然体で分かり合える関係です。`),
+    card('反対キン',`KIN ${I.anti}`,`刺激・成長をうながす力｜${kinName(I.anti)}`,I.anti,`自分にない「${S[sealOf(I.anti)].kw[0]}」の視点が、あなたの視野を広げてくれます。`),
+    card('神秘キン',`KIN ${I.occult}`,`隠れた力・ここ一番の底力｜${kinName(I.occult)}`,I.occult,`表には出にくいけれど、いざというとき「${S[sealOf(I.occult)].kw[0]}」の力が湧き上がります。`),
+  ].join('')+(I.gap?`<div class="core"><div class="n" style="background:var(--gap);color:var(--gap-ink)">黒</div><h3>黒キン<span class="s">　銀河の活性化の門</span></h3><div class="s">260日のうち52日だけの特別な日</div><p>宇宙からのエネルギーを受け取りやすいとされる日の生まれ。変化の多い人生を、周りを巻き込みながら切りひらいていく人です。</p></div>`:'');
+  renderRead();renderNow();renderTz(k);
+  $('cmpOut').innerHTML='';
+}
+function renderRead(){
+  const {I}=cur,s=S[I.s],t=T[I.t],c=colOf(I.s);
+  $('p-read').innerHTML=`<div class="lead"><h3>KIN ${I.k}「${kinName(I.k)}」</h3><p>${s.core}</p><p style="margin-top:8px">銀河の音は${I.t}「${t.n}」。${t.core}この音のリズムで「${s.kw[0]}」の力を使うのが、あなたらしい生き方です。</p></div>
+  <div class="reads">${[['強み・才能',s.strong],['課題・成長のヒント',s.weak],['仕事・向いている働き方',s.work],['恋愛・パートナーシップ',s.love]].map(([h,x])=>`<div class="read"><h4>${h}</h4><p>${x}</p></div>`).join('')}
+  <div class="read"><h4><span class="dot c${c}"></span>${CNAME[c-1]}の紋章 ― ${CROLE[c-1][0]}力</h4><p>紋章は赤・白・青・黄の4色に分かれ、赤から黄へと巡ります。${CNAME[c-1]}は「${CROLE[c-1][2]}」を担う色です（方角は${CROLE[c-1][1]}）。</p></div>
+  <div class="read"><h4>ウェイブスペル「${sealName(I.ws)}」</h4><p>KIN ${I.wsKin}から始まる13日間の波の中に生まれました。この波のテーマは「${S[I.ws].kw.join('・')}」。表には出にくい、心の奥の願いや人生を通じて向き合うテーマを表します。${S[I.ws].core.split('。')[0]}――そんな一面が、あなたの内側に眠っています。</p></div>
+  ${I.gap?`<div class="read"><h4>黒キン（銀河の活性化の門）</h4><p>ツォルキン表で黒く塗られた52日のひとつ。宇宙と地上をつなぐ門が開く日とされ、この日に生まれた人は人生にドラマが多く、変化を起こす役割を担うと言われます。</p></div>`:''}
+  <div class="read"><h4>ガイドキン ${I.guide}「${kinName(I.guide)}」</h4><p>${I.guide===I.k?'音が1・6・11の人は、ガイドが自分と同じ紋章になります。自分の感覚を信じて進むことが、最良の道しるべです。':`あなたを導く存在。「${S[sealOf(I.guide)].kw.join('・')}」を意識すると、迷ったときに進むべき道が見えてきます。この紋章を持つ人が、人生の先生やメンターになることも。`}</p></div></div>`;
+}
+/* 年回り：誕生日ごとのKIN */
+function yearKinFor(p,y){return kinAt(y,p.m,p.m===2&&p.d===29&&!isLeap(y)?28:p.d);}
+function renderNow(){
+  const {p,I}=cur,t=today();
+  const passed=t.m>p.m||(t.m===p.m&&t.d>=p.d);
+  const yNow=passed?t.y:t.y-1, kY=yearKinFor(p,yNow), tY=toneOf(kY), age=yNow-p.y;
+  const years=SYS==='ds'?Array.from({length:13},(_,i)=>yNow-(tY-1)+i):Array.from({length:13},(_,i)=>yNow-3+i);
+  const kT=kinAt(t.y,t.m,t.d),IT=info(kT),rel=relations(I.k,kT);
+  const daysLeft=(()=>{const wsDay=(kT-1)%13+1;return 13-wsDay;})();
+  $('p-now').innerHTML=`<div class="lead"><h3>${yNow}年${p.m}月${p.d}日〜の1年は「${T[tY].year[0]}」</h3><p>年回りのKINは ${kY}「${kinName(kY)}」（${age}歳の誕生日から）。${T[tY].year[1]}今年は「${S[sealOf(kY)].kw.join('・')}」のエネルギーが追い風になります。</p></div>
+  <div class="lbl">${SYS==='ds'?'13年の周期（誕生日ごとに音がひとつ進み、13年でひと巡りします）':'誕生日ごとの年回り（古代マヤの暦では閏年の分だけ音の進み方がずれます）'}</div>
+  <div class="cycle">${years.map(y=>{const kk=yearKinFor(p,y);return `<div class="cy${y===yNow?' now':''}"><b>${toneOf(kk)}</b><span class="num">${y}</span><span>${S[sealOf(kk)].k}・${y-p.y}歳</span></div>`}).join('')}</div>
+  ${SYS==='ds'?`<p class="note">52年で、生まれたときと同じKINに戻ります（${p.y+52}年）。これをマヤ暦の「還暦」と呼びます</p>`:''}
+  <div class="trio">
+   <div class="read"><div class="lbl">今年の年回り</div><div class="pnum">${badge(sealOf(kY),'sb')}<h4>KIN ${kY}<br>${kinName(kY)}</h4></div><p>音${tY}「${T[tY].n}」：テーマは「${T[tY].year[0].replace('年','')}」こと。</p></div>
+   <div class="read"><div class="lbl">今日 ${t.m}/${t.d} のKIN</div><div class="pnum">${badge(IT.s,'sb')}<h4>KIN ${kT}<br>${kinName(kT)}</h4></div><p>「${S[IT.s].kw.join('・')}」の日。${T[IT.t].day}${IT.gap?'今日は黒キンの日。エネルギーが強く流れ込むとされます。':''}</p></div>
+   <div class="read"><div class="lbl">今日とあなた</div><div class="pnum"><h4>${rel.length?rel[0][0]:'いつもどおりの日'}</h4></div><p>${rel.length?rel.map(r=>r[2]).join(' '):`今日のウェイブスペルは「${sealName(IT.ws)}」（あと${daysLeft}日続きます）。この13日間のテーマ「${S[IT.ws].kw[0]}」を意識して過ごしましょう。`}</p></div>
+  </div>`;
+}
+
+/* ---- 相性 ---- */
+const REL=[
+ ['同じKIN','まったく同じキンの人','分身のような存在。考え方や感じ方が驚くほど似ています。良いところも課題も共有しやすいので、鏡として学び合える関係です。'],
+ ['ガイドキン','相手が自分を導く／導かれる','人生の道しるべになる関係。相手の言葉や行動から、進むべき方向のヒントを受け取れます。'],
+ ['類似キン','紋章の番号の合計が19（または39）','似た者同士のパートナー。説明しなくても通じ合える、安心感のある関係です。'],
+ ['反対キン','紋章の番号が10ちがい','自分にないものを持つ相手。ぶつかることもありますが、互いの視野を広げ、成長をうながし合います。'],
+ ['神秘キン','KINの合計が261','深いご縁でつながる関係。言葉にしなくても分かり合え、いざというときに強く支え合えます。'],
+ ['同じ紋章','太陽の紋章が同じ','根っこの性質が同じ者どうし。価値観が近く、自然と親しくなりやすい関係です。'],
+ ['同じウェイブスペル','同じ13日間の波に生まれた','人生のテーマを共有する仲間。同じ目的に向かって協力し合えます。'],
+ ['同じ音','銀河の音が同じ','行動のリズムやペースが合う関係。一緒にいて疲れにくい相手です。'],
+];
+function relations(a,b){
+  const A=info(a),B=info(b),out=[];
+  if(a===b)out.push(REL[0]);
+  else{
+    if(A.guide===b||B.guide===a)out.push([`ガイドキン（${A.guide===b?'相手があなたを導く':'あなたが相手を導く'}）`,REL[1][1],REL[1][2]]);
+    if(A.analog===b)out.push(REL[2]);
+    if(A.anti===b)out.push(REL[3]);
+    if(A.occult===b)out.push(REL[4]);
+    if(A.s===B.s)out.push(REL[5]);
+    if(A.wsKin===B.wsKin)out.push(REL[6]);
+    if(A.t===B.t&&!out.some(r=>/類似|反対|ガイド/.test(r[0])))out.push(REL[7]);
+  }
+  return out;
+}
+$('relTable').innerHTML='<thead><tr><th>関係</th><th>見分け方</th><th>どんな関係か</th></tr></thead><tbody>'+REL.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody>';
+const COLPAIR={'1-1':'同じ赤どうし。行動のスイッチが入るタイミングが合い、一緒に何かを始めるのに向いた組み合わせです。','2-2':'同じ白どうし。物事を丁寧に整え、磨き上げる感覚が似ています。','3-3':'同じ青どうし。変化を恐れず、内面の深い話ができる組み合わせです。','4-4':'同じ黄どうし。実りを大切にし、着実に成果を育てていける組み合わせです。',
+ '1-3':'赤と青は「始める」と「変える」。勢いと変化が重なり、刺激的で動きのある関係です。','2-4':'白と黄は「整える」と「実らせる」。落ち着いたペースで、確かな成果を出していける関係です。',
+ '1-2':'赤と白は、赤が始めたことを白が整える流れ。役割分担がうまくいく関係です。','2-3':'白と青は、白が整えたものを青が新しく変えていく流れ。補い合える関係です。','3-4':'青と黄は、青の変化を黄が実りにつなげる流れ。物事を完成へ運べる関係です。','1-4':'赤と黄は、始まりと実り。黄が育てたものから赤が次を始める、循環を生む関係です。'};
+function compat(other){
+  const a=cur.I.k,b=kinAt(other.y,other.m,other.d),A=cur.I,B=info(b);
+  const rel=relations(a,b);
+  const ca=colOf(A.s),cb=colOf(B.s),ck=[ca,cb].sort().join('-');
+  const mark=rel.length?(rel.some(r=>/同じKIN|ガイド|類似|神秘/.test(r[0]))?'◎ 特別なご縁でつながる相性':'○ ご縁のある相性'):'○ 補い合う相性';
+  const me=cur.p.name?esc(cur.p.name)+' さん':'あなた', you=other.name?esc(other.name)+' さん':'お相手';
+  const bn=k=>`<div class="bn f${colOf(sealOf(k))}">${S[sealOf(k)].k}<small>KIN ${k}</small></div>`;
+  $('cmpOut').innerHTML=`<div class="pair">${bn(a)}<div class="x">×</div>${bn(b)}
+   <div class="txt"><div class="mark">${mark}</div><p style="margin:4px 0 0">${me}は「${kinName(a)}」、${you}は「${kinName(b)}」。</p>
+   <p class="note" style="margin-top:4px">${COLPAIR[ck]}</p></div></div>
+   <div class="rels">${rel.length?rel.map(r=>`<div class="rel"><b>${r[0]}</b>　<span class="note">${r[1]}</span><p style="margin:2px 0 0">${r[2]}</p></div>`).join(''):`<div class="rel"><b>キンどうしの特別な関係はありません</b><p style="margin:2px 0 0">そのぶん互いに新しい世界を見せ合える関係です。${you}の紋章のキーワード「${S[B.s].kw.join('・')}」を意識して接すると、関係がぐっと深まります。</p></div>`}</div>`;
+}
+$('cf').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;compat({name:$('cname').value.trim(),y:+$('cy').value,m:+$('cm').value,d:+$('cd').value});});
+
+/* ---- ツォルキン表 ---- */
+let tzSel=null;
+function renderTz(me){
+  const I=info(me),relset=new Set([I.guide,I.analog,I.anti,I.occult].filter(k=>k!==me));
+  const t=today(),kT=kinAt(t.y,t.m,t.d);
+  let h='<div></div>'+Array.from({length:13},(_,i)=>`<div class="ch">${i*20+1}</div>`).join('');
+  for(let r=1;r<=20;r++){
+    h+=`<div class="rh f${colOf(r)}" title="${sealName(r)}">${S[r].k}</div>`;
+    for(let c=0;c<13;c++){const k=c*20+r;
+      h+=`<button type="button" data-k="${k}" class="k${colOf(r)}${GAP.has(k)?' gap':''}${relset.has(k)?' rel':''}${k===me?' me':''}${k===kT?' today':''}${k===tzSel?' sel':''}" aria-label="KIN ${k} ${kinName(k)}">${k}</button>`;}
+  }
+  $('tz').innerHTML=h;
+  tzDetail(tzSel||me);
+}
+function tzDetail(k){
+  const I=info(k),me=cur.I.k,rel=relations(me,k),t=today(),kT=kinAt(t.y,t.m,t.d);
+  $('tzd').innerHTML=`<div class="lbl">${k===me?'あなたのKIN':k===kT?'今日のKIN':'選んだKIN'}</div><div class="pnum">${badge(I.s,'sb')}<h4>KIN ${k}<br>${kinName(k)}</h4></div>
+   <p style="margin:6px 0 0;font-size:14px">紋章のキーワードは「${S[I.s].kw.join('・')}」、音${I.t}は「${T[I.t].kw.join('・')}」。ウェイブスペルは${sealName(I.ws)}。${I.gap?'<b>黒キン</b>の日です。':''}</p>
+   ${k!==me&&rel.length?`<p class="note" style="margin-top:6px">あなたとの関係：${rel.map(r=>r[0]).join('・')}</p>`:''}
+   <p class="note" style="margin-top:6px">ガイド ${I.guide}・類似 ${I.analog}・反対 ${I.anti}・神秘 ${I.occult}</p>
+   <form class="lookup" id="lk"><div class="field"><label for="lkd">日付からKINを調べる</label><input type="date" id="lkd" min="1900-01-01" max="2100-12-31"></div><button class="small" type="submit" style="min-height:44px">調べる</button></form>
+   <p class="note" style="margin-top:8px">表のマスを押すと、そのKINを表示します</p>`;
+  $('lk').addEventListener('submit',e=>{e.preventDefault();const v=$('lkd').value;if(!v)return;const [y,m,d]=v.split('-').map(Number);tzSel=kinAt(y,m,d);renderTz(cur.I.k);$('lkd').value=v;$('tzd').querySelector('.lbl').textContent=`${y}年${m}月${d}日のKIN`;});
+}
+$('tz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tzSel=+b.dataset.k;renderTz(cur.I.k);});
+
+$('p-about').innerHTML=`<div class="lead"><h3>マヤ暦とは</h3><p>古代マヤ文明で使われていた暦のひとつ「ツォルキン」は、13の数（銀河の音）と20の絵文字（太陽の紋章）を組み合わせた260日でひと巡りする暦です。生まれた日のKIN（キン＝日の番号）から、その人の性質や役割、人生の流れを読み解きます。</p></div>
+<div class="reads">
+ <div class="read"><h4>KINの出し方</h4><p>13の音と20の紋章は、ふたつの歯車のように1日ずつ進みます。KIN1は「音1・紋章1（赤い竜）」、KIN2は「音2・紋章2（白い風）」……と進み、13×20＝260日で最初に戻ります。</p></div>
+ <div class="read"><h4>2つの数え方</h4><p><b>13の月の暦</b>：ホゼ・アグエイアス氏が提唱したもので、日本で「マヤ暦」と言えばほとんどがこちら。1987年7月26日をKIN34とし、2月29日は数えません。<br><b>古代マヤの暦</b>：グアテマラ高地のマヤの人びとが今も使い続けている数え方。2012年12月21日が「4アハウ」（KIN160）にあたります。2つの数え方では同じ日でもKINが変わります。</p></div>
+ <div class="read"><h4>五つの力</h4><p>KINを中心に、ガイド（上）・反対（左）・類似（右）・神秘（下）の4つのキンを十字に並べたもの。音はすべて同じで、紋章の組み合わせに決まりがあります。類似は紋章の番号の合計が19、反対は10ちがい、神秘はKINの合計が261、ガイドは音によって決まる同じ色の紋章です。</p></div>
+ <div class="read"><h4>ウェイブスペルと黒キン</h4><p>260日を13日ずつに区切った20の波をウェイブスペルといい、音1の日の紋章がその波のテーマになります。ツォルキン表の中で黒く塗られた52日は「黒キン（銀河の活性化の門）」と呼ばれ、特別なエネルギーの日とされます。</p></div>
+ <div class="read"><h4>年回り</h4><p>毎年の誕生日のKINが、その1年のエネルギーを表します。13の月の暦では誕生日ごとにKINが105ずつ進み、音がひとつずつ上がって13年でひと巡り、52年で生まれたときのKINに戻ります。</p></div>
+ <div class="read"><h4>20の紋章と古代マヤの名前</h4><p>${Array.from({length:20},(_,i)=>`${i+1} ${sealName(i+1)}（${S[i+1].y}）`).join('、')}</p></div>
+</div>`;
+
+/* tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('p-'+x.dataset.t).hidden=!on;});}));
+
+/* 暦の切り替え */
+const sysBtns=[...$('sys').querySelectorAll('button')];
+function showSys(){sysBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===SYS));
+  $('sysNote').textContent=SYS==='ds'?'日本の本やサイトの多くはこちらで計算しています':'同じ日でも「13の月の暦」とはKINが変わります';}
+sysBtns.forEach(b=>b.addEventListener('click',()=>{SYS=b.dataset.v;try{localStorage.setItem('maya-sys',SYS)}catch(e){}showSys();if(cur){tzSel=null;render(cur.p,$('who').querySelector('.sample')!==null);renderSaved();}}));
+showSys();
+
+/* saved */
+const KEY='maya-note-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}};
+let armed=null;
+function renderSaved(){
+  const a=load();
+  $('saved').innerHTML=a.length?a.map((s,i)=>{const k=kinAt(s.y,s.m,s.d),sl=sealOf(k);return `<div class="rec${s.me?' me':''}"><button class="star" data-a="me" data-i="${i}" aria-label="自分に設定">★</button><div class="rn f${colOf(sl)}">${S[sl].k}</div>
+   <div><b>${esc(s.name||'名前なし')}</b>${s.me?'<span class="sample" style="color:var(--coral)">自分</span>':''}<div class="meta">${s.y}年${s.m}月${s.d}日・KIN ${k} ${kinName(k)}</div></div>
+   <div class="acts"><button class="small" data-a="show" data-i="${i}">表示</button><button class="small" data-a="cmp" data-i="${i}">相性</button><button class="small${armed===i?' armed':''}" data-a="del" data-i="${i}">${armed===i?'本当に削除':'削除'}</button></div></div>`}).join('')
+   :'<p class="note">まだ保存した人はいません。結果の「☆ 保存する」で家族や友人も残しておけます</p>';
+}
+$('saved').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=load(),s=a[i];
+  if(b.dataset.a==='show'){fill(s);tzSel=null;render(s);window.scrollTo({top:0,behavior:'smooth'});}
+  if(b.dataset.a==='cmp'){if(cur){tabs[2].click();$('cname').value=s.name||'';setCmp(s.y,s.m,s.d);compat(s);$('p-cmp').scrollIntoView({behavior:'smooth'});}}
+  if(b.dataset.a==='me'){a.forEach((x,j)=>x.me=j===i&&!s.me);store(a);}
+  if(b.dataset.a==='del'){if(armed===i){a.splice(i,1);store(a);armed=null;}else{armed=i;}}
+  else armed=null;
+  renderSaved();
+});
+$('saveBtn').addEventListener('click',()=>{
+  if(!cur)return;const a=load(),p=cur.p;
+  const i=a.findIndex(x=>x.y===p.y&&x.m===p.m&&x.d===p.d&&(x.name||'')===(p.name||''));
+  if(i>=0)a[i]={...a[i],...p};else a.push({...p,me:!a.length});
+  $('msg').textContent=store(a)?'保存しました':'このブラウザでは保存できませんでした';renderSaved();
+});
+$('copyBtn').addEventListener('click',async()=>{
+  if(!cur)return;const {p,I}=cur,t=today(),kT=kinAt(t.y,t.m,t.d);
+  const lines=[`【マヤ暦】${p.name?p.name+' さん':''}（${birthdayKey(p)}・${SYS==='ds'?'13の月の暦':'古代マヤの暦'}）`,
+   `KIN ${I.k}「${kinName(I.k)}」${I.gap?'（黒キン）':''}`,
+   `太陽の紋章：${sealName(I.s)}（${S[I.s].kw.join('・')}）／銀河の音：${I.t} ${T[I.t].n}／ウェイブスペル：${sealName(I.ws)}`,
+   S[I.s].core,
+   `ガイド KIN${I.guide} ${kinName(I.guide)}／類似 KIN${I.analog} ${kinName(I.analog)}／反対 KIN${I.anti} ${kinName(I.anti)}／神秘 KIN${I.occult} ${kinName(I.occult)}`,
+   `今日 ${t.m}/${t.d} のKIN：${kT} ${kinName(kT)}`];
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='コピーしました';}catch(e){$('msg').textContent='コピーできませんでした';}
+});
+
+/* form */
+function fill(s){$('name').value=s.name||'';setMain(s.y,s.m,s.d);}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();tzSel=null;
+  render({name:$('name').value.trim(),y:+$('by').value,m:+$('bm').value,d:+$('bd').value},false);
+});
+
+function bannerSVG(){
+  let seed=23;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const W=1200,H=280,F='Playfair Display,Georgia,serif',f=n=>n.toFixed(1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="mb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2424"/><stop offset=".55" stop-color="#1f5a52"/><stop offset="1" stop-color="#3b8a6e"/></linearGradient>
+  <radialGradient id="mb2" cx=".8" cy=".5" r=".45"><stop offset="0" stop-color="#e3c27c" stop-opacity=".26"/><stop offset="1" stop-color="#e3c27c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mb3" x1="0" x2="1"><stop offset="0" stop-color="#0b2424" stop-opacity=".88"/><stop offset=".5" stop-color="#0b2424" stop-opacity="0"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#mb1)"/><rect width="${W}" height="${H}" fill="url(#mb2)"/>`;
+  for(let i=0;i<190;i++){const x=rnd()*W,y=rnd()*H*.8,big=rnd()>.92,r=big?rnd()*1.4+1.1:rnd()*1.1+.3;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`;}
+  const spark=(x,y,k)=>`<path d="M${x} ${y-k}Q${x} ${y} ${x+k} ${y}Q${x} ${y} ${x} ${y+k}Q${x} ${y} ${x-k} ${y}Q${x} ${y} ${x} ${y-k}Z" fill="#f6e7c1"/>`;
+  [[600,44,9],[500,120,6],[700,26,7],[260,40,5],[1180,150,7],[640,180,5]].forEach(a=>s+=spark(...a));
+  // ピラミッド（階段状）
+  const px=560,pb=H,steps=7,sw=40,sh=17;let pyr='';
+  for(let i=0;i<steps;i++){const w=(steps-i)*sw*2+40,y=pb-(i+1)*sh;pyr+=`<rect x="${px-w/2}" y="${y}" width="${w}" height="${sh+1}"/>`;}
+  pyr+=`<rect x="${px-28}" y="${pb-steps*sh-26}" width="56" height="27"/><rect x="${px-6}" y="${pb-steps*sh}" width="12" height="${steps*sh}" fill="#0a1f1c"/>`;
+  s+=`<g fill="#0d2723" opacity=".92">${pyr}</g>`;
+  // 木々のシルエット
+  let trees='';for(let x=-20;x<W+40;x+=26+rnd()*18){const h=26+rnd()*34;trees+=`<ellipse cx="${f(x)}" cy="${f(H-h/2+6)}" rx="${f(16+rnd()*12)}" ry="${f(h/2+6)}"/>`;}
+  s+=`<g fill="#082019" opacity=".95">${trees}</g>`;
+  // 金の歯車（20の紋章と13の音）
+  const G=(cx,cy,r,n,teeth,lab,fs)=>{let g=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e3c27c" stroke-width="1.4" opacity=".75"/><circle cx="${cx}" cy="${cy}" r="${r-30}" fill="none" stroke="#e3c27c" stroke-width=".8" opacity=".45"/>`;
+    let d='';for(let i=0;i<n;i++){const a0=(i/n)*Math.PI*2,a1=a0+Math.PI/n*.55,a2=a0+Math.PI/n*1.45,a3=a0+Math.PI*2/n;
+      const P=(a,rr)=>f(cx+rr*Math.cos(a))+' '+f(cy+rr*Math.sin(a));d+=(i?'L':'M')+P(a0,r)+'L'+P(a1,r+teeth)+'L'+P(a2,r+teeth)+'L'+P(a3,r);}
+    g+=`<path d="${d}Z" fill="#e3c27c" fill-opacity=".07" stroke="#e3c27c" stroke-width="1" opacity=".7"/>`;
+    for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2-Math.PI/2;g+=`<text x="${f(cx+(r-15)*Math.cos(a))}" y="${f(cy+(r-15)*Math.sin(a))}" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-family="${lab===null?F:'Shippori Mincho B1,serif'}" font-weight="600" fill="#f1dca8" opacity=".9">${lab?lab[i]:i+1}</text>`;}
+    return g;};
+  s+=G(985,150,150,20,12,Array.from({length:20},(_,i)=>S[i+1].k),15);
+  s+=G(775,92,74,13,10,null,13);
+  s+=`<circle cx="985" cy="150" r="58" fill="#e3c27c" opacity=".12"/><text x="985" y="150" text-anchor="middle" dominant-baseline="central" font-family="${F}" font-weight="600" font-size="40" fill="#f6e7c1">260</text>`;
+  s+=`<circle cx="775" cy="92" r="20" fill="#e3c27c" opacity=".16"/>`;
+  s+=`<circle cx="118" cy="62" r="26" fill="#f6e7c1" opacity=".92"/><circle cx="130" cy="54" r="24" fill="#12302c"/>`;
+  s+=`<rect width="${W}" height="${H}" fill="url(#mb3)"/></svg>`;
+  return s;
+}
+$('banner').insertAdjacentHTML('afterbegin',bannerSVG());
+
+const mine=load().find(s=>s.me)||null;
+const start=mine||{name:'',y:1990,m:7,d:24};
+fill(start);render(start,!mine);renderSaved();
+}
+</script>
+</body></html>
