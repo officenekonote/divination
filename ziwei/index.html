@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#36226e">
 <title>紫微斗数｜命盤・鑑定書</title>
 <meta name="description" content="生年月日と生まれた時刻から紫微斗数の命盤を出し、十二宮の星・四化・三方四正、人物像（総合鑑定）、大運・年運・月ごとの流れ、四柱の命式まで読み解きます。鑑定書PDFも作れます。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -45,7 +44,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 .banner .eyebrow{font-size:12px;letter-spacing:.2em;color:#e3c27c;font-weight:700}
 @media(max-width:560px){.banner{min-height:210px}.banner .txt{padding:20px}}
 form.input{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;align-items:end}
-form.input label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--sub)}
+form.input .hint{font-size:12.5px;font-weight:400;line-height:1.5;color:var(--sub)}
+.algd{font-size:13px;font-weight:400;color:var(--ink);line-height:1.6}.algd summary{cursor:pointer;color:var(--red);font-weight:700;min-height:28px}.algd p{margin:6px 0}.algd ul{margin:0;padding-inline-start:1.2em}
+form.input{align-items:start!important}
+form.input .go{align-self:end}
+form.input label,form.input .lab{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--sub)}
 input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
 form.input input,form.input select{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%;min-width:0;max-width:100%;display:block}
 form.input input[type=date],form.input input[type=time]{-webkit-appearance:none;appearance:none;height:44px;text-align:left;line-height:26px}
@@ -193,7 +196,15 @@ ruby{ruby-align:center}ruby rt{letter-spacing:-.04em;font:500 9.5px/1 "Zen Kaku 
     <label>出生時刻（任意）<input type="time" id="tm" aria-describedby="tmh"></label>
     <label>時辰<select id="ti"></select></label>
     <label>性別<span class="seg" id="sex"><button type="button" data-v="女" aria-pressed="true">女性</button><button type="button" data-v="男" aria-pressed="false">男性</button></span></label>
-    <label>流派<span class="seg" id="alg"><button type="button" data-v="default" aria-pressed="true"><ruby>三合派<rt>さんごうは</rt></ruby></button><button type="button" data-v="zhongzhou" aria-pressed="false"><ruby>中州派<rt>ちゅうしゅうは</rt></ruby></button></span></label>
+    <div class="lab" role="group" aria-label="流派"><span>流派</span><span class="seg" id="alg"><button type="button" data-v="default" aria-pressed="true">標準</button><button type="button" data-v="zhongzhou" aria-pressed="false"><ruby>中州派<rt>ちゅうしゅうは</rt></ruby></button></span><span class="hint" id="algHint"></span>
+      <details class="algd"><summary>違いをくわしく</summary>
+        <p><b>標準（通行）</b>：台湾から広まった、いちばん一般的な出し方。日本の入門書や多くのアプリもこの方式です。迷ったらこちら。</p>
+        <p><b>中州派</b>：香港の王亭之が伝えた流派（三合派の一派）。<b>主星・四化・大限は標準と同じ</b>で、次の点だけが違います。</p>
+        <ul><li><ruby>命主<rt>めいしゅ</rt></ruby>：標準は命宮の地支から、中州派は生まれ年の地支から出す</li>
+        <li><ruby>天使<rt>てんし</rt></ruby>・<ruby>天傷<rt>てんしょう</rt></ruby>：陰年生まれの男性・陽年生まれの女性は位置が入れ替わる</li>
+        <li>雑曜：中州派は<ruby>截路<rt>せつろ</rt></ruby>・<ruby>空亡<rt>くうぼう</rt></ruby>を使わず、<ruby>龍徳<rt>りゅうとく</rt></ruby>・<ruby>截空<rt>せっくう</rt></ruby>・<ruby>劫殺<rt>こうさつ</rt></ruby>・<ruby>大耗<rt>たいもう</rt></ruby>を置く</li>
+        <li>流年の神煞：「大耗」を「<ruby>歳破<rt>さいは</rt></ruby>」と呼ぶ</li></ul>
+      </details></div>
     <label>お名前（任意）<input id="nm" maxlength="30" placeholder="例：山田 花子"></label>
     <button class="go" type="submit">命盤を出す</button>
     <p class="note" id="tmh" style="grid-column:1/-1;margin:0">出生時刻を入れると時辰が自動で選ばれます。時刻がわからない場合は、時辰を直接選んでください。</p>
@@ -242,7 +253,7 @@ ruby{ruby-align:center}ruby rt{letter-spacing:-.04em;font:500 9.5px/1 "Zen Kaku 
     <h4 style="margin-top:22px">鑑定士からのメッセージ（任意・鑑定書の最後に入ります）</h4>
     <textarea id="cmsg" placeholder="例：今年は仕事の土台を固める一年。焦らず、信頼できる人と組むことを意識してください。"></textarea>
   </section>
-  <p class="note">計算：iztro ほか（MIT ライセンス、<a href="licenses.txt" style="color:inherit">ライセンス全文</a>）。三合派／中州派の切替、早子／晩子時の区別あり。閏月は月の後半を翌月として扱います。</p>
+  <p class="note">計算：iztro ほか（MIT ライセンス、<a href="licenses.txt" style="color:inherit">ライセンス全文</a>）。標準（通行）／中州派の切替、早子／晩子時の区別あり。閏月は月の後半を翌月として扱います。</p>
 </div></main>
 <div id="stage" aria-hidden="true"></div>
 
@@ -301,7 +312,9 @@ const rbp=n=>YOMI[n]?rb(n)+(n==='命宮'?'':'宮'):esc(n);
 let cal='solar',sex='女',alg='default',A=null,sel=null,H=null,cur=null;
 const seg=(id,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});
 seg('cal',v=>{cal=v;$('sWrap').classList.toggle('hide',v!=='solar');$('lWrap').classList.toggle('hide',v==='solar');$('leapWrap').classList.toggle('hide',v==='solar')});
-seg('sex',v=>sex=v);seg('alg',v=>alg=v);
+seg('sex',v=>sex=v);
+const AH={default:'いちばん一般的な出し方です。迷ったらこちら。',zhongzhou:'王亭之の流派。主星・四化は標準と同じで、命主と一部の雑曜が違います。'};
+seg('alg',v=>{alg=v;$('algHint').textContent=AH[v]});$('algHint').textContent=AH.default;
 $('tm').addEventListener('input',()=>{const h=+$('tm').value.split(':')[0];if(!$('tm').value)return;$('ti').value=h===23?12:Math.floor((h+1)/2)});
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>ymd(new Date());
@@ -345,7 +358,7 @@ function boardHTML(selI,h,lines){
  out+=`<div class="center"><h2>${cur&&cur.nm?esc(cur.nm)+' さん':rb('命盤')}</h2><dl>
   <dt>新暦</dt><dd>${esc(A.solarDate)}</dd><dt>旧暦</dt><dd>${esc(A.lunarDate).replace('旧暦','')}</dd><dt>干支</dt><dd>${esc(A.chineseDate)}</dd>
   <dt>${rb('時辰')}</dt><dd>${esc(A.time)}</dd><dt>性別</dt><dd>${esc(A.gender)}性</dd><dt>${rb('五行局')}</dt><dd>${esc(A.fiveElementsClass)}</dd>
-  <dt>${rb('命主')}</dt><dd>${rb(A.soul)}</dd><dt>${rb('身主')}</dt><dd>${rb(A.body)}</dd><dt>流派</dt><dd>${cur&&cur.alg==='zhongzhou'?'中州派':'三合派'}</dd></dl></div>`;
+  <dt>${rb('命主')}</dt><dd>${rb(A.soul)}</dd><dt>${rb('身主')}</dt><dd>${rb(A.body)}</dd><dt>流派</dt><dd>${cur&&cur.alg==='zhongzhou'?'中州派':'標準（通行）'}</dd></dl></div>`;
  if(lines&&selI!=null){const pt=i=>{const [r,c]=POS[A.palaces[i].earthlyBranch];return [Math.min(Math.max(c-.5,1),3),Math.min(Math.max(r-.5,1),3)]};
   const [a,b,cc,d]=T.map(pt);
   out+=`<svg class="lines" viewBox="0 0 4 4" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="var(--red)" stroke-width="2" opacity=".45"><polygon points="${a} ${b} ${cc}" vector-effect="non-scaling-stroke"/><line x1="${a[0]}" y1="${a[1]}" x2="${d[0]}" y2="${d[1]}" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></g></svg>`}
@@ -369,7 +382,7 @@ function hInfo(){
  $('hInfo').innerHTML=`<strong>${rb('大限')}</strong>：${esc(dp.decadal.range.join('〜'))}歳、命盤の<strong>${rbp(dp.name)}</strong>（${esc(H.decadal.heavenlyStem+H.decadal.earthlyBranch)}）が10年の命宮。四化 ${H.decadal.mutagen.map((n,i)=>esc(n)+'化'+K4[i]).join('・')}<br><strong>${rb('流年')}</strong>：${esc(H.yearly.heavenlyStem+H.yearly.earthlyBranch)}年、命盤の<strong>${rbp(yp.name)}</strong>が1年の命宮（数え${esc(H.age.nominalAge)}歳）。四化 ${H.yearly.mutagen.map((n,i)=>esc(n)+'化'+K4[i]).join('・')}`}
 
 function text(){
- const L=[`【紫微斗数 命盤】${cur&&cur.nm?cur.nm+' さん':''}（${cur&&cur.alg==='zhongzhou'?'中州派':'三合派'}）`,`新暦 ${A.solarDate}／${A.lunarDate}／${A.time}（${A.timeRange}）／${A.gender}性`,`干支 ${A.chineseDate}／五行局 ${A.fiveElementsClass}／命主 ${A.soul}／身主 ${A.body}`,''];
+ const L=[`【紫微斗数 命盤】${cur&&cur.nm?cur.nm+' さん':''}（${cur&&cur.alg==='zhongzhou'?'中州派':'標準（通行）'}）`,`新暦 ${A.solarDate}／${A.lunarDate}／${A.time}（${A.timeRange}）／${A.gender}性`,`干支 ${A.chineseDate}／五行局 ${A.fiveElementsClass}／命主 ${A.soul}／身主 ${A.body}`,''];
  BR.forEach((b,i)=>{const p=A.palaces[i];const f=s=>s.name+(s.brightness?`(${s.brightness})`:'')+(s.mutagen?`化${s.mutagen}`:'');
   L.push(`${p.name}${p.isBodyPalace?'［身宮］':''} ${p.heavenlyStem}${p.earthlyBranch}｜主星：${p.majorStars.map(f).join('、')||'空宮'}｜副星：${p.minorStars.map(f).join('、')||'なし'}｜雑曜：${p.adjectiveStars.map(s=>s.name).join('、')||'なし'}｜大限 ${p.decadal.range.join('-')}歳`)});
  return L.join('\n')}
@@ -526,7 +539,7 @@ function blocks(){
   if(!n.isContentEditable&&!n.querySelector('[contenteditable]')){const t=n.tagName;out.push({h:n.outerHTML,brk,keep:t==='H2'||t==='H3'});brk=false;continue}
   const tag=n.tagName.toLowerCase();out.push({h:`<${tag}${n.classList.contains('ttl')?' class="ttl"':''}>${esc(n.innerText)}</${tag}>`,brk,keep:tag==='h2'||tag==='h3'});brk=false}
  const m=$('cmsg').value.trim();if(m)out.push({h:`<div class="msg"><h3 style="margin-top:0">鑑定士からのメッセージ</h3><p style="white-space:pre-wrap">${esc(m)}</p></div>`});
- out.push({h:`<p class="disc">本鑑定書は紫微斗数の命盤（${cur&&cur.alg==='zhongzhou'?'中州派':'三合派'}）にもとづく参考情報です。重要な判断はご自身の状況に合わせて行ってください。</p>`});
+ out.push({h:`<p class="disc">本鑑定書は紫微斗数の命盤（${cur&&cur.alg==='zhongzhou'?'中州派':'標準（通行）'}）にもとづく参考情報です。重要な判断はご自身の状況に合わせて行ってください。</p>`});
  return out}
 function paginate(bl){
  const st=$('stage');st.innerHTML='';const pages=[];let inner=null;
