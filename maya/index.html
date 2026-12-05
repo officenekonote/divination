@@ -867,8 +867,10 @@ $('mk').addEventListener('click',async()=>{
   }catch(e){$('rmsg').textContent='鑑定書を作れませんでした：'+(e.message||e)}
   finally{b.disabled=false}
 });
-$('dl').addEventListener('click',()=>{
+let downloads=null;(async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}})();
+$('dl').addEventListener('click',async()=>{
   if(!pdfBlob)return;const fn=`マヤ暦鑑定書_${cur.p.name?cur.p.name.replace(/[\\/:*?"<>|\s]/g,''):'KIN'+cur.I.k}_${$('ry').value}.pdf`;
+  if(downloads){try{await downloads.save({filename:fn,data:pdfBlob});$('dmsg').textContent='保存しました：'+fn}catch(e){$('dmsg').textContent='保存されませんでした（'+(e&&(e.message||e.code)||'キャンセル')+'）'}return}
   try{const u=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('dmsg').textContent='ダウンロードしました：'+fn}catch(e){$('dmsg').textContent='保存できませんでした。'}
 });
 
