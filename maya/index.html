@@ -64,7 +64,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .go:hover{filter:brightness(1.08)}
 .ghost{font-size:14px;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:8px 18px}
 .ghost:hover{background:var(--teal-t)}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
 .seg button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 8px;line-height:1.35}
 .seg button small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
@@ -117,7 +117,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 /* tabs */
 .tabs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
 .tabs-head h2{font-size:24px}
-.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 .tabs button{text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;transition:border-color .15s,background .15s}
 .tabs button:hover{border-color:var(--accent)}
 .tabs .ti{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--f-display);background:var(--sunk);color:var(--accent)}
@@ -201,6 +201,22 @@ details.life summary{cursor:pointer;font-weight:700;font-family:var(--f-display)
 @media(max-width:700px){.cmp-row{grid-template-columns:minmax(0,1fr)}}
 .pairs{display:grid;gap:14px;margin-top:6px}
 .pairs>section{border-top:1px solid var(--line);padding-top:4px}
+.hxhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.hxhead .big{color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;display:grid}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);margin:6px 6px 0 0}
+.tag.warn{color:var(--coral);border-color:var(--coral)}
+.hx4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:700px){.hx4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hx4>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.hx4 .sv{color:var(--accent);display:block}
+.hx4 b{display:block;font-size:16px}
+.wsdays{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin-top:8px}
+@media(max-width:760px){.wsdays{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.wsdays div{border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;line-height:1.35;background:var(--surface)}
+.wsdays div.alt{background:var(--sunk)}
+.wsdays div.on{outline:2px solid var(--accent);outline-offset:-1px}
+.wsdays .sv{color:var(--accent);display:block}
+.matrix tr.me td{background:var(--sunk);font-weight:700}
 .tzmode{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
 .tzmode button{min-height:36px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);padding:2px 14px}
 .tzmode button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -277,7 +293,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
     <div class="field"><label for="by">生年月日</label>
       <div class="ymd"><select id="by" aria-label="年"></select><select id="bm" aria-label="月"></select><select id="bd" aria-label="日"></select></div></div>
     <div class="field"><span class="lbl" id="sysL">暦の数え方</span>
-      <div class="seg" id="sys" role="group" aria-labelledby="sysL"><button type="button" data-v="ds" aria-pressed="true">13の月の暦<small>日本で一般的なマヤ暦</small></button><button type="button" data-v="tr" aria-pressed="false">古代マヤの暦<small>グアテマラに続く数え方</small></button></div>
+      <div class="seg" id="sys" role="group" aria-labelledby="sysL"><button type="button" data-v="ds" aria-pressed="true">13の月の暦<small>日本で一般的なマヤ暦</small></button><button type="button" data-v="sk" aria-pressed="false">シンクロ研方式<small>うるう年は3月を1つ進める</small></button><button type="button" data-v="tr" aria-pressed="false">古代マヤの暦<small>グアテマラに続く数え方</small></button></div>
       <p class="note" id="sysNote"></p></div>
     <div class="btns"><button class="go" type="submit">KINを出す</button></div>
   </form>
@@ -299,7 +315,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="tabs-head"><h2>あなたのマヤ暦</h2><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" aria-selected="true" data-t="kin"><span class="ti">五</span><span class="tl">KINの構成</span><span class="ts">五つの力・城</span></button>
-    <button role="tab" aria-selected="false" data-t="read"><span class="ti">紋</span><span class="tl">紋章と音を読む</span><span class="ts">性格・仕事・恋愛</span></button>
+    <button role="tab" aria-selected="false" data-t="read"><span class="ti">紋</span><span class="tl">紋章と音</span><span class="ts">性格・仕事・恋愛</span></button>
+    <button role="tab" aria-selected="false" data-t="hex"><span class="ti">易</span><span class="tl">易の卦</span><span class="ts">出生卦・年回り・錯綜互</span></button>
     <button role="tab" aria-selected="false" data-t="now"><span class="ti">13</span><span class="tl">今年・今日</span><span class="ts">年回りと今日のキン</span></button>
     <button role="tab" aria-selected="false" data-t="cmp"><span class="ti">縁</span><span class="tl">相性を見る</span><span class="ts">ふたりのキンの関係</span></button>
     <button role="tab" aria-selected="false" data-t="tz"><span class="ti">260</span><span class="tl">ツォルキン表</span><span class="ts">260日の暦と黒キン</span></button>
@@ -312,6 +329,10 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
     <div class="cores" id="cores"></div>
   </div>
   <div class="pane" id="p-read" hidden></div>
+  <div class="pane" id="p-hex" hidden>
+    <div class="tzmode" id="hexmode" role="group" aria-label="易の表示"><span class="lbl">表示</span><button type="button" data-m="birth" aria-pressed="true">出生の卦</button><button type="button" data-m="flow" aria-pressed="false">年回り・今日の卦</button><button type="button" data-m="struct" aria-pressed="false">錯卦・綜卦・互卦</button><button type="button" data-m="list" aria-pressed="false">64卦一覧・難卦</button><button type="button" data-m="guide" aria-pressed="false">易の読み方</button></div>
+    <div id="hexOut"></div>
+  </div>
   <div class="pane" id="p-now" hidden></div>
   <div class="pane" id="p-cmp" hidden>
     <div class="card">
@@ -360,7 +381,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="saved-list" id="saved"></div>
 </section>
 
-<footer>鑑定書PDFは html2canvas・jsPDF（MIT、<a href="licenses.txt" style="color:inherit">ライセンス全文</a>）で作ります。マヤ暦のツォルキン（260日暦）にもとづく占いです。「13の月の暦」はホゼ・アグエイアス氏が提唱した数え方で、1987年7月26日をKIN34とし、2月29日は数えません（2月28日と同じKINになります）。「古代マヤの暦」は、グアテマラ高地で今も使われている数え方（GMT相関 584283）で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
+<footer>鑑定書PDFは html2canvas・jsPDF（MIT、<a href="licenses.txt" style="color:inherit">ライセンス全文</a>）で作ります。マヤ暦のツォルキン（260日暦）にもとづく占いです。「13の月の暦」はホゼ・アグエイアス氏が提唱した数え方で、1987年7月26日をKIN34とし、2月29日は数えません（2月28日と同じKINになります）。「シンクロニシティ研究会方式」は、うるう年の2月29日〜3月31日を1つ進めて4月1日で戻す数え方です。「古代マヤの暦」は、グアテマラ高地で今も使われている数え方（GMT相関 584283）で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
 </main>
 <div id="stage" aria-hidden="true"></div>
 
@@ -590,9 +611,30 @@ const NOHEX='ツォルキンのちょうど真ん中（KIN129〜132）には、�
 const TRI={'天':[1,1,1],'沢':[1,1,0],'火':[1,0,1],'雷':[1,0,0],'風':[0,1,1],'水':[0,1,0],'山':[0,0,1],'地':[0,0,0]};
 const hexShort=h=>h.n?`${h.name}（${h.kw}）`:'対応する卦なし';
 const hexNo=k=>HEXSEQ[Math.floor((k-1)/4)];
-const hexInfo=k=>{const n=hexNo(k);if(!n)return {n:0,name:'対応する卦なし',yomi:'',kw:'',msg:NOHEX,from:129};
+64
+const HT={1:["創造・自立", "過信"],2:["受容・育成", "受け身"],3:["創始期の困難", "無計画"],4:["学び・教育", "知ったかぶり"],5:["待機・準備", "性急さ"],6:["対立・調整", "争いの長期化"],7:["組織・統率", "独裁"],8:["親和・協力", "依存"],9:["小さな蓄積", "焦り"],10:["礼節・慎重さ", "軽率さ"],11:["調和・安泰", "油断"],12:["停滞・隔たり", "無理な打開"],13:["仲間・共通理念", "排他性"],14:["豊かさ・才能", "傲慢"],15:["謙虚・均衡", "過小評価"],16:["喜び・活気", "過度な楽観"],17:["順応・協調", "迎合"],18:["改善・再建", "問題の放置"],19:["接近・指導", "過干渉"],20:["観察・洞察", "傍観"],21:["障害除去・規律", "過度な厳格さ"],22:["美・表現", "外見偏重"],23:["削ぎ落とす・整理", "執着"],24:["回復・原点", "同じ失敗"],25:["自然体・無心", "作為"],26:["蓄積・実力", "力の出し惜しみ"],27:["養生・言葉", "欲望の過多"],28:["大きな責任", "過剰な負担"],29:["試練・誠実", "不安への埋没"],30:["知性・明晰さ", "執着"],31:["感応・共感", "感情への偏り"],32:["継続・一貫性", "惰性"],33:["撤退・距離", "逃避"],34:["活力・前進", "力の乱用"],35:["発展・前進", "功名心"],36:["内なる光・忍耐", "自己否定"],37:["家庭・秩序", "支配"],38:["相違・個性", "孤立"],39:["障害・方向転換", "無理な前進"],40:["解放・問題解決", "気の緩み"],41:["手放し・奉仕", "自己犠牲"],42:["利益・貢献", "私利私欲"],43:["決断・突破", "強引さ"],44:["出会い・機会", "誘惑"],45:["集合・結束", "集団への依存"],46:["成長・向上", "無理な飛躍"],47:["忍耐・困難", "諦め"],48:["不変の価値・奉仕", "自己管理不足"],49:["改革・変革", "時期尚早"],50:["刷新・協力", "基盤の不安定さ"],51:["衝撃・覚醒", "動揺"],52:["静止・内省", "頑固さ"],53:["段階的な成長", "焦り"],54:["関係性・立場", "無理な関係"],55:["繁栄・充実", "盛時の慢心"],56:["旅・自立", "孤立"],57:["柔軟性・浸透", "優柔不断"],58:["喜び・交流", "快楽への依存"],59:["解消・再結集", "分散"],60:["節度・調整", "過度な制限"],61:["誠実・信頼", "盲信"],62:["細部・慎重さ", "過敏さ"],63:["完成・維持", "油断"],64:["未完成・可能性", "詰めの甘さ"]};
+/* 八卦：[卦名, 性質] */
+const TRIM={'天':['乾','力強く前へ進む・創造する'],'沢':['兌','喜び・会話・人と和む'],'火':['離','明るさ・知性・表現する'],'雷':['震','奮い立つ・行動を起こす'],'風':['巽','柔らかく入り込む・伝え広める'],'水':['坎','困難をくぐり抜ける・深く考える'],'山':['艮','とどまる・蓄える・内省する'],'地':['坤','受け入れる・育てる・支える']};
+const NAN={3:'始まりの困難を、焦らず丁寧に扱う',29:'困難の中でも誠実さを保つ',39:'無理に進まず、方向転換や協力者を求める',47:'制約の中で本質を見つめる'};
+const hexInfo=k=>{const n=hexNo(k);if(!n)return {n:0,name:'対応する卦なし',yomi:'',kw:'',th:'',ca:'',msg:NOHEX,from:129};
   const nm=HN[n-1],up=nm.includes('為')?nm[2]:nm[0],lo=nm.includes('為')?nm[2]:nm[1];
-  return {n,name:nm,yomi:HR[n-1],kw:HM[n-1][0],msg:HM[n-1][1],lines:[...TRI[lo],...TRI[up]],from:Math.floor((k-1)/4)*4+1};};
+  return {n,name:nm,yomi:HR[n-1],kw:HM[n-1][0],msg:HM[n-1][1],th:HT[n][0],ca:HT[n][1],up,lo,lines:[...TRI[lo],...TRI[up]],from:Math.floor((k-1)/4)*4+1};};
+const hexByN=n=>hexInfo(HEXSEQ.indexOf(n)*4+1);
+const LKEY={};for(let b=0;b<65;b++){const h=hexInfo(b*4+1);if(h.n)LKEY[h.lines.join('')]=h.n;}
+const hexX=(h,f)=>hexByN(LKEY[f(h.lines).join('')]);
+const cuoOf=h=>hexX(h,l=>l.map(x=>1-x)),zongOf=h=>hexX(h,l=>[...l].reverse()),huOf=h=>hexX(h,l=>[l[1],l[2],l[3],l[2],l[3],l[4]]);
+function hexRel(a,b){
+  if(!a.n||!b.n)return 'どちらかが「対応する卦なし」のため、紋章と音を中心に読みます。';
+  if(a.n===b.n)return `同じ卦どうし。「${a.th}」というテーマを共有する関係です。`;
+  if(cuoOf(a).n===b.n)return '錯卦（陰陽が正反対）の関係。主導と受容のように、互いの足りない面を補い合えます。';
+  if(zongOf(a).n===b.n)return '綜卦（上下が逆さ）の関係。同じ物事を反対の立場から見るため、視野を広げ合えます。';
+  const r=[];if(a.up===b.up)r.push(`上卦がどちらも${a.up}で、外に見せる姿が似ています`);if(a.lo===b.lo)r.push(`下卦がどちらも${a.lo}で、内面の性質が似ています`);
+  return r.length?r.join('。')+'。':`「${a.th}」と「${b.th}」、異なるテーマを持ち寄る関係です。`;
+}
+/* チャクラ（系）＝地球家族：紋章の番号を5で割った余り */
+const FAM=[['極の家族','頭頂','宇宙からの情報を受け取り、全体を見渡す'],['基点の家族','喉','言葉にして表し、物事を始める'],['中核の家族','心臓','愛と感情で人と人をつなぐ'],['信号の家族','太陽神経叢','感じ取ったことを合図として周りに送る'],['通路の家族','基底','大地に根を張り、思いを形にする']];
+const famOf=s=>FAM[s%5], famStr=s=>`${s%5}系・${FAM[s%5][1]}のチャクラ（${FAM[s%5][0]}）`;
+const wsPow=ws=>({anti:mod(ws+10-1,20)+1,analog:mod(19-ws-1,20)+1,occult:21-ws});
 function hexSVG(h,sz=64,col='currentColor'){
   if(!h.n)return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="4" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/><path d="M24 32h16" stroke="${col}" stroke-width="2.5" stroke-linecap="round" opacity=".6"/></svg>`;
   let o=`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" role="img" aria-label="${h.name}">`;
@@ -617,11 +659,15 @@ const leapsBefore=y=>{y=y-1;return Math.floor(y/4)-Math.floor(y/100)+Math.floor(
 const isLeap=y=>y%4===0&&(y%100!==0||y%400===0);
 const feb29s=(y,m)=>leapsBefore(y)+(isLeap(y)&&m>2?1:0);
 const dayNum=(y,m,d)=>Math.round(Date.UTC(y,m-1,d)/864e5);
-let SYS=(()=>{try{return localStorage.getItem('maya-sys')==='tr'?'tr':'ds'}catch(e){return 'ds'}})();
+let SYS=(()=>{try{const v=localStorage.getItem('maya-sys');return v==='tr'||v==='sk'?v:'ds'}catch(e){return 'ds'}})();
+const SYSNAME={ds:'13の月の暦',sk:'シンクロニシティ研究会方式',tr:'古代マヤの暦'};
+const isDS=()=>SYS!=='tr';
 function kinAt(y,m,d,sys=SYS){
   if(sys==='tr') return mod(159+dayNum(y,m,d)+2440588-584283,260)+1;
+  /* シンクロニシティ研究会方式：うるう年は2/29を1日と数えて3/1〜3/31を1つ進め、4/1を3/31と同じKINにして戻す */
+  const shift=sys==='sk'&&isLeap(y)&&((m===2&&d===29)||m===3)?1:0;
   if(m===2&&d===29)d=28;
-  return mod(33+dayNum(y,m,d)-dayNum(1987,7,26)-(feb29s(y,m)-feb29s(1987,7)),260)+1;
+  return mod(33+shift+dayNum(y,m,d)-dayNum(1987,7,26)-(feb29s(y,m)-feb29s(1987,7)),260)+1;
 }
 const HAAB=['ポプ','ウオ','シップ','ソツ','セク','シュル','ヤシュキン','モル','チェン','ヤシュ','サク','ケフ','マク','カンキン','ムアン','パシュ','カヤブ','クムク','ワイエブ'];
 function longCount(y,m,d){
@@ -690,10 +736,10 @@ function render(p,isSample){
   $('kin').textContent=k;
   $('ttl').textContent=kinName(k);
   $('kw').innerHTML=s.kw.map(x=>`<span class="chip">${x}</span>`).join('')+`<span class="chip">音 ${I.t}：${t.kw[0]}</span>`+(I.gap?'<span class="chip gap">黒キン</span>':'');
-  const leap=SYS==='ds'&&p.m===2&&p.d===29;
+  const leap=isDS()&&p.m===2&&p.d===29;
   const lc=SYS==='tr'?longCount(p.y,p.m,p.d):null;
   $('calc').innerHTML=`<div class="lbl">KIN ${k} の内訳</div>太陽の紋章 <b>${sealName(I.s)}</b>（${I.s}番）× 銀河の音 <b>${I.t}</b>（${t.n}）・ウェイブスペル <b>${sealName(I.ws)}</b>`+
-    `<div class="note" style="margin-top:4px">${SYS==='ds'?'13の月の暦（ドリームスペル）で計算':'古代マヤの暦で計算'}${leap?'。2月29日生まれは2月28日と同じKINになります':''}${lc?`。長期暦 ${lc.lc}／ハアブ暦 ${lc.haab}`:''}</div>`;
+    `<div class="note" style="margin-top:4px">${SYSNAME[SYS]}で計算${leap&&SYS==='ds'?'。2月29日生まれは2月28日と同じKINになります':''}${SYS==='sk'&&isLeap(p.y)&&(p.m===3||(p.m===2&&p.d===29))?'。うるう年の2/29〜3/31生まれのため、13の月の暦より1つ進んだKINです':''}${lc?`。長期暦 ${lc.lc}／ハアブ暦 ${lc.haab}`:''}</div>`;
   $('msg').textContent='';
   const card=(h,sub,role,kk,txt,isTone)=>`<div class="core">${isTone?`<div class="n tone">${kk}</div>`:`<div class="n f${colOf(sealOf(kk))}">${S[sealOf(kk)].k}</div>`}<h3>${h}<span class="s">　${sub}</span></h3><div class="s">${role}</div><p>${txt}</p></div>`;
   $('cores').innerHTML=[
@@ -704,10 +750,13 @@ function render(p,isSample){
     card('類似キン',`KIN ${I.analog}`,`似た者・支え合う力｜${kinName(I.analog)}`,I.analog,`「${S[sealOf(I.analog)].kw[0]}」の力があなたを後押しします。この紋章の人とは、自然体で分かり合える関係です。`),
     card('反対キン',`KIN ${I.anti}`,`刺激・成長をうながす力｜${kinName(I.anti)}`,I.anti,`自分にない「${S[sealOf(I.anti)].kw[0]}」の視点が、あなたの視野を広げてくれます。`),
     card('神秘キン',`KIN ${I.occult}`,`隠れた力・ここ一番の底力｜${kinName(I.occult)}`,I.occult,`表には出にくいけれど、いざというとき「${S[sealOf(I.occult)].kw[0]}」の力が湧き上がります。`),
+    `<div class="core"><div class="n" style="background:var(--sunk);color:var(--accent)">系</div><h3>チャクラ（系）<span class="s">　${I.s%5}系・${famOf(I.s)[1]}</span></h3><div class="s">紋章 ${famStr(I.s)}｜ウェイブスペル ${famStr(I.ws)}</div><p>${famOf(I.s)[0]}の生まれ。「${famOf(I.s)[2]}」役割を持つとされます。${I.ws%5===I.s%5?'ウェイブスペルも同じ系で、表と内面の役割がそろっています。':`心の奥（ウェイブスペル）では、${famOf(I.ws)[1]}のチャクラの「${famOf(I.ws)[2]}」力も働いています。`}</p></div>`,
+    ...(I.t===3?[card('音3の追加紋章',sealName(21-I.s),`音3の人だけが持つもうひとつの紋章（神秘キンの紋章）`,I.occult,`音3の人は、神秘キンの紋章「${sealName(21-I.s)}」もあわせ持つとされます。「${S[21-I.s].kw.join('・')}」の力も、あなたの持ち味のひとつです。`)]:[]),
+    (()=>{const w=wsPow(I.ws);return `<div class="core"><div class="n f${colOf(I.ws)}">${S[I.ws].k}</div><h3>ウェイブスペルの反対・類似・神秘<span class="s"></span></h3><div class="s">心の奥の紋章「${sealName(I.ws)}」を支える紋章</div><p>反対 <b>${sealName(w.anti)}</b>・類似 <b>${sealName(w.analog)}</b>・神秘 <b>${sealName(w.occult)}</b>。内面のテーマに向き合うとき、刺激をくれる・自然に寄り添う・深いところで支える紋章です。</p></div>`})(),
     (()=>{const h=hexInfo(k);return `<div class="core"><div class="n hx">${hexSVG(h,40)}</div><h3>易の卦<span class="s">　${h.n?`${h.name}（${h.yomi}）`:'対応する卦なし'}</span></h3><div class="s">${h.n?`KIN ${h.from}〜${h.from+3}の卦｜テーマ「${h.kw}」`:'KIN 129〜132（ツォルキンの中心）'}</div><p>${h.msg}</p></div>`})(),
     `<div class="core"><div class="n" style="background:var(--sunk);color:var(--accent)">城</div><h3>${CASTLE[I.castle][0]}<span class="s">　${CASTLE[I.castle][1]}</span></h3><div class="s">260日を52日ずつに分けた5つの城の${I.castle+1}番目｜テーマ「${CASTLE[I.castle][2]}」</div><p>${CASTLE[I.castle][3]}。あなたはその${I.castleDay}日目に生まれました。</p></div>`,
   ].join('')+(I.gap?`<div class="core"><div class="n" style="background:var(--gap);color:var(--gap-ink)">黒</div><h3>黒キン<span class="s">　銀河の活性化の門</span></h3><div class="s">260日のうち52日だけの特別な日</div><p>宇宙からのエネルギーを受け取りやすいとされる日の生まれ。変化の多い人生を、周りを巻き込みながら切りひらいていく人です。</p></div>`:'');
-  renderRead();renderNow();renderTz(k);setupYears(p);report();
+  renderRead();renderHex();renderNow();renderTz(k);setupYears(p);report();
   $('cmpOut').innerHTML='';
 }
 function renderRead(){
@@ -721,26 +770,83 @@ function renderRead(){
   ${I.gap?`<div class="read"><h4>黒キン（銀河の活性化の門）</h4><p>ツォルキン表で黒く塗られた52日のひとつ。宇宙と地上をつなぐ門が開く日とされ、この日に生まれた人は人生にドラマが多く、変化を起こす役割を担うと言われます。</p></div>`:''}
   <div class="read"><h4>ガイドキン ${I.guide}「${kinName(I.guide)}」</h4><p>${I.guide===I.k?'音が1・6・11の人は、ガイドが自分と同じ紋章になります。自分の感覚を信じて進むことが、最良の道しるべです。':`あなたを導く存在。「${S[sealOf(I.guide)].kw.join('・')}」を意識すると、迷ったときに進むべき道が見えてきます。この紋章を持つ人が、人生の先生やメンターになることも。`}</p></div></div>`;
 }
+/* ---- 易の卦タブ ---- */
+let hexMode='birth';
+$('hexmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hexMode=b.dataset.m;document.querySelectorAll('#hexmode button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHex();});
+const addDays=(t,n)=>{const d=new Date(Date.UTC(t.y,t.m-1,t.d+n));return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()};};
+const hxName=h=>h.n?h.name:'卦なし';
+const hxTags=h=>h.n?`<span class="tag">テーマ：${h.th}</span><span class="tag warn">注意点：${h.ca}</span>${NAN[h.n]?'<span class="tag warn">四大難卦</span>':''}`:'';
+const hxHead=(lbl,h,sub)=>`<div class="hxhead"><span class="big">${hexSVG(h,76)}</span><div><div class="lbl">${lbl}</div><h3 style="font-size:21px">${h.n?`${h.name}<small class="note">　${h.yomi}・第${h.n}卦</small>`:'対応する卦なし'}</h3><div class="note">${sub}</div><div>${hxTags(h)}</div></div></div>`;
+const hxCard=(lbl,h,sub)=>`<div class="read"><div class="lbl">${lbl}</div><div class="pnum"><span style="color:var(--accent);flex:none">${hexSVG(h,46)}</span><h4>${hxName(h)}${h.n?`<br><small class="note">${h.th}</small>`:''}</h4></div><p class="note" style="margin:2px 0 4px">${sub}</p><p>${h.n?`${h.msg}注意点は「${h.ca}」。`:'ツォルキンの中心にあたり、対応する卦はありません。紋章と音を中心に読みます。'}</p></div>`;
+function renderHex(){
+  if(!cur)return;
+  const {p,I}=cur,h=hexInfo(I.k),t=today(),kT=kinAt(t.y,t.m,t.d),IT=info(kT),hT=hexInfo(kT);
+  const yNow=curYearOf(p),kY=yearKinFor(p,yNow),hY=hexInfo(kY);
+  let o='';
+  if(hexMode==='birth'){
+    const hm=hexInfo(261-I.k);
+    o=`<div class="lead">${hxHead('あなたの出生卦（生涯のテーマ）',h,h.n?`KIN ${h.from}〜${h.from+3}の卦。あなたはKIN ${I.k}`:'KIN 129〜132（ツォルキンの中心）')}<p style="margin-top:10px">${h.msg}</p></div><div class="reads">`;
+    if(h.n){
+      o+=`<div class="read"><h4>上卦　${h.up}（${TRIM[h.up][0]}）― 外に表れる面</h4><p>「${TRIM[h.up][1]}」性質が、人との関わりや社会での振る舞いに表れます。</p></div>
+      <div class="read"><h4>下卦　${h.lo}（${TRIM[h.lo][0]}）― 内側の面</h4><p>心の土台には「${TRIM[h.lo][1]}」性質があります。${h.up===h.lo?'上卦と下卦が同じなので、外と内の性質が一致した、まっすぐな形の卦です。':''}</p></div>
+      <div class="read"><h4>紋章・音・易を重ねて読む</h4><p>紋章（資質）は${sealName(I.s)}の「${S[I.s].kw[0]}」、音（役割）は音${I.t}の「${T[I.t].kw[0]}」、易（成長課題）は${h.name}の「${h.th}」。「${S[I.s].kw[0]}」の資質を「${T[I.t].kw[0]}」のやり方で使いながら、「${h.th}」を育てていくのがテーマです。「${h.ca}」に傾いていないか、ときどき振り返ってみましょう。</p></div>
+      <div class="read"><h4>鏡の向こう　KIN ${261-I.k}「${hm.name}」</h4><p>鏡の向こうのKIN（261−KIN）の卦は、あなたの卦の陰陽をすべて反転した「錯卦」になっています（64卦すべてでこの関係が成り立ちます）。${hm.name}のテーマ「${hm.th}」は、あなたの持ち味を補う視点です。</p></div>
+      ${NAN[h.n]?`<div class="read"><h4>四大難卦のひとつ</h4><p>${h.name}は「四大難卦」に数えられる卦です。ただし不幸の予告ではありません。「${NAN[h.n]}」ことが、この卦を生かす鍵になります。</p></div>`:''}`;
+    }else o+=`<div class="read"><h4>卦がないKIN</h4><p>${NOHEX}鏡の向こうのKIN ${261-I.k}も同じ中心の区画にあり、卦はありません。</p></div>`;
+    o+=`</div><p class="note" style="margin-top:10px">上卦を外面、下卦を内面として読むのは、鑑定で使われる読み方のひとつです（周易の決まりではありません）。</p>`;
+  }else if(hexMode==='flow'){
+    const dIn=(kT-1)%4+1,end=addDays(t,4-dIn);
+    const ph=x=>x.n?`${x.name}の「${x.th}」`:'卦なし（紋章と音で読む）';
+    o=`<div class="lead"><h3>3つの卦を重ねて読む</h3><p>生まれ持ったテーマは${ph(h)}。${yNow}年の誕生日からの1年は${ph(hY)}を意識し、今日からの数日は${ph(hT)}を心がける――という読み方ができます。</p></div>
+    <div class="trio" style="margin-top:0">${hxCard('出生卦',h,`KIN ${I.k}・生涯のテーマ`)}${hxCard(`年回り卦（${yNow}年〜）`,hY,`年回りKIN ${kY}・次の誕生日の前日まで`)}${hxCard(`今日 ${t.m}/${t.d} の卦`,hT,`KIN ${kT}・4日間の${dIn}日目（〜${end.m}/${end.d}）`)}</div>
+    <h3 style="font-size:17px;margin-top:18px">今のウェイブスペルと4日ごとの卦</h3>
+    <p class="note">今日は${sealName(IT.ws)}のウェイブスペル（13日間）の${IT.t}日目。易の卦は4日ごとに切り替わります。13日の流れと4日の流れを重ねて、短い振り返りに使えます</p>
+    <div class="wsdays">${Array.from({length:13},(_,i)=>{const k=mod(IT.wsKin-1+i,260)+1,d=addDays(t,i-(IT.t-1)),x=hexInfo(k);return `<div class="${Math.floor((k-1)/4)%2?'alt':''}${k===kT?' on':''}"><b class="num">${d.m}/${d.d}</b><span class="sv">${hexSVG(x,26)}</span>${x.n?x.name:'なし'}<br><span class="note">音${i+1}</span></div>`}).join('')}</div>
+    <p class="note" style="margin-top:8px">年回り卦は「${SYSNAME[SYS]}」で出した誕生日のKINから求めています</p>`;
+  }else if(hexMode==='struct'){
+    if(!h.n)o=`<div class="lead"><h3>錯卦・綜卦・互卦</h3><p>${NOHEX}</p></div>`;
+    else{const c=cuoOf(h),z=zongOf(h),u=huOf(h);
+    const box=(l,x)=>`<div><div class="lbl">${l}</div><span class="sv">${hexSVG(x,60)}</span><b>${x.name}</b><span class="note">${x.th}</span></div>`;
+    o=`<div class="hx4">${box('本卦（出生卦）',h)}${box('錯卦',c)}${box('綜卦',z)}${box('互卦',u)}</div><div class="reads">
+     <div class="read"><h4>錯卦　${c.name} ― 補い合う裏側の力</h4><p>6本の爻の陰陽をすべて反転した卦。自分の正反対にある資質で、足りないものを補うヒントになります。テーマは「${c.th}」。鏡の向こうのKIN ${261-I.k}の卦と同じです。</p></div>
+     <div class="read"><h4>綜卦　${z.name} ― 立場を変えて見た姿</h4><p>卦を上下さかさまにした卦。相手の側や別の立場から見たときの姿です。${z.n===h.n?'あなたの卦は、さかさまにしても同じ形。どの立場から見ても変わらない、芯の強さを持つ卦です。':`テーマは「${z.th}」。相手からは、こんなふうに見えているかもしれません。`}</p></div>
+     <div class="read"><h4>互卦　${u.name} ― 内に秘めた構造</h4><p>2〜4爻を下卦、3〜5爻を上卦として組み直した卦。物事の中身、まだ表に出ていない展開を表します。テーマは「${u.th}」。</p></div>
+     <div class="read"><h4>之卦（変化の方向）について</h4><p>変爻（変わる爻）を反転させてできる卦です。KINだけでは変爻が決まらないため、このツールでは出していません。知りたいときは、筮竹やコインで別に卦を立てて読みます。</p></div></div>`;}
+  }else if(hexMode==='list'){
+    o=`<div class="lead"><h3>KINと64卦の対応表</h3><p>KINを1から4つずつ区切り、64卦をあてはめた表です。真ん中のKIN129〜132には卦がありません。色の付いた行があなたの卦、「今日」は今日のKINの卦です。</p></div>
+    <div class="scroll"><table class="matrix"><thead><tr><th>KIN</th><th>卦</th><th>テーマ</th><th>注意点</th></tr></thead><tbody>${HEXSEQ.map((n,i)=>{const x=hexInfo(i*4+1),a=i*4+1;return `<tr${I.k>=a&&I.k<a+4?' class="me"':''}><td class="num">${a}〜${a+3}${kT>=a&&kT<a+4?' <span class="tag" style="margin:0">今日</span>':''}</td><td>${x.n?`${x.name}<small class="note">　${x.yomi}</small>`:'対応する卦なし'}${NAN[n]?' <span class="tag warn" style="margin:0">難卦</span>':''}</td><td>${x.th||'—'}</td><td>${x.ca||'—'}</td></tr>`}).join('')}</tbody></table></div>
+    <div class="read" style="margin-top:14px"><h4>四大難卦</h4><p class="note">易で特に困難を表すとされる4つの卦です。不幸の予告ではなく、困難にどう向き合うかを考える材料として読みます</p>
+    <div class="scroll"><table class="matrix"><thead><tr><th>卦</th><th>KIN</th><th>向き合い方</th></tr></thead><tbody>${[3,29,39,47].map(n=>{const x=hexByN(n);return `<tr><td>${x.name}</td><td class="num">${x.from}〜${x.from+3}</td><td>${NAN[n]}</td></tr>`}).join('')}</tbody></table></div></div>`;
+  }else{
+    o=`<div class="reads">
+     <div class="read"><h4>マヤ暦と易の関係</h4><p>KINに易の卦を割り当てるのは、現代のマヤ暦鑑定で生まれた読み方です。古代マヤに中国の易があったわけではありません。13の月の暦を提唱したホゼ・アグエイアスがマヤ暦と易を結びつける考えを示しており、日本ではKINを4つずつ区切って64卦をあてはめる対応表が広く使われています。</p></div>
+     <div class="read"><h4>ふつうの易占いとの違い</h4><div class="scroll"><table class="matrix"><thead><tr><th></th><th>易占い</th><th>マヤ暦の易</th></tr></thead><tbody><tr><td>卦の決め方</td><td>筮竹・コインで立てる</td><td>KINで決まる</td></tr><tr><td>見るもの</td><td>その時々の問い</td><td>生まれ・年回り・日々のテーマ</td></tr><tr><td>変爻</td><td>立て方で決まる</td><td>KINだけでは決まらない</td></tr><tr><td>読み方</td><td>卦辞・爻辞</td><td>主に卦全体の意味</td></tr></tbody></table></div></div>
+     <div class="read"><h4>鑑定での使い方</h4><p><b>出生卦</b>：生涯のテーマ。紋章を資質、音を役割、易を成長課題として重ねます。<br><b>年回り卦</b>：誕生日のKINの卦を、次の誕生日までのテーマにします。<br><b>4日間の卦</b>：今日のKINの卦。13日のウェイブスペルと重ねて短い振り返りに。<br><b>鏡の向こう</b>：261−KINの卦は錯卦。補い合う視点として。<br><b>上卦・下卦</b>：外に表れる面と内側の面として読む一例です。</p></div>
+     <div class="read"><h4>相性・仕事に使うとき</h4><p>「相性を見る」タブで、ふたりの卦の関係（同じ卦・錯卦・綜卦・上卦や下卦が同じ）も表示しています。乾為天と坤為地なら「主導と受容」のように補い合う見方ができます。ただし相性・適職・成功を断定するものではなく、本人の状況や希望を優先して読みます。</p></div>
+     <div class="read"><h4>ご注意</h4><p>占いの象徴としての読み方で、性格や未来を科学的に予測するものではありません。卦のテーマ・注意点は伝統的な象意をもとにした要約で、特定の流派の公式の鑑定文ではありません。</p></div></div>`;
+  }
+  $('hexOut').innerHTML=o;
+}
 /* 年回り：誕生日ごとのKIN */
 function yearKinFor(p,y){return kinAt(y,p.m,p.m===2&&p.d===29&&!isLeap(y)?28:p.d);}
 function renderNow(){
   const {p,I}=cur,t=today();
   const passed=t.m>p.m||(t.m===p.m&&t.d>=p.d);
   const yNow=passed?t.y:t.y-1, kY=yearKinFor(p,yNow), tY=toneOf(kY), age=yNow-p.y;
-  const years=SYS==='ds'?Array.from({length:13},(_,i)=>yNow-(tY-1)+i):Array.from({length:13},(_,i)=>yNow-3+i);
+  const years=isDS()?Array.from({length:13},(_,i)=>yNow-(tY-1)+i):Array.from({length:13},(_,i)=>yNow-3+i);
   const kT=kinAt(t.y,t.m,t.d),IT=info(kT),rel=relations(I.k,kT);
   const daysLeft=(()=>{const wsDay=(kT-1)%13+1;return 13-wsDay;})();
   $('p-now').innerHTML=`<div class="lead"><h3>${yNow}年${p.m}月${p.d}日〜の1年は「${T[tY].year[0]}」</h3><p>年回りのKINは ${kY}「${kinName(kY)}」（${age}歳の誕生日から）。${T[tY].year[1]}今年は「${S[sealOf(kY)].kw.join('・')}」のエネルギーが追い風になります。</p></div>
-  <div class="lbl">${SYS==='ds'?'13年の周期（誕生日ごとに音がひとつ進み、13年でひと巡りします）':'誕生日ごとの年回り（古代マヤの暦では閏年の分だけ音の進み方がずれます）'}</div>
+  <div class="lbl">${isDS()?'13年の周期（誕生日ごとに音がひとつ進み、13年でひと巡りします）':'誕生日ごとの年回り（古代マヤの暦では閏年の分だけ音の進み方がずれます）'}</div>
   <div class="cycle">${years.map(y=>{const kk=yearKinFor(p,y);return `<div class="cy${y===yNow?' now':''}"><b>${toneOf(kk)}</b><span class="num">${y}</span><span>${S[sealOf(kk)].k}・${y-p.y}歳</span></div>`}).join('')}</div>
-  ${SYS==='ds'?`<p class="note">52年で、生まれたときと同じKINに戻ります（${p.y+52}年）。これをマヤ暦の「還暦」と呼びます</p>`:''}
+  ${isDS()?`<p class="note">52年で、生まれたときと同じKINに戻ります（${p.y+52}年）。これをマヤ暦の「還暦」と呼びます</p>`:''}
   <div class="trio">
    <div class="read"><div class="lbl">今年の年回り</div><div class="pnum">${badge(sealOf(kY),'sb')}<h4>KIN ${kY}<br>${kinName(kY)}</h4></div><p>音${tY}「${T[tY].n}」：テーマは「${T[tY].year[0].replace('年','')}」こと。</p></div>
    <div class="read"><div class="lbl">今日 ${t.m}/${t.d} のKIN</div><div class="pnum">${badge(IT.s,'sb')}<h4>KIN ${kT}<br>${kinName(kT)}</h4></div><p>「${S[IT.s].kw.join('・')}」の日。易は${hexShort(hexInfo(kT))}。${T[IT.t].day}${IT.gap?'今日は黒キンの日。エネルギーが強く流れ込むとされます。':''}</p></div>
    <div class="read"><div class="lbl">今日とあなた</div><p class="note" style="margin:0 0 4px">${CASTLE[IT.castle][0]}：52日間の${IT.castleDay}日目／${sealName(IT.ws)}のウェイブスペル：13日間の${IT.t}日目</p><div class="pnum"><h4>${rel.length?rel[0][0]:'いつもどおりの日'}</h4></div><p>${rel.length?rel.map(r=>r[2]).join(' '):`今日のウェイブスペルは「${sealName(IT.ws)}」（あと${daysLeft}日続きます）。この13日間のテーマ「${S[IT.ws].kw[0]}」を意識して過ごしましょう。`}</p></div>
   </div>
   <details class="life" id="life"><summary>人生のKIN年表（0〜103歳）</summary>
-   <div class="print-head">${p.name?esc(p.name)+' さん　':''}${birthdayKey(p)}　KIN ${I.k} ${kinName(I.k)}　人生のKIN年表（${SYS==='ds'?'13の月の暦':'古代マヤの暦'}）</div>
+   <div class="print-head">${p.name?esc(p.name)+' さん　':''}${birthdayKey(p)}　KIN ${I.k} ${kinName(I.k)}　人生のKIN年表（${SYSNAME[SYS]}）</div>
    <p class="note no-print">毎年の誕生日から次の誕生日の前日までの1年のKINです。今の1年に色を付けています</p>
    <div class="btns no-print" style="margin-top:6px"><button class="small" type="button" id="printLife">印刷・PDFで保存</button></div>
    <div class="lt-scroll"><table class="lt"><thead><tr><th>年齢</th><th>期間</th><th>KIN</th><th>年回り</th><th>音のテーマ</th></tr></thead><tbody>${Array.from({length:104},(_,a)=>{const y=p.y+a,kk=yearKinFor(p,y),tt=toneOf(kk);
@@ -787,7 +893,8 @@ function pairHTML(pa,pb){
   const bn=k=>`<div class="bn f${colOf(sealOf(k))}">${S[sealOf(k)].k}<small>KIN ${k}</small></div>`;
   return `<section><div class="pair">${bn(a)}<div class="x">×</div>${bn(b)}
    <div class="txt"><div class="mark">${pa.nm} × ${pb.nm}　${mark}</div><p style="margin:4px 0 0">${pa.nm}は「${kinName(a)}」、${pb.nm}は「${kinName(b)}」。</p>
-   <p class="note" style="margin-top:4px">${COLPAIR[ck]}</p></div></div>
+   <p class="note" style="margin-top:4px">${COLPAIR[ck]}</p>
+   <p class="note" style="margin-top:4px"><b>易</b>　${hexInfo(a).n?hexInfo(a).name:'卦なし'} × ${hexInfo(b).n?hexInfo(b).name:'卦なし'}：${hexRel(hexInfo(a),hexInfo(b))}</p></div></div>
    <div class="rels">${rel.length?rel.map(r=>`<div class="rel"><b>${r[0]}</b>　<span class="note">${r[1]}</span><p style="margin:2px 0 0">${r[2]}</p></div>`).join(''):`<div class="rel"><b>キンどうしの特別な関係はありません</b><p style="margin:2px 0 0">そのぶん互いに新しい世界を見せ合える関係です。${pb.nm}の紋章のキーワード「${S[B.s].kw.join('・')}」を意識して接すると、関係がぐっと深まります。</p></div>`}</div></section>`;
 }
 function compat(others){
@@ -849,12 +956,13 @@ $('tz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('p-about').innerHTML=`<div class="lead"><h3>マヤ暦とは</h3><p>古代マヤ文明で使われていた暦のひとつ「ツォルキン」は、13の数（銀河の音）と20の絵文字（太陽の紋章）を組み合わせた260日でひと巡りする暦です。生まれた日のKIN（キン＝日の番号）から、その人の性質や役割、人生の流れを読み解きます。</p></div>
 <div class="reads">
  <div class="read"><h4>KINの出し方</h4><p>13の音と20の紋章は、ふたつの歯車のように1日ずつ進みます。KIN1は「音1・紋章1（赤い竜）」、KIN2は「音2・紋章2（白い風）」……と進み、13×20＝260日で最初に戻ります。</p></div>
- <div class="read"><h4>2つの数え方</h4><p><b>13の月の暦</b>：ホゼ・アグエイアス氏が提唱したもので、日本で「マヤ暦」と言えばほとんどがこちら。1987年7月26日をKIN34とし、2月29日は数えません。<br><b>古代マヤの暦</b>：グアテマラ高地のマヤの人びとが今も使い続けている数え方。2012年12月21日が「4アハウ」（KIN160）にあたります。2つの数え方では同じ日でもKINが変わります。</p></div>
+ <div class="read"><h4>3つの数え方</h4><p><b>13の月の暦</b>：ホゼ・アグエイアス氏が提唱したもので、日本で「マヤ暦」と言えばほとんどがこちら。1987年7月26日をKIN34とし、2月29日は数えません（2月28日と同じKIN）。<br><b>シンクロニシティ研究会方式</b>：13の月の暦と同じ数え方ですが、うるう年は2月29日を1日として数えます。そのため2月29日〜3月31日のKINが1つ進み、4月1日を3月31日と同じKINにして元に戻します（例：2/28＝KIN71、2/29＝72、3/1＝73、3/31＝103、4/1＝103、4/2＝104）。<br><b>古代マヤの暦</b>：グアテマラ高地のマヤの人びとが今も使い続けている数え方。2012年12月21日が「4アハウ」（KIN160）にあたります。2つの数え方では同じ日でもKINが変わります。</p></div>
  <div class="read"><h4>五つの力</h4><p>KINを中心に、ガイド（上）・反対（左）・類似（右）・神秘（下）の4つのキンを十字に並べたもの。音はすべて同じで、紋章の組み合わせに決まりがあります。類似は紋章の番号の合計が19、反対は10ちがい、神秘はKINの合計が261、ガイドは音によって決まる同じ色の紋章です。</p></div>
  <div class="read"><h4>ウェイブスペルと黒キン</h4><p>260日を13日ずつに区切った20の波をウェイブスペルといい、音1の日の紋章がその波のテーマになります。ツォルキン表の中で黒く塗られた52日は「黒キン（銀河の活性化の門）」と呼ばれ、特別なエネルギーの日とされます。</p></div>
  <div class="read"><h4>5つの城</h4><p>260日を52日ずつ5つに分けたもの。${CASTLE.map((c,i)=>`${c[0]}（${c[1]}・KIN ${i*52+1}〜${i*52+52}）`).join('、')}。誕生・鍛錬・変容・収穫・祝福と、ひとつの物語のように巡ります。</p></div>
  <div class="read"><h4>マヤ暦と易</h4><p>13の月の暦を提唱したホゼ・アグエイアスは、260日のツォルキンと易の64卦に数のつながりがあると考えました。日本のマヤ暦では、KINを1から4つずつ区切って64卦をあてはめる対応表が広く使われていて、このページもそれに従っています。260を4つずつ区切ると65区画になるため、真ん中のKIN129〜132には対応する卦がありません（この区画を「太極」と呼ぶ表もあります）。</p>
-  <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">KINと卦の対応表を見る</summary><div class="scroll"><table class="matrix"><thead><tr><th>KIN</th><th>卦</th><th>テーマ</th></tr></thead><tbody>${HEXSEQ.map((n,i)=>{const h=hexInfo(i*4+1);return `<tr><td class="num">${i*4+1}〜${i*4+4}</td><td>${h.name}${h.yomi?`<small class="note">　${h.yomi}</small>`:''}</td><td>${h.kw||'—'}</td></tr>`}).join('')}</tbody></table></div></details></div>
+  <p class="note" style="margin-top:6px">対応表や読み方は「易の卦」タブで見られます。</p></div>
+ <div class="read"><h4>チャクラ（系）</h4><p>紋章の番号を5で割った余りで、20の紋章を4つずつ5つのグループ（地球家族）に分けたもの。${FAM.map((f,i)=>`${i}系＝${f[0]}（${f[1]}）：${Array.from({length:20},(_,j)=>j+1).filter(x=>x%5===i).map(sealName).join('・')}`).join('<br>')}<br>音3の人は、神秘キンの紋章を「追加の紋章」としてあわせ持つと読む流派もあります。</p></div>
  <div class="read"><h4>ほかの呼び名</h4><p>サイトや本によっては、反対キンと同じKIN（KINに130を足した日）を「絶対反対KIN」、神秘キンと同じKIN（261から引いた日）を「鏡の向こうのもう一人の自分（鏡KIN）」と呼ぶことがあります。また紋章を「顕在意識」、ウェイブスペルを「潜在意識」と言い分けることもあります。</p></div>
  <div class="read"><h4>年回り</h4><p>毎年の誕生日のKINが、その1年のエネルギーを表します。13の月の暦では誕生日ごとにKINが105ずつ進み、音がひとつずつ上がって13年でひと巡り、52年で生まれたときのKINに戻ります。</p></div>
  <div class="read"><h4>20の紋章と古代マヤの名前</h4><p>${Array.from({length:20},(_,i)=>`${i+1} ${sealName(i+1)}（${S[i+1].y}）`).join('、')}</p></div>
@@ -884,14 +992,14 @@ function build(Y){
     ['仕事・適職',`${s.work.replace(/。$/,'')}が向いています。${I.t===1||I.t===5||I.t===9?'自分が中心になって動かせる立場で、':I.t===3||I.t===12?'人と協力し合える環境で、':I.t===4||I.t===10?'形や成果が目に見える仕事で、':'自分のリズムを大切にできる環境で、'}本来の力が発揮されます。迷ったときはガイドの「${S[g].kw[0]}」を意識すると、進む方向が見えてきます。`],
     ['恋愛・パートナーシップ',`${s.love}類似キンの${sealName(an)}の人とは自然体でいられ、神秘キンの${sealName(oc)}の人とは言葉にしなくても通じ合える深いご縁があります。`],
     ['人間関係',`ガイドの${sealName(g)}の人は、${I.guide===I.k?'あなたと同じ紋章の人。似た価値観の人から学ぶことが多いでしょう':'あなたの道しるべになる存在です'}。反対キンの${sealName(at)}の人とは考え方の違いからぶつかることもありますが、自分にない視点をくれる大切な相手です。`],
-    ...(hexInfo(I.k).n?[[`易の卦「${hexInfo(I.k).name}」`,`KINに対応する易の卦は${hexInfo(I.k).name}（${hexInfo(I.k).yomi}）。テーマは「${hexInfo(I.k).kw}」です。${hexInfo(I.k).msg}`]]:[]),
+    ...(()=>{const h=hexInfo(I.k);if(!h.n)return [];const m=cuoOf(h);return [[`易の卦「${h.name}」`,`KINに対応する易の卦は${h.name}（${h.yomi}）。テーマは「${h.th}」、気をつけたいのは「${h.ca}」です。${h.msg}上卦は${h.up}（${TRIM[h.up][1]}）、下卦は${h.lo}（${TRIM[h.lo][1]}）。外では${TRIM[h.up][1].split('・')[0]}姿を見せながら、内側に${TRIM[h.lo][1].split('・')[0]}力を持つ形です。${NAN[h.n]?`四大難卦のひとつですが、不幸の予告ではありません。「${NAN[h.n]}」ことが、この卦を生かす鍵になります。`:''}鏡の向こう（KIN ${261-I.k}）の卦は錯卦の${m.name}（${m.th}）。あなたの持ち味を補う視点として意識してみましょう。`]];})(),
     [`${CASTLE[I.castle][0]}の生まれ`,`${CASTLE[I.castle][3]}。あなたはその${I.castleDay}日目に生まれ、人生のテーマにも「${CASTLE[I.castle][2]}」の色合いを帯びています。${I.gap?'さらに黒キン（銀河の活性化の門）の生まれ。人生に変化やドラマが多く、そのぶん周りに大きな影響を与える役割を持つとされます。':''}`]];
   R.actions=[`${LUCK[I.s]}（紋章の${sealName(I.s)}）`,`${LUCK[I.ws]}（心の奥の${sealName(I.ws)}）`,`迷ったら${LUCK[g]}（ガイドの${sealName(g)}）`];
   const yk=yearKinFor(p,Y),ty=toneOf(yk),ys=sealOf(yk),age=Y-p.y;
   const yrel=yk===I.k?'生まれたときと同じKINが巡る、人生の大きな節目の年です。':yk===I.guide?'ガイドキンが巡る年。導きを受けやすく、進むべき道がはっきりします。':yk===I.analog?'類似キンが巡る年。自然体で力を出しやすく、協力者にも恵まれます。':yk===I.anti?'反対キンが巡る年。新しい視点や刺激が入り、成長をうながされます。':yk===I.occult?'神秘キンが巡る年。隠れていた力が引き出され、思わぬ底力を発揮します。':'';
   R.year={Y,age,yk,lead:`${Y}年${p.m}月${p.d}日から${Y+1}年の誕生日の前日まで（${age}歳の1年）の年回りのKINは${yk}「${kinName(yk)}」。音${ty}の「${T[ty].year[0]}」にあたります。${T[ty].year[1]}`,
     lead2:`この1年は、${sealName(ys)}の「${S[ys].kw.join('・')}」のエネルギーが流れます。${ys===I.s?'自分の紋章と同じ紋章が巡る年。持ち味をそのまま発揮しやすく、自分らしさが際立つ1年です。':`いつもの${sealName(I.s)}の持ち味に、${S[ys].kw[0]}の要素を取り入れると流れに乗れます。`}${yrel?yrel:''}${GAP.has(yk)?'また、年回りが黒キンにあたる年。変化が起こりやすく、大きな転機になることもあります。':''}`,
-    points:[`テーマは「${T[ty].year[0].replace('年','')}」こと。${T[ty].day.replace('日','1年')}`,...(hexInfo(yk).n?[`この1年の易は${hexInfo(yk).name}（${hexInfo(yk).kw}）。${hexInfo(yk).msg}`]:[]),`開運の行動：${LUCK[ys]}。`,`${TCAU[ty]}`],
+    points:[`テーマは「${T[ty].year[0].replace('年','')}」こと。${T[ty].day.replace('日','1年')}`,...(hexInfo(yk).n?[`この1年の易は${hexInfo(yk).name}（${hexInfo(yk).th}）。${hexInfo(yk).msg}「${hexInfo(yk).ca}」には気をつけて。`]:[]),`開運の行動：${LUCK[ys]}。`,`${TCAU[ty]}`],
     next:Array.from({length:5},(_,i)=>{const y=Y+i,k=yearKinFor(p,y),tt=toneOf(k);return {h:`${y}年〜<small>${y-p.y}歳</small>`,t:`KIN ${k} ${kinName(k)}${GAP.has(k)?'（黒キン）':''}：${T[tt].year[0]}。${T[tt].year[1].split('。')[0]}。`};})};
   return R;
 }
@@ -919,7 +1027,7 @@ function blocks(){
   out.push({h:`<div class="covfig">${oracle(I)}<div><div class="kbig">KIN<b>${I.k}</b></div><div class="kname">${kinName(I.k)}</div><div class="basic">
     <b>太陽の紋章</b><span>${sealName(I.s)}（${S[I.s].kw.join('・')}）</span><b>銀河の音</b><span>音${I.t} ${T[I.t].n}（${T[I.t].kw.join('・')}）</span><b>ウェイブスペル</b><span>${sealName(I.ws)}</span>
     <b>ガイド</b><span>KIN ${I.guide} ${kinName(I.guide)}</span><b>類似</b><span>KIN ${I.analog} ${kinName(I.analog)}</span><b>反対</b><span>KIN ${I.anti} ${kinName(I.anti)}</span><b>神秘</b><span>KIN ${I.occult} ${kinName(I.occult)}</span>
-    <b>易の卦</b><span>${hexShort(hexInfo(I.k))}</span><b>城</b><span>${CASTLE[I.castle][0]}（${I.castleDay}日目）</span>${I.gap?'<b>黒キン</b><span>銀河の活性化の門</span>':''}<b>暦</b><span>${SYS==='ds'?'13の月の暦':'古代マヤの暦'}</span></div></div></div>`});
+    <b>系</b><span>${famStr(I.s)}</span><b>易の卦</b><span>${hexShort(hexInfo(I.k))}</span><b>城</b><span>${CASTLE[I.castle][0]}（${I.castleDay}日目）</span>${I.gap?'<b>黒キン</b><span>銀河の活性化の門</span>':''}<b>暦</b><span>${SYSNAME[SYS]}</span></div></div></div>`});
   let brk=true;
   for(const n of $('doc').children){
     if(n.classList.contains('yrs')){for(const r of n.children)out.push({h:`<div class="yrow"><b>${r.querySelector('b').innerHTML}</b><span>${esc(r.querySelector('[contenteditable]').innerText)}</span></div>`});continue}
@@ -929,7 +1037,7 @@ function blocks(){
     out.push({h:isH?n.outerHTML:`<${tag}${n.classList.contains('ttl')?' class="ttl"':''}>${esc(n.innerText)}</${tag}>`,brk:pb,keep:isH});
   }
   const m=$('cmsg').value.trim();if(m)out.push({h:`<div class="msg"><h3 style="margin-top:0">鑑定士からのメッセージ</h3><p style="white-space:pre-wrap">${esc(m)}</p></div>`});
-  out.push({h:`<p class="disc">本鑑定書はマヤ暦のツォルキン（${SYS==='ds'?'13の月の暦':'古代マヤの暦'}）にもとづく参考情報です。重要な判断はご自身の状況に合わせて行ってください。</p>`});
+  out.push({h:`<p class="disc">本鑑定書はマヤ暦のツォルキン（${SYSNAME[SYS]}）にもとづく参考情報です。重要な判断はご自身の状況に合わせて行ってください。</p>`});
   return out;
 }
 function paginate(bl){
@@ -966,13 +1074,13 @@ $('dl').addEventListener('click',async()=>{
 });
 
 /* tabs */
-const tabs=[...document.querySelectorAll('[role=tab]')];
+const tabs=[...document.querySelectorAll('#tabs [role=tab]')];
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('p-'+x.dataset.t).hidden=!on;});const c=$('tabs');if(c.scrollWidth>c.clientWidth)c.scrollTo({left:b.offsetLeft-c.offsetLeft-8,behavior:'smooth'});}));
 
 /* 暦の切り替え */
 const sysBtns=[...$('sys').querySelectorAll('button')];
 function showSys(){sysBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===SYS));
-  $('sysNote').textContent=SYS==='ds'?'日本の本やサイトの多くはこちらで計算しています':'同じ日でも「13の月の暦」とはKINが変わります';}
+  $('sysNote').textContent={ds:'日本の本やサイトの多くはこちらで計算しています。2月29日は2月28日と同じKINです',sk:'13の月の暦と同じですが、うるう年は2月29日も数えて3月1日〜31日のKINが1つ進み、4月1日で元に戻ります',tr:'同じ日でも「13の月の暦」とはKINが変わります'}[SYS];}
 sysBtns.forEach(b=>b.addEventListener('click',()=>{SYS=b.dataset.v;try{localStorage.setItem('maya-sys',SYS)}catch(e){}showSys();if(cur){tzSel=null;render(cur.p,$('who').querySelector('.sample')!==null);renderSaved();}}));
 showSys();
 
@@ -1006,7 +1114,7 @@ $('saveBtn').addEventListener('click',()=>{
 });
 $('copyBtn').addEventListener('click',async()=>{
   if(!cur)return;const {p,I}=cur,t=today(),kT=kinAt(t.y,t.m,t.d);
-  const lines=[`【マヤ暦】${p.name?p.name+' さん':''}（${birthdayKey(p)}・${SYS==='ds'?'13の月の暦':'古代マヤの暦'}）`,
+  const lines=[`【マヤ暦】${p.name?p.name+' さん':''}（${birthdayKey(p)}・${SYSNAME[SYS]}）`,
    `KIN ${I.k}「${kinName(I.k)}」${I.gap?'（黒キン）':''}`,
    `太陽の紋章：${sealName(I.s)}（${S[I.s].kw.join('・')}）／銀河の音：${I.t} ${T[I.t].n}／ウェイブスペル：${sealName(I.ws)}`,
    S[I.s].core,
