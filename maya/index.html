@@ -116,7 +116,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 /* tabs */
 .tabs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
 .tabs-head h2{font-size:24px}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .tabs button{text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;transition:border-color .15s,background .15s}
 .tabs button:hover{border-color:var(--accent)}
 .tabs .ti{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--f-display);background:var(--sunk);color:var(--accent)}
@@ -126,7 +126,8 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true] .ts{color:var(--accent-ink);opacity:.85}
 .tabs button[aria-selected=true] .ti{background:var(--accent-ink);color:var(--accent)}
 .tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--accent);transform:translateX(-50%) rotate(45deg);border-radius:2px}
-@media(max-width:960px){.tabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(168px,1fr);overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.tabs button{scroll-snap-align:start}}
+@media(min-width:1101px){.tabs .ti{display:none}.tabs button{grid-template-columns:minmax(0,1fr);padding:12px 14px}}
+@media(max-width:1100px){.tabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(168px,1fr);overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.tabs button{scroll-snap-align:start}}
 .pane{margin-top:14px;padding-top:20px;border-top:2px solid var(--accent)}
 .lead{background:var(--sunk);border-radius:16px;padding:18px 20px;margin-bottom:14px}
 .lead h3{font-size:20px;margin-bottom:6px}
@@ -288,27 +289,28 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
       <h2 class="ttl" id="ttl"></h2>
       <div class="chips" id="kw"></div>
       <div class="calc" id="calc"></div>
-      <div class="btns"><button class="ghost" type="button" id="saveBtn">☆ 保存する</button><button class="ghost" type="button" id="copyBtn">結果をコピー</button><span class="msg" id="msg" role="status"></span></div>
+      <div class="btns"><button class="ghost" type="button" id="saveBtn">☆ 保存する</button><button class="ghost" type="button" id="copyBtn">結果をコピー</button><button class="ghost" type="button" id="toRep">鑑定書を作る</button><span class="msg" id="msg" role="status"></span></div>
     </div>
   </section>
 </section>
 
-<section class="sec">
-  <h2>あなたのKINの構成</h2>
-  <p class="note">マヤ暦では、260日でひと巡りするKINの中に、紋章・音・ウェイブスペルと、あなたを支える4つのキンが組み込まれています。左の十字の図は「五つの力」と呼ばれる配置です</p>
-  <div class="cores" id="cores"></div>
-</section>
-
 <section class="sec" id="nowSec">
-  <div class="tabs-head"><h2>くわしく読む</h2><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
+  <div class="tabs-head"><h2>あなたのマヤ暦</h2><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" aria-selected="true" data-t="read"><span class="ti">紋</span><span class="tl">紋章と音を読む</span><span class="ts">性格・仕事・恋愛</span></button>
+    <button role="tab" aria-selected="true" data-t="kin"><span class="ti">五</span><span class="tl">KINの構成</span><span class="ts">五つの力・城</span></button>
+    <button role="tab" aria-selected="false" data-t="read"><span class="ti">紋</span><span class="tl">紋章と音を読む</span><span class="ts">性格・仕事・恋愛</span></button>
     <button role="tab" aria-selected="false" data-t="now"><span class="ti">13</span><span class="tl">今年・今日</span><span class="ts">年回りと今日のキン</span></button>
     <button role="tab" aria-selected="false" data-t="cmp"><span class="ti">縁</span><span class="tl">相性を見る</span><span class="ts">ふたりのキンの関係</span></button>
     <button role="tab" aria-selected="false" data-t="tz"><span class="ti">260</span><span class="tl">ツォルキン表</span><span class="ts">260日の暦と黒キン</span></button>
+    <button role="tab" aria-selected="false" data-t="rep"><span class="ti">書</span><span class="tl">鑑定書</span><span class="ts">総合鑑定・年運・PDF</span></button>
     <button role="tab" aria-selected="false" data-t="about"><span class="ti">?</span><span class="tl">マヤ暦とは</span><span class="ts">計算のしかた</span></button>
   </div>
-  <div class="pane" id="p-read"></div>
+  <div class="pane" id="p-kin">
+    <h3 style="font-size:20px">あなたのKINの構成</h3>
+    <p class="note">マヤ暦では、260日でひと巡りするKINの中に、紋章・音・ウェイブスペルと、あなたを支える4つのキンが組み込まれています。左の十字の図は「五つの力」と呼ばれる配置です</p>
+    <div class="cores" id="cores"></div>
+  </div>
+  <div class="pane" id="p-read" hidden></div>
   <div class="pane" id="p-now" hidden></div>
   <div class="pane" id="p-cmp" hidden>
     <div class="card">
@@ -334,22 +336,21 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
       <div class="card tz-detail" id="tzd"></div>
     </div>
   </div>
-  <div class="pane" id="p-about" hidden></div>
-</section>
-
-<section class="sec card" id="rep" aria-labelledby="repH">
-  <h2 id="repH" style="font-size:24px">鑑定書</h2>
-  <p class="note">KINと五つの力・年回りから、総合鑑定とその年の運勢を自動で書き起こします。文章はクリックして直接書き換えられます。生年月日や対象年を変えると作り直されます</p>
-  <div class="rep-bar">
-    <div class="field"><label for="ry">対象年（誕生日から1年）</label><select id="ry"></select></div>
-    <div class="field"><label for="cnm">鑑定士名（鑑定書に記載）</label><input id="cnm" maxlength="30" placeholder="例：〇〇鑑定室"></div>
-    <button class="go" type="button" id="mk">鑑定書PDFを作る</button>
+  <div class="pane" id="p-rep" hidden>
+    <h3 id="repH" style="font-size:20px">鑑定書を作る</h3>
+    <p class="note">KINと五つの力・年回りから、総合鑑定とその年の運勢を自動で書き起こします。文章はクリックして直接書き換えられます。生年月日や対象年を変えると作り直されます</p>
+    <div class="rep-bar">
+      <div class="field"><label for="ry">対象年（誕生日から1年）</label><select id="ry"></select></div>
+      <div class="field"><label for="cnm">鑑定士名（鑑定書に記載）</label><input id="cnm" maxlength="30" placeholder="例：〇〇鑑定室"></div>
+      <button class="go" type="button" id="mk">鑑定書PDFを作る</button>
+    </div>
+    <p class="msg" id="rmsg" aria-live="polite"></p>
+    <div id="pvWrap" hidden><div class="pv" id="pv"></div><div class="btns"><button class="go" type="button" id="dl">PDFを保存</button><span class="note" id="dmsg"></span></div></div>
+    <div class="doc" id="doc"></div>
+    <h3 style="font-size:17px;margin-top:22px">鑑定士からのメッセージ<span class="note">（任意・鑑定書の最後に入ります）</span></h3>
+    <textarea id="cmsg" style="margin-top:6px" placeholder="例：今年は「手放す年」。役目を終えたものを整理すると、次の流れが入ってきます。"></textarea>
   </div>
-  <p class="msg" id="rmsg" aria-live="polite"></p>
-  <div id="pvWrap" hidden><div class="pv" id="pv"></div><div class="btns"><button class="go" type="button" id="dl">PDFを保存</button><span class="note" id="dmsg"></span></div></div>
-  <div class="doc" id="doc"></div>
-  <h3 style="font-size:17px;margin-top:22px">鑑定士からのメッセージ<span class="note">（任意・鑑定書の最後に入ります）</span></h3>
-  <textarea id="cmsg" style="margin-top:6px" placeholder="例：今年は「手放す年」。役目を終えたものを整理すると、次の流れが入ってきます。"></textarea>
+  <div class="pane" id="p-about" hidden></div>
 </section>
 
 <section class="sec card" aria-labelledby="sv">
@@ -876,7 +877,7 @@ $('dl').addEventListener('click',async()=>{
 
 /* tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')];
-tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('p-'+x.dataset.t).hidden=!on;});}));
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('p-'+x.dataset.t).hidden=!on;});const c=$('tabs');if(c.scrollWidth>c.clientWidth)c.scrollTo({left:b.offsetLeft-c.offsetLeft-8,behavior:'smooth'});}));
 
 /* 暦の切り替え */
 const sysBtns=[...$('sys').querySelectorAll('button')];
@@ -885,6 +886,7 @@ function showSys(){sysBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v=
 sysBtns.forEach(b=>b.addEventListener('click',()=>{SYS=b.dataset.v;try{localStorage.setItem('maya-sys',SYS)}catch(e){}showSys();if(cur){tzSel=null;render(cur.p,$('who').querySelector('.sample')!==null);renderSaved();}}));
 showSys();
 
+$('toRep').addEventListener('click',()=>{document.querySelector('[data-t=rep]').click();$('tabs').scrollIntoView({behavior:'smooth'});});
 /* saved */
 const KEY='maya-note-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
@@ -900,7 +902,7 @@ function renderSaved(){
 $('saved').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=load(),s=a[i];
   if(b.dataset.a==='show'){fill(s);tzSel=null;render(s);window.scrollTo({top:0,behavior:'smooth'});}
-  if(b.dataset.a==='cmp'){if(cur){tabs[2].click();const r=rows[rows.length-1];const filled=rows.length<3&&rows.some(x=>x.el.querySelector('input').value);if(filled)addRow(s);else{r.set(s.y,s.m,s.d);r.el.querySelector('input').value=s.name||'';}compat(rows.map(x=>x.get()));$('p-cmp').scrollIntoView({behavior:'smooth'});}}
+  if(b.dataset.a==='cmp'){if(cur){document.querySelector('[data-t=cmp]').click();const r=rows[rows.length-1];const filled=rows.length<3&&rows.some(x=>x.el.querySelector('input').value);if(filled)addRow(s);else{r.set(s.y,s.m,s.d);r.el.querySelector('input').value=s.name||'';}compat(rows.map(x=>x.get()));$('p-cmp').scrollIntoView({behavior:'smooth'});}}
   if(b.dataset.a==='me'){a.forEach((x,j)=>x.me=j===i&&!s.me);store(a);}
   if(b.dataset.a==='del'){if(armed===i){a.splice(i,1);store(a);armed=null;}else{armed=i;}}
   else armed=null;
