@@ -95,6 +95,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 @media(max-width:520px){.cores{grid-template-columns:minmax(0,1fr)}}
 .core{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .core .n{grid-row:span 3;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 26px/1 var(--f-display);border:1px solid rgba(0,0,0,.15)}
+.core .n.hx{background:var(--sunk);color:var(--ink);border-color:transparent}
 .core .n.tone{background:var(--coral-t);color:var(--coral);font:600 32px/1 var(--f-num);border-color:transparent}
 .core h3{font-size:16px}
 .core .s{font-size:12px;color:var(--muted)}
@@ -515,6 +516,88 @@ const T=[null,
 {n:'宇宙',kw:['超越','持続','存在'],core:'13の音の最後、すべてを包み込み次へつなぐ音。物事を超越した広い視点と、存在そのものの力があります。',year:['完成と超越の年','13年周期の締めくくり。これまでの経験を振り返り、感謝とともに次の周期への準備をする年です。'],day:'振り返りと感謝で、次の流れへつなぐ日。'},
 ];
 
+
+/* ---- 易の卦（KIN4つごとに1卦。KIN129〜132は太極） ---- */
+const HEXSEQ=[1,43,44,14,28,34,50,9,32,5,57,26,48,11,18,10,46,58,6,38,47,54,64,61,40,60,59,41,29,19,4,13,0,7,49,33,30,31,55,56,37,62,63,53,22,39,36,52,25,15,17,12,21,45,51,35,42,16,3,20,27,8,24,23,2];
+const HN='乾為天 坤為地 水雷屯 山水蒙 水天需 天水訟 地水師 水地比 風天小畜 天沢履 地天泰 天地否 天火同人 火天大有 地山謙 雷地豫 沢雷随 山風蠱 地沢臨 風地観 火雷噬嗑 山火賁 山地剥 地雷復 天雷无妄 山天大畜 山雷頤 沢風大過 坎為水 離為火 沢山咸 雷風恒 天山遯 雷天大壮 火地晋 地火明夷 風火家人 火沢睽 水山蹇 雷水解 山沢損 風雷益 沢天夬 天風姤 沢地萃 地風升 沢水困 水風井 沢火革 火風鼎 震為雷 艮為山 風山漸 雷沢帰妹 雷火豊 火山旅 巽為風 兌為沢 風水渙 水沢節 風沢中孚 雷山小過 水火既済 火水未済'.split(' ');
+const HR='けんいてん こんいち すいらいちゅん さんすいもう すいてんじゅ てんすいしょう ちすいし すいちひ ふうてんしょうちく てんたくり ちてんたい てんちひ てんかどうじん かてんたいゆう ちさんけん らいちよ たくらいずい さんぷうこ ちたくりん ふうちかん からいぜいごう さんかひ さんちはく ちらいふく てんらいむぼう さんてんたいちく さんらいい たくふうたいか かんいすい りいか たくざんかん らいふうこう てんざんとん らいてんたいそう かちしん ちかめいい ふうかかじん かたくけい すいざんけん らいすいかい さんたくそん ふうらいえき たくてんかい てんぷうこう たくちすい ちふうしょう たくすいこん すいふうせい たくかかく かふうてい しんいらい ごんいさん ふうざんぜん らいたくきまい らいかほう かざんりょ そんいふう だいたく ふうすいかん すいたくせつ ふうたくちゅうふ らいざんしょうか すいかきせい かすいびせい'.split(' ');
+const HM=[
+['創造','天の力にあふれる卦。自分から大きく踏み出すとき。志を高く持ち、驕らずに進みます。'],
+['受容','大地のようにすべてを受け入れる卦。人を支え、従うことの強さが実りを生みます。'],
+['産みの苦しみ','始まりの混沌を表す卦。焦らず芽を育てれば、必ず伸びていきます。'],
+['学び','まだ若く未熟な状態を表す卦。わからないことは素直に教えを請うほど道が開けます。'],
+['待つ','機が熟すのを待つ卦。力を蓄え、楽しみながら時を待つと吉が訪れます。'],
+['争い','主張がぶつかりやすい卦。早めに歩み寄り、第三者の知恵を借りると収まります。'],
+['統率','人を率いる卦。規律と信頼で仲間をまとめ、目的に向かいます。'],
+['親しみ','人と手を取り合う卦。早めにつながりをつくると、よい協力関係に恵まれます。'],
+['小さく蓄える','大きく動くより足元を整える卦。小さな力を少しずつためていきます。'],
+['礼をもって進む','危うい場面でも、謙虚さと礼儀が身を守ってくれる卦です。'],
+['安泰','天と地が通じ合う、穏やかで安定した卦。感謝とともに次への備えを。'],
+['閉塞','物事が通じにくい卦。無理に動かず、内面を磨いて時を待ちます。'],
+['同志','志を同じくする仲間と広く手を結ぶ卦。仲間とならできないこともできます。'],
+['大いなる所有','豊かさと輝きに恵まれる卦。分かち合うほど満ちていきます。'],
+['謙虚','実力があっても控えめにふるまう卦。謙虚さが人と運を引き寄せます。'],
+['喜びと備え','楽しみが人を動かす卦。準備を整えておくと好機に乗れます。'],
+['従う','よい流れや人に従うことで道が開ける卦。柔軟さが鍵です。'],
+['立て直し','古い問題を放置せず、勇気をもって手を入れる卦です。'],
+['臨む','勢いが増してくる卦。思いやりを忘れず、積極的に臨みます。'],
+['観る','立ち止まって全体を観察する卦。自分も周りから見られていることを意識して。'],
+['噛み砕く','障害をはっきりと取り除く卦。けじめをつけることで道が通ります。'],
+['飾る','形や外見を整えることで中身も輝く卦。飾りすぎには注意。'],
+['剥がれる','古いものが崩れていく卦。無理に抗わず、守りを固めて次を待ちます。'],
+['再出発','一陽来復の卦。小さな一歩から、また始められます。'],
+['自然体','作為を捨て、誠実に流れに任せる卦。無心でいるほどうまくいきます。'],
+['大いに蓄える','知識や力を大きく蓄える卦。蓄えたものを活かすときが必ず来ます。'],
+['養う','体と心、言葉を養う卦。口にするもの・口から出すものを大切に。'],
+['背負いすぎ','荷が重すぎる卦。思い切った手を打つか、荷を下ろす勇気を。'],
+['試練','険しさが重なる卦。誠実さを保てば、必ず抜け出せます。'],
+['明るさ','火のように明るく輝く卦。正しいものに寄り添うほど光が増します。'],
+['感応','心が通い合い、自然と惹かれ合う卦。素直な気持ちがご縁を結びます。'],
+['継続','変わらず続けることが力になる卦。安定を喜ぶ心が吉を呼びます。'],
+['退く','引き際を見極める卦。いったん身を引くことで次に備えます。'],
+['勢い','力がみなぎる卦。勢い任せにならず、正しさを保つと大きく伸びます。'],
+['昇る','日が昇るように評価が上がる卦。積極的に前へ進みます。'],
+['光を隠す','困難なときに才能を見せすぎない卦。内に明るさを守って時を待ちます。'],
+['家族','身近な関係と家の中を整える卦。足元が整うと運が安定します。'],
+['背き合い','意見が分かれやすい卦。小さな一致を大切にすると道が開けます。'],
+['難所','足止めの卦。無理に進まず、助けを求め、回り道を選びます。'],
+['解放','こじれていたことがほどける卦。速やかに動き、許すことで楽になります。'],
+['減らして得る','先に譲る・減らすことで、のちに大きく返ってくる卦です。'],
+['増す','人のために動くほど自分も豊かになる卦。積極的な行動が吉です。'],
+['決断','思い切って決める卦。強引にならず、穏やかな決断を積み重ねます。'],
+['出会い','思いがけない出会いがある卦。出会いを楽しみつつ、流されすぎないように。'],
+['集まる','人や物が集まる卦。中心となる目的を大切にすると、まとまりが生まれます。'],
+['成長','芽が伸びるように少しずつ昇っていく卦。一つずつ積み重ねます。'],
+['困窮','苦しい状況の卦。言葉より行いで示し、信念を失わずに耐え抜きます。'],
+['井戸','尽きない恵みの卦。人と分かち合い、手入れを怠らないこと。'],
+['変革','古いものを改める卦。時機を見て、思い切って変えます。'],
+['協力','鼎（かなえ）の卦。人と知恵を持ち寄り、新しいものを育てます。'],
+['奮起','雷の驚きの卦。突然の出来事にも落ち着いて。驚きが目覚めをくれます。'],
+['止まる','山のように動かない卦。静かに自分を見つめることも前進のうちです。'],
+['少しずつ進む','順を追ってゆっくり確実に進む卦です。'],
+['順序','焦って進むとつまずく卦。立場と順序をわきまえて一つずつ。'],
+['豊かさ','盛大で豊かな卦。満ちれば欠けることを心に留めておきます。'],
+['旅','身軽に動く卦。謙虚に、行く先々での礼節を大切に。'],
+['柔順','風のように柔らかく入り込む卦。迷ったら信頼できる人に相談を。'],
+['喜び','楽しい語らいと交流の卦。笑顔と会話が運を開きます。'],
+['ほどける','わだかまりが溶ける卦。抱えていた問題が解け、離れるものは離れていきます。'],
+['節度','ほどよい加減を守る卦。節約・節制が吉を呼びます。'],
+['真心','誠意は必ず伝わる卦。心をこめて一人ひとりと向き合います。'],
+['小さく行き過ぎる','大きなことより、小さなことを丁寧にする卦です。'],
+['完成','整った状態を表す卦。完成したあとの油断に気をつけて。'],
+['未完成','まだ途中を表す卦。準備を重ねれば、これから実を結びます。']];
+const TAIKYOKU=['太極','64の卦すべての源で、どの卦の力も内に秘めた状態。ツォルキンのちょうど真ん中（KIN129〜132）にあたり、ここには特定の卦がありません。'];
+const TRI={'天':[1,1,1],'沢':[1,1,0],'火':[1,0,1],'雷':[1,0,0],'風':[0,1,1],'水':[0,1,0],'山':[0,0,1],'地':[0,0,0]};
+const hexNo=k=>HEXSEQ[Math.floor((k-1)/4)];
+const hexInfo=k=>{const n=hexNo(k);if(!n)return {n:0,name:'太極',yomi:'たいきょく',kw:TAIKYOKU[0],msg:TAIKYOKU[1],from:129};
+  const nm=HN[n-1],up=nm.includes('為')?nm[2]:nm[0],lo=nm.includes('為')?nm[2]:nm[1];
+  return {n,name:nm,yomi:HR[n-1],kw:HM[n-1][0],msg:HM[n-1][1],lines:[...TRI[lo],...TRI[up]],from:Math.floor((k-1)/4)*4+1};};
+function hexSVG(h,sz=64,col='currentColor'){
+  if(!h.n)return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="${col}" stroke-width="2.5"/><path d="M32 6a13 13 0 0 1 0 26a13 13 0 0 0 0 26a26 26 0 0 1 0-52z" fill="${col}"/><circle cx="32" cy="19" r="4" fill="var(--surface,#fff)"/><circle cx="32" cy="45" r="4" fill="${col}"/></svg>`;
+  let o=`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" role="img" aria-label="${h.name}">`;
+  h.lines.forEach((v,i)=>{const y=52-i*8.4;o+=v?`<rect x="10" y="${y}" width="44" height="5" rx="1" fill="${col}"/>`:`<rect x="10" y="${y}" width="19" height="5" rx="1" fill="${col}"/><rect x="35" y="${y}" width="19" height="5" rx="1" fill="${col}"/>`;});
+  return o+'</svg>';
+}
 /* ---- KINの計算 ---- */
 const kinOf=(t,s)=>{for(let k=1;k<=260;k++)if((k-1)%13+1===t&&(k-1)%20+1===s)return k;};
 const toneOf=k=>(k-1)%13+1, sealOf=k=>(k-1)%20+1;
@@ -620,6 +703,7 @@ function render(p,isSample){
     card('類似キン',`KIN ${I.analog}`,`似た者・支え合う力｜${kinName(I.analog)}`,I.analog,`「${S[sealOf(I.analog)].kw[0]}」の力があなたを後押しします。この紋章の人とは、自然体で分かり合える関係です。`),
     card('反対キン',`KIN ${I.anti}`,`刺激・成長をうながす力｜${kinName(I.anti)}`,I.anti,`自分にない「${S[sealOf(I.anti)].kw[0]}」の視点が、あなたの視野を広げてくれます。`),
     card('神秘キン',`KIN ${I.occult}`,`隠れた力・ここ一番の底力｜${kinName(I.occult)}`,I.occult,`表には出にくいけれど、いざというとき「${S[sealOf(I.occult)].kw[0]}」の力が湧き上がります。`),
+    (()=>{const h=hexInfo(k);return `<div class="core"><div class="n hx">${hexSVG(h,40)}</div><h3>易の卦<span class="s">　${h.name}（${h.yomi}）</span></h3><div class="s">${h.n?`KIN ${h.from}〜${h.from+3}の卦｜テーマ「${h.kw}」`:'KIN 129〜132（ツォルキンの中心）'}</div><p>${h.msg}</p></div>`})(),
     `<div class="core"><div class="n" style="background:var(--sunk);color:var(--accent)">城</div><h3>${CASTLE[I.castle][0]}<span class="s">　${CASTLE[I.castle][1]}</span></h3><div class="s">260日を52日ずつに分けた5つの城の${I.castle+1}番目｜テーマ「${CASTLE[I.castle][2]}」</div><p>${CASTLE[I.castle][3]}。あなたはその${I.castleDay}日目に生まれました。</p></div>`,
   ].join('')+(I.gap?`<div class="core"><div class="n" style="background:var(--gap);color:var(--gap-ink)">黒</div><h3>黒キン<span class="s">　銀河の活性化の門</span></h3><div class="s">260日のうち52日だけの特別な日</div><p>宇宙からのエネルギーを受け取りやすいとされる日の生まれ。変化の多い人生を、周りを巻き込みながら切りひらいていく人です。</p></div>`:'');
   renderRead();renderNow();renderTz(k);setupYears(p);report();
@@ -632,6 +716,7 @@ function renderRead(){
   <div class="reads">${[['強み・才能',s.strong],['課題・成長のヒント',s.weak],['仕事・向いている働き方',s.work],['恋愛・パートナーシップ',s.love]].map(([h,x])=>`<div class="read"><h4>${h}</h4><p>${x}</p></div>`).join('')}
   <div class="read"><h4><span class="dot c${c}"></span>${CNAME[c-1]}の紋章 ― ${CROLE[c-1][0]}力</h4><p>紋章は赤・白・青・黄の4色に分かれ、赤から黄へと巡ります。${CNAME[c-1]}は「${CROLE[c-1][2]}」を担う色です（方角は${CROLE[c-1][1]}）。</p></div>
   <div class="read"><h4>ウェイブスペル「${sealName(I.ws)}」</h4><p>KIN ${I.wsKin}から始まる13日間の波の中に生まれました。この波のテーマは「${S[I.ws].kw.join('・')}」。表には出にくい、心の奥の願いや人生を通じて向き合うテーマを表します。${S[I.ws].core.split('。')[0]}――そんな一面が、あなたの内側に眠っています。</p></div>
+  ${(()=>{const h=hexInfo(I.k);return `<div class="read"><h4 style="display:flex;gap:10px;align-items:center"><span style="color:var(--accent);flex:none">${hexSVG(h,34)}</span>易の卦「${h.name}」<small class="note">${h.yomi}</small></h4><p>マヤ暦では、KINを4つずつに区切って易の64卦をあてはめます（ホゼ・アグエイアスの説にもとづくとされ、日本のマヤ暦で広く使われている対応です）。あなたの卦のテーマは「${h.kw}」。${h.msg}</p></div>`})()}
   ${I.gap?`<div class="read"><h4>黒キン（銀河の活性化の門）</h4><p>ツォルキン表で黒く塗られた52日のひとつ。宇宙と地上をつなぐ門が開く日とされ、この日に生まれた人は人生にドラマが多く、変化を起こす役割を担うと言われます。</p></div>`:''}
   <div class="read"><h4>ガイドキン ${I.guide}「${kinName(I.guide)}」</h4><p>${I.guide===I.k?'音が1・6・11の人は、ガイドが自分と同じ紋章になります。自分の感覚を信じて進むことが、最良の道しるべです。':`あなたを導く存在。「${S[sealOf(I.guide)].kw.join('・')}」を意識すると、迷ったときに進むべき道が見えてきます。この紋章を持つ人が、人生の先生やメンターになることも。`}</p></div></div>`;
 }
@@ -650,7 +735,7 @@ function renderNow(){
   ${SYS==='ds'?`<p class="note">52年で、生まれたときと同じKINに戻ります（${p.y+52}年）。これをマヤ暦の「還暦」と呼びます</p>`:''}
   <div class="trio">
    <div class="read"><div class="lbl">今年の年回り</div><div class="pnum">${badge(sealOf(kY),'sb')}<h4>KIN ${kY}<br>${kinName(kY)}</h4></div><p>音${tY}「${T[tY].n}」：テーマは「${T[tY].year[0].replace('年','')}」こと。</p></div>
-   <div class="read"><div class="lbl">今日 ${t.m}/${t.d} のKIN</div><div class="pnum">${badge(IT.s,'sb')}<h4>KIN ${kT}<br>${kinName(kT)}</h4></div><p>「${S[IT.s].kw.join('・')}」の日。${T[IT.t].day}${IT.gap?'今日は黒キンの日。エネルギーが強く流れ込むとされます。':''}</p></div>
+   <div class="read"><div class="lbl">今日 ${t.m}/${t.d} のKIN</div><div class="pnum">${badge(IT.s,'sb')}<h4>KIN ${kT}<br>${kinName(kT)}</h4></div><p>「${S[IT.s].kw.join('・')}」の日。易は${hexInfo(kT).name}（${hexInfo(kT).kw}）。${T[IT.t].day}${IT.gap?'今日は黒キンの日。エネルギーが強く流れ込むとされます。':''}</p></div>
    <div class="read"><div class="lbl">今日とあなた</div><p class="note" style="margin:0 0 4px">${CASTLE[IT.castle][0]}：52日間の${IT.castleDay}日目／${sealName(IT.ws)}のウェイブスペル：13日間の${IT.t}日目</p><div class="pnum"><h4>${rel.length?rel[0][0]:'いつもどおりの日'}</h4></div><p>${rel.length?rel.map(r=>r[2]).join(' '):`今日のウェイブスペルは「${sealName(IT.ws)}」（あと${daysLeft}日続きます）。この13日間のテーマ「${S[IT.ws].kw[0]}」を意識して過ごしましょう。`}</p></div>
   </div>
   <details class="life" id="life"><summary>人生のKIN年表（0〜103歳）</summary>
@@ -752,6 +837,7 @@ function tzDetail(k){
   $('tzd').innerHTML=`<div class="lbl">${k===me?'あなたのKIN':k===kT?'今日のKIN':'選んだKIN'}</div><div class="pnum">${badge(I.s,'sb')}<h4>KIN ${k}<br>${kinName(k)}</h4></div>
    <p style="margin:6px 0 0;font-size:14px">紋章のキーワードは「${S[I.s].kw.join('・')}」、音${I.t}は「${T[I.t].kw.join('・')}」。ウェイブスペルは${sealName(I.ws)}（13日間の${I.t}日目）、${CASTLE[I.castle][0]}の${I.castleDay}日目。${I.gap?'<b>黒キン</b>の日です。':''}</p>
    ${k!==me&&rel.length?`<p class="note" style="margin-top:6px">あなたとの関係：${rel.map(r=>r[0]).join('・')}</p>`:''}
+   <p class="note" style="margin-top:6px">易の卦：${hexInfo(k).name}（${hexInfo(k).yomi}）― ${hexInfo(k).kw}</p>
    <p class="note" style="margin-top:6px">ガイド ${I.guide}・類似 ${I.analog}・反対 ${I.anti}・神秘 ${I.occult}</p>
    <form class="lookup" id="lk"><div class="field"><label for="lkd">日付からKINを調べる</label><input type="date" id="lkd" min="1900-01-01" max="2100-12-31"></div><button class="small" type="submit" style="min-height:44px">調べる</button></form>
    <p class="note" style="margin-top:8px">表のマスを押すと、そのKINを表示します</p>`;
@@ -766,6 +852,8 @@ $('p-about').innerHTML=`<div class="lead"><h3>マヤ暦とは</h3><p>古代マ�
  <div class="read"><h4>五つの力</h4><p>KINを中心に、ガイド（上）・反対（左）・類似（右）・神秘（下）の4つのキンを十字に並べたもの。音はすべて同じで、紋章の組み合わせに決まりがあります。類似は紋章の番号の合計が19、反対は10ちがい、神秘はKINの合計が261、ガイドは音によって決まる同じ色の紋章です。</p></div>
  <div class="read"><h4>ウェイブスペルと黒キン</h4><p>260日を13日ずつに区切った20の波をウェイブスペルといい、音1の日の紋章がその波のテーマになります。ツォルキン表の中で黒く塗られた52日は「黒キン（銀河の活性化の門）」と呼ばれ、特別なエネルギーの日とされます。</p></div>
  <div class="read"><h4>5つの城</h4><p>260日を52日ずつ5つに分けたもの。${CASTLE.map((c,i)=>`${c[0]}（${c[1]}・KIN ${i*52+1}〜${i*52+52}）`).join('、')}。誕生・鍛錬・変容・収穫・祝福と、ひとつの物語のように巡ります。</p></div>
+ <div class="read"><h4>マヤ暦と易</h4><p>13の月の暦を提唱したホゼ・アグエイアスは、260日のツォルキンと易の64卦に数のつながりがあると考えました。日本のマヤ暦では、KINを1から4つずつ区切って64卦をあてはめる対応表が広く使われていて、このページもそれに従っています。真ん中のKIN129〜132には卦がなく「太極」とされます（「対応する卦なし」とする表もあります）。</p>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">KINと卦の対応表を見る</summary><div class="scroll"><table class="matrix"><thead><tr><th>KIN</th><th>卦</th><th>テーマ</th></tr></thead><tbody>${HEXSEQ.map((n,i)=>{const h=hexInfo(i*4+1);return `<tr><td class="num">${i*4+1}〜${i*4+4}</td><td>${h.name}<small class="note">　${h.yomi}</small></td><td>${h.kw}</td></tr>`}).join('')}</tbody></table></div></details></div>
  <div class="read"><h4>ほかの呼び名</h4><p>サイトや本によっては、反対キンと同じKIN（KINに130を足した日）を「絶対反対KIN」、神秘キンと同じKIN（261から引いた日）を「鏡の向こうのもう一人の自分（鏡KIN）」と呼ぶことがあります。また紋章を「顕在意識」、ウェイブスペルを「潜在意識」と言い分けることもあります。</p></div>
  <div class="read"><h4>年回り</h4><p>毎年の誕生日のKINが、その1年のエネルギーを表します。13の月の暦では誕生日ごとにKINが105ずつ進み、音がひとつずつ上がって13年でひと巡り、52年で生まれたときのKINに戻ります。</p></div>
  <div class="read"><h4>20の紋章と古代マヤの名前</h4><p>${Array.from({length:20},(_,i)=>`${i+1} ${sealName(i+1)}（${S[i+1].y}）`).join('、')}</p></div>
@@ -795,13 +883,14 @@ function build(Y){
     ['仕事・適職',`${s.work.replace(/。$/,'')}が向いています。${I.t===1||I.t===5||I.t===9?'自分が中心になって動かせる立場で、':I.t===3||I.t===12?'人と協力し合える環境で、':I.t===4||I.t===10?'形や成果が目に見える仕事で、':'自分のリズムを大切にできる環境で、'}本来の力が発揮されます。迷ったときはガイドの「${S[g].kw[0]}」を意識すると、進む方向が見えてきます。`],
     ['恋愛・パートナーシップ',`${s.love}類似キンの${sealName(an)}の人とは自然体でいられ、神秘キンの${sealName(oc)}の人とは言葉にしなくても通じ合える深いご縁があります。`],
     ['人間関係',`ガイドの${sealName(g)}の人は、${I.guide===I.k?'あなたと同じ紋章の人。似た価値観の人から学ぶことが多いでしょう':'あなたの道しるべになる存在です'}。反対キンの${sealName(at)}の人とは考え方の違いからぶつかることもありますが、自分にない視点をくれる大切な相手です。`],
+    [`易の卦「${hexInfo(I.k).name}」`,`KINに対応する易の卦は${hexInfo(I.k).name}（${hexInfo(I.k).yomi}）。テーマは「${hexInfo(I.k).kw}」です。${hexInfo(I.k).msg}`],
     [`${CASTLE[I.castle][0]}の生まれ`,`${CASTLE[I.castle][3]}。あなたはその${I.castleDay}日目に生まれ、人生のテーマにも「${CASTLE[I.castle][2]}」の色合いを帯びています。${I.gap?'さらに黒キン（銀河の活性化の門）の生まれ。人生に変化やドラマが多く、そのぶん周りに大きな影響を与える役割を持つとされます。':''}`]];
   R.actions=[`${LUCK[I.s]}（紋章の${sealName(I.s)}）`,`${LUCK[I.ws]}（心の奥の${sealName(I.ws)}）`,`迷ったら${LUCK[g]}（ガイドの${sealName(g)}）`];
   const yk=yearKinFor(p,Y),ty=toneOf(yk),ys=sealOf(yk),age=Y-p.y;
   const yrel=yk===I.k?'生まれたときと同じKINが巡る、人生の大きな節目の年です。':yk===I.guide?'ガイドキンが巡る年。導きを受けやすく、進むべき道がはっきりします。':yk===I.analog?'類似キンが巡る年。自然体で力を出しやすく、協力者にも恵まれます。':yk===I.anti?'反対キンが巡る年。新しい視点や刺激が入り、成長をうながされます。':yk===I.occult?'神秘キンが巡る年。隠れていた力が引き出され、思わぬ底力を発揮します。':'';
   R.year={Y,age,yk,lead:`${Y}年${p.m}月${p.d}日から${Y+1}年の誕生日の前日まで（${age}歳の1年）の年回りのKINは${yk}「${kinName(yk)}」。音${ty}の「${T[ty].year[0]}」にあたります。${T[ty].year[1]}`,
     lead2:`この1年は、${sealName(ys)}の「${S[ys].kw.join('・')}」のエネルギーが流れます。${ys===I.s?'自分の紋章と同じ紋章が巡る年。持ち味をそのまま発揮しやすく、自分らしさが際立つ1年です。':`いつもの${sealName(I.s)}の持ち味に、${S[ys].kw[0]}の要素を取り入れると流れに乗れます。`}${yrel?yrel:''}${GAP.has(yk)?'また、年回りが黒キンにあたる年。変化が起こりやすく、大きな転機になることもあります。':''}`,
-    points:[`テーマは「${T[ty].year[0].replace('年','')}」こと。${T[ty].day.replace('日','1年')}`,`開運の行動：${LUCK[ys]}。`,`${TCAU[ty]}`],
+    points:[`テーマは「${T[ty].year[0].replace('年','')}」こと。${T[ty].day.replace('日','1年')}`,`この1年の易は${hexInfo(yk).name}（${hexInfo(yk).kw}）。${hexInfo(yk).msg}`,`開運の行動：${LUCK[ys]}。`,`${TCAU[ty]}`],
     next:Array.from({length:5},(_,i)=>{const y=Y+i,k=yearKinFor(p,y),tt=toneOf(k);return {h:`${y}年〜<small>${y-p.y}歳</small>`,t:`KIN ${k} ${kinName(k)}${GAP.has(k)?'（黒キン）':''}：${T[tt].year[0]}。${T[tt].year[1].split('。')[0]}。`};})};
   return R;
 }
@@ -829,7 +918,7 @@ function blocks(){
   out.push({h:`<div class="covfig">${oracle(I)}<div><div class="kbig">KIN<b>${I.k}</b></div><div class="kname">${kinName(I.k)}</div><div class="basic">
     <b>太陽の紋章</b><span>${sealName(I.s)}（${S[I.s].kw.join('・')}）</span><b>銀河の音</b><span>音${I.t} ${T[I.t].n}（${T[I.t].kw.join('・')}）</span><b>ウェイブスペル</b><span>${sealName(I.ws)}</span>
     <b>ガイド</b><span>KIN ${I.guide} ${kinName(I.guide)}</span><b>類似</b><span>KIN ${I.analog} ${kinName(I.analog)}</span><b>反対</b><span>KIN ${I.anti} ${kinName(I.anti)}</span><b>神秘</b><span>KIN ${I.occult} ${kinName(I.occult)}</span>
-    <b>城</b><span>${CASTLE[I.castle][0]}（${I.castleDay}日目）</span>${I.gap?'<b>黒キン</b><span>銀河の活性化の門</span>':''}<b>暦</b><span>${SYS==='ds'?'13の月の暦':'古代マヤの暦'}</span></div></div></div>`});
+    <b>易の卦</b><span>${hexInfo(I.k).name}（${hexInfo(I.k).kw}）</span><b>城</b><span>${CASTLE[I.castle][0]}（${I.castleDay}日目）</span>${I.gap?'<b>黒キン</b><span>銀河の活性化の門</span>':''}<b>暦</b><span>${SYS==='ds'?'13の月の暦':'古代マヤの暦'}</span></div></div></div>`});
   let brk=true;
   for(const n of $('doc').children){
     if(n.classList.contains('yrs')){for(const r of n.children)out.push({h:`<div class="yrow"><b>${r.querySelector('b').innerHTML}</b><span>${esc(r.querySelector('[contenteditable]').innerText)}</span></div>`});continue}
@@ -921,6 +1010,7 @@ $('copyBtn').addEventListener('click',async()=>{
    `太陽の紋章：${sealName(I.s)}（${S[I.s].kw.join('・')}）／銀河の音：${I.t} ${T[I.t].n}／ウェイブスペル：${sealName(I.ws)}`,
    S[I.s].core,
    `ガイド KIN${I.guide} ${kinName(I.guide)}／類似 KIN${I.analog} ${kinName(I.analog)}／反対 KIN${I.anti} ${kinName(I.anti)}／神秘 KIN${I.occult} ${kinName(I.occult)}`,
+   `易の卦：${hexInfo(I.k).name}（${hexInfo(I.k).kw}）`,
    `今日 ${t.m}/${t.d} のKIN：${kT} ${kinName(kT)}`];
   try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='コピーしました';}catch(e){$('msg').textContent='コピーできませんでした';}
 });
