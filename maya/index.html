@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f5a52">
 <title>マヤ暦｜太陽の紋章・銀河の音・KIN</title>
-<meta name="description" content="生年月日からマヤ暦のKIN（キン）・太陽の紋章・銀河の音・ウェイブスペル、ガイド・類似・反対・神秘キンを出し、性格・今年の年回り・今日のキン・相性・ツォルキン表まで読み解きます。">
+<meta name="description" content="生年月日からマヤ暦のKIN（キン）・太陽の紋章・銀河の音・ウェイブスペル、ガイド・類似・反対・神秘キンを出し、性格・今年の年回り・今日のキン・相性・ツォルキン表まで読み解きます。鑑定書PDFも作れます。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="マヤ暦">
 <meta property="og:title" content="マヤ暦｜太陽の紋章・銀河の音・KIN">
-<meta property="og:description" content="生年月日からマヤ暦のKIN（キン）・太陽の紋章・銀河の音・ウェイブスペル、ガイド・類似・反対・神秘キンを出し、性格・今年の年回り・今日のキン・相性・ツォルキン表まで読み解きます。">
+<meta property="og:description" content="生年月日からマヤ暦のKIN（キン）・太陽の紋章・銀河の音・ウェイブスペル、ガイド・類似・反対・神秘キンを出し、性格・今年の年回り・今日のキン・相性・ツォルキン表まで読み解きます。鑑定書PDFも作れます。">
 <meta property="og:url" content="https://officenekonote.github.io/divination/maya/">
 <meta property="og:image" content="https://officenekonote.github.io/divination/maya/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -216,6 +216,49 @@ details.life summary{cursor:pointer;font-weight:700;font-family:var(--f-display)
  body.print-life #p-now>*:not(details){display:none!important}body.print-life details.life{border:0;padding:0}body.print-life .lt-scroll{max-height:none;overflow:visible}body.print-life .no-print{display:none}
  body.print-life .print-head{display:block!important}}
 .print-head{display:none;font-family:var(--f-display);font-size:18px;margin-bottom:6px}
+/* 鑑定レポート */
+.rep-bar{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:12px;align-items:end;margin:12px 0 6px}
+@media(max-width:700px){.rep-bar{grid-template-columns:minmax(0,1fr)}}
+.doc{margin-top:14px;max-width:760px}
+.doc h2{font-size:21px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--accent);color:var(--accent)}
+.doc h2:first-child{margin-top:4px}
+.doc h3{font-size:17px;margin:16px 0 4px;color:var(--coral)}
+.doc p{margin:0 0 8px}.doc ul{margin:0 0 8px;padding-left:1.3em}
+.doc .ttl{font-family:var(--f-display);font-size:20px;font-weight:700;margin:4px 0 8px}
+.doc .yrs{display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:8px}
+.doc .yrs div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.doc .yrs b{font-family:var(--f-display)}
+.doc .yrs small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+[contenteditable]{border-radius:4px;padding:1px 3px;margin-inline:-3px}
+[contenteditable]:hover{background:var(--sunk)}
+textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:96px;resize:vertical}
+.pv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px}
+.pv img{flex:none;width:min(300px,70vw);scroll-snap-align:start;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);background:#fff}
+#stage{position:fixed;left:-30000px;top:0}
+.a4{--bg:#fff;--surface:#fff;--sunk:#e6efe9;--ink:#18302a;--muted:#587068;--line:#d3e2da;--accent:#1d7262;--accent-ink:#fff;--coral:#9a742a;--coral-t:#f6ecd2;--teal-t:#dcefe8;--c-white:#f7f4ec;--gap:#22312c;--gap-ink:#e8d6a8;color-scheme:light;
+ width:794px;height:1123px;background:#fff;color:#18302a;padding:52px 60px 40px;position:relative;font:14px/1.8 "Zen Kaku Gothic New",sans-serif;overflow:hidden;margin-bottom:20px}
+.a4in{height:1003px;overflow:hidden}
+.a4 .pg{position:absolute;bottom:22px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:10px;color:#8aa096;border-top:1px solid #e1ebe5;padding-top:6px}
+.a4 .cov{border-bottom:3px double #1d7262;padding:12px 0 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.a4 .cov h1{font:700 34px/1.4 "Shippori Mincho B1",serif;margin:0;color:#1d7262;letter-spacing:.06em}
+.a4 .cov p{margin:4px 0 0;font-size:13px;color:#587068}
+.a4 .cov .who{text-align:right;font:700 22px/1.3 "Shippori Mincho B1",serif}
+.a4 .cov .who small{display:block;font:400 12px "Zen Kaku Gothic New";color:#587068}
+.a4 .covfig{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;margin:6px 0 8px}
+.a4 .covfig svg{width:330px;height:330px;display:block}
+.a4 .kbig{font:600 15px/1 "Playfair Display",serif;letter-spacing:.12em;color:#9a742a}.a4 .kbig b{font-size:40px;letter-spacing:0;margin-left:4px}
+.a4 .kname{font:700 26px/1.4 "Shippori Mincho B1",serif;margin:6px 0 10px}
+.a4 .basic{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
+.a4 .basic b{color:#587068;font-weight:400}
+.a4 h2{font:700 21px/1.3 "Shippori Mincho B1",serif;margin:14px 0 6px;color:#1d7262;border-bottom:1px solid #1d7262;padding-bottom:4px}
+.a4 h3{font:700 16px/1.4 "Shippori Mincho B1",serif;margin:12px 0 2px;color:#9a742a}
+.a4 p{margin:0 0 6px}.a4 ul{margin:0 0 6px;padding-left:1.3em}
+.a4 .ttl{font:700 19px/1.5 "Shippori Mincho B1",serif;margin:6px 0 8px}
+.a4 .yrow{display:grid;grid-template-columns:8.5em 1fr;gap:10px;border-bottom:1px solid #e1ebe5;padding:4px 0;font-size:13px;line-height:1.6}
+.a4 .yrow small{display:block;font-size:10px;color:#8aa096;font-weight:400;line-height:1.3}
+.a4 .msg{color:#18302a;font-weight:400;font-size:14px;border:1px solid #d3e2da;border-radius:6px;padding:10px 14px;margin-top:10px}
+.a4 .disc{font-size:10.5px;color:#8aa096;margin-top:10px}
+.a4 .glow{animation:none;opacity:.45}
 footer{margin-top:40px;font-size:13px;color:var(--muted)}
 @media(prefers-reduced-motion:no-preference){.glow{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.3}to{opacity:.75}}}
 </style></head><body>
@@ -294,14 +337,30 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="pane" id="p-about" hidden></div>
 </section>
 
+<section class="sec card" id="rep" aria-labelledby="repH">
+  <h2 id="repH" style="font-size:24px">鑑定書</h2>
+  <p class="note">KINと五つの力・年回りから、総合鑑定とその年の運勢を自動で書き起こします。文章はクリックして直接書き換えられます。生年月日や対象年を変えると作り直されます</p>
+  <div class="rep-bar">
+    <div class="field"><label for="ry">対象年（誕生日から1年）</label><select id="ry"></select></div>
+    <div class="field"><label for="cnm">鑑定士名（鑑定書に記載）</label><input id="cnm" maxlength="30" placeholder="例：〇〇鑑定室"></div>
+    <button class="go" type="button" id="mk">鑑定書PDFを作る</button>
+  </div>
+  <p class="msg" id="rmsg" aria-live="polite"></p>
+  <div id="pvWrap" hidden><div class="pv" id="pv"></div><div class="btns"><button class="go" type="button" id="dl">PDFを保存</button><span class="note" id="dmsg"></span></div></div>
+  <div class="doc" id="doc"></div>
+  <h3 style="font-size:17px;margin-top:22px">鑑定士からのメッセージ<span class="note">（任意・鑑定書の最後に入ります）</span></h3>
+  <textarea id="cmsg" style="margin-top:6px" placeholder="例：今年は「手放す年」。役目を終えたものを整理すると、次の流れが入ってきます。"></textarea>
+</section>
+
 <section class="sec card" aria-labelledby="sv">
   <h2 id="sv" style="font-size:20px">保存した人</h2>
   <p class="note" style="margin-bottom:10px">このブラウザに保存しています。☆を付けた人が次回最初に表示されます</p>
   <div class="saved-list" id="saved"></div>
 </section>
 
-<footer>マヤ暦のツォルキン（260日暦）にもとづく占いです。「13の月の暦」はホゼ・アグエイアス氏が提唱した数え方で、1987年7月26日をKIN34とし、2月29日は数えません（2月28日と同じKINになります）。「古代マヤの暦」は、グアテマラ高地で今も使われている数え方（GMT相関 584283）で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
+<footer>鑑定書PDFは html2canvas・jsPDF（MIT、<a href="licenses.txt" style="color:inherit">ライセンス全文</a>）で作ります。マヤ暦のツォルキン（260日暦）にもとづく占いです。「13の月の暦」はホゼ・アグエイアス氏が提唱した数え方で、1987年7月26日をKIN34とし、2月29日は数えません（2月28日と同じKINになります）。「古代マヤの暦」は、グアテマラ高地で今も使われている数え方（GMT相関 584283）で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
 </main>
+<div id="stage" aria-hidden="true"></div>
 
 <script>
 {
@@ -562,7 +621,7 @@ function render(p,isSample){
     card('神秘キン',`KIN ${I.occult}`,`隠れた力・ここ一番の底力｜${kinName(I.occult)}`,I.occult,`表には出にくいけれど、いざというとき「${S[sealOf(I.occult)].kw[0]}」の力が湧き上がります。`),
     `<div class="core"><div class="n" style="background:var(--sunk);color:var(--accent)">城</div><h3>${CASTLE[I.castle][0]}<span class="s">　${CASTLE[I.castle][1]}</span></h3><div class="s">260日を52日ずつに分けた5つの城の${I.castle+1}番目｜テーマ「${CASTLE[I.castle][2]}」</div><p>${CASTLE[I.castle][3]}。あなたはその${I.castleDay}日目に生まれました。</p></div>`,
   ].join('')+(I.gap?`<div class="core"><div class="n" style="background:var(--gap);color:var(--gap-ink)">黒</div><h3>黒キン<span class="s">　銀河の活性化の門</span></h3><div class="s">260日のうち52日だけの特別な日</div><p>宇宙からのエネルギーを受け取りやすいとされる日の生まれ。変化の多い人生を、周りを巻き込みながら切りひらいていく人です。</p></div>`:'');
-  renderRead();renderNow();renderTz(k);
+  renderRead();renderNow();renderTz(k);setupYears(p);report();
   $('cmpOut').innerHTML='';
 }
 function renderRead(){
@@ -710,6 +769,108 @@ $('p-about').innerHTML=`<div class="lead"><h3>マヤ暦とは</h3><p>古代マ�
  <div class="read"><h4>年回り</h4><p>毎年の誕生日のKINが、その1年のエネルギーを表します。13の月の暦では誕生日ごとにKINが105ずつ進み、音がひとつずつ上がって13年でひと巡り、52年で生まれたときのKINに戻ります。</p></div>
  <div class="read"><h4>20の紋章と古代マヤの名前</h4><p>${Array.from({length:20},(_,i)=>`${i+1} ${sealName(i+1)}（${S[i+1].y}）`).join('、')}</p></div>
 </div>`;
+
+
+/* ---------- 鑑定書 ---------- */
+const LUCK=[null,'新しいことを始める、人を育てる、食事を丁寧にとる','思いを言葉にして伝える、深呼吸する、風通しのよい場所で過ごす','夢やほしいものを書き出す、ひとりの静かな時間をとる','学びの種をまく、本を読む、植物を育てる','体を動かす、好きなことに没頭する時間をつくる','役目を終えたものを手放す、人と人をつなぐ、旅に出る','手を使う作業（料理・手仕事・掃除）、人のお世話をする','身の回りを美しく整える、芸術や美しいものに触れる','水に触れる、お風呂や掃除で身も心も浄化する','家族や仲間に感謝を伝える、約束を大切にする','遊び心を忘れずに笑う、ワクワクすることを優先する','自分で選び、自分で決める、知恵を人に分ける','人の役に立つことをする、行ったことのない場所へ出かける','許す・受け入れる、ひとつのことに真剣に向き合う','未来の計画を描く、高い場所から景色を眺める','「なぜ？」と問いかけ、怖くても一歩挑戦する','偶然のサインに乗る、仲間と心をひとつにする','身の回りを整理整頓する、正直でいる、鏡を磨く','思い切って変化を起こす、料理や家族団らんを楽しむ','感謝と笑顔を忘れない、朝日を浴びる、まとめ役を引き受ける'];
+const TCAU=[null,'目的をひとつに絞らないと、力が散りやすくなります。','迷いや課題を抱え込みすぎず、「挑戦」として楽しむ気持ちを。','人のために動きすぎて、自分のことを後回しにしないように。','形や枠にこだわりすぎると、窮屈になってしまいます。','何でも自分で抱え込まず、中心にいながら人に任せることも大切です。','バランスを取ろうとして、自分の気持ちを抑えすぎないように。','周りの声に流されず、自分の内なる声を優先して。','理想と現実のずれを、自分や人に厳しく責めすぎないように。','意図が強いぶん、周りを置き去りにしないよう歩調を合わせて。','結果を急がず、形になるまでの過程も大切に。','手放すことを恐れて、古いものを抱え込まないように。','協力を求める前に、ひとりで頑張りすぎないように。','理想が大きくなりすぎて、足元がおろそかにならないように。'];
+const first=t=>t.split('。')[0]+'。';
+const curYearOf=p=>{const t=today();return (t.m>p.m||(t.m===p.m&&t.d>=p.d))?t.y:t.y-1;};
+function setupYears(p){
+  const sel=$('ry'),keep=+sel.value,yNow=curYearOf(p);
+  sel.innerHTML=Array.from({length:104},(_,a)=>p.y+a).map(y=>`<option value="${y}">${y}年${p.m}月${p.d}日〜（${y-p.y}歳）</option>`).join('');
+  sel.value=(sel.dataset.who===birthdayKey(p)&&keep)?keep:yNow;sel.dataset.who=birthdayKey(p);
+}
+function build(Y){
+  const {p,I}=cur,s=S[I.s],t=T[I.t],w=S[I.ws],c=colOf(I.s),nm=p.name?p.name+'さん':'あなた';
+  const g=sealOf(I.guide),an=sealOf(I.analog),at=sealOf(I.anti),oc=sealOf(I.occult);
+  const R={title:`${kinName(I.k)}――${T[I.t].kw[0]}の力で「${s.kw[0]}」を輝かせる人`};
+  R.intro=[`${nm}のKINは${I.k}「${kinName(I.k)}」です。${s.core}`,
+    `銀河の音は${I.t}「${t.n}」。${t.core}この「${t.kw.join('・')}」のリズムで、${sealName(I.s)}の力を使っていくのが${nm}らしい生き方です。`,
+    `心の奥にあるウェイブスペルは「${sealName(I.ws)}」。${I.ws===I.s?'紋章と同じ紋章なので、表に見せている顔と心の奥の願いが一致しています。迷いが少なく、まっすぐに自分の道を進める人です。':`表には見えにくいところで「${w.kw.join('・')}」を求めています。${first(w.core).replace(/。$/,'')}――そんな一面が、${nm}の内側に眠っています。`}`];
+  R.strengths=[...s.strong.replace(/。$/,'').split('、'),`音${I.t}が授ける「${t.kw.join('・')}」の力`];
+  R.cautions=[s.weak,TCAU[I.t]];
+  R.areas=[
+    ['仕事・適職',`${s.work.replace(/。$/,'')}が向いています。${I.t===1||I.t===5||I.t===9?'自分が中心になって動かせる立場で、':I.t===3||I.t===12?'人と協力し合える環境で、':I.t===4||I.t===10?'形や成果が目に見える仕事で、':'自分のリズムを大切にできる環境で、'}本来の力が発揮されます。迷ったときはガイドの「${S[g].kw[0]}」を意識すると、進む方向が見えてきます。`],
+    ['恋愛・パートナーシップ',`${s.love}類似キンの${sealName(an)}の人とは自然体でいられ、神秘キンの${sealName(oc)}の人とは言葉にしなくても通じ合える深いご縁があります。`],
+    ['人間関係',`ガイドの${sealName(g)}の人は、${I.guide===I.k?'あなたと同じ紋章の人。似た価値観の人から学ぶことが多いでしょう':'あなたの道しるべになる存在です'}。反対キンの${sealName(at)}の人とは考え方の違いからぶつかることもありますが、自分にない視点をくれる大切な相手です。`],
+    [`${CASTLE[I.castle][0]}の生まれ`,`${CASTLE[I.castle][3]}。あなたはその${I.castleDay}日目に生まれ、人生のテーマにも「${CASTLE[I.castle][2]}」の色合いを帯びています。${I.gap?'さらに黒キン（銀河の活性化の門）の生まれ。人生に変化やドラマが多く、そのぶん周りに大きな影響を与える役割を持つとされます。':''}`]];
+  R.actions=[`${LUCK[I.s]}（紋章の${sealName(I.s)}）`,`${LUCK[I.ws]}（心の奥の${sealName(I.ws)}）`,`迷ったら${LUCK[g]}（ガイドの${sealName(g)}）`];
+  const yk=yearKinFor(p,Y),ty=toneOf(yk),ys=sealOf(yk),age=Y-p.y;
+  const yrel=yk===I.k?'生まれたときと同じKINが巡る、人生の大きな節目の年です。':yk===I.guide?'ガイドキンが巡る年。導きを受けやすく、進むべき道がはっきりします。':yk===I.analog?'類似キンが巡る年。自然体で力を出しやすく、協力者にも恵まれます。':yk===I.anti?'反対キンが巡る年。新しい視点や刺激が入り、成長をうながされます。':yk===I.occult?'神秘キンが巡る年。隠れていた力が引き出され、思わぬ底力を発揮します。':'';
+  R.year={Y,age,yk,lead:`${Y}年${p.m}月${p.d}日から${Y+1}年の誕生日の前日まで（${age}歳の1年）の年回りのKINは${yk}「${kinName(yk)}」。音${ty}の「${T[ty].year[0]}」にあたります。${T[ty].year[1]}`,
+    lead2:`この1年は、${sealName(ys)}の「${S[ys].kw.join('・')}」のエネルギーが流れます。${ys===I.s?'自分の紋章と同じ紋章が巡る年。持ち味をそのまま発揮しやすく、自分らしさが際立つ1年です。':`いつもの${sealName(I.s)}の持ち味に、${S[ys].kw[0]}の要素を取り入れると流れに乗れます。`}${yrel?yrel:''}${GAP.has(yk)?'また、年回りが黒キンにあたる年。変化が起こりやすく、大きな転機になることもあります。':''}`,
+    points:[`テーマは「${T[ty].year[0].replace('年','')}」こと。${T[ty].day.replace('日','1年')}`,`開運の行動：${LUCK[ys]}。`,`${TCAU[ty]}`],
+    next:Array.from({length:5},(_,i)=>{const y=Y+i,k=yearKinFor(p,y),tt=toneOf(k);return {h:`${y}年〜<small>${y-p.y}歳</small>`,t:`KIN ${k} ${kinName(k)}${GAP.has(k)?'（黒キン）':''}：${T[tt].year[0]}。${T[tt].year[1].split('。')[0]}。`};})};
+  return R;
+}
+let REP=null;
+const ce=t=>`<span contenteditable="true">${esc(t)}</span>`;
+function renderDoc(){
+  const R=REP,y=R.year;
+  $('doc').innerHTML=`<h2>総合鑑定 ― どんな人か</h2><p class="ttl" contenteditable="true">${esc(R.title)}</p>${R.intro.map(x=>`<p contenteditable="true">${esc(x)}</p>`).join('')}
+  <h3>強み・才能</h3><ul>${R.strengths.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  <h3>気をつけたいこと</h3><ul>${R.cautions.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  ${R.areas.map(([h,t])=>`<h3>${esc(h)}</h3><p contenteditable="true">${esc(t)}</p>`).join('')}
+  <h3>開運のヒント</h3><ul>${R.actions.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  <h2>${y.Y}年の運勢（${y.age}歳の1年）</h2><p class="ttl" contenteditable="true">${esc(`年回り KIN ${y.yk}「${kinName(y.yk)}」― ${T[toneOf(y.yk)].year[0]}`)}</p>
+  <p contenteditable="true">${esc(y.lead)}</p><p contenteditable="true">${esc(y.lead2)}</p>
+  <h3>この1年のポイント</h3><ul>${y.points.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  <h3>これから5年の流れ</h3><div class="yrs">${y.next.map(r=>`<div><b>${r.h}</b><span contenteditable="true">${esc(r.t)}</span></div>`).join('')}</div>`;
+}
+function report(){REP=build(+$('ry').value);renderDoc();$('pvWrap').hidden=true;$('rmsg').textContent='';}
+$('ry').addEventListener('change',()=>cur&&report());
+
+const loadJs=src=>new Promise((ok,ng)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>ng(new Error(src+' を読み込めませんでした'));document.head.appendChild(e)});
+function blocks(){
+  const {p,I}=cur,cn=$('cnm').value.trim(),t=today(),out=[];
+  out.push({h:`<div class="cov"><div><h1>マヤ暦 鑑定書</h1><p>${$('ry').value}年版　作成日 ${t.y}/${t.m}/${t.d}${cn?'　鑑定：'+esc(cn):''}</p></div><div class="who">${p.name?esc(p.name)+' 様':''}<small>${birthdayKey(p)}</small></div></div>`});
+  out.push({h:`<div class="covfig">${oracle(I)}<div><div class="kbig">KIN<b>${I.k}</b></div><div class="kname">${kinName(I.k)}</div><div class="basic">
+    <b>太陽の紋章</b><span>${sealName(I.s)}（${S[I.s].kw.join('・')}）</span><b>銀河の音</b><span>音${I.t} ${T[I.t].n}（${T[I.t].kw.join('・')}）</span><b>ウェイブスペル</b><span>${sealName(I.ws)}</span>
+    <b>ガイド</b><span>KIN ${I.guide} ${kinName(I.guide)}</span><b>類似</b><span>KIN ${I.analog} ${kinName(I.analog)}</span><b>反対</b><span>KIN ${I.anti} ${kinName(I.anti)}</span><b>神秘</b><span>KIN ${I.occult} ${kinName(I.occult)}</span>
+    <b>城</b><span>${CASTLE[I.castle][0]}（${I.castleDay}日目）</span>${I.gap?'<b>黒キン</b><span>銀河の活性化の門</span>':''}<b>暦</b><span>${SYS==='ds'?'13の月の暦':'古代マヤの暦'}</span></div></div></div>`});
+  let brk=true;
+  for(const n of $('doc').children){
+    if(n.classList.contains('yrs')){for(const r of n.children)out.push({h:`<div class="yrow"><b>${r.querySelector('b').innerHTML}</b><span>${esc(r.querySelector('[contenteditable]').innerText)}</span></div>`});continue}
+    if(n.tagName==='UL'){for(const li of n.children)out.push({h:`<ul><li>${esc(li.innerText)}</li></ul>`});continue}
+    const tag=n.tagName.toLowerCase(),isH=tag==='h2'||tag==='h3';
+    const pb=tag==='h2'&&brk;if(tag==='h2')brk=true;
+    out.push({h:isH?n.outerHTML:`<${tag}${n.classList.contains('ttl')?' class="ttl"':''}>${esc(n.innerText)}</${tag}>`,brk:pb,keep:isH});
+  }
+  const m=$('cmsg').value.trim();if(m)out.push({h:`<div class="msg"><h3 style="margin-top:0">鑑定士からのメッセージ</h3><p style="white-space:pre-wrap">${esc(m)}</p></div>`});
+  out.push({h:`<p class="disc">本鑑定書はマヤ暦のツォルキン（${SYS==='ds'?'13の月の暦':'古代マヤの暦'}）にもとづく参考情報です。重要な判断はご自身の状況に合わせて行ってください。</p>`});
+  return out;
+}
+function paginate(bl){
+  const st=$('stage');st.innerHTML='';const pages=[];let inner=null;
+  const np=()=>{const pg=document.createElement('div');pg.className='a4';pg.innerHTML=`<div class="a4in"></div><div class="pg"><span>マヤ暦 鑑定書${cur.p.name?' ／ '+esc(cur.p.name)+' 様':''}</span><span class="no"></span></div>`;st.appendChild(pg);pages.push(pg);inner=pg.firstChild};
+  np();
+  for(let i=0;i<bl.length;i++){const b=bl[i];
+    if(b.brk&&inner.children.length>2)np();
+    const w=document.createElement('div');w.innerHTML=b.h;inner.appendChild(w);
+    if(inner.scrollHeight>inner.clientHeight+1){inner.removeChild(w);np();inner.appendChild(w)}
+    else if(b.keep&&i+1<bl.length){const w2=document.createElement('div');w2.innerHTML=bl[i+1].h;inner.appendChild(w2);const over=inner.scrollHeight>inner.clientHeight+1;inner.removeChild(w2);if(over){inner.removeChild(w);np();inner.appendChild(w)}}}
+  pages.forEach((pg,i)=>pg.querySelector('.no').textContent=`${i+1} / ${pages.length}`);
+  return pages;
+}
+let pdfBlob=null;
+$('mk').addEventListener('click',async()=>{
+  if(!cur)return;const b=$('mk');b.disabled=true;$('rmsg').textContent='鑑定書を組んでいます…';pdfBlob=null;
+  try{const ld=(a,c)=>loadJs(a).catch(()=>loadJs(c));
+    await Promise.all([window.html2canvas?0:ld('html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),window.jspdf?0:ld('jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+    await document.fonts.ready;
+    const pages=paginate(blocks());const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});$('pv').innerHTML='';
+    for(let i=0;i<pages.length;i++){$('rmsg').textContent=`鑑定書を組んでいます…（${i+1}/${pages.length}ページ）`;
+      const cv=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});const url=cv.toDataURL('image/jpeg',.9);
+      if(i)pdf.addPage();pdf.addImage(url,'JPEG',0,0,210,297);const im=new Image();im.src=url;im.alt=`${i+1}ページ目`;$('pv').appendChild(im)}
+    pdfBlob=pdf.output('blob');$('stage').innerHTML='';$('pvWrap').hidden=false;$('rmsg').textContent=`${pages.length}ページの鑑定書ができました。内容を確認して「PDFを保存」を押してください。`;
+  }catch(e){$('rmsg').textContent='鑑定書を作れませんでした：'+(e.message||e)}
+  finally{b.disabled=false}
+});
+$('dl').addEventListener('click',()=>{
+  if(!pdfBlob)return;const fn=`マヤ暦鑑定書_${cur.p.name?cur.p.name.replace(/[\\/:*?"<>|\s]/g,''):'KIN'+cur.I.k}_${$('ry').value}.pdf`;
+  try{const u=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('dmsg').textContent='ダウンロードしました：'+fn}catch(e){$('dmsg').textContent='保存できませんでした。'}
+});
 
 /* tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')];
