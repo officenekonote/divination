@@ -187,6 +187,35 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .tz-detail{position:sticky;top:12px}
 .tz-detail .pnum .sb{width:52px;height:52px;font-size:22px}
 .lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
+details.life{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.life summary{cursor:pointer;font-weight:700;font-family:var(--f-display);font-size:17px;min-height:32px}
+.lt{border-collapse:collapse;font-size:13px;width:100%;margin-top:8px}
+.lt th,.lt td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
+.lt th{background:var(--sunk);position:sticky;top:0}
+.lt tr.now td{background:var(--teal-t);font-weight:700}
+.lt .num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.lt-scroll{max-height:480px;overflow:auto;margin-top:6px}
+.cmp-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:12px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:700px){.cmp-row{grid-template-columns:minmax(0,1fr)}}
+.pairs{display:grid;gap:14px;margin-top:6px}
+.pairs>section{border-top:1px solid var(--line);padding-top:4px}
+.tzmode{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.tzmode button{min-height:36px;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);padding:2px 14px}
+.tzmode button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tz.m-castle button.c0,.tz.m-castle button.c0.gap{background:color-mix(in srgb,var(--c-red) 26%,var(--surface))}
+.tz.m-castle button.c1,.tz.m-castle button.c1.gap{background:color-mix(in srgb,#b8b2a0 30%,var(--surface))}
+.tz.m-castle button.c2,.tz.m-castle button.c2.gap{background:color-mix(in srgb,var(--c-blue) 26%,var(--surface))}
+.tz.m-castle button.c3,.tz.m-castle button.c3.gap{background:color-mix(in srgb,var(--c-yellow) 34%,var(--surface))}
+.tz.m-castle button.c4,.tz.m-castle button.c4.gap{background:color-mix(in srgb,#3aa66a 28%,var(--surface))}
+.tz.m-ws button.w0,.tz.m-ws button.w0.gap{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.tz.m-ws button.w1,.tz.m-ws button.w1.gap{background:var(--surface)}
+.tz.m-castle button,.tz.m-ws button{color:var(--ink)}
+.tz.m-castle button.gap,.tz.m-ws button.gap{box-shadow:inset 0 -3px 0 var(--ink)}
+.tz button.me{background:var(--accent)!important;color:var(--accent-ink)!important}
+@media print{body.print-life .wrap>*:not(.sec),body.print-life .sec:not(#nowSec),body.print-life #nowSec>:not(.pane),body.print-life .pane:not(#p-now){display:none!important}
+ body.print-life #p-now>*:not(details){display:none!important}body.print-life details.life{border:0;padding:0}body.print-life .lt-scroll{max-height:none;overflow:visible}body.print-life .no-print{display:none}
+ body.print-life .print-head{display:block!important}}
+.print-head{display:none;font-family:var(--f-display);font-size:18px;margin-bottom:6px}
 footer{margin-top:40px;font-size:13px;color:var(--muted)}
 @media(prefers-reduced-motion:no-preference){.glow{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.3}to{opacity:.75}}}
 </style></head><body>
@@ -227,7 +256,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="cores" id="cores"></div>
 </section>
 
-<section class="sec">
+<section class="sec" id="nowSec">
   <div class="tabs-head"><h2>くわしく読む</h2><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" aria-selected="true" data-t="read"><span class="ti">紋</span><span class="tl">紋章と音を読む</span><span class="ts">性格・仕事・恋愛</span></button>
@@ -240,12 +269,11 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="pane" id="p-now" hidden></div>
   <div class="pane" id="p-cmp" hidden>
     <div class="card">
-      <form class="cmp-form" id="cf" novalidate>
-        <div class="field"><label for="cname">相手のお名前</label><input id="cname" autocomplete="off" placeholder="任意"></div>
-        <div class="field"><label for="cy">相手の生年月日</label><div class="ymd"><select id="cy" aria-label="年"></select><select id="cm" aria-label="月"></select><select id="cd" aria-label="日"></select></div></div>
-        <button class="go" type="submit">相性を見る</button>
+      <form id="cf" novalidate>
+        <div id="cmpRows"></div>
+        <div class="btns" style="margin-top:12px"><button class="ghost" type="button" id="addRow">＋ 人を追加</button><button class="go" type="submit">相性を見る</button></div>
       </form>
-      <p class="note" style="margin-top:8px">保存した人の「相性」ボタンからも選べます</p>
+      <p class="note" style="margin-top:8px">あなたを含めて4人まで、2人ずつすべての組み合わせを表示します。保存した人の「相性」ボタンからも選べます</p>
       <div id="cmpOut"></div>
     </div>
     <div class="card" style="margin-top:16px"><h3 style="font-size:18px">キンどうしの関係</h3>
@@ -255,7 +283,9 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="pane" id="p-tz" hidden>
     <div class="tz-wrap">
       <div class="card" style="padding:16px">
+        <div class="tzmode" id="tzmode" role="group" aria-label="色分け"><span class="lbl">色分け</span><button type="button" data-m="seal" aria-pressed="true">紋章の色</button><button type="button" data-m="ws" aria-pressed="false">ウェイブスペル</button><button type="button" data-m="castle" aria-pressed="false">5つの城</button></div>
         <div class="tz" id="tz" aria-label="ツォルキン表"></div>
+        <div class="legend" id="tzlegend"></div>
         <div class="legend"><span><i style="background:var(--accent)"></i>あなたのKIN</span><span><i style="outline:2px solid var(--coral);outline-offset:-2px;background:var(--surface)"></i>ガイド・類似・反対・神秘</span><span><i style="background:var(--gap)"></i>黒キン（銀河の活性化の門）</span><span><i style="background:var(--c-red);border-radius:50%;width:8px;height:8px"></i>今日</span></div>
       </div>
       <div class="card tz-detail" id="tzd"></div>
@@ -433,9 +463,11 @@ const GAP=new Set([1,20,22,39,43,50,51,58,64,69,72,77,85,88,93,96,106,107,108,10
 function info(k){
   const t=toneOf(k),s=sealOf(k),ws=k-(t-1);
   const analogS=mod(19-s-1,20)+1, antiS=mod(s+10-1,20)+1, guideS=mod(s-1+GUIDE[t],20)+1;
-  return {k,t,s,ws:sealOf(ws),wsKin:ws,gap:GAP.has(k),
+  return {k,t,s,ws:sealOf(ws),wsKin:ws,gap:GAP.has(k),castle:castleOf(k),castleDay:(k-1)%52+1,
     guide:kinOf(t,guideS),analog:kinOf(t,analogS),anti:kinOf(t,antiS),occult:261-k};
 }
+const CASTLE=[['赤い東の城','回転の城','誕生','物事が生まれ、動き始める52日。始まりのエネルギーに満ちた城です'],['白い北の城','交差の城','鍛錬','試練を通して磨かれ、洗練されていく52日。鍛錬の城です'],['青い西の城','燃える城','変容','内側から燃えて変わっていく52日。変容の城です'],['黄色い南の城','与える城','収穫','実ったものを受け取り、人に与える52日。収穫の城です'],['緑の中央の城','魅惑の城','祝福','すべてを統合し、次の巡りへつなぐ52日。祝福の城です']];
+const castleOf=k=>Math.floor((k-1)/52);
 const kinName=k=>{const t=toneOf(k),s=sealOf(k);return `${COLOR[(s-1)%4]}${T[t].n}の${S[s].n}`;};
 const leapsBefore=y=>{y=y-1;return Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400);};
 const isLeap=y=>y%4===0&&(y%100!==0||y%400===0);
@@ -467,8 +499,6 @@ function fillYMD(ys,ms,ds){
   return (y,m,d)=>{ys.value=y;ms.value=m;fixD();ds.value=d;};
 }
 const setMain=fillYMD($('by'),$('bm'),$('bd'));
-const setCmp=fillYMD($('cy'),$('cm'),$('cd'));
-setCmp(1990,1,1);
 
 /* ---- 紋章の丸（色つき） ---- */
 const FILL=['','var(--c-red)','var(--c-white)','var(--c-blue)','var(--c-yellow)'];
@@ -530,13 +560,15 @@ function render(p,isSample){
     card('類似キン',`KIN ${I.analog}`,`似た者・支え合う力｜${kinName(I.analog)}`,I.analog,`「${S[sealOf(I.analog)].kw[0]}」の力があなたを後押しします。この紋章の人とは、自然体で分かり合える関係です。`),
     card('反対キン',`KIN ${I.anti}`,`刺激・成長をうながす力｜${kinName(I.anti)}`,I.anti,`自分にない「${S[sealOf(I.anti)].kw[0]}」の視点が、あなたの視野を広げてくれます。`),
     card('神秘キン',`KIN ${I.occult}`,`隠れた力・ここ一番の底力｜${kinName(I.occult)}`,I.occult,`表には出にくいけれど、いざというとき「${S[sealOf(I.occult)].kw[0]}」の力が湧き上がります。`),
+    `<div class="core"><div class="n" style="background:var(--sunk);color:var(--accent)">城</div><h3>${CASTLE[I.castle][0]}<span class="s">　${CASTLE[I.castle][1]}</span></h3><div class="s">260日を52日ずつに分けた5つの城の${I.castle+1}番目｜テーマ「${CASTLE[I.castle][2]}」</div><p>${CASTLE[I.castle][3]}。あなたはその${I.castleDay}日目に生まれました。</p></div>`,
   ].join('')+(I.gap?`<div class="core"><div class="n" style="background:var(--gap);color:var(--gap-ink)">黒</div><h3>黒キン<span class="s">　銀河の活性化の門</span></h3><div class="s">260日のうち52日だけの特別な日</div><p>宇宙からのエネルギーを受け取りやすいとされる日の生まれ。変化の多い人生を、周りを巻き込みながら切りひらいていく人です。</p></div>`:'');
   renderRead();renderNow();renderTz(k);
   $('cmpOut').innerHTML='';
 }
 function renderRead(){
   const {I}=cur,s=S[I.s],t=T[I.t],c=colOf(I.s);
-  $('p-read').innerHTML=`<div class="lead"><h3>KIN ${I.k}「${kinName(I.k)}」</h3><p>${s.core}</p><p style="margin-top:8px">銀河の音は${I.t}「${t.n}」。${t.core}この音のリズムで「${s.kw[0]}」の力を使うのが、あなたらしい生き方です。</p></div>
+  $('p-read').innerHTML=`<div class="lead"><h3>KIN ${I.k}「${kinName(I.k)}」</h3><p>${s.core}</p><p style="margin-top:8px">銀河の音は${I.t}「${t.n}」。${t.core}この音のリズムで「${s.kw[0]}」の力を使うのが、あなたらしい生き方です。</p>
+  <p style="margin-top:8px"><b>ひとことで言うと</b>：音${I.t}の「${t.kw[0]}」の力を持ち、心の奥の${sealName(I.ws)}（${S[I.ws].kw[0]}）に支えられて、${sealName(I.s)}の「${s.kw.join('・')}」が輝く人です。</p></div>
   <div class="reads">${[['強み・才能',s.strong],['課題・成長のヒント',s.weak],['仕事・向いている働き方',s.work],['恋愛・パートナーシップ',s.love]].map(([h,x])=>`<div class="read"><h4>${h}</h4><p>${x}</p></div>`).join('')}
   <div class="read"><h4><span class="dot c${c}"></span>${CNAME[c-1]}の紋章 ― ${CROLE[c-1][0]}力</h4><p>紋章は赤・白・青・黄の4色に分かれ、赤から黄へと巡ります。${CNAME[c-1]}は「${CROLE[c-1][2]}」を担う色です（方角は${CROLE[c-1][1]}）。</p></div>
   <div class="read"><h4>ウェイブスペル「${sealName(I.ws)}」</h4><p>KIN ${I.wsKin}から始まる13日間の波の中に生まれました。この波のテーマは「${S[I.ws].kw.join('・')}」。表には出にくい、心の奥の願いや人生を通じて向き合うテーマを表します。${S[I.ws].core.split('。')[0]}――そんな一面が、あなたの内側に眠っています。</p></div>
@@ -559,9 +591,18 @@ function renderNow(){
   <div class="trio">
    <div class="read"><div class="lbl">今年の年回り</div><div class="pnum">${badge(sealOf(kY),'sb')}<h4>KIN ${kY}<br>${kinName(kY)}</h4></div><p>音${tY}「${T[tY].n}」：テーマは「${T[tY].year[0].replace('年','')}」こと。</p></div>
    <div class="read"><div class="lbl">今日 ${t.m}/${t.d} のKIN</div><div class="pnum">${badge(IT.s,'sb')}<h4>KIN ${kT}<br>${kinName(kT)}</h4></div><p>「${S[IT.s].kw.join('・')}」の日。${T[IT.t].day}${IT.gap?'今日は黒キンの日。エネルギーが強く流れ込むとされます。':''}</p></div>
-   <div class="read"><div class="lbl">今日とあなた</div><div class="pnum"><h4>${rel.length?rel[0][0]:'いつもどおりの日'}</h4></div><p>${rel.length?rel.map(r=>r[2]).join(' '):`今日のウェイブスペルは「${sealName(IT.ws)}」（あと${daysLeft}日続きます）。この13日間のテーマ「${S[IT.ws].kw[0]}」を意識して過ごしましょう。`}</p></div>
-  </div>`;
+   <div class="read"><div class="lbl">今日とあなた</div><p class="note" style="margin:0 0 4px">${CASTLE[IT.castle][0]}：52日間の${IT.castleDay}日目／${sealName(IT.ws)}のウェイブスペル：13日間の${IT.t}日目</p><div class="pnum"><h4>${rel.length?rel[0][0]:'いつもどおりの日'}</h4></div><p>${rel.length?rel.map(r=>r[2]).join(' '):`今日のウェイブスペルは「${sealName(IT.ws)}」（あと${daysLeft}日続きます）。この13日間のテーマ「${S[IT.ws].kw[0]}」を意識して過ごしましょう。`}</p></div>
+  </div>
+  <details class="life" id="life"><summary>人生のKIN年表（0〜103歳）</summary>
+   <div class="print-head">${p.name?esc(p.name)+' さん　':''}${birthdayKey(p)}　KIN ${I.k} ${kinName(I.k)}　人生のKIN年表（${SYS==='ds'?'13の月の暦':'古代マヤの暦'}）</div>
+   <p class="note no-print">毎年の誕生日から次の誕生日の前日までの1年のKINです。今の1年に色を付けています</p>
+   <div class="btns no-print" style="margin-top:6px"><button class="small" type="button" id="printLife">印刷・PDFで保存</button></div>
+   <div class="lt-scroll"><table class="lt"><thead><tr><th>年齢</th><th>期間</th><th>KIN</th><th>年回り</th><th>音のテーマ</th></tr></thead><tbody>${Array.from({length:104},(_,a)=>{const y=p.y+a,kk=yearKinFor(p,y),tt=toneOf(kk);
+     return `<tr${y===yNow?' class="now"':''}><td class="num">${a}歳</td><td class="num">${y}/${p.m}/${p.d}〜</td><td class="num">${kk}</td><td><span class="dot c${colOf(sealOf(kk))}"></span>${kinName(kk)}${GAP.has(kk)?'（黒キン）':''}</td><td>${T[tt].year[0]}</td></tr>`}).join('')}</tbody></table></div>
+  </details>`;
+  $('printLife').addEventListener('click',()=>{const d=$('life');d.open=true;document.body.classList.add('print-life');window.print();});
 }
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-life'));
 
 /* ---- 相性 ---- */
 const REL=[
@@ -592,22 +633,48 @@ $('relTable').innerHTML='<thead><tr><th>関係</th><th>見分け方</th><th>ど�
 const COLPAIR={'1-1':'同じ赤どうし。行動のスイッチが入るタイミングが合い、一緒に何かを始めるのに向いた組み合わせです。','2-2':'同じ白どうし。物事を丁寧に整え、磨き上げる感覚が似ています。','3-3':'同じ青どうし。変化を恐れず、内面の深い話ができる組み合わせです。','4-4':'同じ黄どうし。実りを大切にし、着実に成果を育てていける組み合わせです。',
  '1-3':'赤と青は「始める」と「変える」。勢いと変化が重なり、刺激的で動きのある関係です。','2-4':'白と黄は「整える」と「実らせる」。落ち着いたペースで、確かな成果を出していける関係です。',
  '1-2':'赤と白は、赤が始めたことを白が整える流れ。役割分担がうまくいく関係です。','2-3':'白と青は、白が整えたものを青が新しく変えていく流れ。補い合える関係です。','3-4':'青と黄は、青の変化を黄が実りにつなげる流れ。物事を完成へ運べる関係です。','1-4':'赤と黄は、始まりと実り。黄が育てたものから赤が次を始める、循環を生む関係です。'};
-function compat(other){
-  const a=cur.I.k,b=kinAt(other.y,other.m,other.d),A=cur.I,B=info(b);
-  const rel=relations(a,b);
-  const ca=colOf(A.s),cb=colOf(B.s),ck=[ca,cb].sort().join('-');
+function pairHTML(pa,pb){
+  const a=kinAt(pa.y,pa.m,pa.d),b=kinAt(pb.y,pb.m,pb.d),B=info(b),A=info(a);
+  const rel=relations(a,b).map(r=>r[0].startsWith('ガイドキン（')?[`ガイドキン（${A.guide===b?`${pb.nm}が${pa.nm}を導く`:`${pa.nm}が${pb.nm}を導く`}）`,r[1],r[2]]:r);
+  const ck=[colOf(A.s),colOf(B.s)].sort().join('-');
   const mark=rel.length?(rel.some(r=>/同じKIN|ガイド|類似|神秘/.test(r[0]))?'◎ 特別なご縁でつながる相性':'○ ご縁のある相性'):'○ 補い合う相性';
-  const me=cur.p.name?esc(cur.p.name)+' さん':'あなた', you=other.name?esc(other.name)+' さん':'お相手';
   const bn=k=>`<div class="bn f${colOf(sealOf(k))}">${S[sealOf(k)].k}<small>KIN ${k}</small></div>`;
-  $('cmpOut').innerHTML=`<div class="pair">${bn(a)}<div class="x">×</div>${bn(b)}
-   <div class="txt"><div class="mark">${mark}</div><p style="margin:4px 0 0">${me}は「${kinName(a)}」、${you}は「${kinName(b)}」。</p>
+  return `<section><div class="pair">${bn(a)}<div class="x">×</div>${bn(b)}
+   <div class="txt"><div class="mark">${pa.nm} × ${pb.nm}　${mark}</div><p style="margin:4px 0 0">${pa.nm}は「${kinName(a)}」、${pb.nm}は「${kinName(b)}」。</p>
    <p class="note" style="margin-top:4px">${COLPAIR[ck]}</p></div></div>
-   <div class="rels">${rel.length?rel.map(r=>`<div class="rel"><b>${r[0]}</b>　<span class="note">${r[1]}</span><p style="margin:2px 0 0">${r[2]}</p></div>`).join(''):`<div class="rel"><b>キンどうしの特別な関係はありません</b><p style="margin:2px 0 0">そのぶん互いに新しい世界を見せ合える関係です。${you}の紋章のキーワード「${S[B.s].kw.join('・')}」を意識して接すると、関係がぐっと深まります。</p></div>`}</div>`;
+   <div class="rels">${rel.length?rel.map(r=>`<div class="rel"><b>${r[0]}</b>　<span class="note">${r[1]}</span><p style="margin:2px 0 0">${r[2]}</p></div>`).join(''):`<div class="rel"><b>キンどうしの特別な関係はありません</b><p style="margin:2px 0 0">そのぶん互いに新しい世界を見せ合える関係です。${pb.nm}の紋章のキーワード「${S[B.s].kw.join('・')}」を意識して接すると、関係がぐっと深まります。</p></div>`}</div></section>`;
 }
-$('cf').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;compat({name:$('cname').value.trim(),y:+$('cy').value,m:+$('cm').value,d:+$('cd').value});});
+function compat(others){
+  const nm=(x,i)=>x.name?esc(x.name)+' さん':i===0?'あなた':`${i+1}人目`;
+  const ppl=[cur.p,...others].map((x,i)=>({...x,nm:nm(x,i)}));
+  let h='';for(let i=0;i<ppl.length;i++)for(let j=i+1;j<ppl.length;j++)h+=pairHTML(ppl[i],ppl[j]);
+  $('cmpOut').innerHTML=`<div class="pairs">${h}</div>`;
+}
+const rows=[];
+function addRow(v){
+  if(rows.length>=3)return;
+  const n=rows.length+1,el=document.createElement('div');el.className='cmp-row';
+  el.innerHTML=`<div class="field"><label for="cn${n}">相手のお名前</label><input id="cn${n}" autocomplete="off" placeholder="任意"></div>
+   <div class="field"><label for="cy${n}">相手の生年月日</label><div class="ymd"><select id="cy${n}" aria-label="年"></select><select aria-label="月"></select><select aria-label="日"></select></div></div>
+   <button class="small" type="button" aria-label="この人を外す" style="min-height:44px">外す</button>`;
+  $('cmpRows').appendChild(el);
+  const sel=el.querySelectorAll('select'),set=fillYMD(sel[0],sel[1],sel[2]);
+  const r={el,set,get:()=>({name:el.querySelector('input').value.trim(),y:+sel[0].value,m:+sel[1].value,d:+sel[2].value})};
+  rows.push(r);set(v?.y||1990,v?.m||1,v?.d||1);if(v)el.querySelector('input').value=v.name||'';
+  el.querySelector('button').addEventListener('click',()=>{if(rows.length===1)return;rows.splice(rows.indexOf(r),1);el.remove();syncRows();});
+  syncRows();
+}
+function syncRows(){$('addRow').hidden=rows.length>=3;rows.forEach(r=>r.el.querySelector('button').hidden=rows.length===1);}
+$('addRow').addEventListener('click',()=>addRow());
+addRow();
+$('cf').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;compat(rows.map(r=>r.get()));});
 
 /* ---- ツォルキン表 ---- */
-let tzSel=null;
+let tzSel=null,tzMode='seal';
+const TZLEG={seal:()=>['赤','白','青','黄'].map((c,i)=>`<span><i style="background:var(--c-${['red','white','blue','yellow'][i]});border:1px solid var(--line)"></i>${c}の紋章</span>`).join(''),
+ ws:()=>'<span>13日ずつ20のウェイブスペルを交互に色分け</span>',
+ castle:()=>CASTLE.map((c,i)=>`<span><i class="" style="background:${['var(--c-red)','#c9c3b0','var(--c-blue)','var(--c-yellow)','#3aa66a'][i]}"></i>${c[0]}（KIN ${i*52+1}〜${i*52+52}）</span>`).join('')};
+document.getElementById('tzmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tzMode=b.dataset.m;document.querySelectorAll('#tzmode button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTz(cur.I.k);});
 function renderTz(me){
   const I=info(me),relset=new Set([I.guide,I.analog,I.anti,I.occult].filter(k=>k!==me));
   const t=today(),kT=kinAt(t.y,t.m,t.d);
@@ -615,15 +682,15 @@ function renderTz(me){
   for(let r=1;r<=20;r++){
     h+=`<div class="rh f${colOf(r)}" title="${sealName(r)}">${S[r].k}</div>`;
     for(let c=0;c<13;c++){const k=c*20+r;
-      h+=`<button type="button" data-k="${k}" class="k${colOf(r)}${GAP.has(k)?' gap':''}${relset.has(k)?' rel':''}${k===me?' me':''}${k===kT?' today':''}${k===tzSel?' sel':''}" aria-label="KIN ${k} ${kinName(k)}">${k}</button>`;}
+      h+=`<button type="button" data-k="${k}" class="k${colOf(r)} c${castleOf(k)} w${Math.floor((k-1)/13)%2}${GAP.has(k)?' gap':''}${relset.has(k)?' rel':''}${k===me?' me':''}${k===kT?' today':''}${k===tzSel?' sel':''}" aria-label="KIN ${k} ${kinName(k)}">${k}</button>`;}
   }
-  $('tz').innerHTML=h;
+  $('tz').innerHTML=h;$('tz').className='tz m-'+tzMode;$('tzlegend').innerHTML=TZLEG[tzMode]();
   tzDetail(tzSel||me);
 }
 function tzDetail(k){
   const I=info(k),me=cur.I.k,rel=relations(me,k),t=today(),kT=kinAt(t.y,t.m,t.d);
   $('tzd').innerHTML=`<div class="lbl">${k===me?'あなたのKIN':k===kT?'今日のKIN':'選んだKIN'}</div><div class="pnum">${badge(I.s,'sb')}<h4>KIN ${k}<br>${kinName(k)}</h4></div>
-   <p style="margin:6px 0 0;font-size:14px">紋章のキーワードは「${S[I.s].kw.join('・')}」、音${I.t}は「${T[I.t].kw.join('・')}」。ウェイブスペルは${sealName(I.ws)}。${I.gap?'<b>黒キン</b>の日です。':''}</p>
+   <p style="margin:6px 0 0;font-size:14px">紋章のキーワードは「${S[I.s].kw.join('・')}」、音${I.t}は「${T[I.t].kw.join('・')}」。ウェイブスペルは${sealName(I.ws)}（13日間の${I.t}日目）、${CASTLE[I.castle][0]}の${I.castleDay}日目。${I.gap?'<b>黒キン</b>の日です。':''}</p>
    ${k!==me&&rel.length?`<p class="note" style="margin-top:6px">あなたとの関係：${rel.map(r=>r[0]).join('・')}</p>`:''}
    <p class="note" style="margin-top:6px">ガイド ${I.guide}・類似 ${I.analog}・反対 ${I.anti}・神秘 ${I.occult}</p>
    <form class="lookup" id="lk"><div class="field"><label for="lkd">日付からKINを調べる</label><input type="date" id="lkd" min="1900-01-01" max="2100-12-31"></div><button class="small" type="submit" style="min-height:44px">調べる</button></form>
@@ -638,6 +705,8 @@ $('p-about').innerHTML=`<div class="lead"><h3>マヤ暦とは</h3><p>古代マ�
  <div class="read"><h4>2つの数え方</h4><p><b>13の月の暦</b>：ホゼ・アグエイアス氏が提唱したもので、日本で「マヤ暦」と言えばほとんどがこちら。1987年7月26日をKIN34とし、2月29日は数えません。<br><b>古代マヤの暦</b>：グアテマラ高地のマヤの人びとが今も使い続けている数え方。2012年12月21日が「4アハウ」（KIN160）にあたります。2つの数え方では同じ日でもKINが変わります。</p></div>
  <div class="read"><h4>五つの力</h4><p>KINを中心に、ガイド（上）・反対（左）・類似（右）・神秘（下）の4つのキンを十字に並べたもの。音はすべて同じで、紋章の組み合わせに決まりがあります。類似は紋章の番号の合計が19、反対は10ちがい、神秘はKINの合計が261、ガイドは音によって決まる同じ色の紋章です。</p></div>
  <div class="read"><h4>ウェイブスペルと黒キン</h4><p>260日を13日ずつに区切った20の波をウェイブスペルといい、音1の日の紋章がその波のテーマになります。ツォルキン表の中で黒く塗られた52日は「黒キン（銀河の活性化の門）」と呼ばれ、特別なエネルギーの日とされます。</p></div>
+ <div class="read"><h4>5つの城</h4><p>260日を52日ずつ5つに分けたもの。${CASTLE.map((c,i)=>`${c[0]}（${c[1]}・KIN ${i*52+1}〜${i*52+52}）`).join('、')}。誕生・鍛錬・変容・収穫・祝福と、ひとつの物語のように巡ります。</p></div>
+ <div class="read"><h4>ほかの呼び名</h4><p>サイトや本によっては、反対キンと同じKIN（KINに130を足した日）を「絶対反対KIN」、神秘キンと同じKIN（261から引いた日）を「鏡の向こうのもう一人の自分（鏡KIN）」と呼ぶことがあります。また紋章を「顕在意識」、ウェイブスペルを「潜在意識」と言い分けることもあります。</p></div>
  <div class="read"><h4>年回り</h4><p>毎年の誕生日のKINが、その1年のエネルギーを表します。13の月の暦では誕生日ごとにKINが105ずつ進み、音がひとつずつ上がって13年でひと巡り、52年で生まれたときのKINに戻ります。</p></div>
  <div class="read"><h4>20の紋章と古代マヤの名前</h4><p>${Array.from({length:20},(_,i)=>`${i+1} ${sealName(i+1)}（${S[i+1].y}）`).join('、')}</p></div>
 </div>`;
@@ -668,7 +737,7 @@ function renderSaved(){
 $('saved').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=load(),s=a[i];
   if(b.dataset.a==='show'){fill(s);tzSel=null;render(s);window.scrollTo({top:0,behavior:'smooth'});}
-  if(b.dataset.a==='cmp'){if(cur){tabs[2].click();$('cname').value=s.name||'';setCmp(s.y,s.m,s.d);compat(s);$('p-cmp').scrollIntoView({behavior:'smooth'});}}
+  if(b.dataset.a==='cmp'){if(cur){tabs[2].click();const r=rows[rows.length-1];const filled=rows.length<3&&rows.some(x=>x.el.querySelector('input').value);if(filled)addRow(s);else{r.set(s.y,s.m,s.d);r.el.querySelector('input').value=s.name||'';}compat(rows.map(x=>x.get()));$('p-cmp').scrollIntoView({behavior:'smooth'});}}
   if(b.dataset.a==='me'){a.forEach((x,j)=>x.me=j===i&&!s.me);store(a);}
   if(b.dataset.a==='del'){if(armed===i){a.splice(i,1);store(a);armed=null;}else{armed=i;}}
   else armed=null;
