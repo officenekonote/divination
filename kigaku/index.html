@@ -92,6 +92,9 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.35}
 label,.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
 input[type=date],input[type=text],input[type=number],select{background:var(--field);border:1px solid var(--line);color:var(--ink);height:44px;padding:0 12px;border-radius:8px;font-size:16px}
 input:focus,select:focus{border-color:var(--accent);outline:none}
+.bfield{flex:2;min-width:min(100%,280px)}
+.ymd{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1.1fr);gap:6px}
+.ymd select{width:100%;min-width:0;padding:0 6px}
 .btn{border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);min-height:42px;padding:8px 18px;font-size:14px;font-weight:700;letter-spacing:.04em}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent)}
@@ -335,12 +338,13 @@ details.howto .inner p{margin:0 0 10px}
             <label for="personName">お名前（ニックネーム可）</label>
             <input type="text" id="personName" maxlength="20" placeholder="例：わたし、夫、長女" autocomplete="off">
           </div>
-          <div class="field">
-            <label for="birth">生年月日（西暦）</label>
-            <input type="date" id="birth">
+          <div class="field bfield" role="group" aria-label="生年月日">
+            <label for="by">生年月日</label>
+            <div class="ymd"><select id="by" aria-label="年"></select><select id="bm" aria-label="月"></select><select id="bd" aria-label="日"></select></div>
+            <input type="hidden" id="birth">
           </div>
         </div>
-        <div class="note">ご自身の生年月日を西暦でご入力ください。うまれた日の本命星・月命星・最大吉方・本命吉方が表示されます。同会・傾斜・安心・対面も表示されますが、日盤吉方では、日盤における「最大吉方」「本命吉方」と月盤における「天道」が重要です！<br>詳しくは、原里実の書籍をご覧ください。</div>
+        <div class="note">ご自身の生年月日を、年・月・日の順に選んでください（年には和暦も出ます）。うまれた日の本命星・月命星・最大吉方・本命吉方が表示されます。同会・傾斜・安心・対面も表示されますが、日盤吉方では、日盤における「最大吉方」「本命吉方」と月盤における「天道」が重要です！<br>詳しくは、原里実の書籍をご覧ください。</div>
         <div class="saved-line">
           <button type="button" class="btn small" id="saveMyStarBtn">この人を保存</button>
           <div class="status" id="myStarStatus"></div>
@@ -1797,7 +1801,16 @@ const defaultDate = new Date(now);
 if(now.getHours() >= 23){ defaultDate.setDate(defaultDate.getDate()+1); }
 document.getElementById('targetDate').value = localDateStr(defaultDate);
 
-document.getElementById('birth').addEventListener('input', render);
+(function(){
+  const $=id=>document.getElementById(id),op=(v,t)=>`<option value="${v}">${t}</option>`;
+  const W=y=>{const r=[];if(y>=1868&&y<=1912)r.push('明治'+(y===1868?'元':y-1867));if(y>=1912&&y<=1926)r.push('大正'+(y===1912?'元':y-1911));if(y>=1926&&y<=1989)r.push('昭和'+(y===1926?'元':y-1925));if(y>=1989&&y<=2019)r.push('平成'+(y===1989?'元':y-1988));if(y>=2019)r.push('令和'+(y===2019?'元':y-2018));return r.join('・')};
+  let yo=op('','年');for(let y=1900;y<=2100;y++)yo+=op(y,`${y}年 ${W(y)}`);$('by').innerHTML=yo;
+  let mo=op('','月');for(let m=1;m<=12;m++)mo+=op(m,m+'月');$('bm').innerHTML=mo;
+  const days=()=>{const y=+$('by').value||2000,m=+$('bm').value||1,n=new Date(y,m,0).getDate(),v=$('bd').value;let h=op('','日');for(let d=1;d<=n;d++)h+=op(d,d+'日');$('bd').innerHTML=h;if(+v&&+v<=n)$('bd').value=v};
+  const toB=()=>{const y=$('by').value,m=$('bm').value,d=$('bd').value;$('birth').value=y&&m&&d?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:'';render()};
+  days();['by','bm'].forEach(k=>$(k).addEventListener('change',()=>{days();toB()}));$('bd').addEventListener('change',toB);
+  window.clearBirthSel=()=>{$('by').value='';$('bm').value='';days();$('bd').value=''};
+})();
 document.getElementById('targetDate').addEventListener('input', render);
 document.getElementById('personName').addEventListener('input', render);
 document.getElementById('saveMyStarBtn').addEventListener('click', ()=>{
@@ -1812,7 +1825,7 @@ document.getElementById('saveMyStarBtn').addEventListener('click', ()=>{
   const next = people.filter(x=>x.id!==rec.id); next.push(rec);
   if(!savePeople(next)){ document.getElementById('myStarStatus').textContent='保存できませんでした（このブラウザでは保存領域が使えません）'; return; }
   setCurrentId(rec.id);
-  document.getElementById('birth').value = '';
+  document.getElementById('birth').value = ''; clearBirthSel();
   document.getElementById('personName').value = '';
   render();
   document.getElementById('myStarStatus').textContent = `「${nameOf(rec)}」を保存しました。`;
@@ -1823,7 +1836,7 @@ document.getElementById('peopleList').addEventListener('click', e=>{
   let people = loadPeople(); const x = people.find(p=>p.id===id); if(!x) return;
   if(b.dataset.act==='open'){
     setCurrentId(id);
-    document.getElementById('birth').value=''; document.getElementById('personName').value='';
+    document.getElementById('birth').value=''; clearBirthSel(); document.getElementById('personName').value='';
   } else if(b.dataset.act==='me'){
     const on = !x.isMe; people.forEach(p=>p.isMe = on && p.id===id); savePeople(people);
   } else if(b.dataset.act==='del'){
