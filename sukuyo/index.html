@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3b2a6e">
 <title>宿曜占星術｜本命宿・相性・今日の吉凶</title>
-<meta name="description" content="生年月日から宿曜占星術の本命宿（二十七宿）を出し、性格・相性（三九の秘法）・毎日の吉凶カレンダーを読み解きます。鑑定書PDFも作れます。">
+<meta name="description" content="生年月日から宿曜占星術の本命宿（二十七宿）を出し、性格・相性（三九の秘法）・毎日の吉凶カレンダー・凌犯期間・六害宿を読み解きます。鑑定書PDFも作れます。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -25,7 +25,7 @@
   --bg:light-dark(#f7f4fb,#15111d);--surface:light-dark(#ffffff,#1f1929);--sunk:light-dark(#efe8f6,#2a2236);
   --ink:light-dark(#2a1f3a,#efe9f7);--muted:light-dark(#6e6182,#b6a9c8);--line:light-dark(#e2d8ee,#3c3150);
   --accent:light-dark(#6a4c9c,#c3aef0);--accent-ink:light-dark(#ffffff,#1d1430);--coral:light-dark(#a07a2c,#d8b36a);
-  --coral-t:light-dark(#f6ecd2,#352d18);--teal-t:light-dark(#ece3f7,#2e2442);
+  --coral-t:light-dark(#f6ecd2,#352d18);--teal-t:light-dark(#ece3f7,#2e2442);--red:light-dark(#b8344a,#f08a9a);
   --f-display:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --f-num:"Playfair Display","Shippori Mincho B1",serif}
@@ -245,6 +245,12 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);borde
 .r-栄 b,.r-親 b{color:var(--accent)}.cd.r-栄,.cd.r-親,.wk.r-栄,.wk.r-親{background:var(--teal-t);border-color:transparent}
 .r-壊 b{color:var(--muted)}.cd.r-壊,.wk.r-壊{background:var(--sunk);border-style:dashed}
 .r-命 b,.r-業 b,.r-胎 b{color:var(--coral)}
+.cd.ryo{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 16%,transparent) 0 5px,transparent 5px 10px)}
+.cd.ma{box-shadow:inset 0 -3px 0 var(--accent)}
+.cd .tg{position:absolute;top:3px;right:5px;font-size:10px;font-weight:700;color:var(--coral);line-height:1.2}.cd .tg.rk{color:var(--red)}
+.wk.ryo{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 16%,transparent) 0 5px,transparent 5px 10px)}
+.alert{border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px;background:var(--sunk)}.alert b{color:var(--red)}.alert.ma b{color:var(--accent)}.alert.sp b{color:var(--coral)}
+.ryol{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}.ryol li{font-size:13px;border-radius:999px;padding:1px 12px;background:color-mix(in srgb,var(--red) 14%,var(--surface));white-space:nowrap}
 .sk td{text-align:center;padding:6px 8px}.sk td b{display:block;font:700 20px/1.2 var(--f-display)}.sk td small{font-size:11px;color:var(--muted)}
 .sk td.r-栄,.sk td.r-親{background:var(--teal-t)}.sk td.r-壊{background:var(--sunk)}.sk td.r-命,.sk td.r-業,.sk td.r-胎{background:var(--coral-t)}
 .pair .bn{font-family:var(--f-display)}
@@ -296,6 +302,8 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);borde
   <div class="calhead"><h3 class="subh" id="calTitle"></h3><div class="btns"><button class="small" type="button" id="calPrev" aria-label="前の月">← 前の月</button><button class="small" type="button" id="calNext" aria-label="次の月">次の月 →</button></div></div>
   <p class="note" style="margin-bottom:8px">◎栄・親＝大吉　○安・成・友＝吉　△衰・危＝控えめに　×壊＝終わらせる日　☆命・業・胎＝特別な日</p>
   <div class="cal" id="cal"></div>
+  <p class="note" style="margin-top:8px">斜線＝凌犯期間（全員共通）／赤い文字＝凌犯中のあなたの六害宿／下線＝魔のウィーク（業〜壊の7日間）／金の文字＝甘露日・金剛峯日・羅刹日</p>
+  <div class="card" style="margin-top:12px"><h3 style="font-size:17px" id="ryoTitle"></h3><p class="note">七曜と宿の巡りがずれ、吉凶が逆転しやすいとされる期間です。生年月日に関係なく全員に共通で、期間中は契約・大きな買い物・結婚式・旅行などの大事な予定を避け、とくに六害宿の日は控えめに過ごすのが定石です。</p><ul class="ryol" id="ryoList"></ul></div>
 </section>
 
 <section class="sec">
@@ -343,7 +351,7 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);borde
   <div class="pane" id="p-list" hidden></div>
   <div class="pane" id="p-rep" hidden>
     <h3 style="font-size:20px">鑑定書を作る</h3>
-    <p class="note">本命宿と三九の秘法から、総合鑑定・相性・その年の吉日カレンダーを自動で書き起こします。文章はクリックして直接書き換えられます</p>
+    <p class="note">本命宿と三九の秘法から、総合鑑定・相性・その年の凌犯期間と吉日カレンダーを自動で書き起こします。文章はクリックして直接書き換えられます</p>
     <div class="rep-bar">
       <div class="field"><label for="ry">対象年</label><select id="ry"></select></div>
       <div class="field"><label for="cnm">鑑定士名（鑑定書に記載）</label><input id="cnm" maxlength="30" placeholder="例：〇〇鑑定室"></div>
@@ -411,13 +419,15 @@ function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,T4=T3*T;
     +.00003*s(2*Mp+2*F)-.00003*s(Mp+M+2*F)+.00003*s(Mp-M+2*F)-.00002*s(Mp-M-2*F)-.00002*s(3*Mp+M)+.00002*s(4*Mp);
   return J-.0008}
 // 朔の日（日本時間の暦日番号）
-const nmDay=k=>{const t=jst(newMoon(k));return dnum(t.y,t.m,t.d)};
+const _nm={};const nmDay=k=>{if(_nm[k]===undefined){const t=jst(newMoon(k));_nm[k]=dnum(t.y,t.m,t.d)}return _nm[k]};
+const kFor=n=>{let k=Math.floor((n-2451550)/29.530588861);while(nmDay(k)>n)k--;while(nmDay(k+1)<=n)k++;return k};
+const _ws={};const wsDay=y=>{if(_ws[y]===undefined){const t=jst(termJD(270,jdOf(y,12,21)));_ws[y]=dnum(t.y,t.m,t.d)}return _ws[y]};
+const hasChu=kk=>Math.floor(sunLon(nmDay(kk)-.5-9/24)/30)!==Math.floor(sunLon(nmDay(kk+1)-.5-9/24)/30); // その月に中気があるか（日本時間0時）
+// 冬至を含む月を11月とし、冬至から冬至までが13か月の年だけ、最初の中気のない月を閏月にする（2033年問題は閏11月）
 function lunar(y,m,d){
-  const n=dnum(y,m,d);let k=Math.floor((jdOf(y,m,d)-2451550.1)/29.530588861)+1;
-  while(nmDay(k)>n)k--;while(nmDay(k+1)<=n)k++;
-  const mon=kk=>{const a=nmDay(kk),b=nmDay(kk+1);const la=sunLon(a-.5-9/24),lb=sunLon(b-.5-9/24); // 日本時間0時
-    const ia=Math.floor(la/30),ib=Math.floor(lb/30);if(ia===ib)return null;return ((ib+1)%12)+1};
-  let mo=mon(k),leap=false;if(mo===null){leap=true;mo=mon(k-1)??12}
+  const n=dnum(y,m,d),k=kFor(n);let k11=kFor(wsDay(y));if(k11>k)k11=kFor(wsDay(y-1));
+  const leapYr=kFor(wsDay(ymdOf(nmDay(k11)).y+1))-k11===13;let mo=11,leap=false,found=false;
+  for(let i=k11+1;i<=k;i++){if(leapYr&&!found&&!hasChu(i)){found=true;leap=true}else{leap=false;mo=mo%12+1}}
   return {m:mo,d:n-nmDay(k)+1,leap}}
 //module.exports={pillars,lunar,kz,setsu,setsuMonth};
 
@@ -482,6 +492,16 @@ function rel(me,o){const d=((o-me)%27+27)%27,t=d%9;
   const fd=t>=1&&t<=4?d:27-d;const dist=t===0?'':fd<9?'近':fd<18?'中':'遠';
   return {d,name,pair,dist}}
 //module.exports={shuku,rel};
+/* 凌犯期間（七曜陵逼）：旧暦の各月で、曜日と宿の巡りから決まる全員共通の期間。
+   角宿から数えた宿の位置と曜日の差が一定になる日が陵逼（凌犯）にあたる。2023〜2028年の宿曜カレンダーと照合済み */
+const ryohan=(y,m,d,i)=>((new Date(y,m-1,d).getDay()-((i-11+27)%27))%7+7)%7===2;
+const ROKU={0:'命',3:'意',9:'事',12:'克',15:'聚',19:'同'}; // 六害宿：凌犯期間中だけ適用
+const isMa=d=>d>=9&&d<=15; // 魔のウィーク：業〜壊の7日間
+const SPECIAL=[['甘露日',[10,1,16,6,5,14,7],'大吉日。何ごとを始めるにも良い日'],['金剛峯日',[16,19,23,0,4,8,12],'吉日。強い意志が必要なことに良い日'],['羅刹日',[26,5,9,3,13,24,6],'凶日。大事なことは避けたい日']];
+const specialOf=(y,m,d,i)=>SPECIAL.filter(x=>x[1][new Date(y,m-1,d).getDay()]===i);
+const RYODAY={命:'お金の出入りと体調にいちばん注意が必要な日。借金・大きな出費は避け、むやみに動かずに。',業:'仕事での失敗や評価を落とす出来事に注意。肩書きや名誉に関わる動きは控えめに。',胎:'新しい目標やスタートを急がないこと。準備にとどめて時機を待つ。',栄:'思うように進まず、ペースを乱されやすい日。予定どおりにいかなくても焦らずに。',衰:'気持ちも体も落ち込みやすい日。無理をせず、しっかり休む。',安:'思いがけない出来事が起こりやすい日。予定に余白を持たせておく。',危:'アクシデントや人との行き違いが起こりやすい日。言葉づかいを丁寧に。',成:'自信過剰な行動が裏目に出やすい日。確認を一つ多めに。',壊:'望まない形で物事が壊れやすい日。大事なものの扱いに気をつけて。',友:'ふだんの付き合いがしっくりこない日。プライベートの約束は軽めに。',親:'人間関係の判断や大きな決断は慎重に。即答を避けて持ち帰る。'};
+const MA={9:'仕事運は悪くないものの、過去の因縁ややり残しが表に出やすい日。大事なことは先延ばしにしない。',10:'良くないことのほうが勢いづきやすい日。大胆な振る舞いは控え、急がないことは先送りに。',11:'心身ともに疲れが出やすい日。商談や交渉は避け、くつろぐことを優先に。',12:'仕事もプライベートも思いどおりに運ばず、迷いが出やすい日。深呼吸や瞑想で気持ちを整えて。',13:'転倒や事故、口論に注意したい日。姿勢を正し、言動を律して。',14:'変化が多く、お金のトラブルや判断ミスが起きやすい日。冷静に目標を見直すのに向く。',15:'不安で心が落ち着かず、マイナスの感情が連鎖しやすい日。受け身に徹して静かに過ごす。'};
+function ryoRanges(Y){const out=[];let st=null,prev=null;for(let t=new Date(Y,0,1);t.getFullYear()===Y;t.setDate(t.getDate()+1)){const y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate(),on=ryohan(y,m,d,shuku(y,m,d).i);if(on&&!st)st=`${m}/${d}`;if(!on&&st){out.push(`${st}〜${prev}`);st=null}prev=`${m}/${d}`}if(st)out.push(`${st}〜${prev}`);return out}
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -527,27 +547,29 @@ function render(p,isSample){
   $('core').textContent=S.core;
   $('calc').innerHTML=`<div class="lbl">出し方</div>${p.y}年${p.m}月${p.d}日 → ${lstr(r.l)}。旧暦${r.l.m}月1日は「${SK[MSTART[r.l.m]].t}宿」から始まり、${r.l.d}日目なので${r.l.d-1}つ進んで「${S.t}宿」`;
   $('msg').textContent='';
-  $('reads').innerHTML=[['性格',S.core],['強み・才能',S.strong],['気をつけたいこと',S.weak],['仕事・適性',S.work],['恋愛・結婚',S.love],['相性のよい宿',`栄親の関係にあたる${[1,8,10,17,19,26].map(d=>SK[(r.i+d)%27].t).join('・')}宿の人とは、一緒にいるほど運が上がる最良の相性です。`]].map(([h,t])=>`<div class="read"><h4>${h}</h4><p>${t}</p></div>`).join('');
+  $('reads').innerHTML=[['性格',S.core],['強み・才能',S.strong],['気をつけたいこと',S.weak],['仕事・適性',S.work],['恋愛・結婚',S.love],['相性のよい宿',`栄親の関係にあたる${[1,8,10,17,19,26].map(d=>SK[(r.i+d)%27].t).join('・')}宿の人とは、一緒にいるほど運が上がる最良の相性です。`],['六害宿',`凌犯期間中に特に注意したいのは、${Object.entries(ROKU).map(([d,n])=>`${SK[(r.i+ +d)%27].t}宿の日（${n}）`).join('、')}です。`]].map(([h,t])=>`<div class="read"><h4>${h}</h4><p>${t}</p></div>`).join('');
   renderNow();renderCal();renderList(r);$('sanku').innerHTML=sanku(r.i);setupYears(p);report();
   const share=`私の宿曜占星術の本命宿は「${nm(r.i)}」でした。 #宿曜占星術`, url='https://officenekonote.github.io/uranai/sukuyo/';
   $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(share)+'&url='+encodeURIComponent(url);
   $('shL').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(share);
   $('cmpOut').innerHTML='';
 }
-function dayInfo(me,y,m,d){const s=shuku(y,m,d),r=rel(me,s.i);return {s,r,D:DAY[r.name]}}
+function dayInfo(me,y,m,d){const s=shuku(y,m,d),r=rel(me,s.i),ry=ryohan(y,m,d,s.i);return {s,r,D:DAY[r.name],ry,rk:ry&&ROKU[r.d]!==undefined?ROKU[r.d]:null,ma:isMa(r.d),sp:specialOf(y,m,d,s.i)}}
+const alerts=x=>`${x.ry?`<div class="alert"><b>凌犯期間中${x.rk?`・六害宿（${x.rk}宿）`:''}</b>　吉凶が逆転しやすい期間。この日は${RYODAY[x.r.name]}</div>`:''}${x.ma?`<div class="alert ma"><b>魔のウィーク</b>　${MA[x.r.d]}</div>`:''}${x.sp.map(z=>`<div class="alert sp"><b>${z[0]}</b>　${z[2]}${x.ry?'（凌犯期間中は吉凶が逆転）':''}</div>`).join('')}`;
 function renderNow(){
   if(!cur)return;const t=today(),x=dayInfo(cur.r.i,t.y,t.m,t.d);
   $('fTitle').textContent=`${t.y}年${t.m}月${t.d}日の運勢`;
-  $('fbody').innerHTML=`<div class="lbl">今日は${nm(x.s.i)}の日（${lstr(x.s.l)}・${WD[wd(t.y,t.m,t.d)]}曜日）</div><div class="pnum"><b>${x.r.name}</b><h4>${x.D[0]}「${x.D[1]}」</h4></div><p>${x.D[2]}</p><p class="note">あなたの${nm(cur.r.i)}から数えて、今日の${nm(x.s.i)}は「${x.r.name}」の位置にあたります。</p>
-   <h4 style="margin-top:14px">これから7日間</h4><div class="week">${Array.from({length:7},(_,i)=>{const dt=new Date(t.y,t.m-1,t.d+i+1),y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate(),q=dayInfo(cur.r.i,y,m,d);return `<div class="wk r-${q.r.name}"><small>${m}/${d}（${WD[dt.getDay()]}）</small><b>${q.r.name}</b><span>${q.D[0]} ${q.D[1]}</span></div>`}).join('')}</div>`;
+  $('fbody').innerHTML=`<div class="lbl">今日は${nm(x.s.i)}の日（${lstr(x.s.l)}・${WD[wd(t.y,t.m,t.d)]}曜日）</div><div class="pnum"><b>${x.r.name}</b><h4>${x.D[0]}「${x.D[1]}」</h4></div><p>${x.D[2]}</p><p class="note">あなたの${nm(cur.r.i)}から数えて、今日の${nm(x.s.i)}は「${x.r.name}」の位置にあたります。</p>${alerts(x)}
+   <h4 style="margin-top:14px">これから7日間</h4><div class="week">${Array.from({length:7},(_,i)=>{const dt=new Date(t.y,t.m-1,t.d+i+1),y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate(),q=dayInfo(cur.r.i,y,m,d);return `<div class="wk r-${q.r.name}${q.ry?' ryo':''}"><small>${m}/${d}（${WD[dt.getDay()]}）</small><b>${q.r.name}</b><span>${q.D[0]} ${q.D[1]}</span></div>`}).join('')}</div>`;
 }
 let calYM=null;
 function renderCal(){
   if(!cur)return;const t=today();calYM=calYM||{y:t.y,m:t.m};const {y,m}=calYM,first=wd(y,m,1),days=new Date(y,m,0).getDate();
   $('calTitle').textContent=`${y}年${m}月`;
   let h=WD.split('').map((w,i)=>`<div class="cw${i===0?' su':i===6?' sa':''}">${w}</div>`).join('')+'<div></div>'.repeat(first);
-  for(let d=1;d<=days;d++){const q=dayInfo(cur.r.i,y,m,d),isT=y===t.y&&m===t.m&&d===t.d;h+=`<div class="cd r-${q.r.name}${isT?' today':''}" title="${nm(q.s.i)}・${q.D[1]}"><span class="dn">${d}</span><b>${q.r.name}</b><small>${q.s.l.d===1?`${q.s.l.leap?'閏':''}${q.s.l.m}/1`:SK[q.s.i].t}</small></div>`}
+  for(let d=1;d<=days;d++){const q=dayInfo(cur.r.i,y,m,d),isT=y===t.y&&m===t.m&&d===t.d;h+=`<div class="cd r-${q.r.name}${isT?' today':''}${q.ry?' ryo':''}${q.ma?' ma':''}" title="${nm(q.s.i)}・${q.D[1]}${q.ry?'・凌犯期間':''}${q.rk?'・六害宿（'+q.rk+'）':''}${q.ma?'・魔のウィーク':''}${q.sp.length?'・'+q.sp[0][0]:''}"><span class="dn">${d}</span>${q.rk?`<span class="tg rk">${q.rk}</span>`:q.sp.length?`<span class="tg">${q.sp[0][0].slice(0,2)}</span>`:''}<b>${q.r.name}</b><small>${q.s.l.d===1?`${q.s.l.leap?'閏':''}${q.s.l.m}/1`:SK[q.s.i].t}</small></div>`}
   $('cal').innerHTML=h;
+  const rr=ryoRanges(y);$('ryoTitle').textContent=`${y}年の凌犯期間`;$('ryoList').innerHTML=rr.length?rr.map(x=>`<li>${x}</li>`).join(''):'<li>なし</li>';
 }
 $('calPrev').addEventListener('click',()=>{calYM.m--;if(!calYM.m){calYM.m=12;calYM.y--}renderCal()});
 $('calNext').addEventListener('click',()=>{calYM.m++;if(calYM.m>12){calYM.m=1;calYM.y++}renderCal()});
@@ -571,8 +593,10 @@ $('p-about').innerHTML=`<div class="lead"><h3>宿曜占星術とは</h3><p>弘�
  <div class="read"><h4>本命宿の出し方</h4><p>生年月日を旧暦（月の満ち欠けによる暦）に直し、旧暦の各月の1日に決まっている宿から、日数分だけ進めて求めます。たとえば旧暦1月1日は室宿、2月1日は奎宿から始まります。閏月はその前の月と同じ扱いです。</p></div>
  <div class="read"><h4>三九の秘法</h4><p>自分の宿から数えて、相手や日の宿が何番目にあたるかで関係を読みます。27の宿を9つずつ3組に分け、命・栄・衰・安・危・成・壊・友・親、業・胎の名前をつけたものです。</p></div>
  <div class="read"><h4>六つの相性</h4><p>二人の関係は「命」「業胎」「栄親」「友衰」「安壊」「危成」の6種類。さらに宿の離れ具合で近距離・中距離・遠距離に分かれ、距離が近いほど影響が強く出るとされます。</p></div>
- <div class="read"><h4>日々の運勢</h4><p>その日の宿が、あなたの宿から見てどの位置にあたるかで吉凶を読みます。栄・親の日は大吉、壊の日は物事を終わらせることに向いた日です。</p></div>
- <div class="read"><h4>このページの計算</h4><p>旧暦は、新月と太陽の位置から日本時間で計算しています（定気法）。旧暦の月の境目の日は、市販の暦と1日ずれることがまれにあります。凌犯期間など、ここでは扱っていない技法もあります。</p></div>
+ <div class="read"><h4>日々の運勢</h4><p>その日の宿が、あなたの宿から見てどの位置にあたるかで吉凶を読みます。栄・親の日は大吉、壊の日は物事を終わらせることに向いた日です。ただし凌犯期間中は吉凶が逆転しやすくなります。</p></div>
+ <div class="read"><h4>このページの計算</h4><p>旧暦は、新月と太陽の位置から日本時間で計算しています（定気法）。冬至を含む月を11月とし、閏月は冬至から次の冬至までが13か月になる年だけ置きます（2033年問題は閏11月とする一般的な扱い）。2023〜2028年の旧暦・日の宿・凌犯期間は、市販の宿曜カレンダーと照合して一致を確認しています。</p></div>
+ <div class="read"><h4>凌犯期間と六害宿</h4><p>旧暦の各月で、曜日と宿の巡りがずれて吉凶が逆転しやすくなる期間を凌犯期間（七曜陵逼）といい、全員に共通です。期間中、自分から見て命・一九の安・業・二九の安・二九の壊・三九の栄にあたる日は、それぞれ命・意・事・克・聚・同の六害宿となり、特に注意が必要とされます。</p></div>
+ <div class="read"><h4>魔のウィーク・甘露日</h4><p>自分の宿から見て業から壊までの7日間は「魔のウィーク」と呼ばれ、27日ごとに巡ります。また曜日と宿の組み合わせで、甘露日（大吉）・金剛峯日（吉）・羅刹日（凶）が決まります。</p></div>
 </div>`;
 
 /* ---------- 鑑定書 ---------- */
@@ -592,9 +616,10 @@ function build(Y){
    ['相性 ― 栄親の宿',`${good.join('・')}宿の人とは、お互いを高め合う最良の相性。仕事でもプライベートでも、良いパートナーになりやすい人たちです。`],
    ['相性 ― 業胎の宿',`${mt.join('・')}宿の人とは、前世からの縁ともいわれる深い関係。不思議と惹かれ合い、人生に大きな影響を与え合います。`],
    ['相性 ― 安壊の宿',`あなたが「安」となるのは${an.join('・')}宿、「壊」となるのは${ka.join('・')}宿の人。強く惹かれ合う一方、刺激も大きい関係なので、距離感と思いやりを大切に。`]];
-  const months=Array.from({length:12},(_,i)=>{const m=i+1,days=new Date(Y,m,0).getDate(),g=[],b=[];for(let d=1;d<=days;d++){const q=rel(r.i,shuku(Y,m,d).i);if(q.name==='栄'||q.name==='親')g.push(d);if(q.name==='壊')b.push(d)}
-    return {h:`${m}月`,t:`大吉（栄・親）：${g.join('・')}日　／　壊の日：${b.join('・')}日`}});
-  R.year={Y,months};
+  const months=Array.from({length:12},(_,i)=>{const m=i+1,days=new Date(Y,m,0).getDate(),g=[],b=[],kn=[],ry=[];for(let d=1;d<=days;d++){const x=dayInfo(r.i,Y,m,d);if(x.ry)ry.push(d);if(!x.ry&&(x.r.name==='栄'||x.r.name==='親'))g.push(d);if(!x.ry&&x.sp.some(z=>z[0]==='甘露日'))kn.push(d);if(x.r.name==='壊'||x.rk)b.push(d)}
+    return {h:`${m}月`,t:`大吉（栄・親）：${g.length?g.join('・')+'日':'なし'}${kn.length?`　／　甘露日：${kn.join('・')}日`:''}　／　注意（壊${ry.length?'・六害宿':''}）：${b.length?b.join('・')+'日':'なし'}${ry.length?`　／　凌犯期間：${ry[0]}〜${ry[ry.length-1]}日`:''}`}});
+  R.year={Y,months,ryo:ryoRanges(Y)};
+  R.areas.push(['六害宿',`凌犯期間中に特に注意したいのは、${Object.entries(ROKU).map(([d,n])=>`${SK[(r.i+ +d)%27].t}宿の日（${n}）`).join('、')}。この日は契約や大きな決断を避け、控えめに過ごしましょう。`]);
   return R;
 }
 let REP=null;
@@ -604,7 +629,7 @@ function renderDoc(){
   <h3>強み・才能</h3><ul>${R.strengths.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
   <h3>気をつけたいこと</h3><ul>${R.cautions.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
   ${R.areas.map(([h,t])=>`<h3>${ce(h)}</h3><p contenteditable="true">${ce(t)}</p>`).join('')}
-  <h2>${y.Y}年の吉日カレンダー</h2><p contenteditable="true">${ce(`栄・親の日は、何を始めてもうまくいきやすい大吉日。大切な約束や新しいスタートに。壊の日は新しいことを避け、片づけや整理、終わらせることに使いましょう。`)}</p>
+  <h2>${y.Y}年の吉日カレンダー</h2><p class="ttl" contenteditable="true">${ce(y.ryo.length?`${y.Y}年の凌犯期間：${y.ryo.join('、')}`:`${y.Y}年は凌犯期間がありません`)}</p><p contenteditable="true">${ce(`凌犯期間は七曜と宿の巡りがずれ、吉凶が逆転しやすいとされる期間で、すべての人に共通です。期間中の栄・親の日は大吉とせず、契約・大きな買い物・結婚式・旅行などの大事な予定は避けましょう。`)}</p><p contenteditable="true">${ce(`栄・親の日は、何を始めてもうまくいきやすい大吉日。大切な約束や新しいスタートに。壊の日と、凌犯中の六害宿の日は新しいことを避け、片づけや整理、終わらせることに使いましょう。`)}</p>
   <div class="yrs">${y.months.map(m=>`<div><b>${m.h}</b><span contenteditable="true">${ce(m.t)}</span></div>`).join('')}</div>`;
 }
 function report(){REP=build(+$('ry').value);renderDoc();$('pvWrap').hidden=true;$('rmsg').textContent='';}
