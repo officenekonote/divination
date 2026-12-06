@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4a2310">
 <title>九星氣学｜本命星・今日の吉方位</title>
-<meta name="description" content="生年月日から本命星・月命星を出し、その日の運勢と日盤吉方を村山流の方位（東西南北30°・四隅60°）で地図に示します。">
+<meta name="description" content="生年月日から本命星・月命星を出し、その日の運勢と日盤吉方を方位（東西南北30°・四隅60°）で地図に示します。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="九星氣学">
 <meta property="og:title" content="九星氣学｜本命星・今日の吉方位">
-<meta property="og:description" content="生年月日から本命星・月命星を出し、その日の運勢と日盤吉方を村山流の方位（東西南北30°・四隅60°）で地図に示します。">
+<meta property="og:description" content="生年月日から本命星・月命星を出し、その日の運勢と日盤吉方を方位（東西南北30°・四隅60°）で地図に示します。">
 <meta property="og:url" content="https://officenekonote.github.io/uranai/kigaku/">
 <meta property="og:image" content="https://officenekonote.github.io/uranai/kigaku/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -103,7 +103,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .note{font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .placeholder{color:var(--muted);font-size:14px;padding:26px 0;text-align:center}
 
-/* ---------- 星（八角形・村山流の盤の形） ---------- */
+/* ---------- 星（八角形の盤の形） ---------- */
 .stars-pair{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:4px 0 16px}
 .medal{text-align:center}
 .medal .frame{width:124px;height:124px;margin:0 auto 8px;padding:2px;clip-path:var(--oct);background:var(--accent)}
@@ -347,7 +347,7 @@ details.howto .inner p{margin:0 0 10px}
     <div class="hero-text">
       <div class="season-line"><span class="fine-line"></span><span>KYUSEI KIGAKU</span><span id="heroToday"></span></div>
       <h1 id="home-title">九星氣学</h1>
-      <p>生年月日から<span class="pc">本命星・月命星を出し、</span>その日の運勢と日盤吉方を、<br class="pc">村山流の方位<span class="pc">（東西南北30°・四隅60°）</span>で地図に示します。</p>
+      <p>生年月日から<span class="pc">本命星・月命星を出し、</span>その日の運勢と日盤吉方を、<br class="pc">方位<span class="pc">（東西南北30°・四隅60°）</span>で地図に示します。</p>
     </div>
   </section>
   <div class="secnav" id="secnav">
@@ -480,7 +480,7 @@ details.howto .inner p{margin:0 0 10px}
 
   <!-- ===== 方位地図 ===== -->
   <section class="sec" id="sec-map">
-    <div class="sec-head"><div><div class="sec-kicker"><span class="oct-mark"></span>村山流 30°・60°</div><h2>方位地図</h2></div></div>
+    <div class="sec-head"><div><div class="sec-kicker"><span class="oct-mark"></span>方位 30°・60°</div><h2>方位地図</h2></div></div>
     <div class="card">
       <div class="map-tools">
         <div class="field">
@@ -509,7 +509,7 @@ details.howto .inner p{margin:0 0 10px}
         <label><input type="checkbox" id="conbiniGoodOnly"> 吉方位のコンビニだけ表示</label>
         <span id="conbiniStatus"></span>
       </div>
-      <div class="note">村山流の区分で、東西南北を各30°、北東・南東・南西・北西を各60°として方位線を引いています。ピンクが吉方位、グレーが凶方位です。方位は真北（地図の上）を基準に、自宅の位置から見ています。点線の円は自宅から750m・1kmの目安です。750mが最低ライン、できれば1km以上離れた場所を選びましょう。<br>
+      <div class="note">東西南北を各30°、北東・南東・南西・北西を各60°として方位線を引いています。ピンクが吉方位、グレーが凶方位です。方位は真北（地図の上）を基準に、自宅の位置から見ています。点線の円は自宅から750m・1kmの目安です。750mが最低ライン、できれば1km以上離れた場所を選びましょう。<br>
       自宅の位置を決めたあと地図をクリックすると、その地点が自宅からどの方位・何mかを表示します。自宅のピンはドラッグで微調整でき、位置はこのブラウザの中だけに保存されます（外部には送信されません。住所検索のときだけ、入力した住所が国土地理院の検索サービスに送られます）。<br>
       コンビニは <b style="color:#D63B6E;">●ピンク＝吉方位</b>・<b style="color:#8A8DA0;">●グレー＝凶方位</b>・<b style="color:#3E7FBF;">●青＝どちらでもない</b>で表示し、750m未満のお店は薄く表示します（吉方位の件数にも数えません）。お店をクリックすると「Googleマップで開く」から詳しい場所や営業時間を確認できます。コンビニの情報はOpenStreetMap（みんなで作る地図データ）から取得するため、新しいお店が載っていないこともあります。取得のときだけ、自宅付近の座標がOpenStreetMapの検索サービスに送られます。<br>
       ※地図は一般的な地図と同じく北が上です（盤面は「盤の向き」で南が上／北が上を切り替えられます）。<br>
@@ -538,7 +538,7 @@ details.howto .inner p{margin:0 0 10px}
   <div id="stage" aria-hidden="true"></div>
 
 </main>
-<footer class="shell site-foot"><div><span class="oct-seal">氣</span>九星氣学</div><span>村山流 九星氣学</span></footer>
+<footer class="shell site-foot"><div><span class="oct-seal">氣</span>九星氣学</div><span>本命星・今日の吉方位</span></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -1122,7 +1122,7 @@ const STEMS = "甲乙丙丁戊己庚辛壬癸";
 const WEEK = "日月火水木金土";
 const DIR_ORDER = ["N","NE","E","SE","S","SW","W","NW"];
 
-// 村山流：本命星が日盤で廻座した宮から、その日のテーマと取り組み方を読む
+// 本命星が日盤で廻座した宮から、その日のテーマと取り組み方を読む
 const PALACE_FORTUNE = {
   N:  {palace:"坎宮", yomi:"かんきゅう", dirName:"北", teii:1, sub:"見えないところで始まる",
        title:"静かに力を蓄える日",
@@ -1484,7 +1484,7 @@ function renderHero(st){
   const d = st.day;
   el.innerHTML = `／　${d.m}月${d.d}日（${d.weekday}）　日盤 <b>${STAR_NAME[d.dayCenter]}</b>`;
 }
-// 村山流の盤の形：東西南北30°・四隅60°の八角形
+// 盤の形：東西南北30°・四隅60°の八角形
 const MURA_VERTS = [15,75,105,165,195,255,285,345];
 function octPoints(r,cx,cy){ return MURA_VERTS.map(a=>polar(a,r,cx,cy).map(v=>v.toFixed(1)).join(',')).join(' '); }
 function buildHeroRing(){
@@ -1526,7 +1526,7 @@ document.querySelectorAll('.orient button').forEach(b=>b.addEventListener('click
 syncOrientButtons();
 
 // =====================================================================
-//  肆 方位地図（村山流：東西南北 各30°、四隅 各60°）
+//  肆 方位地図（東西南北 各30°、四隅 各60°）
 // =====================================================================
 const HOME_KEY = 'kigaku_home';
 let map=null, homeMarker=null, destMarker=null, sectorLayer=null, settingHome=false;
@@ -1540,7 +1540,7 @@ function saveHome(lat,lng){ try{ localStorage.setItem(HOME_KEY, JSON.stringify({
 function clearHome(){ try{ localStorage.removeItem(HOME_KEY); }catch(e){} }
 
 // 地図（メルカトル図）の上でまっすぐな線＝同じ角度を保つ線で、方位と距離を扱う
-// （地図に自宅を合わせて、そこから見る村山流の見方に合わせる）
+// （地図に自宅を合わせて、そこから見る見方に合わせる）
 function mercY(phi){ return Math.log(Math.tan(Math.PI/4 + phi/2)); }
 function destPoint(lat,lng,bearingDeg,distM){
   const R=6371000, th=bearingDeg*Math.PI/180, p1=lat*Math.PI/180, d=distM/R;
@@ -1557,7 +1557,7 @@ function bearingTo(a,b){
   if(Math.abs(dLam)>Math.PI) dLam = dLam>0 ? -(2*Math.PI-dLam) : (2*Math.PI+dLam);
   return (Math.atan2(dLam, mercY(p2)-mercY(p1))*180/Math.PI+360)%360;
 }
-function northOffset(){ return 0; } // 村山流：真北（地図の上）で見る
+function northOffset(){ return 0; } // 真北（地図の上）で見る
 // 盤上の角度（北=0）→ {dir, half}
 function dirOfAngle(a){
   a = ((a%360)+360)%360;
@@ -1975,7 +1975,7 @@ function blocks(){const {st,b,name}=who(),cn=g('cnm').value.trim(),t=new Date(),
     const tag=n.tagName.toLowerCase(),isH=tag==='h2'||tag==='h3';
     out.push({h:isH?n.outerHTML:`<${tag}${n.classList.contains('ttl')?' class="ttl"':''}>${esc(n.innerText)}</${tag}>`,brk:tag==='h2',keep:isH})}
   const m=g('cmsg').value.trim();if(m)out.push({h:`<div class="msg"><h3 style="margin-top:0">鑑定士からのメッセージ</h3><p style="white-space:pre-wrap">${esc(m)}</p></div>`});
-  out.push({h:`<p class="disc">本鑑定書は九星氣学（村山流の方位）にもとづく参考情報です。吉方位を使うときは、ご自身の体調や状況に合わせてください。</p>`});
+  out.push({h:`<p class="disc">本鑑定書は九星氣学にもとづく参考情報です。吉方位を使うときは、ご自身の体調や状況に合わせてください。</p>`});
   return out}
 function paginate(bl){const st=g('stage');st.innerHTML='';const pages=[];let inner=null,nm=who().name;
   const np=()=>{const pg=document.createElement('div');pg.className='a4';pg.innerHTML=`<div class="a4in"></div><div class="pg"><span>九星氣学 鑑定書${nm?' ／ '+esc(nm)+' 様':''}</span><span class="no"></span></div>`;st.appendChild(pg);pages.push(pg);inner=pg.firstChild};
