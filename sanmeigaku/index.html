@@ -12,8 +12,8 @@
 <meta property="og:site_name" content="算命学">
 <meta property="og:title" content="算命学｜命式・人体星図・天中殺">
 <meta property="og:description" content="生年月日から算命学の命式と人体星図（十大主星・十二大従星）を出し、本質・才能・相性・お金と健康・大運と天中殺を読み解きます。">
-<meta property="og:url" content="https://officenekonote.github.io/divination/sanmeigaku/">
-<meta property="og:image" content="https://officenekonote.github.io/divination/sanmeigaku/og-image.png">
+<meta property="og:url" content="https://officenekonote.github.io/uranai/sanmeigaku/">
+<meta property="og:image" content="https://officenekonote.github.io/uranai/sanmeigaku/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -578,7 +578,7 @@ function render(p,isSample){
   $('subs').innerHTML=['y','m','d'].map(k=>{const s=JST_[r.sub[k]];return `<div class="core"><div class="n st m">${JPT[r.sub[k]]}</div><h3>${PER[k][0]}<span class="s">　${PER[k][1]}</span></h3><div class="s">${s.t}｜${s.life}・エネルギー${JPT[r.sub[k]]}</div><p>${s.d}</p></div>`}).join('');
   const en=r.energy;$('energy').innerHTML=`エネルギー合計 <b>${en}</b>（3〜36）　${en>=26?'身強：エネルギーが大きく、自分で動き、重責を担うほど満たされるタイプ。じっとしていると不調になりがちです。':en<=15?'身弱：エネルギーが繊細で、人と協力したり環境を選んだりすることで力を発揮するタイプ。無理をしないことが開運の鍵です。':'中庸：エネルギーのバランスがよく、状況に合わせて動き方を変えられるタイプです。'}`;
   renderAcc(r,p);renderNow();renderTai(r,p);renderRead(r,p);renderStars(r);setupYears(p);report();
-  const share=`私の算命学の中心星は「${C.t}」、${TCN[r.tc]}天中殺でした。 #算命学`, url='https://officenekonote.github.io/divination/sanmeigaku/';
+  const share=`私の算命学の中心星は「${C.t}」、${TCN[r.tc]}天中殺でした。 #算命学`, url='https://officenekonote.github.io/uranai/sanmeigaku/';
   $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(share)+'&url='+encodeURIComponent(url);
   $('shL').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(share);
   $('cmpOut').innerHTML='';

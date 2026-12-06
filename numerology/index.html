@@ -12,8 +12,8 @@
 <meta property="og:site_name" content="数秘術">
 <meta property="og:title" content="数秘術｜運命数・ディスティニーナンバー">
 <meta property="og:description" content="生年月日と名前から、運命数（ライフパスナンバー）・ディスティニーナンバーなどのコアナンバー、今年の運勢（9年サイクル）、相性を数秘術で読み解きます。">
-<meta property="og:url" content="https://officenekonote.github.io/divination/numerology/">
-<meta property="og:image" content="https://officenekonote.github.io/divination/numerology/og-image.png">
+<meta property="og:url" content="https://officenekonote.github.io/uranai/numerology/">
+<meta property="og:image" content="https://officenekonote.github.io/uranai/numerology/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -574,7 +574,7 @@ function render(p,isSample){
     ['マチュリティナンバー','成熟数・ライフパス＋ディスティニー',r.mat,n=>`<p>40代以降、人生の後半にかけて育っていくテーマを表します。年齢を重ねるほど「${N[n].short}」が花開き、${N[n].kw.join('・')}が人生の実りになっていきます。</p><p>${N[n].core.split('。')[0]}。</p>`],
   ];
   $('acc').innerHTML=det.map(([h,s,n,f],i)=>`<details${i===0?' open':''}><summary><span>${h}</span><b class="${MASTER.includes(n)?'m':''}">${n??'—'}</b><small>${n!=null?N[n].t:'名前の読みを入れると表示されます'}</small></summary><div class="body">${n!=null?f(n)+`<p class="note">${s}</p>`:`<p class="note">${s}出す数です。フォームの「名前の読み」に、ひらがな・カタカナ・ローマ字で入力してください。</p>`}</div></details>`).join('');
-  const share=`私のライフパスナンバー（運命数）は「${r.life}　${L.t}」でした。 #数秘術`, url='https://officenekonote.github.io/divination/numerology/';
+  const share=`私のライフパスナンバー（運命数）は「${r.life}　${L.t}」でした。 #数秘術`, url='https://officenekonote.github.io/uranai/numerology/';
   $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(share)+'&url='+encodeURIComponent(url);
   $('shL').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(share);
   renderRead(r);renderNow(p);renderNums(r);setupYears(p);report();
