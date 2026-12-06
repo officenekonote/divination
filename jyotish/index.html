@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8a3412">
+<title>インド占星術｜ラーシチャート・ナクシャトラ・ダシャー</title>
+<meta name="description" content="生年月日・出生時刻・出生地から、インド占星術（ジョーティシュ）のラーシチャート、ラグナ、月のナクシャトラ、ヴィムショッタリ・ダシャー、ナヴァムシャ、今日のトランジット、相性（アシュタクータ）まで読み解きます。鑑定書PDFも作れます。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="インド占星術">
+<meta property="og:title" content="インド占星術｜ラーシチャート・ナクシャトラ・ダシャー">
+<meta property="og:description" content="生年月日・出生時刻・出生地から、インド占星術（ジョーティシュ）のラーシチャート、ラグナ、月のナクシャトラ、ヴィムショッタリ・ダシャー、ナヴァムシャ、今日のトランジット、相性（アシュタクータ）まで読み解きます。鑑定書PDFも作れます。">
+<meta property="og:url" content="https://officenekonote.github.io/divination/jyotish/">
+<meta property="og:image" content="https://officenekonote.github.io/divination/jyotish/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+/* VOICE: 静かで品のある占いノート。数秘術・紫微斗数・マヤ暦と同じシリーズ
+   IDEA: インドの占星術師が手で引く四角いホロスコープ（ラーシチャート）
+   PICTURE: 夜空のバナーに金の曼荼羅（27宿と12星座の環）。結果では南インド式／北インド式のチャートに九つの星が並ぶ
+   COLOUR and TYPE: マリーゴールドのサフランを主役にシリーズ共通の金を差し色。明朝見出し＋Playfairの数字
+   LAYOUT: 入力とチャートを最初の一画面に、下に七つの柱、タブで惑星・読み解き・ナクシャトラ・ダシャー・今日・相性 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf5ee,#17100c);--surface:light-dark(#ffffff,#211712);--sunk:light-dark(#f6e9dc,#2c1f18);
+  --ink:light-dark(#2e1a10,#f6ebe2);--muted:light-dark(#76584a,#c6a998);--line:light-dark(#ecd9c8,#46322a);
+  --accent:light-dark(#b9480c,#f6a35c);--accent-ink:light-dark(#ffffff,#2a1306);--coral:light-dark(#977222,#d8b36a);
+  --coral-t:light-dark(#f6ecd2,#352d18);--teal-t:light-dark(#fbe3cf,#3d2516);
+  --good:light-dark(#2f7d4f,#6fcf97);--bad:light-dark(#b23a3a,#ff8a80);
+  --f-display:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-num:"Playfair Display","Shippori Mincho B1",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{font-feature-settings:'lnum' 1;margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.35;text-wrap:balance}
+.banner{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;background:#2a0f14;color:#fff4ea;min-height:230px;display:flex;align-items:flex-end}
+.banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.banner .txt{position:relative;padding:28px 28px 26px;display:flex;flex-direction:column;gap:6px;max-width:640px}
+.banner h1{font-size:clamp(30px,5vw,42px);letter-spacing:.1em;color:#fff;line-height:1.1}
+.banner p{margin:0;font-size:14px;color:#f6dccb;max-width:30em}
+.banner .eyebrow{font-size:12px;letter-spacing:.2em;color:#e3c27c;font-weight:700}
+@media(max-width:560px){.banner{min-height:210px}.banner .txt{padding:20px}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 56px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:18px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.hero{order:-1}}
+form.input{display:grid;gap:14px;align-content:start}
+.field{display:grid;gap:5px}
+.field label,.lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+.ymd{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.tm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center}
+.chk{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--muted);min-height:44px;cursor:pointer;white-space:nowrap}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+.man{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.man[hidden]{display:none}
+@media(max-width:520px){.big3{grid-template-columns:minmax(0,1fr)}.big3 b{display:inline;margin-right:8px}}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin:0}
+details.more{font-size:13.5px;line-height:1.7;border-top:1px dashed var(--line);padding-top:4px}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:32px;display:flex;align-items:center}
+details.more p{margin:6px 0}details.more ul{margin:6px 0;padding-inline-start:1.2em}details.more li{margin-bottom:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer;min-height:44px}
+.go{font-weight:700;font-size:16px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 26px}
+.go:hover{filter:brightness(1.08)}
+.ghost{font-size:14px;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:8px 18px}
+.ghost:hover{background:var(--teal-t)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 8px;line-height:1.35}
+.seg button small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.seg button[aria-pressed=true] small{color:var(--accent-ink);opacity:.85}
+.hero{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}.chart{max-width:340px;margin:0 auto;width:100%}}
+.chart svg{width:100%;height:auto;display:block}
+.who{font-size:14px;color:var(--muted)}
+.who b{font-family:var(--f-display);font-size:18px;color:var(--ink);margin-right:8px}
+.sample{display:inline-block;font-size:12px;font-weight:700;color:var(--coral);border:1px solid var(--coral);border-radius:999px;padding:0 10px;margin-left:6px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.big3>div{border-left:2px solid var(--accent);padding:0 0 0 10px}
+.big3 .lbl{display:block;font-size:12px}
+.big3 b{font:700 clamp(19px,2.6vw,24px)/1.3 var(--f-display);display:block}
+.big3 small{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 12px;background:var(--bg)}
+.calc{background:var(--sunk);border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.msg{font-size:13px;color:var(--accent);font-weight:700}
+.sec{margin-top:34px}
+.sec>h2{font-size:24px;margin-bottom:4px}
+.sec>.note{margin-bottom:14px}
+.cores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.cores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cores{grid-template-columns:minmax(0,1fr)}}
+.core{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.core .n{grid-row:span 3;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 24px/1 var(--f-display);background:var(--sunk);color:var(--accent)}
+.core .n.on{background:var(--accent);color:var(--accent-ink)}
+.core .n.gold{background:var(--coral-t);color:var(--coral)}
+.core h3{font-size:16px}
+.core .s{font-size:12px;color:var(--muted)}
+.core p{margin:2px 0 0;font-size:14px}
+.saved-list{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:auto 52px minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.rec.me{border-color:var(--coral)}
+.rec .star{background:none;border:0;font-size:20px;color:var(--line);padding:0 4px}
+.rec.me .star{color:var(--coral)}
+.rec .rn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 19px/1 var(--f-display);background:var(--sunk);color:var(--accent)}
+.rec .meta{font-size:13px;color:var(--muted)}
+.rec .acts{display:flex;gap:6px}
+.small{font-size:13px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.small:hover{border-color:var(--accent);color:var(--accent)}
+.small.armed{background:var(--bad);color:#fff;border-color:var(--bad)}
+@media(max-width:560px){.rec{grid-template-columns:auto 44px minmax(0,1fr)}.rec .acts{grid-column:1/-1}}
+.tabs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
+.tabs-head h2{font-size:24px}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tabs button{text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;transition:border-color .15s,background .15s}
+.tabs button:hover{border-color:var(--accent)}
+.tabs .ti{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--f-display);background:var(--sunk);color:var(--accent)}
+.tabs .tl{font-weight:700;font-size:15px;line-height:1.4}
+.tabs .ts{font-size:12px;color:var(--muted);line-height:1.4}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs button[aria-selected=true] .ts{color:var(--accent-ink);opacity:.85}
+.tabs button[aria-selected=true] .ti{background:var(--accent-ink);color:var(--accent)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--accent);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+@media(min-width:1101px){.tabs .ti{display:none}.tabs button{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.tabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(168px,1fr);overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}.tabs button{scroll-snap-align:start}}
+.pane{margin-top:14px;padding-top:20px;border-top:2px solid var(--accent)}
+.lead{background:var(--sunk);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.lead h3{font-size:20px;margin-bottom:6px}
+.lead p{margin:0;max-width:44em}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.reads{grid-template-columns:minmax(0,1fr)}}
+.read{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.read h4{font-size:17px;margin-bottom:4px}
+.read p{margin:0;max-width:62ch}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+.tbl{border-collapse:collapse;font-size:14px;width:100%}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--sunk);font-weight:700;font-size:13px;white-space:nowrap}
+.tbl td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.tbl tr.me td{background:var(--teal-t);font-weight:700}
+.pg{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:700 14px/1 var(--f-display);color:#fff;margin-right:6px;vertical-align:middle}
+.dg{font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid var(--line);white-space:nowrap}
+.dg.up{color:var(--good);border-color:var(--good)}.dg.dn{color:var(--bad);border-color:var(--bad)}.dg.own{color:var(--coral);border-color:var(--coral)}
+.tl{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:10px 0 4px;position:relative}
+.tl div{display:grid;place-items:center;color:#fff;font:700 13px/1 var(--f-display);border-right:1px solid rgba(255,255,255,.5);white-space:nowrap;overflow:hidden}
+.tl i{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.tlx{display:flex;justify-content:space-between;font:600 12px/1 var(--f-num);color:var(--muted)}
+.md{cursor:pointer}
+.md:hover td{background:var(--sunk)}
+.nk{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+@media(max-width:760px){.nk{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.nk button{display:grid;justify-items:center;gap:0;padding:8px 2px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);line-height:1.3}
+.nk button b{font:700 20px/1.2 var(--f-display);color:var(--accent)}
+.nk button span{font-size:11px;color:var(--muted)}
+.nk button.me{background:var(--accent);border-color:var(--accent)}
+.nk button.me b,.nk button.me span{color:var(--accent-ink)}
+.nk button.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.nk button.today{outline:2px dashed var(--coral);outline-offset:-3px}
+.cmp-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:end}
+@media(max-width:900px){.cmp-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.cmp-form{grid-template-columns:minmax(0,1fr)}}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:16px 0}
+.score .ring{width:120px;height:120px}
+.bar{height:10px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.kuta td:nth-child(3){min-width:120px}
+.rep-bar{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:12px;align-items:end;margin:12px 0 6px}
+@media(max-width:700px){.rep-bar{grid-template-columns:minmax(0,1fr)}}
+.doc{margin-top:14px;max-width:760px}
+.doc h2{font-size:21px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--accent);color:var(--accent)}
+.doc h2:first-child{margin-top:4px}
+.doc h3{font-size:17px;margin:16px 0 4px;color:var(--coral)}
+.doc p{margin:0 0 8px}.doc ul{margin:0 0 8px;padding-left:1.3em}
+.doc .ttl{font-family:var(--f-display);font-size:20px;font-weight:700;margin:4px 0 8px}
+.doc .yrs{display:grid;border-top:1px solid var(--line);margin-bottom:8px}
+.doc .yrs div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.doc .yrs b{font-family:var(--f-display)}
+.doc .yrs small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+[contenteditable]{border-radius:4px;padding:1px 3px;margin-inline:-3px}
+[contenteditable]:hover{background:var(--sunk)}
+textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:96px;resize:vertical}
+.pv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px}
+.pv img{flex:none;width:min(300px,70vw);scroll-snap-align:start;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);background:#fff}
+#stage{position:fixed;left:-30000px;top:0}
+.a4{--bg:#fff;--surface:#fff;--sunk:#f6e9dc;--ink:#2e1a10;--muted:#76584a;--line:#ecd9c8;--accent:#b9480c;--accent-ink:#fff;--coral:#977222;--coral-t:#f6ecd2;--teal-t:#fbe3cf;--good:#2f7d4f;--bad:#b23a3a;color-scheme:light;
+ width:794px;height:1123px;background:#fff;color:#2e1a10;padding:52px 60px 40px;position:relative;font:14px/1.8 "Zen Kaku Gothic New",sans-serif;overflow:hidden;margin-bottom:20px}
+.a4in{height:1003px;overflow:hidden}
+.a4 .pgf{position:absolute;bottom:22px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:10px;color:#a48a7c;border-top:1px solid #f0e2d6;padding-top:6px}
+.a4 .cov{border-bottom:3px double #b9480c;padding:12px 0 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.a4 .cov h1{font:700 34px/1.4 "Shippori Mincho B1",serif;margin:0;color:#b9480c;letter-spacing:.06em}
+.a4 .cov p{margin:4px 0 0;font-size:13px;color:#76584a}
+.a4 .cov .who{text-align:right;font:700 22px/1.3 "Shippori Mincho B1",serif;color:#2e1a10}
+.a4 .cov .who small{display:block;font:400 12px "Zen Kaku Gothic New";color:#76584a}
+.a4 .covfig{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;margin:6px 0 8px}
+.a4 .covfig svg{width:330px;height:330px;display:block}
+.a4 .kname{font:700 24px/1.4 "Shippori Mincho B1",serif;margin:0 0 10px}
+.a4 .basic{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
+.a4 .basic b{color:#76584a;font-weight:400}
+.a4 h2{font:700 21px/1.3 "Shippori Mincho B1",serif;margin:14px 0 6px;color:#b9480c;border-bottom:1px solid #b9480c;padding-bottom:4px}
+.a4 h3{font:700 16px/1.4 "Shippori Mincho B1",serif;margin:12px 0 2px;color:#977222}
+.a4 p{margin:0 0 6px}.a4 ul{margin:0 0 6px;padding-left:1.3em}
+.a4 .ttl{font:700 19px/1.5 "Shippori Mincho B1",serif;margin:6px 0 8px}
+.a4 .yrow{display:grid;grid-template-columns:8.5em 1fr;gap:10px;border-bottom:1px solid #f0e2d6;padding:4px 0;font-size:13px;line-height:1.6}
+.a4 .yrow small{display:block;font-size:10px;color:#a48a7c;font-weight:400;line-height:1.3}
+.a4 .ptbl{border-collapse:collapse;width:100%;font-size:12px;line-height:1.5}
+.a4 .ptbl th,.a4 .ptbl td{border-bottom:1px solid #f0e2d6;padding:3px 6px;text-align:left}
+.a4 .ptbl th{background:#f6e9dc}
+.a4 .msg{color:#2e1a10;font-weight:400;font-size:14px;border:1px solid #ecd9c8;border-radius:6px;padding:10px 14px;margin-top:10px}
+.a4 .disc{font-size:10.5px;color:#a48a7c;margin-top:10px}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.glow{animation:glow 2.6s ease-in-out infinite alternate}@keyframes glow{from{opacity:.25}to{opacity:.7}}}
+</style></head><body>
+
+<main class="wrap">
+<header class="banner" id="banner">
+  <div class="txt"><span class="eyebrow">JYOTISH · VEDIC ASTROLOGY</span><h1>インド占星術</h1>
+  <p>生まれた日時と場所から、ラーシチャート・月のナクシャトラ・人生の時期を示すダシャーを出し、性格・運の流れ・今日の星・相性を読み解きます</p></div>
+</header>
+
+<section class="stage">
+  <form class="card input" id="f" novalidate>
+    <div class="field"><label for="name">お名前</label><input id="name" autocomplete="off" placeholder="ニックネームでも可"></div>
+    <div class="field"><label for="by">生年月日</label>
+      <div class="ymd"><select id="by" aria-label="年"></select><select id="bm" aria-label="月"></select><select id="bd" aria-label="日"></select></div></div>
+    <div class="field"><label for="bh">出生時刻</label>
+      <div class="tm"><select id="bh" aria-label="時"></select><select id="bi" aria-label="分"></select><label class="chk"><input type="checkbox" id="unk">わからない</label></div></div>
+    <div class="field"><label for="pl">出生地</label><select id="pl"></select>
+      <div class="man" id="man" hidden><input id="lat" inputmode="decimal" aria-label="緯度" placeholder="緯度 35.68"><input id="lon" inputmode="decimal" aria-label="経度" placeholder="経度 139.69"><input id="tz" inputmode="decimal" aria-label="UTCとの時差" placeholder="時差 +9"></div></div>
+    <div class="field"><span class="lbl" id="ayL">アヤナムシャ（星座のずらし方）</span>
+      <div class="seg" id="ay" role="group" aria-labelledby="ayL"><button type="button" data-v="L" aria-pressed="true">ラヒリ<small>インド政府の標準</small></button><button type="button" data-v="K" aria-pressed="false">KP<small>クリシュナムルティ</small></button><button type="button" data-v="R" aria-pressed="false">ラーマン<small>B.V.ラーマン</small></button></div>
+      <p class="note" id="ayNote"></p>
+      <details class="more"><summary>アヤナムシャってなに？違いをくわしく</summary>
+        <p>インド占星術は、実際の星（恒星）を基準に星座を決めます。西洋占星術は春分点を基準にします。地球の首振り運動（歳差）で両者は1年に約50秒ずつずれていき、今は約24°の差があります。この差が「アヤナムシャ」です。流派によって「いつを起点に、何度ずらすか」が少しずつ違います。</p>
+        <ul><li><b>ラヒリ</b>：インド政府の暦委員会が採用した標準で、いちばん広く使われています。<b>迷ったらこれ</b>を選んでください。</li>
+        <li><b>KP（クリシュナムルティ）</b>：ナクシャトラをさらに細かく分けて読む「KP方式」で使う値。ラヒリより約6分（0.1°）小さいだけです。</li>
+        <li><b>ラーマン</b>：B.V.ラーマン氏の流派で使う値。ラヒリより約1.4°小さくなります。</li></ul>
+        <p>結果が変わるのは、星やラグナが星座・ナクシャトラの境目近くにある人だけです。ほとんどの人は、どれを選んでも同じ結果になります。月の宿が変わると、ダシャーの年数も少し変わります。</p>
+      </details></div>
+    <div class="field"><span class="lbl" id="stL">チャートの形</span>
+      <div class="seg two" id="st" role="group" aria-labelledby="stL"><button type="button" data-v="S" aria-pressed="true">南インド式<small>星座の位置が固定</small></button><button type="button" data-v="N" aria-pressed="false">北インド式<small>ハウスの位置が固定</small></button></div>
+      <p class="note" id="stNote"></p>
+      <details class="more"><summary>南インド式と北インド式の見方</summary>
+        <p>中身はまったく同じで、描き方だけが違います。好みや習った流派で選んでください。</p>
+        <ul><li><b>南インド式</b>：12の星座の位置が決まっています。左上が魚座で、時計回りに牡羊座・牡牛座…と並びます。ラグナの星座のマスに斜線と「ラグナ」の印が付きます。<b>何座に何の星があるか</b>を見たい人向けで、日本の解説書でもよく使われます。</li>
+        <li><b>北インド式</b>：ハウスの位置が決まっています。上の菱形がいつも第1ハウス（ラグナ）で、そこから反時計回りに第2・第3…と進みます。マスの中の数字は星座の番号（1＝牡羊座、2＝牡牛座 … 12＝魚座）です。<b>何ハウスに何の星があるか</b>がひと目でわかります。</li></ul>
+        <p>星の略字：太＝太陽、月＝月、火＝火星、水＝水星、木＝木星、金＝金星、土＝土星、羅＝ラーフ、計＝ケートゥ。右上の小さな「R」は逆行中の印です。</p>
+      </details></div>
+    <div class="btns"><button class="go" type="submit">チャートを出す</button></div>
+  </form>
+
+  <section class="card hero" id="hero" aria-live="polite">
+    <div class="chart" id="chart"></div>
+    <div>
+      <div class="who" id="who"></div>
+      <div class="big3" id="big3"></div>
+      <div class="chips" id="kw"></div>
+      <div class="calc" id="calc"></div>
+      <div class="btns"><button class="ghost" type="button" id="saveBtn">☆ 保存する</button><button class="ghost" type="button" id="copyBtn">結果をコピー</button><button class="ghost" type="button" id="toRep">鑑定書を作る</button><span class="msg" id="msg" role="status"></span></div>
+    </div>
+  </section>
+</section>
+
+<section class="sec">
+  <h2>あなたの七つの柱</h2>
+  <p class="note">ジョーティシュでは、体と生き方を表すラグナ（上昇宮）と、心を表す月をとくに大切にします</p>
+  <div class="cores" id="cores"></div>
+</section>
+
+<section class="sec" id="nowSec">
+  <div class="tabs-head"><h2>くわしく見る</h2><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" aria-selected="true" data-t="pl"><span class="ti">九</span><span class="tl">惑星の配置</span><span class="ts">九つの星・ナヴァムシャ</span></button>
+    <button role="tab" aria-selected="false" data-t="read"><span class="ti">読</span><span class="tl">読み解き</span><span class="ts">性格・ハウスの星</span></button>
+    <button role="tab" aria-selected="false" data-t="nak"><span class="ti">宿</span><span class="tl">ナクシャトラ</span><span class="ts">27の月の宿</span></button>
+    <button role="tab" aria-selected="false" data-t="das"><span class="ti">期</span><span class="tl">ダシャー</span><span class="ts">人生の時期・運の流れ</span></button>
+    <button role="tab" aria-selected="false" data-t="now"><span class="ti">今</span><span class="tl">今日の星</span><span class="ts">トランジット・暦</span></button>
+    <button role="tab" aria-selected="false" data-t="cmp"><span class="ti">縁</span><span class="tl">相性を見る</span><span class="ts">36点のアシュタクータ</span></button>
+    <button role="tab" aria-selected="false" data-t="rep"><span class="ti">書</span><span class="tl">鑑定書</span><span class="ts">総合鑑定・年運・PDF</span></button>
+    <button role="tab" aria-selected="false" data-t="about"><span class="ti">?</span><span class="tl">インド占星術とは</span><span class="ts">計算のしかた</span></button>
+  </div>
+  <div class="pane" id="p-pl"></div>
+  <div class="pane" id="p-read" hidden></div>
+  <div class="pane" id="p-nak" hidden></div>
+  <div class="pane" id="p-das" hidden></div>
+  <div class="pane" id="p-now" hidden></div>
+  <div class="pane" id="p-cmp" hidden>
+    <div class="card">
+      <form id="cf" class="cmp-form" novalidate>
+        <div class="field"><label for="cn">相手のお名前</label><input id="cn" autocomplete="off"></div>
+        <div class="field"><label for="cy">生年月日</label><div class="ymd"><select id="cy" aria-label="年"></select><select id="cm" aria-label="月"></select><select id="cd" aria-label="日"></select></div></div>
+        <div class="field"><label for="ch">出生時刻</label><div class="tm" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><select id="ch" aria-label="時"></select><select id="ci" aria-label="分"></select></div></div>
+        <div class="field"><label for="cp">出生地</label><select id="cp"></select></div>
+        <button class="go" type="submit">相性を見る</button>
+      </form>
+      <p class="note" style="margin-top:8px">月の位置で見るので、時刻がわからなければ正午のままで構いません（月の宿が変わる日は結果が変わることがあります）。保存した人の「相性」ボタンからも選べます</p>
+      <div id="cmpOut"></div>
+    </div>
+  </div>
+  <div class="pane" id="p-rep" hidden>
+    <h3 style="font-size:20px">鑑定書を作る</h3>
+    <p class="note">チャート・ナクシャトラ・ダシャー・トランジットから、総合鑑定とその年の運勢を自動で書き起こします。文章はクリックして直接書き換えられます。出生データや対象年を変えると作り直されます</p>
+    <div class="rep-bar">
+      <div class="field"><label for="ry">対象年（誕生日から1年）</label><select id="ry"></select></div>
+      <div class="field"><label for="cnm">鑑定士名（鑑定書に記載）</label><input id="cnm" maxlength="30" placeholder="例：〇〇鑑定室"></div>
+      <button class="go" type="button" id="mk">鑑定書PDFを作る</button>
+    </div>
+    <p class="msg" id="rmsg" aria-live="polite"></p>
+    <div id="pvWrap" hidden><div class="pv" id="pv"></div><div class="btns"><button class="go" type="button" id="dl">PDFを保存</button><span class="note" id="dmsg"></span></div></div>
+    <div class="doc" id="doc"></div>
+    <h3 style="font-size:17px;margin-top:22px">鑑定士からのメッセージ<span class="note">（任意・鑑定書の最後に入ります）</span></h3>
+    <textarea id="cmsg" style="margin-top:6px" placeholder="例：今年は木星があなたの月の5室を通ります。学びと創作に力を注ぐと、実りの多い一年になります。"></textarea>
+  </div>
+  <div class="pane" id="p-about" hidden></div>
+</section>
+
+<section class="sec card" aria-labelledby="sv">
+  <h2 id="sv" style="font-size:20px">保存した人</h2>
+  <p class="note" style="margin-bottom:10px">このブラウザに保存しています。☆を付けた人が次回最初に表示されます</p>
+  <div class="saved-list" id="saved"></div>
+</section>
+
+<footer>鑑定書PDFは html2canvas・jsPDF（MIT、<a href="licenses.txt" style="color:inherit">ライセンス全文</a>）で作ります。インド占星術（ジョーティシュ）のサイデリアル方式・ホールサインハウスで計算しています。天体の位置はこのページの中で計算する簡易式（月で誤差おおむね0.1°以内、ほかの天体は数分角程度）で、ラーフ・ケートゥは平均位置です。星座やナクシャトラの境目ぎりぎりの場合は、専門の計算ソフトでもご確認ください。日本の出生地は都道府県庁所在地の緯度経度で計算し、1948〜1951年の夏時間も反映しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
+</main>
+<div id="stage" aria-hidden="true"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=Math.PI/180,n360=x=>((x%360)+360)%360,sin=x=>Math.sin(x*D),cos=x=>Math.cos(x*D);
+const pad=n=>String(n).padStart(2,'0');
+const dms=x=>{const d=Math.floor(x),m=Math.floor((x-d)*60);return `${d}°${pad(m)}′`;};
+
+/* ---- 12星座（ラーシ） ---- */
+const RS=[
+['牡羊','メーシャ','火','活動',['開拓','勇気','スピード'],'思い立ったらすぐ動く開拓者。率直で勢いがあり、誰も手をつけていないことに真っ先に飛び込みます。','気持ちの切り替えが早く、怒ってもすぐ忘れるさっぱりした心。待たされるのが苦手です。'],
+['牡牛','ヴリシャバ','地','固定',['安定','五感','豊かさ'],'穏やかで粘り強く、確かなものを一つずつ積み上げる人。美しいもの・おいしいものを味わう感性があります。','安心できる環境で満たされる心。月が高揚する星座で、情緒が安定しやすい配置です。'],
+['双子','ミトゥナ','風','柔軟',['知性','会話','好奇心'],'頭の回転が速く、言葉と情報を自在に扱う人。いくつものことを同時に進める器用さがあります。','興味が次々に移り、話すことで気持ちが整理される心。退屈がいちばんのストレスです。'],
+['蟹','カルカ','水','活動',['育む','共感','家庭'],'身内を大切にし、人の気持ちに寄り添う人。守るべきものがあると驚くほど強くなります。','月が自分の星座にあり、感受性が豊か。安心できる居場所が心の土台になります。'],
+['獅子','シンハ','火','固定',['威厳','創造','中心'],'堂々として誇り高く、自然と場の中心に立つ人。寛大で、人を引き立てるリーダーシップがあります。','認められ、感謝されることで力が湧く心。プライドが傷つくと深く落ち込みます。'],
+['乙女','カニヤー','地','柔軟',['分析','奉仕','実務'],'細やかで几帳面、物事を整え改善していく人。人の役に立つ実務能力に優れています。','気配りが行き届くぶん、心配や反省が尽きないことも。整った環境で落ち着きます。'],
+['天秤','トゥラー','風','活動',['調和','美','公平'],'バランス感覚に優れ、人と人の間をとりもつ人。洗練されたセンスと礼儀正しさが魅力です。','争いを避け、周りとの調和で安定する心。決めるまでに時間がかかることも。'],
+['蠍','ヴリシュチカ','水','固定',['洞察','情熱','変容'],'物事の奥底まで見抜く洞察力の持ち主。一度決めたことはとことんやり抜く集中力があります。','月が減衰する星座で、感情が深く激しいぶん内に秘めやすい心。信じた人には一途に尽くします。'],
+['射手','ダヌ','火','柔軟',['理想','探究','自由'],'高い理想と向学心を持ち、遠くを目指して進む人。おおらかで、正義や哲学を大切にします。','自由と希望があれば明るくいられる心。束縛されると息苦しくなります。'],
+['山羊','マカラ','地','活動',['責任','忍耐','達成'],'責任感が強く、時間をかけて目標を達成する人。現実的で、年齢とともに実力を増します。','感情より役割を優先しがちな、まじめな心。成果が見えると安心します。'],
+['水瓶','クンバ','風','固定',['独創','博愛','改革'],'独自の視点で、古い枠組みを新しくしていく人。仲間や社会全体のために動く博愛精神があります。','ほどよい距離感を好む、理性的な心。理解されなくても信念を貫きます。'],
+['魚','ミーナ','水','柔軟',['慈愛','直感','精神性'],'境界のない優しさで人を包む人。直感と想像力に恵まれ、目に見えないものを感じ取ります。','人の痛みを自分のことのように感じる心。ひとりで静かに過ごす時間が回復のカギです。']];
+const rn=i=>RS[i][0]+'座';
+
+/* ---- 九つの惑星（ナヴァグラハ） ---- */
+const P=[
+{id:'su',n:'太陽',a:'太',sk:'スーリヤ',c:'#d9822b',rep:'魂・自我・父・権威・活力',das:'自分の立場や役割がはっきりする時期。リーダーシップを発揮する場面が増え、評価や昇進に縁がある一方、プライドのぶつかり合いに注意。'},
+{id:'mo',n:'月',a:'月',sk:'チャンドラ',c:'#8a98ad',rep:'心・感情・母・大衆・暮らし',das:'心の動きが人生を左右する時期。家庭や住まい、人との情の交流がテーマに。気持ちを受け止める場所を持つと安定します。'},
+{id:'ma',n:'火星',a:'火',sk:'マンガラ',c:'#c0392b',rep:'行動力・勇気・兄弟・不動産・競争',das:'エネルギーが高まり、勝負や挑戦に向く時期。不動産や技術の習得にも縁があります。短気・怪我・衝突には気をつけて。'},
+{id:'me',n:'水星',a:'水',sk:'ブダ',c:'#2f8a57',rep:'知性・言葉・商売・学び・若さ',das:'学び・書くこと・話すこと・商売がテーマの時期。情報と人脈が運を運びます。迷いすぎず、一つずつ形に。'},
+{id:'ju',n:'木星',a:'木',sk:'グル',c:'#c9971f',rep:'知恵・幸運・師・子ども・拡大',das:'人生の恵みが増える時期。学び・結婚・子ども・師との出会いなど、成長と拡大に縁があります。知恵を分かち合うほど運が広がります。'},
+{id:'ve',n:'金星',a:'金',sk:'シュクラ',c:'#c8578b',rep:'愛・美・結婚・芸術・豊かさ',das:'愛情や楽しみ、豊かさに恵まれやすい時期。恋愛・結婚・芸術・おしゃれ・住まいの充実に縁があります。楽しみに溺れすぎないことが大切。'},
+{id:'sa',n:'土星',a:'土',sk:'シャニ',c:'#4a5a8a',rep:'忍耐・責任・時間・労働・試練',das:'時間をかけて土台を築く時期。責任が重くなり、努力がそのまま実力になります。地道に続けたことは長く残る成果に。'},
+{id:'ra',n:'ラーフ',a:'羅',sk:'ラーフ',c:'#6b4f8a',rep:'欲望・野心・海外・新しいもの・執着',das:'強い欲求に突き動かされ、未知の世界へ踏み出す時期。海外・新技術・型破りな挑戦に縁があります。急な変化にのまれないよう、軸を持って。'},
+{id:'ke',n:'ケートゥ',a:'計',sk:'ケートゥ',c:'#8a6a4f',rep:'解脱・精神性・直感・手放し・過去',das:'執着を手放し、内面に向かう時期。精神性や専門性が深まり、直感が冴えます。物質面より心の満足を大切にすると穏やかに過ごせます。'}];
+const PI_={};P.forEach((p,i)=>PI_[p.id]=i);
+const SL=['ma','ve','me','mo','su','me','ve','ma','ju','sa','sa','ju'];
+const EX={su:0,mo:1,ma:9,me:5,ju:3,ve:11,sa:6,ra:1,ke:7};
+const OWN={su:[4],mo:[3],ma:[0,7],me:[2,5],ju:[8,11],ve:[1,6],sa:[9,10]};
+const FR={su:{f:['mo','ma','ju'],e:['ve','sa']},mo:{f:['su','me'],e:[]},ma:{f:['su','mo','ju'],e:['me']},me:{f:['su','ve'],e:['mo']},ju:{f:['su','mo','ma'],e:['me','ve']},ve:{f:['me','sa'],e:['su','mo']},sa:{f:['me','ve'],e:['su','mo','ma']}};
+const rel=(a,b)=>a===b?2:FR[a].f.includes(b)?1:FR[a].e.includes(b)?-1:0;
+function dignity(id,s){
+  if(EX[id]===s)return ['高揚','up','最も力を発揮できる星座'];
+  if(n360((EX[id]+6)*30)/30===s)return ['減衰','dn','力を出しにくく、工夫が要る星座'];
+  if(OWN[id]&&OWN[id].includes(s))return ['自室','own','自分の星座で落ち着いて力を出せる'];
+  if(id==='ra'||id==='ke')return ['',''];
+  const r=rel(id,SL[s]);return r>0?['友好','','友好的な星座']:r<0?['敵対','','居心地の悪い星座']:['中立','','ふつうの星座'];
+}
+
+/* ---- 12ハウス ---- */
+const HS=['自分自身・体・生き方の方向','財産・家族・言葉・食','勇気・努力・兄弟・発信','母・家・不動産・心の安らぎ','知性・創造・子ども・恋愛','健康・仕事・競争・克服','結婚・パートナー・取引','変容・秘密・遺産・寿命','幸運・師・信仰・父・遠方','仕事・社会的地位・行動','収入・願望成就・仲間','出費・解放・海外・精神性'];
+const hkind=h=>[1,4,7,10].includes(h)?(h===1?'ケンドラとトリコーナを兼ねる最重要のハウス':'人生の柱となるケンドラ（1・4・7・10）'):[5,9].includes(h)?'幸運のトリコーナ（1・5・9）':[6,8,12].includes(h)?'試練を通して力を磨くドゥスタナ（6・8・12）':h===3||h===11?'時間とともに伸びるウパチャヤ（3・6・10・11）':'財を表すハウス';
+
+/* ---- 27ナクシャトラ ---- */
+const NK=[
+['アシュヴィニー','婁','アシュヴィン双神','馬の頭','馬','すばやさ・癒し・始まり','行動が速く、新しいことに真っ先に飛び込む人。人を助け、癒す力にも恵まれています。'],
+['バラニー','胃','ヤマ（死と再生の神）','生命の門','象','責任・受容・再生','生と死、始まりと終わりを引き受ける強さの持ち主。重い責任も最後まで背負い切ります。'],
+['クリッティカー','昴','アグニ（火の神）','刃・炎','羊','浄化・決断・鋭さ','火のように不純物を焼き払い、物事をはっきりさせる人。鋭い判断力と正義感があります。'],
+['ローヒニー','畢','ブラフマー（創造神）','牛車','蛇','魅力・豊かさ・創造','月がいちばん好んだとされる宿。人を惹きつける魅力と、美しいものを生み出す力があります。'],
+['ムリガシラー','觜','ソーマ（月の神）','鹿の頭','蛇','探求・好奇心・やさしさ','鹿のように繊細で、つねに何かを探し求める人。好奇心と学ぶ意欲が尽きません。'],
+['アールドラー','参','ルドラ（嵐の神）','涙のしずく','犬','嵐・変化・再生','嵐が大地を洗い流すように、破壊と再生を経て成長する人。鋭い知性と感情の深さを持ちます。'],
+['プナルヴァス','井','アディティ（母なる女神）','矢筒','猫','回復・帰還・寛容','何度でも立ち直る、しなやかな回復力の持ち主。おおらかで、人に安心感を与えます。'],
+['プシャ','鬼','ブリハスパティ（神々の師）','牛の乳房・花','羊','養う・徳・守り','27宿でもっとも吉祥とされる宿。人を養い育てる徳があり、信頼と安定をもたらします。'],
+['アシュレーシャー','柳','ナーガ（蛇神）','とぐろを巻く蛇','猫','洞察・神秘・からみつく力','人の心を見抜く洞察力と、目に見えない力を扱う神秘性の持ち主。とても粘り強い人です。'],
+['マガー','星','ピトリ（祖霊）','玉座','鼠','誇り・伝統・権威','家系や伝統の力を背負う、気品ある人。リーダーの座に縁があり、先祖を大切にします。'],
+['プールヴァ・パールグニー','張','バガ（幸福の神）','寝台の前脚','鼠','楽しみ・愛・創造','人生の楽しみと愛を味わう、華やかな人。芸術や恋愛、くつろぎの時間から力を得ます。'],
+['ウッタラ・パールグニー','翼','アリャマン（契約の神）','寝台の後脚','牛','約束・友情・支援','約束を守り、人を支える誠実な人。結婚や契約、友情を大切にし、頼りにされます。'],
+['ハスタ','軫','サヴィトリ（太陽神）','手のひら','水牛','器用さ・技・実行','手先が器用で、技を身につけて形にする人。機転が利き、ユーモアもあります。'],
+['チトラー','角','トヴァシュトリ（天の工匠）','輝く宝石','虎','美・設計・創作','美しいものを設計し、作り上げる才能の持ち主。人目を引く華やかさがあります。'],
+['スヴァーティー','亢','ヴァーユ（風の神）','風に揺れる若芽','水牛','自立・柔軟・交易','風のように自由で、自分の力で道を切りひらく人。商売や交渉の才に恵まれます。'],
+['ヴィシャーカー','氐','インドラとアグニ','凱旋門','虎','目標・達成・集中','ひとつの目標に向かって突き進み、最後には勝利をつかむ人。強い意志の持ち主です。'],
+['アヌラーダー','房','ミトラ（友愛の神）','蓮の花','鹿','友愛・献身・協力','泥の中から咲く蓮のように、困難の中でも友情と協力で花開く人。仲間を大切にします。'],
+['ジェーシュター','心','インドラ（神々の王）','耳飾り・お守り','鹿','年長・守護・責任','年長者のように人を守り、責任を引き受ける人。頼りがいがあり、実力で上に立ちます。'],
+['ムーラ','尾','ニルリティ（破壊の女神）','束ねた根','犬','根源・探究・手放し','物事の根っこを掘り下げる探究者。古いものを壊して本質にたどり着く力があります。'],
+['プールヴァ・アーシャーダー','箕','アーパス（水の女神）','扇','猿','不屈・浄化・説得','水のように勢いがあり、負けない強さを持つ人。人を説得し、心を動かす力があります。'],
+['ウッタラ・アーシャーダー','斗','ヴィシュヴェーデーヴァ（万神）','象の牙','マングース','最終的な勝利・誠実','時間をかけて確かな勝利をつかむ人。誠実さと責任感で、多くの人に認められます。'],
+['シュラヴァナ','女','ヴィシュヌ（維持神）','耳','猿','聴く・学ぶ・つなぐ','よく聴き、よく学ぶ人。知識を伝え、人と人をつなぐ役割を担います。'],
+['ダニシュター','虚','ヴァス神群','太鼓','獅子','リズム・豊かさ・名声','リズム感と行動力に恵まれ、豊かさと名声を引き寄せる人。音楽や団体行動に縁があります。'],
+['シャタビシャー','危','ヴァルナ（水と天の神）','空の円','馬','癒し・秘密・独立','百の医者の宿とも呼ばれる、癒しと研究の宿。独立心が強く、ひとりで深く探究します。'],
+['プールヴァ・バードラパダー','室','アジャ・エーカパード（一本足の山羊）','剣','獅子','情熱・理想・変革','理想に燃え、物事を根本から変えようとする情熱の人。ふたつの顔を持つ深さがあります。'],
+['ウッタラ・バードラパダー','壁','アヒル・ブドニャ（深海の蛇）','寝台の後脚','牛','深さ・落ち着き・知恵','深い海のように落ち着き、内に知恵をたたえた人。忍耐強く、人を穏やかに支えます。'],
+['レーヴァティー','奎','プーシャン（旅の守り神）','魚・太鼓','象','守護・慈愛・完成','27宿の最後をしめくくる、やさしさと守りの宿。旅人を導くように、人を最後まで見守ります。']];
+const NL=['ke','ve','su','mo','ma','ra','ju','sa','me'],NY={ke:7,ve:20,su:6,mo:10,ma:7,ra:18,ju:16,sa:19,me:17};
+const GANA=[0,1,2,1,0,1,0,0,2,2,1,1,0,2,0,2,0,2,2,1,1,0,2,2,1,1,0],GN=['デーヴァ（神）','マヌシャ（人）','ラークシャサ（鬼）'];
+const NADI=i=>[0,1,2,2,1,0][i%6],NDN=['アーディ（風）','マディヤ（胆汁）','アンティヤ（粘液）'];
+const YENEMY=[['馬','水牛'],['象','獅子'],['羊','猿'],['蛇','マングース'],['犬','鹿'],['猫','鼠'],['牛','虎']];
+const NS=40/3;
+const nakOf=l=>{const i=Math.floor(l/NS);return {i,pada:Math.floor((l-i*NS)/(NS/4))+1,frac:(l-i*NS)/NS};};
+
+/* ---- 天体の計算 ---- */
+function jd(y,m,d,h){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+h/24;}
+const AY0={L:23.853,K:23.7558,R:22.41};
+let AYS=(()=>{try{return localStorage.getItem('jyo-ay')||'L'}catch(e){return 'L'}})();if(!AY0[AYS])AYS='L';
+let STY=(()=>{try{return localStorage.getItem('jyo-st')||'S'}catch(e){return 'S'}})();
+const ayan=J=>AY0[AYS]+1.396*(J-2451545)/36525;
+function sunT(T){const L0=280.46646+36000.76983*T,M=357.52911+35999.05029*T,O=125.04-1934.136*T;
+  return n360(L0+(1.914602-.004817*T)*sin(M)+(.019993-.000101*T)*sin(2*M)+.000289*sin(3*M)-.00569-.00478*sin(O));}
+const ML=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069]];
+function moonT(T){
+  const Lp=218.3164477+481267.88123421*T-.0015786*T*T,Dm=297.8501921+445267.1114034*T-.0018819*T*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T+.0087414*T*T,F=93.272095+483202.0175233*T-.0036539*T*T,E=1-.002516*T-.0000074*T*T;
+  let s=0;for(const [a,b,c,d,k] of ML)s+=k*(Math.abs(b)===2?E*E:b?E:1)*sin(a*Dm+b*M+c*Mp+d*F);
+  s+=3958*sin(119.75+131.849*T)+1962*sin(Lp-F)+318*sin(53.09+479264.29*T);
+  return n360(Lp+s/1e6);}
+const EL={me:[.38709927,.00000037,.20563593,.00001906,7.00497902,-.00594749,252.2503235,149472.67411175,77.45779628,.16047689,48.33076593,-.12534081],
+ve:[.72333566,.0000039,.00677672,-.00004107,3.39467605,-.0007889,181.9790995,58517.81538729,131.60246718,.00268329,76.67984255,-.27769418],
+em:[1.00000261,.00000562,.01671123,-.00004392,-.00001531,-.01294668,100.46457166,35999.37244981,102.93768193,.32327364,0,0],
+ma:[1.52371034,.00001847,.0933941,.00007882,1.84969142,-.00813131,-4.55343205,19140.30268499,-23.94362959,.44441088,49.55953891,-.29257343],
+ju:[5.202887,-.00011607,.04838624,-.00013253,1.30439695,-.00183714,34.39644051,3034.74612775,14.72847983,.21252668,100.47390909,.20469106],
+sa:[9.53667594,-.0012506,.05386179,-.00050991,2.48599187,.00193609,49.95424423,1222.49362201,92.59887831,-.41897216,113.66242448,-.28867794]};
+function helio(k,T){const e=EL[k],a=e[0]+e[1]*T,ec=e[2]+e[3]*T,I=e[4]+e[5]*T,L=e[6]+e[7]*T,w=e[8]+e[9]*T,O=e[10]+e[11]*T,om=w-O;
+  const M=n360(L-w)*D;let E=M+ec*Math.sin(M);for(let i=0;i<8;i++)E-=(E-ec*Math.sin(E)-M)/(1-ec*Math.cos(E));
+  const xp=a*(Math.cos(E)-ec),yp=a*Math.sqrt(1-ec*ec)*Math.sin(E);
+  return [(cos(om)*cos(O)-sin(om)*sin(O)*cos(I))*xp+(-sin(om)*cos(O)-cos(om)*sin(O)*cos(I))*yp,(cos(om)*sin(O)+sin(om)*cos(O)*cos(I))*xp+(-sin(om)*sin(O)+cos(om)*cos(O)*cos(I))*yp];}
+const geoL=(k,T)=>{const p=helio(k,T),e=helio('em',T);return n360(Math.atan2(p[1]-e[1],p[0]-e[0])/D);};
+function lonsAt(J){const T=(J-2451545)/36525,ay=ayan(J),a0=AY0[AYS],ra=n360(125.04452-1934.136261*T+.0020708*T*T-ay);
+  return {su:n360(sunT(T)-ay),mo:n360(moonT(T)-ay),ma:n360(geoL('ma',T)-a0),me:n360(geoL('me',T)-a0),ju:n360(geoL('ju',T)-a0),ve:n360(geoL('ve',T)-a0),sa:n360(geoL('sa',T)-a0),ra,ke:n360(ra+180)};}
+function planets(J){const a=lonsAt(J),b=lonsAt(J-.5),c=lonsAt(J+.5);
+  return P.map(p=>{const l=a[p.id],mv=n360(c[p.id]-b[p.id]+180)-180;return {id:p.id,lon:l,s:Math.floor(l/30),deg:l%30,R:!['su','mo','ra','ke'].includes(p.id)&&mv<0};});}
+function ascAt(J,lat,lonE){const T=(J-2451545)/36525,th=n360(280.46061837+360.98564736629*(J-2451545)+.000387933*T*T+lonE),eps=23.4392911-.0130042*T;
+  return n360(Math.atan2(cos(th),-(sin(th)*cos(eps)+Math.tan(lat*D)*sin(eps)))/D-ayan(J));}
+
+/* ---- 出生地 ---- */
+const PREF='北海道,43.06,141.35|青森,40.82,140.74|岩手,39.70,141.15|宮城,38.27,140.87|秋田,39.72,140.10|山形,38.24,140.36|福島,37.75,140.47|茨城,36.34,140.45|栃木,36.57,139.88|群馬,36.39,139.06|埼玉,35.86,139.65|千葉,35.61,140.12|東京,35.69,139.69|神奈川,35.45,139.64|新潟,37.90,139.02|富山,36.70,137.21|石川,36.59,136.63|福井,36.07,136.22|山梨,35.66,138.57|長野,36.65,138.18|岐阜,35.39,136.72|静岡,34.98,138.38|愛知,35.18,136.91|三重,34.73,136.51|滋賀,35.00,135.87|京都,35.02,135.76|大阪,34.69,135.52|兵庫,34.69,135.18|奈良,34.69,135.83|和歌山,34.23,135.17|鳥取,35.50,134.24|島根,35.47,133.05|岡山,34.66,133.93|広島,34.40,132.46|山口,34.19,131.47|徳島,34.07,134.56|香川,34.34,134.04|愛媛,33.84,132.77|高知,33.56,133.53|福岡,33.61,130.42|佐賀,33.25,130.30|長崎,32.74,129.87|熊本,32.79,130.74|大分,33.24,131.61|宮崎,31.91,131.42|鹿児島,31.56,130.56|沖縄,26.21,127.68'.split('|').map(s=>{const [n,a,b]=s.split(',');return {n,lat:+a,lon:+b,tz:9,jp:1};});
+const WORLD='ソウル,37.57,126.98,9|台北,25.03,121.57,8|上海,31.23,121.47,8|香港,22.32,114.17,8|バンコク,13.76,100.50,7|シンガポール,1.35,103.82,8|ニューデリー,28.61,77.21,5.5|ムンバイ,19.08,72.88,5.5'.split('|').map(s=>{const [n,a,b,t]=s.split(',');return {n,lat:+a,lon:+b,tz:+t};});
+const PLACES=[...PREF,...WORLD];
+const plOpts=(other)=>`<optgroup label="日本">${PREF.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('')}</optgroup><optgroup label="海外（夏時間のない地域）">${WORLD.map((p,i)=>`<option value="${PREF.length+i}">${p.n}</option>`).join('')}</optgroup>${other?'<option value="x">その他（緯度・経度・時差を入力）</option>':''}`;
+$('pl').innerHTML=plOpts(true);$('cp').innerHTML=plOpts(false);
+$('pl').addEventListener('change',()=>{$('man').hidden=$('pl').value!=='x';});
+function jpDST(y,m,d){const r={1948:[502,911],1949:[403,910],1950:[507,909],1951:[506,908]}[y];const v=m*100+d;return r&&v>=r[0]&&v<=r[1]?1:0;}
+
+/* ---- 出生データ → チャート ---- */
+function chartOf(p){
+  const pl=p.pl==='x'?{n:'指定地',lat:+p.lat||0,lon:+p.lon||0,tz:+p.tz||0}:PLACES[+p.pl]||PREF[12];
+  const unk=!!p.unk,hh=unk?12:p.hh,mi=unk?0:p.mi,dst=pl.jp?jpDST(p.y,p.m,p.d):0;
+  const J=jd(p.y,p.m,p.d,hh+mi/60-pl.tz-dst);
+  const ps=planets(J),mo=ps[1],asc=unk?null:ascAt(J,pl.lat,pl.lon);
+  const lg=unk?mo.s:Math.floor(asc/30);
+  ps.forEach(x=>x.h=(x.s-lg+12)%12+1);
+  return {p,pl,J,dst,unk,ps,asc,lg,nak:nakOf(mo.lon),mo};
+}
+const navS=l=>Math.floor(l*9/30)%12;
+
+/* ---- ヴィムショッタリ・ダシャー ---- */
+const YR=365.2425;
+function dashas(C){
+  const n=C.nak,l0=NL[n.i%9],k0=NL.indexOf(l0),st=C.J-n.frac*NY[l0]*YR,out=[];let t=st;
+  for(let i=0;i<10;i++){const id=NL[(k0+i)%9],len=NY[id]*YR;out.push({id,s:t,e:t+len});t+=len;}
+  return out;
+}
+function antars(md){const k=NL.indexOf(md.id),L=md.e-md.s;let t=md.s;return NL.map((_,i)=>{const id=NL[(k+i)%9],len=L*NY[id]/120,o={id,s:t,e:t+len};t+=len;return o;});}
+const jd2d=J=>{const d=new Date((J-2440587.5)*864e5+9*36e5);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()};};
+const fmt=J=>{const x=jd2d(J);return `${x.y}/${x.m}/${x.d}`;};
+const nowJ=()=>Date.now()/864e5+2440587.5;
+const ageAt=(C,J)=>Math.floor((J-C.J)/YR);
+
+/* ---- 生年月日・時刻のセレクト ---- */
+const today=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()};};
+function fillYMD(ys,ms,ds){
+  const now=today().y;
+  ys.innerHTML=Array.from({length:now-1899},(_,i)=>now-i).map(y=>`<option value="${y}">${y}年</option>`).join('');
+  ms.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}月</option>`).join('');
+  const fixD=()=>{const keep=+ds.value||1,max=new Date(+ys.value,+ms.value,0).getDate();
+    ds.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1}日</option>`).join('');ds.value=Math.min(keep,max);};
+  ys.addEventListener('change',fixD);ms.addEventListener('change',fixD);
+  return (y,m,d)=>{ys.value=y;ms.value=m;fixD();ds.value=d;};
+}
+const fillHM=(h,i)=>{h.innerHTML=Array.from({length:24},(_,k)=>`<option value="${k}">${k}時</option>`).join('');i.innerHTML=Array.from({length:60},(_,k)=>`<option value="${k}">${pad(k)}分</option>`).join('');};
+const setMain=fillYMD($('by'),$('bm'),$('bd')),setCmp=fillYMD($('cy'),$('cm'),$('cd'));
+fillHM($('bh'),$('bi'));fillHM($('ch'),$('ci'));$('ch').value=12;
+$('unk').addEventListener('change',()=>{$('bh').disabled=$('bi').disabled=$('unk').checked;});
+
+/* ---- チャートのSVG ---- */
+const SOUTH=[[1,0],[2,0],[3,0],[3,1],[3,2],[3,3],[2,3],[1,3],[0,3],[0,2],[0,1],[0,0]];
+const NORTH=[[200,100,200,178],[100,36,100,82],[36,100,82,100],[100,200,178,200],[36,300,82,300],[100,364,100,318],[200,300,200,222],[300,364,300,318],[364,300,318,300],[300,200,222,200],[364,100,318,100],[300,36,300,82]];
+function glyphs(list,cx,cy,per,fs){
+  const rows=[];for(let i=0;i<list.length;i+=per)rows.push(list.slice(i,i+per));
+  const lh=fs*1.25,y0=cy-(rows.length-1)*lh/2;let o='';
+  rows.forEach((r,ri)=>r.forEach((g,gi)=>{const x=cx+(gi-(r.length-1)/2)*fs*1.45,y=y0+ri*lh;
+    o+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="var(--f-display)" font-weight="700" font-size="${fs}" fill="${g.c||'var(--ink)'}">${g.t}${g.R?`<tspan font-size="${fs*.55}" dy="-${fs*.35}" fill="var(--bad)">R</tspan>`:''}<title>${g.tt||''}</title></text>`;}));
+  return o;
+}
+function chartSVG(items,lg,title,sub,asLabel){
+  const bySign=Array.from({length:12},()=>[]);
+  items.forEach(x=>bySign[x.s].push({t:P[PI_[x.id]].a,R:x.R,c:x.c,tt:`${P[PI_[x.id]].n} ${rn(x.s)} ${x.deg!=null?dms(x.deg):''}`}));
+  let s=`<svg viewBox="0 0 400 400" role="img" aria-label="${title}">`;
+  if(STY==='S'){
+    s+=`<rect x="1" y="1" width="398" height="398" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>`;
+    SOUTH.forEach(([c,r],si)=>{const x=c*100,y=r*100,isL=si===lg;
+      if(isL)s+=`<rect x="${x+1}" y="${y+1}" width="98" height="98" fill="var(--teal-t)"/><path d="M${x} ${y+30}L${x+30} ${y}" stroke="var(--accent)" stroke-width="2"/>`;
+      s+=`<text x="${x+96}" y="${y+14}" text-anchor="end" font-size="11" fill="var(--muted)">${RS[si][0]}</text>`;
+      if(isL)s+=`<text x="${x+6}" y="${y+93}" font-size="11" font-weight="700" fill="var(--accent)">${asLabel}</text>`;
+      s+=glyphs(bySign[si],x+50,y+54,3,19);});
+    s+=`<path d="M100 1V399M300 1V399M1 100H399M1 300H399" stroke="var(--line)" stroke-width="1.2"/><path d="M100 100H300V300H100Z" fill="var(--sunk)" stroke="var(--line)" stroke-width="1.2"/>`;
+    s+=`<rect x="1" y="1" width="398" height="398" rx="10" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+    s+=`<text x="200" y="182" text-anchor="middle" font-family="var(--f-display)" font-weight="700" font-size="22" fill="var(--ink)">${title}</text><text x="200" y="214" text-anchor="middle" font-size="12.5" fill="var(--muted)">${sub}</text>`;
+  }else{
+    s+=`<rect x="1" y="1" width="398" height="398" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><path d="M200 1 399 200 200 399 1 200Z" fill="var(--teal-t)" fill-opacity=".35" stroke="var(--ink)" stroke-width="1.2"/><path d="M1 1 399 399M399 1 1 399" stroke="var(--ink)" stroke-width="1.2"/>`;
+    s+=`<path d="M200 1 300 100 200 200 100 100Z" fill="var(--teal-t)"/>`;
+    NORTH.forEach(([cx,cy,nx,ny],h)=>{const si=(lg+h)%12,side=[2,4,8,10].includes(h);
+      s+=`<text x="${nx}" y="${ny}" text-anchor="middle" dominant-baseline="central" font-family="var(--f-num)" font-size="13" font-weight="600" fill="${h===0?'var(--accent)':'var(--muted)'}">${si+1}</text>`;
+      s+=glyphs(bySign[si],cx,h===0||h===3||h===6||h===9?cy-6:cy,side?2:3,side?15:17);});
+    s+=`<text x="200" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">${asLabel}</text>`;
+  }
+  return s+'</svg>';
+}
+
+/* ---- 描画 ---- */
+let cur=null;
+const nm=p=>p.name?esc(p.name)+' さん':'あなた';
+const dg=(id,s)=>{const d=dignity(id,s);return d[0]?`<span class="dg ${d[1]}">${d[0]}</span>`:'';};
+const pgBadge=id=>`<span class="pg" style="background:${P[PI_[id]].c}">${P[PI_[id]].a}</span>`;
+function render(p,isSample){
+  const C=chartOf(p);cur=C;
+  const mo=C.mo,su=C.ps[0],nk=NK[C.nak.i],ds=dashas(C),J=nowJ(),md=ds.find(x=>J>=x.s&&J<x.e)||ds[0],ad=antars(md).find(x=>J>=x.s&&J<x.e)||antars(md)[0];
+  C.ds=ds;C.md=md;C.ad=ad;
+  $('chart').innerHTML=chartSVG(C.ps,C.lg,'ラーシ',C.unk?'月を1室とした図':'D1・出生図',C.unk?'月':'ラグナ');
+  $('who').innerHTML=`<b>${nm(p)}</b>${p.y}年${p.m}月${p.d}日 ${C.unk?'時刻不明':`${p.hh}:${pad(p.mi)}`}・${esc(C.pl.n)}${isSample?'<span class="sample">サンプル表示</span>':''}`;
+  $('big3').innerHTML=`<div><span class="lbl">ラグナ（上昇宮）</span><b>${C.unk?'—':rn(C.lg)}</b><small>${C.unk?'時刻がわかると出ます':RS[C.lg][1]+'・'+dms(C.asc%30)}</small></div>
+    <div><span class="lbl">月の星座（ラーシ）</span><b>${rn(mo.s)}</b><small>${RS[mo.s][1]}・${dms(mo.deg)}</small></div>
+    <div><span class="lbl">月のナクシャトラ</span><b>${nk[1]}宿</b><small>${nk[0]}・第${C.nak.pada}パーダ</small></div>`;
+  $('kw').innerHTML=RS[C.unk?mo.s:C.lg][4].map(x=>`<span class="chip">${x}</span>`).join('')+`<span class="chip">${nk[5].split('・')[0]}</span><span class="chip">${P[PI_[md.id]].n}期（〜${jd2d(md.e).y}年）</span>`;
+  $('calc').innerHTML=`<div class="lbl">計算のもと</div>サイデリアル（恒星基準）・${{L:'ラヒリ',K:'KP',R:'ラーマン'}[AYS]}アヤナムシャ ${dms(ayan(C.J))}・ホールサイン`+
+    `<div class="note" style="margin-top:4px">出生地 ${esc(C.pl.n)}（北緯${C.pl.lat.toFixed(2)}°・東経${C.pl.lon.toFixed(2)}°・UTC${C.pl.tz>=0?'+':''}${C.pl.tz}）${C.dst?'。夏時間の期間なので1時間戻して計算しました':''}${C.unk?'。時刻不明のため正午で計算し、ラグナの代わりに月を1室としています（チャンドラ・ラグナ）':''}</div>`;
+  $('msg').textContent='';
+  const lgL=SL[C.lg],lgP=C.ps[PI_[lgL]],ak=C.ps.slice(0,7).reduce((a,b)=>b.deg>a.deg?b:a),mars=C.ps[2],mh=(mars.s-mo.s+12)%12+1;
+  const mang=[1,2,4,7,8,12];
+  const card=(n,cls,h,sub,role,txt)=>`<div class="core"><div class="n ${cls}">${n}</div><h3>${h}<span class="s">　${sub}</span></h3><div class="s">${role}</div><p>${txt}</p></div>`;
+  $('cores').innerHTML=[
+    C.unk?card('昇','','ラグナ（上昇宮）','時刻不明','体・外見・生き方の方向','出生時刻がわかると、東の地平線にのぼっていた星座（ラグナ）が出せます。ラグナは2時間ほどで次の星座に移るため、時刻が大切です。'):
+      card(RS[C.lg][0][0],'on','ラグナ（上昇宮）',rn(C.lg),`体・外見・生き方の方向｜支配星 ${P[PI_[lgL]].n}`,RS[C.lg][5]),
+    card('月','gold','月の星座（ラーシ）',rn(mo.s),'心・感情・日々の暮らし。インドではこれが「星座」',RS[mo.s][6]),
+    card(nk[1],'','ジャンマ・ナクシャトラ',`${nk[0]}・第${C.nak.pada}パーダ`,`守護神 ${nk[2]}｜象徴 ${nk[3]}`,nk[6]),
+    card('日','','太陽の星座',rn(su.s),'魂・社会での役割。西洋の星座からおよそ1つ前にずれます',`「${RS[su.s][4].join('・')}」を通して、自分らしさを社会で表していきます。`),
+    card(P[PI_[md.id]].a,'on','今のダシャー',`${P[PI_[md.id]].n}期 › ${P[PI_[ad.id]].n}`,`${fmt(md.s)}〜${fmt(md.e)}（${NY[md.id]}年間）`,P[PI_[md.id]].das),
+    C.unk?card('主','','ラグナの支配星','時刻不明','人生の舵取り役','出生時刻がわかると、ラグナの支配星がどのハウスにあるかを読めます。'):
+      card(P[PI_[lgL]].a,'','ラグナの支配星',`${P[PI_[lgL]].n}が第${lgP.h}ハウス`,`人生の舵取り役｜${HS[lgP.h-1]}`,`人生の主役である${P[PI_[lgL]].n}が、第${lgP.h}ハウス（${HS[lgP.h-1]}）に入っています。このテーマに力を注ぐほど、人生が動き出します。`),
+    card(P[PI_[ak.id]].a,'gold','アートマカーラカ',`${P[PI_[ak.id]].n}（${dms(ak.deg)}）`,'魂がこの人生で学ぶテーマ（ジャイミニ方式）',`星座の中でいちばん度数が進んだ星が「魂の指標」です。${P[PI_[ak.id]].n}が表す「${P[PI_[ak.id]].rep}」が、人生を通して磨いていくテーマになります。`),
+    card('火','','マンガリク（火星の配置）',mang.includes(mars.h)&&!C.unk||mang.includes(mh)?'該当あり':'該当なし','結婚の相性で確かめる伝統的な項目',`火星がラグナから第${C.unk?'—':mars.h}ハウス、月から第${mh}ハウス。${mang.includes(mars.h)&&!C.unk||mang.includes(mh)?'1・2・4・7・8・12室のいずれかにあり、情熱が強く出る配置とされます。相手も同じ配置だと打ち消し合うとされ、ほかにも解消される条件が多くあります。':'火星は穏やかな位置にあり、結婚の相性で気にする必要はありません。'}`)
+  ].join('');
+  renderPl();renderRead();renderNak(C.nak.i);renderDas(md.id);renderNow();setupYears(p);report();
+  $('cmpOut').innerHTML='';
+}
+function renderPl(){
+  const C=cur,lgN=C.unk?null:navS(C.asc);
+  const nv=C.ps.map(x=>({id:x.id,s:navS(x.lon),R:x.R}));
+  $('p-pl').innerHTML=`<div class="two"><div><h3 style="font-size:20px">九つの星の位置</h3><p class="note">星座の度数・ナクシャトラ・ハウス・強さ（品位）。Rは逆行中の星です</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>惑星</th><th>星座</th><th>度数</th><th>ナクシャトラ</th><th>ハウス</th><th>品位</th></tr></thead><tbody>
+  ${C.unk?'':`<tr><td><span class="pg" style="background:var(--accent)">ラ</span>ラグナ</td><td>${rn(C.lg)}</td><td class="num">${dms(C.asc%30)}</td><td>${NK[nakOf(C.asc).i][1]}宿 ${nakOf(C.asc).pada}</td><td class="num">1</td><td></td></tr>`}
+  ${C.ps.map(x=>{const k=nakOf(x.lon);return `<tr><td>${pgBadge(x.id)}${P[PI_[x.id]].n}${x.R?' <span class="dg dn">R</span>':''}</td><td>${rn(x.s)}</td><td class="num">${dms(x.deg)}</td><td>${NK[k.i][1]}宿 ${k.pada}<br><small class="note">${NK[k.i][0]}</small></td><td class="num">${x.h}</td><td>${dg(x.id,x.s)}</td></tr>`}).join('')}
+  </tbody></table></div></div>
+  <div><h3 style="font-size:20px">ナヴァムシャ（D9）</h3><p class="note">星座を9つに分けた分割図。結婚・パートナーと、星の本当の強さを見ます。ラーシとナヴァムシャで同じ星座にある星は「ヴァルゴッタマ」と呼ばれ、とても強くなります</p>
+  <div style="max-width:340px;margin-top:10px">${chartSVG(nv,C.unk?nv[1].s:lgN,'ナヴァムシャ','D9・分割図',C.unk?'月':'ラグナ')}</div>
+  <p class="note" style="margin-top:8px">ヴァルゴッタマ：${C.ps.filter((x,i)=>x.s===nv[i].s).map(x=>P[PI_[x.id]].n).join('・')||'なし'}</p></div></div>`;
+}
+function renderRead(){
+  const C=cur,mo=C.mo,nk=NK[C.nak.i],base=C.unk?mo.s:C.lg;
+  const pr=C.ps.map(x=>{const d=dignity(x.id,x.s),pp=P[PI_[x.id]];
+    return `<div class="read"><h4>${pgBadge(x.id)}${pp.n}<small class="note">　${rn(x.s)}・第${x.h}ハウス</small> ${dg(x.id,x.s)}</h4><p>${pp.n}（${pp.rep.split('・').slice(0,2).join('・')}）が、第${x.h}ハウス「${HS[x.h-1]}」に入っています。${hkind(x.h)}にあり、${pp.rep.split('・')[0]}の力がこの分野で働きます。${d[2]?`${rn(x.s)}は${pp.n}にとって${d[2]}です。`:''}${x.R?'逆行中の星は、その力が内側に向かい、やり直しや深い見直しを通して発揮されます。':''}</p></div>`;}).join('');
+  $('p-read').innerHTML=`<div class="lead"><h3>${C.unk?'':rn(C.lg)+'ラグナ・'}${rn(mo.s)}の月・${nk[1]}宿（${nk[0]}）</h3>
+  <p>${C.unk?'':RS[C.lg][5]}${RS[mo.s][6]}</p>
+  <p style="margin-top:8px"><b>ひとことで言うと</b>：${C.unk?'':`外では「${RS[C.lg][4][0]}」の人として振る舞い、`}心は「${RS[mo.s][4][0]}」を求め、${nk[0]}の「${nk[5]}」を生まれ持った人です。</p></div>
+  <div class="reads"><div class="read"><h4>ラグナ（体と生き方）</h4><p>${C.unk?'出生時刻がわかるとラグナが出せます。今は月を1室として、ハウスを読んでいます。':`東の地平線から${rn(C.lg)}がのぼる時に生まれました。${RS[C.lg][2]}の${RS[C.lg][3]}星座。${RS[C.lg][5]}`}</p></div>
+  <div class="read"><h4>月（心のかたち）</h4><p>インド占星術では、月のある星座を「自分の星座」と考えます。${rn(mo.s)}（${RS[mo.s][1]}）は${RS[mo.s][2]}の${RS[mo.s][3]}星座。${RS[mo.s][6]}</p></div></div>
+  <h3 style="font-size:19px;margin:20px 0 8px">九つの星とハウス</h3><p class="note" style="margin-bottom:10px">${C.unk?'月':'ラグナ'}の星座を第1ハウスとして、星座ひとつをハウスひとつに数えています（ホールサイン）</p>
+  <div class="reads">${pr}</div>`;
+}
+let nkSel=null;
+function renderNak(sel){
+  const C=cur,tk=nakOf(lonsAt(nowJ()).mo).i;nkSel=sel;const n=NK[sel],i=sel;
+  $('p-nak').innerHTML=`<p class="note" style="margin-bottom:10px">月の通り道を27に分けたのがナクシャトラ（月の宿）。日本の宿曜（しゅくよう）の27宿と同じものです。色の付いた宿があなた、点線が今日の月の宿。押すと説明が出ます</p>
+  <div class="nk" id="nkg">${NK.map((x,j)=>`<button type="button" data-i="${j}" class="${j===C.nak.i?'me':''}${j===sel?' sel':''}${j===tk?' today':''}"><b>${x[1]}</b><span>${x[0].length>7?x[0].replace('・','<br>'):x[0]}</span></button>`).join('')}</div>
+  <div class="lead" style="margin-top:14px"><h3>${n[1]}宿　${n[0]}${i===C.nak.i?'<span class="sample">あなたの宿</span>':''}${i===tk?'<span class="sample">今日の月</span>':''}</h3><p>${n[6]}</p></div>
+  <div class="reads"><div class="read"><h4>基本の性質</h4><p>キーワード「${n[5]}」。守護神は${n[2]}、象徴は「${n[3]}」。範囲は${rn(Math.floor(i*NS/30))}${dms((i*NS)%30)}から${NS.toFixed(2)}°。</p></div>
+  <div class="read"><h4>支配星とダシャー</h4><p>支配星は${P[PI_[NL[i%9]]].n}。この宿に月がある人は、${P[PI_[NL[i%9]]].n}のダシャー（${NY[NL[i%9]]}年間）から人生が始まります。</p></div>
+  <div class="read"><h4>ガナ・ヨニ・ナーディ</h4><p>気質（ガナ）は${GN[GANA[i]]}、動物（ヨニ）は${n[4]}、体質（ナーディ）は${NDN[NADI(i)]}。どれも相性を見るときに使います。</p></div>
+  ${i===C.nak.i?`<div class="read"><h4>あなたのパーダ（第${C.nak.pada}パーダ）</h4><p>宿をさらに4つに分けた区分。あなたの月は第${C.nak.pada}パーダで、ナヴァムシャでは${rn(navS(C.mo.lon))}にあたります。宿の性質に「${RS[navS(C.mo.lon)][4].join('・')}」の色合いが加わります。</p></div>`:''}</div>`;
+  $('nkg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderNak(+b.dataset.i);});
+}
+function renderDas(openId){
+  const C=cur,J=nowJ(),ds=C.ds,tot=ds[8].e-ds[0].s,md=ds.find(x=>x.id===openId&&x.s<=Math.max(J,x.s))||C.md;
+  const nowPct=Math.min(100,Math.max(0,(J-ds[0].s)/tot*100));
+  $('p-das').innerHTML=`<div class="lead"><h3>今は ${P[PI_[C.md.id]].n}期（マハーダシャー）の中の ${P[PI_[C.ad.id]].n}期（アンタルダシャー）</h3><p>${P[PI_[C.md.id]].das}その中でも${fmt(C.ad.s)}〜${fmt(C.ad.e)}は、${P[PI_[C.ad.id]].n}の「${P[PI_[C.ad.id]].rep.split('・').slice(0,3).join('・')}」の色合いが重なります。</p></div>
+  <p class="note">ヴィムショッタリ・ダシャーは、生まれた時の月のナクシャトラから始まる120年の周期です。9つの星が順番に人生の時期を受け持ちます</p>
+  <div class="tl">${ds.slice(0,9).map(x=>`<div style="width:${((x.e-x.s)/tot*100).toFixed(2)}%;background:${P[PI_[x.id]].c}" title="${P[PI_[x.id]].n}期">${(x.e-x.s)/tot>.06?P[PI_[x.id]].n:P[PI_[x.id]].a}</div>`).join('')}<i style="left:${nowPct.toFixed(2)}%" title="今"></i></div>
+  <div class="tlx"><span>${jd2d(ds[0].s).y}</span><span>今 ▲</span><span>${jd2d(ds[8].e).y}</span></div>
+  <div class="two" style="margin-top:16px"><div><h3 style="font-size:18px;margin-bottom:6px">マハーダシャー（大きな時期）</h3><div class="scroll"><table class="tbl"><thead><tr><th>星</th><th>期間</th><th>年齢</th></tr></thead><tbody>
+  ${ds.slice(0,9).map(x=>`<tr class="md${x===C.md?' me':''}" data-id="${x.id}" tabindex="0"><td>${pgBadge(x.id)}${P[PI_[x.id]].n}期<small class="note">　${NY[x.id]}年</small>${x===ds[0]?'<br><small class="note">生まれた時はすでに途中から</small>':''}</td><td class="num">${fmt(Math.max(x.s,C.J))}〜${fmt(x.e)}</td><td class="num">${Math.max(0,ageAt(C,x.s))}〜${ageAt(C,x.e)}歳</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin-top:6px">行を押すと、その時期の小さな区切り（アンタルダシャー）が右に出ます</p></div>
+  <div><h3 style="font-size:18px;margin-bottom:6px">${P[PI_[md.id]].n}期のアンタルダシャー</h3><div class="scroll"><table class="tbl"><thead><tr><th>星</th><th>期間</th></tr></thead><tbody>
+  ${antars(md).map(x=>`<tr class="${J>=x.s&&J<x.e?'me':''}"><td>${pgBadge(x.id)}${P[PI_[md.id]].n}／${P[PI_[x.id]].n}</td><td class="num">${fmt(x.s)}〜${fmt(x.e)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  document.querySelectorAll('#p-das .md').forEach(r=>{const go=()=>renderDas(r.dataset.id);r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter')go();});});
+}
+const TITHI=['プラティパド','ドヴィティーヤー','トリティーヤー','チャトゥルティー','パンチャミー','シャシュティー','サプタミー','アシュタミー','ナヴァミー','ダシャミー','エーカーダシー','ドヴァーダシー','トラヨーダシー','チャトゥルダシー'];
+function renderNow(){
+  const C=cur,J=nowJ(),T=planets(J),t=today(),sun=T[0].lon,moon=T[1].lon,el=n360(moon-sun),ti=Math.floor(el/12),wk=new Date().getDay(),vara=['su','mo','ma','me','ju','ve','sa'][wk];
+  const tn=ti===14?'プールニマー（満月）':ti===29?'アマーヴァースヤー（新月）':TITHI[ti%15];
+  const sh=(T[6].s-C.mo.s+12)%12+1,sade=sh===12?['第1期','土星が月の手前の星座に入り、準備と整理の時期'] :sh===1?['第2期（中心）','土星が月の星座の上にあり、心に重みを感じやすい中心の時期']:sh===2?['第3期','土星が月の次の星座に移り、試練の成果を受け取る時期']:null;
+  const jh=(T[4].s-C.mo.s+12)%12+1,jg=[2,5,7,9,11].includes(jh);
+  const nk=NK[nakOf(moon).i];
+  $('p-now').innerHTML=`<div class="lead"><h3>${t.y}年${t.m}月${t.d}日（${'日月火水木金土'[wk]}）の星</h3><p>今日の月は${rn(T[1].s)}の${nk[1]}宿（${nk[0]}）。月齢の暦（ティティ）は${ti<15?'シュクラ（満ちていく月）':'クリシュナ（欠けていく月）'}の${tn}です。曜日の守護星は${P[PI_[vara]].n}。</p></div>
+  <div class="reads" style="margin-bottom:14px">
+  <div class="read"><h4>今日の月の宿と、あなたとの関係</h4><p>${(()=>{const d=(nakOf(moon).i-C.nak.i+27)%27,tr=d%9,TR=['ジャンマ（誕生）','サンパト（繁栄）','ヴィパト（危険）','クシェーマ（安泰）','プラティヤク（障害）','サーダナ（達成）','ナイダナ（破壊）','ミトラ（友）','パラマ・ミトラ（親友）'],ok=![2,4,6].includes(tr);return `あなたの宿から数えて${d+1}番目、ターラ（星の巡り）は「${TR[tr]}」。${ok?'物事を進めるのによい日です。':'大事な決断は控えめにして、慎重に過ごしたい日です。'}`;})()}</p></div>
+  <div class="read"><h4>サディ・サティ（土星の7年半）</h4><p>${sade?`土星は今${rn(T[6].s)}にあり、あなたの月から見て第${sh}室。<b>サディ・サティの${sade[0]}</b>です。${sade[1]}。責任と向き合うほど、確かな実力が身につきます。`:`土星は今${rn(T[6].s)}にあり、あなたの月から見て第${sh}室。サディ・サティ（月の前後を土星が通る約7年半）の期間ではありません。`}</p></div>
+  <div class="read"><h4>木星のトランジット</h4><p>木星は今${rn(T[4].s)}にあり、あなたの月から見て第${jh}室（${HS[jh-1]}）。${jg?'月から2・5・7・9・11室は木星の恵みを受けやすい位置で、この分野が広がっていく時期です。':'恵みは表に出にくい位置ですが、学びや内面の成長として受け取れます。'}</p></div>
+  <div class="read"><h4>今の時期（ダシャー）</h4><p>${P[PI_[C.md.id]].n}期の中の${P[PI_[C.ad.id]].n}期（〜${fmt(C.ad.e)}）。今日の星の動きは、この時期のテーマの上に重なって表れます。</p></div></div>
+  <div class="two"><div><h3 style="font-size:18px;margin-bottom:6px">今日の星の位置</h3><div class="scroll"><table class="tbl"><thead><tr><th>惑星</th><th>星座</th><th>度数</th><th>出生${C.unk?'の月':'ラグナ'}から</th><th>出生の月から</th></tr></thead><tbody>
+  ${T.map(x=>`<tr><td>${pgBadge(x.id)}${P[PI_[x.id]].n}${x.R?' <span class="dg dn">R</span>':''}</td><td>${rn(x.s)}</td><td class="num">${dms(x.deg)}</td><td class="num">${(x.s-C.lg+12)%12+1}室</td><td class="num">${(x.s-C.mo.s+12)%12+1}室</td></tr>`).join('')}</tbody></table></div></div>
+  <div style="max-width:340px">${chartSVG(T,C.lg,'ゴーチャラ','今日の星・出生のハウスで',C.unk?'月':'ラグナ')}</div></div>`;
+}
+
+/* ---- 相性（アシュタクータ） ---- */
+const VARNA=s=>[3,7,11].includes(s)?3:[0,4,8].includes(s)?2:[1,5,9].includes(s)?1:0;
+const VASHYA={0:[4,7],1:[3,6],2:[5],3:[7,8],4:[6],5:[11,2],6:[5,9],7:[3],8:[11],9:[0,10],10:[0],11:[9]};
+function kuta(a,b){
+  const sa=Math.floor(a/30),sb=Math.floor(b/30),na=nakOf(a).i,nb=nakOf(b).i,r=[];
+  const va=VARNA(sa),vb=VARNA(sb);r.push(['ヴァルナ','心の成熟度',1,va===vb?1:.5,va===vb?'同じ階層で、価値観の土台が近い':'階層が違い、互いに学び合う関係']);
+  const m1=VASHYA[sa].includes(sb),m2=VASHYA[sb].includes(sa),vs=sa===sb||(m1&&m2)?2:m1||m2?1:0;r.push(['ヴァシャ','惹かれ合う力',2,vs,vs===2?'自然と引き寄せ合う':vs?'片方が強く惹かれる':'それぞれ自立した関係']);
+  const tr=x=>[2,4,6].includes(((x%9)+9)%9)?0:1.5,tt=tr(nb-na)+tr(na-nb);r.push(['ターラ','運の巡り',3,tt,tt===3?'運の巡りがかみ合う':tt?'片方向はかみ合う':'巡りがずれやすい']);
+  const ya=NK[na][4],yb=NK[nb][4],en=YENEMY.some(([x,y])=>(x===ya&&y===yb)||(x===yb&&y===ya)),yo=ya===yb?4:en?0:2;r.push(['ヨニ','本能・体の相性',4,yo,`${ya}と${yb}。${yo===4?'同じ動物でとても自然':en?'天敵どうしとされ、ペースの違いに配慮を':'ふつうに調和する'}`]);
+  const la=SL[sa],lb=SL[sb],ra=rel(la,lb),rb=rel(lb,la),gm=la===lb?5:ra+rb>=2?5:ra+rb===1?4:ra+rb===0?(ra===0?3:1):ra+rb===-1?.5:0;r.push(['グラハ・マイトリ','心の友情（月の支配星）',5,gm,`${P[PI_[la]].n}と${P[PI_[lb]].n}。${gm>=4?'考え方が通じ合う':gm>=3?'ほどよい距離感':'考え方の違いを認め合うことが鍵'}`]);
+  const ga=GANA[na],gb=GANA[nb],gs=ga===gb?6:ga+gb===1?5:ga+gb===2?1:0;r.push(['ガナ','気質',6,gs,`${GN[ga].split('（')[0]}と${GN[gb].split('（')[0]}。${gs>=5?'気質が近く穏やか':'気質の違いが刺激にも摩擦にもなる'}`]);
+  const d=(sb-sa+12)%12+1,bk=[2,12,5,9,6,8].includes(d)?0:7;r.push(['バクータ','暮らしと家計',7,bk,`月の星座が${d}つ目と${(14-d)%12||12}つ目の関係。${bk?'生活の歩調が合いやすい':'生活のリズムに違いが出やすい'}`]);
+  const nd=NADI(na)===NADI(nb)?0:8;r.push(['ナーディ','体質・健康',8,nd,nd?'体質が補い合う':'同じ体質（伝統では重視される組み合わせ）']);
+  return r;
+}
+function compat(o){
+  if(!cur)return;const B=chartOf(o),r=kuta(cur.mo.lon,B.mo.lon),tot=r.reduce((a,x)=>a+x[3],0),pc=tot/36;
+  const msg=tot>=28?'とても良い相性':tot>=24?'良い相性':tot>=18?'まずまずの相性（18点以上が目安）':'努力で育てる相性';
+  const C=2*Math.PI*48;
+  $('cmpOut').innerHTML=`<div class="score"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${tot}点"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--sunk)" stroke-width="12"/><circle cx="60" cy="60" r="48" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*pc).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-family="var(--f-num)" font-weight="600" font-size="30" fill="var(--ink)">${tot}</text><text x="60" y="80" text-anchor="middle" font-size="12" fill="var(--muted)">/ 36点</text></svg>
+  <div><h3 style="font-size:20px">${nm(cur.p)} × ${o.name?esc(o.name)+' さん':'お相手'}：${msg}</h3><p class="note">${rn(cur.mo.s)}・${NK[cur.nak.i][1]}宿 × ${rn(B.mo.s)}・${NK[B.nak.i][1]}宿</p></div></div>
+  <div class="scroll"><table class="tbl kuta"><thead><tr><th>項目</th><th>見るもの</th><th>点数</th><th>ふたりの場合</th></tr></thead><tbody>
+  ${r.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td><span class="num" style="font-family:var(--f-num)">${x[3]} / ${x[2]}</span><div class="bar"><span style="width:${x[3]/x[2]*100}%"></span></div></td><td>${x[4]}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note" style="margin-top:8px">北インドで結婚前に確かめるアシュタクータ（8項目・36点満点）です。伝統では男女で数え方が変わる項目がありますが、このツールでは性別によらず両方向をならして計算しています。点数は目安で、ふたりの関係はチャート全体と日々の積み重ねで決まります。</p>`;
+}
+$('cf').addEventListener('submit',e=>{e.preventDefault();compat({name:$('cn').value.trim(),y:+$('cy').value,m:+$('cm').value,d:+$('cd').value,hh:+$('ch').value,mi:+$('ci').value,pl:$('cp').value});});
+
+/* ---- インド占星術とは ---- */
+$('p-about').innerHTML=`<div class="reads">
+<div class="read"><h4>ジョーティシュ（光の学問）</h4><p>インドで数千年にわたって受け継がれてきた占星術です。ヴェーダの補助学のひとつとされ、結婚・名づけ・開業の日取りなど、今も暮らしの中で使われています。</p></div>
+<div class="read"><h4>星座が西洋占星術とずれる理由</h4><p>西洋占星術は春分点を起点にした「トロピカル方式」、インド占星術は実際の星（恒星）を起点にした「サイデリアル方式」です。地球の歳差運動でその差（アヤナムシャ）は今24°ほどあり、多くの人の星座がひとつ前にずれます。</p></div>
+<div class="read"><h4>月がいちばん大切</h4><p>インドで「あなたの星座は？」と聞かれたら、月のある星座（ラーシ）を答えます。月が通る27のナクシャトラ（月の宿）も、性格・相性・ダシャー・日取りのすべての土台になります。</p></div>
+<div class="read"><h4>九つの星（ナヴァグラハ）</h4><p>太陽・月・火星・水星・木星・金星・土星に、月の軌道と太陽の通り道が交わる2点、ラーフ（昇交点）とケートゥ（降交点）を加えた9つで読みます。天王星・海王星・冥王星は使いません。</p></div>
+<div class="read"><h4>チャートの形</h4><p>南インド式は星座の位置が固定で、ラグナに斜線を引きます。北インド式はハウスの位置が固定で、上の菱形がいつも第1ハウス、数字は星座の番号（1＝牡羊座）です。どちらも同じ中身を表しています。</p></div>
+<div class="read"><h4>ダシャー（人生の時期）</h4><p>ヴィムショッタリ・ダシャーは、9つの星が7〜20年ずつ人生の時期を受け持つ120年の周期です。生まれた時の月のナクシャトラで、最初にどの星の時期から始まるかが決まります。</p></div>
+<div class="read"><h4>このツールの計算</h4><p>天体の位置はページの中で天文計算しています（太陽・月はMeeusの式、惑星はJPLの軌道要素、ラーフは平均交点）。ハウスはホールサイン（星座ひとつ＝ハウスひとつ）。ラヒリのアヤナムシャが、インドでいちばん広く使われている標準です。</p></div>
+<div class="read"><h4>出生時刻が大切な理由</h4><p>ラグナはおよそ2時間ごとに次の星座へ移り、月も1日に約13°進みます。母子手帳などで時刻を確かめると、チャートがぐっと正確になります。わからない場合は正午で計算し、月を第1ハウスとした図で読みます。</p></div></div>`;
+
+/* ---- 鑑定書 ---- */
+const LUCKP={su:'朝日を浴びる、目上の人や父に感謝を伝える、日曜日に大事なことを始める',mo:'水に触れる、母や家族とゆっくり過ごす、月曜日は心を休める',ma:'体を動かす、兄弟や仲間の力になる、火曜日に新しい挑戦をする',me:'読む・書く・学ぶ時間をとる、緑のものを身につける、水曜日に連絡や契約を',ju:'師や先生を敬う、学んだことを人に分ける、木曜日に感謝の時間をもつ',ve:'美しいものや芸術に触れる、身なりと部屋を整える、金曜日を楽しみの日にする',sa:'地道な作業をこつこつ続ける、年長者や困っている人を手伝う、土曜日に片づけを',ra:'新しい技術や海外のものに触れる、瞑想で心を落ち着ける',ke:'ひとりで静かに内省する、執着を手放す、祈りや瞑想の時間をとる'};
+const PCAU={su:'プライドが傷つくと頑なになりやすいので、肩の力を抜いて人に任せることも大切です。',mo:'気分の波に振り回されないよう、心を休める場所と時間を確保しましょう。',ma:'勢い余って衝突やけがをしやすいので、ひと呼吸おいてから動きましょう。',me:'考えすぎて迷いが増えると動けなくなります。小さく試してみることが近道です。',ju:'楽観しすぎて広げすぎないように。知恵は分かち合うほど増えます。',ve:'楽しみや心地よさに流されすぎず、豊かさを育てる使い方を意識して。',sa:'がんばりすぎて心身をすり減らさないよう、休むことも仕事のうちと考えて。',ra:'欲や焦りにのまれると迷いが深まります。目的をはっきりさせましょう。',ke:'あきらめが早くなりがちです。手放すものと守るものを見極めて。'};
+const pn=id=>P[PI_[id]].n;
+const curYearOf=p=>{const t=today();return (t.m>p.m||(t.m===p.m&&t.d>=p.d))?t.y:t.y-1;};
+const bkey=p=>`${p.y}-${p.m}-${p.d}-${p.hh}-${p.mi}-${p.pl}`;
+function setupYears(p){
+  const sel=$('ry'),keep=+sel.value;
+  sel.innerHTML=Array.from({length:100},(_,a)=>p.y+a).map(y=>`<option value="${y}">${y}年${p.m}月${p.d}日〜（${y-p.y}歳）</option>`).join('');
+  sel.value=(sel.dataset.who===bkey(p)&&keep)?keep:curYearOf(p);sel.dataset.who=bkey(p);
+}
+const yrJ=(C,Y)=>C.J+(Y-C.p.y)*YR;
+function adsIn(C,a,b){const o=[];for(const md of C.ds.slice(0,9))if(md.s<b&&md.e>a)for(const x of antars(md))if(x.s<b&&x.e>a)o.push({md:md.id,...x});return o;}
+const sadeOf=(sh)=>sh===12?'サディ・サティ第1期':sh===1?'サディ・サティ第2期（中心）':sh===2?'サディ・サティ第3期':'';
+function houseOf(C,h){const s=(C.lg+h-1)%12,ins=C.ps.filter(x=>x.h===h),lord=SL[s],lp=C.ps[PI_[lord]];
+  return `第${h}ハウスは${rn(s)}。${ins.length?ins.map(x=>pn(x.id)).join('・')+'が入り、':'在住する星はなく、'}支配星の${pn(lord)}は第${lp.h}ハウス（${HS[lp.h-1].split('・').slice(0,2).join('・')}）にあります。`;}
+function build(Y){
+  const C=cur,p=C.p,mo=C.mo,nk=NK[C.nak.i],nm=p.name?p.name+'さん':'あなた',base=C.unk?mo.s:C.lg,lord=SL[base];
+  const ak=C.ps.slice(0,7).reduce((a,b)=>b.deg>a.deg?b:a);
+  const strong=C.ps.filter(x=>{const d=dignity(x.id,x.s)[1];return d==='up'||d==='own';}),weak=C.ps.filter(x=>dignity(x.id,x.s)[1]==='dn');
+  const R={title:`${C.unk?'':rn(C.lg)+'ラグナ・'}${rn(mo.s)}の月――「${RS[base][4][0]}」を携え、${nk[1]}宿の「${nk[5].split('・')[0]}」を生きる人`};
+  R.intro=[C.unk?`${nm}は出生時刻がわからないため、月の星座を第1ハウスとして読んでいます。`:`${nm}が生まれたとき、東の地平線には${rn(C.lg)}（${RS[C.lg][1]}）がのぼっていました。${RS[C.lg][5]}`,
+    `心を表す月は${rn(mo.s)}にあります。インド占星術では、これが${nm}の「星座」です。${RS[mo.s][6]}`,
+    `月が宿るナクシャトラは${nk[0]}（${nk[1]}宿）、第${C.nak.pada}パーダ。${nk[6]}守護神は${nk[2]}、象徴は「${nk[3]}」です。`,
+    `魂のテーマを表すアートマカーラカは${pn(ak.id)}。「${P[PI_[ak.id]].rep}」に関わる経験を通して、この人生で大きく成長していきます。`];
+  R.strengths=[...RS[base][4].map(x=>`${x}（${rn(base)}の持ち味）`),`${nk[5]}（${nk[1]}宿の資質）`,...strong.map(x=>`${pn(x.id)}が${dignity(x.id,x.s)[0]}の${rn(x.s)}にあり、「${P[PI_[x.id]].rep.split('・').slice(0,2).join('・')}」の力が強い`)];
+  R.cautions=[PCAU[lord],...weak.map(x=>`${pn(x.id)}が減衰の${rn(x.s)}にあり、「${P[PI_[x.id]].rep.split('・').slice(0,2).join('・')}」の面は工夫して育てる必要があります。`),
+    ...(C.ps.filter(x=>x.R).length?[`${C.ps.filter(x=>x.R).map(x=>pn(x.id)).join('・')}が逆行中。その分野は、見直しややり直しを通して力が身につきます。`]:[])];
+  const h10=C.ps.filter(x=>x.h===10),h7=C.ps.filter(x=>x.h===7),ve=C.ps[5];
+  R.areas=[
+    ['仕事・社会での役割',`${houseOf(C,10)}${h10.length?`${h10.map(x=>pn(x.id)).join('・')}の「${h10.map(x=>P[PI_[x.id]].rep.split('・')[0]).join('・')}」が仕事に表れます。`:''}${RS[(base+9)%12][4][0]}・${RS[(base+9)%12][4][1]}を活かせる仕事で評価されやすい配置です。`],
+    ['恋愛・結婚',`${houseOf(C,7)}${h7.length?`パートナーとの関係に${h7.map(x=>pn(x.id)).join('・')}の色合いが出ます。`:''}愛を表す金星は${rn(ve.s)}の第${ve.h}ハウス。${RS[ve.s][4][0]}を大切にする相手と心が通います。${(()=>{const m=[1,2,4,7,8,12];return (!C.unk&&m.includes(C.ps[2].h))||m.includes((C.ps[2].s-mo.s+12)%12+1)?'火星がマンガリクの位置にあるため、結婚相手のチャートとあわせて見るとよいでしょう。':'';})()}`],
+    ['お金・豊かさ',`${houseOf(C,2)}${houseOf(C,11)}蓄える力（2室）と得る力（11室）の両方を意識すると、豊かさが安定します。`],
+    ['健康・心身',`${RS[base][2]}の星座がラグナにあり、${{火:'エネルギーが強いぶん、熱や炎症、使いすぎに注意を。',地:'丈夫ですが、体が固まりやすいので、適度な運動とほぐしを。',風:'神経が疲れやすいので、睡眠と呼吸を整えることが大切です。',水:'感情の影響を体に受けやすいので、水分と休息を十分に。'}[RS[base][2]]}${houseOf(C,6)}`],
+    ['人生の時期（ダシャー）',`${nm}の人生は${pn(C.ds[0].id)}期から始まりました。今は${pn(C.md.id)}期（${fmt(C.md.s)}〜${fmt(C.md.e)}）。${P[PI_[C.md.id]].das}次の${pn(C.ds[C.ds.indexOf(C.md)+1].id)}期は${jd2d(C.md.e).y}年から始まります。`]];
+  R.actions=[`${LUCKP[lord]}（ラグナの支配星・${pn(lord)}）`,`${LUCKP[SL[mo.s]]}（月の星座の支配星・${pn(SL[mo.s])}）`,`${LUCKP[NL[C.nak.i%9]]}（ナクシャトラの支配星・${pn(NL[C.nak.i%9])}）`];
+  const a=yrJ(C,Y),b=yrJ(C,Y+1),T=planets(a+YR/2),sh=(T[6].s-mo.s+12)%12+1,jh=(T[4].s-mo.s+12)%12+1,jg=[2,5,7,9,11].includes(jh),ads=adsIn(C,a,b);
+  R.year={Y,age:Y-p.y,title:`${pn(ads[0].md)}期／${ads.map(x=>pn(x.id)).join('→')}期 ― 木星が月から第${jh}室を巡る年`,
+    lead:`${Y}年${p.m}月${p.d}日から${Y+1}年の誕生日の前日まで（${Y-p.y}歳の1年）は、${ads.map(x=>`${pn(x.md)}期の中の${pn(x.id)}期（${fmt(Math.max(x.s,a))}〜${fmt(Math.min(x.e,b))}）`).join('、続いて')}にあたります。${P[PI_[ads[0].id]].das}`,
+    lead2:`この年のなかばに木星は${rn(T[4].s)}にあり、${nm}の月から見て第${jh}室「${HS[jh-1]}」を通ります。${jg?'月から2・5・7・9・11室は木星の恵みを受けやすい位置で、この分野が広がっていく1年です。':'恵みは表に出にくい位置ですが、学びや内面の成長として受け取れます。'}土星は${rn(T[6].s)}、月から第${sh}室。${sadeOf(sh)?`${sadeOf(sh)}にあたり、責任と向き合うほど確かな実力が身につく時期です。`:'サディ・サティの期間ではなく、土星の重さは比較的軽い1年です。'}`,
+    points:[`テーマは「${P[PI_[ads[0].id]].rep.split('・').slice(0,3).join('・')}」。`,`木星の恵み：${HS[jh-1]}`,`開運の行動：${LUCKP[ads[0].id]}。`,PCAU[ads[0].id]],
+    next:Array.from({length:5},(_,i)=>{const y=Y+i,ja=yrJ(C,y),tt=planets(ja+YR/2),j=(tt[4].s-mo.s+12)%12+1,s=(tt[6].s-mo.s+12)%12+1,d=adsIn(C,ja,yrJ(C,y+1));
+      return {h:`${y}年〜<small>${y-p.y}歳</small>`,t:`${pn(d[0].md)}期／${d.map(x=>pn(x.id)).join('→')}期。木星は月から第${j}室（${HS[j-1].split('・').slice(0,2).join('・')}）${sadeOf(s)?'、'+sadeOf(s):''}。`};})};
+  return R;
+}
+let REP=null;
+function renderDoc(){
+  const R=REP,y=R.year;
+  $('doc').innerHTML=`<h2>総合鑑定 ― どんな人か</h2><p class="ttl" contenteditable="true">${esc(R.title)}</p>${R.intro.map(x=>`<p contenteditable="true">${esc(x)}</p>`).join('')}
+  <h3>強み・才能</h3><ul>${R.strengths.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  <h3>気をつけたいこと</h3><ul>${R.cautions.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  ${R.areas.map(([h,t])=>`<h3>${esc(h)}</h3><p contenteditable="true">${esc(t)}</p>`).join('')}
+  <h3>開運のヒント</h3><ul>${R.actions.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  <h2>${y.Y}年の運勢（${y.age}歳の1年）</h2><p class="ttl" contenteditable="true">${esc(y.title)}</p>
+  <p contenteditable="true">${esc(y.lead)}</p><p contenteditable="true">${esc(y.lead2)}</p>
+  <h3>この1年のポイント</h3><ul>${y.points.map(x=>`<li contenteditable="true">${esc(x)}</li>`).join('')}</ul>
+  <h3>これから5年の流れ</h3><div class="yrs">${y.next.map(r=>`<div><b>${r.h}</b><span contenteditable="true">${esc(r.t)}</span></div>`).join('')}</div>`;
+}
+function report(){REP=build(+$('ry').value);renderDoc();$('pvWrap').hidden=true;$('rmsg').textContent='';}
+$('ry').addEventListener('change',()=>cur&&report());
+$('toRep').addEventListener('click',()=>{document.querySelector('[data-t=rep]').click();$('tabs').scrollIntoView({behavior:'smooth'});});
+const loadJs=src=>new Promise((ok,ng)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>ng(new Error(src+' を読み込めませんでした'));document.head.appendChild(e)});
+const AYN={L:'ラヒリ',K:'KP',R:'ラーマン'};
+function blocks(){
+  const C=cur,p=C.p,cn=$('cnm').value.trim(),t=today(),out=[],nk=NK[C.nak.i],ak=C.ps.slice(0,7).reduce((a,b)=>b.deg>a.deg?b:a);
+  out.push({h:`<div class="cov"><div><h1>インド占星術 鑑定書</h1><p>${$('ry').value}年版　作成日 ${t.y}/${t.m}/${t.d}${cn?'　鑑定：'+esc(cn):''}</p></div><div class="who">${p.name?esc(p.name)+' 様':''}<small>${p.y}年${p.m}月${p.d}日 ${C.unk?'時刻不明':p.hh+':'+pad(p.mi)}・${esc(C.pl.n)}生まれ</small></div></div>`});
+  out.push({h:`<div class="covfig">${chartSVG(C.ps,C.lg,'ラーシ',C.unk?'月を1室とした図':'D1・出生図',C.unk?'月':'ラグナ')}<div><div class="kname">${C.unk?'':rn(C.lg)+'ラグナ・'}${rn(C.mo.s)}の月</div><div class="basic">
+    <b>ラグナ</b><span>${C.unk?'時刻不明':rn(C.lg)+' '+dms(C.asc%30)}</span><b>月の星座</b><span>${rn(C.mo.s)} ${dms(C.mo.deg)}</span><b>ナクシャトラ</b><span>${nk[1]}宿（${nk[0]}）第${C.nak.pada}パーダ</span>
+    <b>太陽</b><span>${rn(C.ps[0].s)} ${dms(C.ps[0].deg)}</span><b>アートマカーラカ</b><span>${pn(ak.id)}</span><b>ダシャー</b><span>${pn(C.md.id)}期／${pn(C.ad.id)}期</span>
+    <b>ガナ・ヨニ</b><span>${GN[GANA[C.nak.i]]}・${nk[4]}</span><b>ナーディ</b><span>${NDN[NADI(C.nak.i)]}</span><b>計算</b><span>${AYN[AYS]}・ホールサイン・${STY==='S'?'南':'北'}インド式</span></div></div></div>`});
+  out.push({h:`<table class="ptbl"><tr><th>惑星</th><th>星座</th><th>度数</th><th>ナクシャトラ</th><th>ハウス</th><th>品位</th></tr>${C.ps.map(x=>{const k=nakOf(x.lon);return `<tr><td>${pn(x.id)}${x.R?' (R)':''}</td><td>${rn(x.s)}</td><td>${dms(x.deg)}</td><td>${NK[k.i][1]}宿 ${k.pada}</td><td>${x.h}</td><td>${dignity(x.id,x.s)[0]}</td></tr>`}).join('')}</table>`});
+  let first=true;
+  for(const n of $('doc').children){
+    if(n.classList.contains('yrs')){for(const r of n.children)out.push({h:`<div class="yrow"><b>${r.querySelector('b').innerHTML}</b><span>${esc(r.querySelector('[contenteditable]').innerText)}</span></div>`});continue}
+    if(n.tagName==='UL'){for(const li of n.children)out.push({h:`<ul><li>${esc(li.innerText)}</li></ul>`});continue}
+    const tag=n.tagName.toLowerCase(),isH=tag==='h2'||tag==='h3';
+    out.push({h:isH?n.outerHTML:`<${tag}${n.classList.contains('ttl')?' class="ttl"':''}>${esc(n.innerText)}</${tag}>`,brk:tag==='h2'&&!first,keep:isH});if(tag==='h2')first=false;
+  }
+  const m=$('cmsg').value.trim();if(m)out.push({h:`<div class="msg"><h3 style="margin-top:0">鑑定士からのメッセージ</h3><p style="white-space:pre-wrap">${esc(m)}</p></div>`});
+  out.push({h:`<p class="disc">本鑑定書はインド占星術（ジョーティシュ／${AYN[AYS]}アヤナムシャ）にもとづく参考情報です。天体位置は簡易計算によります。重要な判断はご自身の状況に合わせて行ってください。</p>`});
+  return out;
+}
+function paginate(bl){
+  const st=$('stage');st.innerHTML='';const pages=[];let inner=null;
+  const np=()=>{const pg=document.createElement('div');pg.className='a4';pg.innerHTML=`<div class="a4in"></div><div class="pgf"><span>インド占星術 鑑定書${cur.p.name?' ／ '+esc(cur.p.name)+' 様':''}</span><span class="no"></span></div>`;st.appendChild(pg);pages.push(pg);inner=pg.firstChild};
+  np();
+  for(let i=0;i<bl.length;i++){const b=bl[i];
+    if(b.brk&&inner.children.length>2)np();
+    const w=document.createElement('div');w.innerHTML=b.h;inner.appendChild(w);
+    if(inner.scrollHeight>inner.clientHeight+1){inner.removeChild(w);np();inner.appendChild(w)}
+    else if(b.keep&&i+1<bl.length){const w2=document.createElement('div');w2.innerHTML=bl[i+1].h;inner.appendChild(w2);const over=inner.scrollHeight>inner.clientHeight+1;inner.removeChild(w2);if(over){inner.removeChild(w);np();inner.appendChild(w)}}}
+  pages.forEach((pg,i)=>pg.querySelector('.no').textContent=`${i+1} / ${pages.length}`);
+  return pages;
+}
+let pdfBlob=null;
+$('mk').addEventListener('click',async()=>{
+  if(!cur)return;const b=$('mk');b.disabled=true;$('rmsg').textContent='鑑定書を組んでいます…';pdfBlob=null;
+  try{const ld=(x,y)=>loadJs(x).catch(()=>loadJs(y));
+    await Promise.all([window.html2canvas?0:ld('html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),window.jspdf?0:ld('jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+    await document.fonts.ready;
+    const pages=paginate(blocks()),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});$('pv').innerHTML='';
+    for(let i=0;i<pages.length;i++){$('rmsg').textContent=`鑑定書を組んでいます…（${i+1}/${pages.length}ページ）`;
+      const cv=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false}),url=cv.toDataURL('image/jpeg',.9);
+      if(i)pdf.addPage();pdf.addImage(url,'JPEG',0,0,210,297);const im=new Image();im.src=url;im.alt=`${i+1}ページ目`;$('pv').appendChild(im)}
+    pdfBlob=pdf.output('blob');$('stage').innerHTML='';$('pvWrap').hidden=false;$('rmsg').textContent=`${pages.length}ページの鑑定書ができました。内容を確認して「PDFを保存」を押してください。`;
+  }catch(e){$('rmsg').textContent='鑑定書を作れませんでした：'+(e.message||e)}
+  finally{b.disabled=false}
+});
+let downloads=null;(async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}})();
+$('dl').addEventListener('click',async()=>{
+  if(!pdfBlob)return;const fn=`インド占星術鑑定書_${cur.p.name?cur.p.name.replace(/[\\/:*?"<>|\s]/g,''):cur.p.y+'-'+cur.p.m+'-'+cur.p.d}_${$('ry').value}.pdf`;
+  if(downloads){try{await downloads.save({filename:fn,data:pdfBlob});$('dmsg').textContent='保存しました：'+fn}catch(e){$('dmsg').textContent='保存されませんでした（'+(e&&(e.message||e.code)||'キャンセル')+'）'}return}
+  try{const u=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('dmsg').textContent='ダウンロードしました：'+fn}catch(e){$('dmsg').textContent='保存できませんでした。'}
+});
+
+/* ---- タブ ---- */
+const tabs=[...document.querySelectorAll('#tabs [role=tab]')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('p-'+x.dataset.t).hidden=!on;});const c=$('tabs');if(c.scrollWidth>c.clientWidth)c.scrollTo({left:b.offsetLeft-c.offsetLeft-8,behavior:'smooth'});}));
+
+/* ---- 設定の切り替え ---- */
+const NOTES={ay:{L:'いちばん標準的な設定です。迷ったらこのままで大丈夫です',K:'ラヒリとの差は約0.1°。KP方式で読む人向けの設定です',R:'ラヒリより約1.4°小さく、星座の境目近くの星は1つ前の星座になることがあります'},
+  st:{S:'星座の位置が決まった形。左上が魚座で、時計回りに牡羊座・牡牛座…と並びます',N:'上の菱形がいつも第1ハウス。数字は星座の番号（1＝牡羊座 … 12＝魚座）です'}};
+const segs=(id,get,set)=>{const bs=[...$(id).querySelectorAll('button')];const show=()=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===get()));$(id+'Note').textContent=NOTES[id][get()];};
+  bs.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.v);show();if(cur){render(cur.p,$('who').querySelector('.sample')!==null);renderSaved();}}));show();};
+segs('ay',()=>AYS,v=>{AYS=v;try{localStorage.setItem('jyo-ay',v)}catch(e){}});
+segs('st',()=>STY,v=>{STY=v;try{localStorage.setItem('jyo-st',v)}catch(e){}});
+
+/* ---- 保存 ---- */
+const KEY='jyotish-note-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}};
+let armed=null;
+function renderSaved(){
+  const a=load();
+  $('saved').innerHTML=a.length?a.map((s,i)=>{const C=chartOf(s);return `<div class="rec${s.me?' me':''}"><button class="star" data-a="me" data-i="${i}" aria-label="自分に設定">★</button><div class="rn">${NK[C.nak.i][1]}</div>
+   <div><b>${esc(s.name||'名前なし')}</b>${s.me?'<span class="sample">自分</span>':''}<div class="meta">${s.y}年${s.m}月${s.d}日${s.unk?'':` ${s.hh}:${pad(s.mi)}`}・${C.unk?'':`ラグナ ${rn(C.lg)}・`}月 ${rn(C.mo.s)}・${NK[C.nak.i][1]}宿</div></div>
+   <div class="acts"><button class="small" data-a="show" data-i="${i}">表示</button><button class="small" data-a="cmp" data-i="${i}">相性</button><button class="small${armed===i?' armed':''}" data-a="del" data-i="${i}">${armed===i?'本当に削除':'削除'}</button></div></div>`}).join('')
+   :'<p class="note">まだ保存した人はいません。結果の「☆ 保存する」で家族や友人も残しておけます</p>';
+}
+$('saved').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=load(),s=a[i];
+  if(b.dataset.a==='show'){fill(s);render(s);window.scrollTo({top:0,behavior:'smooth'});}
+  if(b.dataset.a==='cmp'&&cur){document.querySelector('[data-t=cmp]').click();$('cn').value=s.name||'';setCmp(s.y,s.m,s.d);$('ch').value=s.unk?12:s.hh;$('ci').value=s.unk?0:s.mi;if(s.pl!=='x')$('cp').value=s.pl;compat({...s,pl:s.pl==='x'?s.pl:$('cp').value});$('p-cmp').scrollIntoView({behavior:'smooth'});}
+  if(b.dataset.a==='me'){a.forEach((x,j)=>x.me=j===i&&!s.me);store(a);}
+  if(b.dataset.a==='del'){if(armed===i){a.splice(i,1);store(a);armed=null;}else armed=i;}else armed=null;
+  renderSaved();
+});
+const same=(x,p)=>x.y===p.y&&x.m===p.m&&x.d===p.d&&(x.name||'')===(p.name||'');
+$('saveBtn').addEventListener('click',()=>{
+  if(!cur)return;const a=load(),p=cur.p,i=a.findIndex(x=>same(x,p));
+  if(i>=0)a[i]={...a[i],...p};else a.push({...p,me:!a.length});
+  $('msg').textContent=store(a)?'保存しました':'このブラウザでは保存できませんでした';renderSaved();
+});
+$('copyBtn').addEventListener('click',async()=>{
+  if(!cur)return;const C=cur,p=C.p,nk=NK[C.nak.i];
+  const lines=[`【インド占星術】${p.name?p.name+' さん':''}（${p.y}年${p.m}月${p.d}日 ${C.unk?'時刻不明':p.hh+':'+pad(p.mi)}・${C.pl.n}）`,
+   `ラグナ：${C.unk?'—':rn(C.lg)+' '+dms(C.asc%30)}／月：${rn(C.mo.s)} ${dms(C.mo.deg)}／ナクシャトラ：${nk[1]}宿（${nk[0]}）第${C.nak.pada}パーダ`,
+   C.ps.map(x=>`${P[PI_[x.id]].n} ${rn(x.s)}${dms(x.deg)}${x.R?'R':''}（${x.h}室）`).join('、'),
+   `ダシャー：${P[PI_[C.md.id]].n}期（${fmt(C.md.s)}〜${fmt(C.md.e)}）／${P[PI_[C.ad.id]].n}期（〜${fmt(C.ad.e)}）`,
+   `${{L:'ラヒリ',K:'KP',R:'ラーマン'}[AYS]}アヤナムシャ・ホールサイン`];
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='コピーしました';}catch(e){$('msg').textContent='コピーできませんでした';}
+});
+
+/* ---- フォーム ---- */
+function fill(s){$('name').value=s.name||'';setMain(s.y,s.m,s.d);$('bh').value=s.hh??12;$('bi').value=s.mi??0;$('unk').checked=!!s.unk;$('bh').disabled=$('bi').disabled=!!s.unk;
+  $('pl').value=s.pl??'12';$('man').hidden=s.pl!=='x';if(s.pl==='x'){$('lat').value=s.lat;$('lon').value=s.lon;$('tz').value=s.tz;}}
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  const pl=$('pl').value,p={name:$('name').value.trim(),y:+$('by').value,m:+$('bm').value,d:+$('bd').value,hh:+$('bh').value,mi:+$('bi').value,unk:$('unk').checked,pl};
+  if(pl==='x'){const la=parseFloat($('lat').value),lo=parseFloat($('lon').value),tz=parseFloat($('tz').value);if([la,lo,tz].some(isNaN)){$('msg').textContent='緯度・経度・時差を数字で入れてください';return;}Object.assign(p,{lat:la,lon:lo,tz});}
+  render(p,false);});
+
+/* ---- バナー ---- */
+function bannerSVG(){
+  let seed=31;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const W=1200,H=280,f=n=>n.toFixed(1),cx=985,cy=150;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+  <linearGradient id="jb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c0a14"/><stop offset=".55" stop-color="#5a1820"/><stop offset="1" stop-color="#b5551a"/></linearGradient>
+  <radialGradient id="jb2" cx=".82" cy=".52" r=".42"><stop offset="0" stop-color="#ffc861" stop-opacity=".32"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient>
+  <linearGradient id="jb3" x1="0" x2="1"><stop offset="0" stop-color="#1c0a14" stop-opacity=".88"/><stop offset=".5" stop-color="#1c0a14" stop-opacity="0"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#jb1)"/><rect width="${W}" height="${H}" fill="url(#jb2)"/>`;
+  for(let i=0;i<180;i++){const big=rnd()>.92;s+=`<circle cx="${f(rnd()*W)}" cy="${f(rnd()*H*.85)}" r="${(big?rnd()*1.4+1.1:rnd()*1.1+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`;}
+  const ring=(r,n,lab,fs,off)=>{let g=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e3c27c" stroke-width="1.2" opacity=".7"/>`;
+    for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2-Math.PI/2,b=a+Math.PI/n;g+=`<path d="M${f(cx+r*Math.cos(a))} ${f(cy+r*Math.sin(a))}L${f(cx+(r-off)*Math.cos(a))} ${f(cy+(r-off)*Math.sin(a))}" stroke="#e3c27c" stroke-width=".7" opacity=".5"/>`;
+      g+=`<text x="${f(cx+(r-off/2)*Math.cos(b))}" y="${f(cy+(r-off/2)*Math.sin(b))}" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-family="Shippori Mincho B1,serif" font-weight="700" fill="#f6dca0" opacity=".9">${lab[i]}</text>`;}
+    return g;};
+  s+=`<g>${ring(150,27,NK.map(x=>x[1]),13,26)}${ring(122,12,RS.map(x=>x[0][0]),14,28)}</g>`;
+  let petals='';for(let i=0;i<16;i++){const a=i*22.5;petals+=`<path d="M${cx} ${cy}Q${cx+22} ${cy-40} ${cx} ${cy-78}Q${cx-22} ${cy-40} ${cx} ${cy}Z" transform="rotate(${a} ${cx} ${cy})"/>`;}
+  s+=`<g fill="#e3c27c" fill-opacity=".08" stroke="#e3c27c" stroke-width=".9" opacity=".85">${petals}</g>`;
+  s+=`<circle class="glow" cx="${cx}" cy="${cy}" r="34" fill="#ffcf70" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="24" fill="#f6b04a"/><circle cx="${cx}" cy="${cy}" r="24" fill="none" stroke="#fff3cf" stroke-width="1.5" opacity=".7"/>`;
+  s+=`<circle cx="118" cy="62" r="26" fill="#f6e7c1" opacity=".92"/><circle cx="130" cy="54" r="24" fill="#2a0e16"/>`;
+  [[600,44,8],[470,120,6],[700,30,7],[260,40,5],[640,190,5]].forEach(([x,y,k])=>s+=`<path d="M${x} ${y-k}Q${x} ${y} ${x+k} ${y}Q${x} ${y} ${x} ${y+k}Q${x} ${y} ${x-k} ${y}Q${x} ${y} ${x} ${y-k}Z" fill="#f6e7c1"/>`);
+  let dome='';[[560,90,70],[440,50,46],[680,50,46]].forEach(([x,w,h])=>{dome+=`<path d="M${x-w/2} ${H}V${H-h}Q${x-w/2} ${H-h-w*.7} ${x} ${H-h-w*.95}Q${x+w/2} ${H-h-w*.7} ${x+w/2} ${H-h}V${H}Z"/><rect x="${x-1.5}" y="${H-h-w*.95-16}" width="3" height="16"/>`;});
+  s+=`<g fill="#160810" opacity=".9">${dome}<rect x="400" y="${H-40}" width="320" height="40"/></g>`;
+  return s+`<rect width="${W}" height="${H}" fill="url(#jb3)"/></svg>`;
+}
+$('banner').insertAdjacentHTML('afterbegin',bannerSVG());
+
+setCmp(1988,4,10);$('cp').value='26';
+const mine=load().find(s=>s.me)||null;
+const start=mine||{name:'',y:1990,m:7,d:24,hh:9,mi:30,unk:false,pl:'12'};
+fill(start);render(start,!mine);renderSaved();
+}
+</script>
+</body></html>
