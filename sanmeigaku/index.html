@@ -396,9 +396,13 @@ const R_=Math.PI/180;
 function jdOf(y,m,d,h=0){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+h/24}
 function ymdOf(jd){const Z=Math.floor(jd+.5);const al=Math.floor((Z-1867216.25)/36524.25),A=Z+1+al-Math.floor(al/4),B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),E=Math.floor((B-D)/30.6001);const d=B-D-Math.floor(30.6001*E),m=E<14?E-1:E-13;return {y:m>2?C-4716:C-4715,m,d}}
 const dnum=(y,m,d)=>Math.floor(jdOf(y,m,d)+.5); // 暦日の通し番号
-function sunLon(jd){const T=(jd-2451545)/36525,M=(357.52911+35999.05029*T-.0001537*T*T)*R_;
+function sunLon(jd){const T=(jd-2451545)/36525,M=(357.52911+35999.05029*T-.0001537*T*T)*R_,L0=280.46646+36000.76983*T+.0003032*T*T;
   const C=(1.914602-.004817*T-.000014*T*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);
-  const Om=(125.04-1934.136*T)*R_;let l=280.46646+36000.76983*T+.0003032*T*T+C-.00569-.00478*Math.sin(Om);return ((l%360)+360)%360}
+  const Om=(125.04-1934.136*T)*R_,T1=T+1;
+  let l=L0+C-.00569-.00478*Math.sin(Om)-.000367*Math.sin(2*L0*R_)
+   +.00134*Math.cos((153.23+22518.7541*T1)*R_)+.00154*Math.cos((216.57+45037.5082*T1)*R_)+.002*Math.cos((312.69+32964.3577*T1)*R_)
+   +.00179*Math.sin((350.74+445267.1142*T1-.00144*T1*T1)*R_)+.00178*Math.sin((231.19+20.2*T1)*R_); // 金星・木星・月による摂動
+  return ((l%360)+360)%360}
 // 太陽黄経が deg になる瞬間（UT の JD）を guess 付近で探す
 function termJD(deg,guess){let lo=guess-20,hi=guess+20;for(let i=0;i<60;i++){const mid=(lo+hi)/2;let d=sunLon(mid)-deg;d=((d+540)%360)-180;if(d<0)lo=mid;else hi=mid}return hi}
 const jst=jd=>ymdOf(jd+9/24);
@@ -432,13 +436,15 @@ function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,T4=T3*T;
     +.00003*s(2*Mp+2*F)-.00003*s(Mp+M+2*F)+.00003*s(Mp-M+2*F)-.00002*s(Mp-M-2*F)-.00002*s(3*Mp+M)+.00002*s(4*Mp);
   return J-.0008}
 // 朔の日（日本時間の暦日番号）
-const nmDay=k=>{const t=jst(newMoon(k));return dnum(t.y,t.m,t.d)};
+const _nm={};const nmDay=k=>{if(_nm[k]===undefined){const t=jst(newMoon(k));_nm[k]=dnum(t.y,t.m,t.d)}return _nm[k]};
+const kFor=n=>{let k=Math.floor((n-2451550)/29.530588861);while(nmDay(k)>n)k--;while(nmDay(k+1)<=n)k++;return k};
+const _ws={};const wsDay=y=>{if(_ws[y]===undefined){const t=jst(termJD(270,jdOf(y,12,21)));_ws[y]=dnum(t.y,t.m,t.d)}return _ws[y]};
+const hasChu=kk=>Math.floor(sunLon(nmDay(kk)-.5-9/24)/30)!==Math.floor(sunLon(nmDay(kk+1)-.5-9/24)/30); // その月に中気があるか（日本時間0時）
+// 冬至を含む月を11月とし、冬至から冬至までが13か月の年だけ、最初の中気のない月を閏月にする（2033年問題は閏11月）
 function lunar(y,m,d){
-  const n=dnum(y,m,d);let k=Math.floor((jdOf(y,m,d)-2451550.1)/29.530588861)+1;
-  while(nmDay(k)>n)k--;while(nmDay(k+1)<=n)k++;
-  const mon=kk=>{const a=nmDay(kk),b=nmDay(kk+1);const la=sunLon(a-.5-9/24),lb=sunLon(b-.5-9/24); // 日本時間0時
-    const ia=Math.floor(la/30),ib=Math.floor(lb/30);if(ia===ib)return null;return ((ib+1)%12)+1};
-  let mo=mon(k),leap=false;if(mo===null){leap=true;mo=mon(k-1)??12}
+  const n=dnum(y,m,d),k=kFor(n);let k11=kFor(wsDay(y));if(k11>k)k11=kFor(wsDay(y-1));
+  const leapYr=kFor(wsDay(ymdOf(nmDay(k11)).y+1))-k11===13;let mo=11,leap=false,found=false;
+  for(let i=k11+1;i<=k;i++){if(leapYr&&!found&&!hasChu(i)){found=true;leap=true}else{leap=false;mo=mo%12+1}}
   return {m:mo,d:n-nmDay(k)+1,leap}}
 //module.exports={pillars,lunar,kz,setsu,setsuMonth};
 

@@ -383,9 +383,13 @@ const R_=Math.PI/180;
 function jdOf(y,m,d,h=0){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5+h/24}
 function ymdOf(jd){const Z=Math.floor(jd+.5);const al=Math.floor((Z-1867216.25)/36524.25),A=Z+1+al-Math.floor(al/4),B=A+1524,C=Math.floor((B-122.1)/365.25),D=Math.floor(365.25*C),E=Math.floor((B-D)/30.6001);const d=B-D-Math.floor(30.6001*E),m=E<14?E-1:E-13;return {y:m>2?C-4716:C-4715,m,d}}
 const dnum=(y,m,d)=>Math.floor(jdOf(y,m,d)+.5); // 暦日の通し番号
-function sunLon(jd){const T=(jd-2451545)/36525,M=(357.52911+35999.05029*T-.0001537*T*T)*R_;
+function sunLon(jd){const T=(jd-2451545)/36525,M=(357.52911+35999.05029*T-.0001537*T*T)*R_,L0=280.46646+36000.76983*T+.0003032*T*T;
   const C=(1.914602-.004817*T-.000014*T*T)*Math.sin(M)+(.019993-.000101*T)*Math.sin(2*M)+.000289*Math.sin(3*M);
-  const Om=(125.04-1934.136*T)*R_;let l=280.46646+36000.76983*T+.0003032*T*T+C-.00569-.00478*Math.sin(Om);return ((l%360)+360)%360}
+  const Om=(125.04-1934.136*T)*R_,T1=T+1;
+  let l=L0+C-.00569-.00478*Math.sin(Om)-.000367*Math.sin(2*L0*R_)
+   +.00134*Math.cos((153.23+22518.7541*T1)*R_)+.00154*Math.cos((216.57+45037.5082*T1)*R_)+.002*Math.cos((312.69+32964.3577*T1)*R_)
+   +.00179*Math.sin((350.74+445267.1142*T1-.00144*T1*T1)*R_)+.00178*Math.sin((231.19+20.2*T1)*R_); // 金星・木星・月による摂動
+  return ((l%360)+360)%360}
 // 太陽黄経が deg になる瞬間（UT の JD）を guess 付近で探す
 function termJD(deg,guess){let lo=guess-20,hi=guess+20;for(let i=0;i<60;i++){const mid=(lo+hi)/2;let d=sunLon(mid)-deg;d=((d+540)%360)-180;if(d<0)lo=mid;else hi=mid}return hi}
 const jst=jd=>ymdOf(jd+9/24);
