@@ -107,7 +107,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 /* tabs */
 .tabs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
 .tabs-head h2{font-size:24px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .tabs button{text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;transition:border-color .15s,background .15s}
 .tabs button:hover{border-color:var(--accent)}
 .tabs .ti{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 19px/1 var(--f-num);background:var(--sunk);color:var(--accent)}
@@ -152,6 +152,48 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .matrix th{background:var(--sunk);font-weight:700}
 .scroll{overflow-x:auto}
 footer{margin-top:40px;font-size:13px;color:var(--muted)}
+.rep-bar{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) auto;gap:12px;align-items:end;margin:12px 0 6px}
+@media(max-width:700px){.rep-bar{grid-template-columns:minmax(0,1fr)}}
+.doc{margin-top:14px;max-width:760px}
+.doc h2{font-size:21px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--accent);color:var(--accent)}
+.doc h2:first-child{margin-top:4px}
+.doc h3{font-size:17px;margin:16px 0 4px;color:var(--coral)}
+.doc p{margin:0 0 8px}.doc ul{margin:0 0 8px;padding-left:1.3em}
+.doc .ttl{font-family:var(--f-display);font-size:20px;font-weight:700;margin:4px 0 8px}
+.doc .yrs{display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:8px}
+.doc .yrs div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.doc .yrs b{font-family:var(--f-display)}
+.doc .yrs small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+[contenteditable]{border-radius:4px;padding:1px 3px;margin-inline:-3px}
+[contenteditable]:hover{background:var(--sunk)}
+textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:96px;resize:vertical}
+.pv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px}
+.pv img{flex:none;width:min(300px,70vw);scroll-snap-align:start;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);background:#fff}
+#stage{position:fixed;left:-30000px;top:0}
+.a4{--bg:#fff;--surface:#fff;--sunk:#f8e8ef;--ink:#331a28;--muted:#7a5a6a;--line:#efd7e2;--accent:#c0306e;--accent-ink:#fff;--coral:#a07a2c;--coral-t:#f6ecd2;--teal-t:#fce1ed;color-scheme:light;
+ width:794px;height:1123px;background:#fff;color:#331a28;padding:52px 60px 40px;position:relative;font:14px/1.8 "Zen Kaku Gothic New",sans-serif;overflow:hidden;margin-bottom:20px}
+.a4in{height:1003px;overflow:hidden}
+.a4 .pg{position:absolute;bottom:22px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:10px;color:#a38494;border-top:1px solid #f1e0e8;padding-top:6px}
+.a4 .cov{border-bottom:3px double #c0306e;padding:12px 0 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.a4 .cov h1{font:700 34px/1.4 "Shippori Mincho B1",serif;margin:0;color:#c0306e;letter-spacing:.06em}
+.a4 .cov p{margin:4px 0 0;font-size:13px;color:#7a5a6a}
+.a4 .cov .who{text-align:right;font:700 22px/1.3 "Shippori Mincho B1",serif}
+.a4 .cov .who small{display:block;font:400 12px "Zen Kaku Gothic New";color:#7a5a6a}
+.a4 .covfig{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;margin:6px 0 8px}
+.a4 .covfig svg{width:300px;height:300px;display:block}
+.a4 .kbig{font:600 15px/1 "Playfair Display",serif;letter-spacing:.06em;color:#a07a2c}.a4 .kbig b{font-size:40px;letter-spacing:0;margin-left:6px}
+.a4 .kname{font:700 26px/1.4 "Shippori Mincho B1",serif;margin:6px 0 10px}
+.a4 .basic{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
+.a4 .basic b{color:#7a5a6a;font-weight:400}
+.a4 h2{font:700 21px/1.3 "Shippori Mincho B1",serif;margin:14px 0 6px;color:#c0306e;border-bottom:1px solid #c0306e;padding-bottom:4px}
+.a4 h3{font:700 16px/1.4 "Shippori Mincho B1",serif;margin:12px 0 2px;color:#a07a2c}
+.a4 p{margin:0 0 6px}.a4 ul{margin:0 0 6px;padding-left:1.3em}
+.a4 .ttl{font:700 19px/1.5 "Shippori Mincho B1",serif;margin:6px 0 8px}
+.a4 .yrow{display:grid;grid-template-columns:8.5em 1fr;gap:10px;border-bottom:1px solid #f1e0e8;padding:4px 0;font-size:13px;line-height:1.6}
+.a4 .yrow small{display:block;font-size:10px;color:#a38494;font-weight:400;line-height:1.3}
+.a4 .msg{color:#331a28;font-weight:400;font-size:14px;border:1px solid #efd7e2;border-radius:6px;padding:10px 14px;margin-top:10px}
+.a4 .disc{font-size:10.5px;color:#a38494;margin-top:10px}
+.a4 .glow{animation:none;opacity:.45}
 .subh{font-size:19px;margin:26px 0 10px}
 .acc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .acc details+details{border-top:1px solid var(--line)}
@@ -267,6 +309,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
     <button role="tab" aria-selected="true" data-t="read"><span class="ti">1</span><span class="tl">運命数を読む</span><span class="ts">性格・仕事・恋愛</span></button>
     <button role="tab" aria-selected="false" data-t="cmp"><span class="ti">2</span><span class="tl">相性を見る</span><span class="ts">ふたりの数の関係</span></button>
     <button role="tab" aria-selected="false" data-t="nums"><span class="ti">#</span><span class="tl">各ナンバーの意味</span><span class="ts">1〜9と11・22・33</span></button>
+    <button role="tab" aria-selected="false" data-t="rep"><span class="ti">書</span><span class="tl">鑑定書</span><span class="ts">総合鑑定・年運・PDF</span></button>
     <button role="tab" aria-selected="false" data-t="about"><span class="ti">?</span><span class="tl">数秘術とは</span><span class="ts">計算のしかた</span></button>
   </div>
   <div class="pane" id="p-read"></div>
@@ -286,6 +329,20 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
       <p class="note">数秘術では1〜9を性質の近い3つのグループに分けて相性を見ます。マスターナンバーは11→2、22→4、33→6として扱います</p>
       <div class="scroll"><table class="matrix" id="groups"></table></div></div>
   </div>
+  <div class="pane" id="p-rep" hidden>
+    <h3 style="font-size:20px">鑑定書を作る</h3>
+    <p class="note">コアナンバーとパーソナルイヤーから、総合鑑定とその年の運勢を自動で書き起こします。文章はクリックして直接書き換えられます。生年月日や対象年を変えると作り直されます</p>
+    <div class="rep-bar">
+      <div class="field"><label for="ry">対象年</label><select id="ry"></select></div>
+      <div class="field"><label for="cnm">鑑定士名（鑑定書に記載）</label><input id="cnm" maxlength="30" placeholder="例：〇〇鑑定室"></div>
+      <button class="go" type="button" id="mk">鑑定書PDFを作る</button>
+    </div>
+    <p class="msg" id="rmsg" aria-live="polite"></p>
+    <div id="pvWrap" hidden><div class="pv" id="pv"></div><div class="btns"><button class="go" type="button" id="dl">PDFを保存</button><span class="note" id="dmsg"></span></div></div>
+    <div class="doc" id="doc"></div>
+    <h3 style="font-size:17px;margin-top:22px">鑑定士からのメッセージ<span class="note">（任意・鑑定書の最後に入ります）</span></h3>
+    <textarea id="cmsg" style="margin-top:6px" placeholder="例：今年は「手放す年」。役目を終えたものを整理すると、次の流れが入ってきます。"></textarea>
+  </div>
   <div class="pane" id="p-about" hidden></div>
 </section>
 
@@ -295,7 +352,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="saved-list" id="saved"></div>
 </section>
 
-<footer>ピタゴラス式数秘術。運命数は生年月日のすべての数字を足し、1桁になるまで足し合わせます（途中で11・22・33になった場合はマスターナンバーとして残します）。名前の数は A・J・S＝1、B・K・T＝2 … I・R＝9 の対応表で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
+<footer>鑑定書PDFは html2canvas・jsPDF（MIT、<a href="licenses.txt" style="color:inherit">ライセンス全文</a>）で作ります。ピタゴラス式数秘術。運命数は生年月日のすべての数字を足し、1桁になるまで足し合わせます（途中で11・22・33になった場合はマスターナンバーとして残します）。名前の数は A・J・S＝1、B・K・T＝2 … I・R＝9 の対応表で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
+<div id="stage" aria-hidden="true"></div>
 </main>
 
 <script>
@@ -519,7 +577,7 @@ function render(p,isSample){
   const share=`私のライフパスナンバー（運命数）は「${r.life}　${L.t}」でした。 #数秘術`, url='https://officenekonote.github.io/divination/numerology/';
   $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(share)+'&url='+encodeURIComponent(url);
   $('shL').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(share);
-  renderRead(r);renderNow(p);renderNums(r);
+  renderRead(r);renderNow(p);renderNums(r);setupYears(p);report();
   $('cmpOut').innerHTML='';
 }
 function renderRead(r){
@@ -574,6 +632,109 @@ $('p-about').innerHTML=`<div class="lead"><h3>数秘術（ヌメロロジー）�
  <div class="read"><h4>名前から出す数</h4><p>ローマ字の各文字を数に置きかえて足します（A・J・S＝1 … I・R＝9）。すべての文字がディスティニーナンバー（表現数とも呼ばれます）、母音（A・I・U・E・O）がソウル数、子音がパーソナリティ数です。</p></div>
  <div class="read"><h4>運勢（パーソナルナンバー）の出し方</h4><p>パーソナルイヤーナンバーは、誕生月と誕生日にその年の数字を足して1桁にしたもの。人生は1〜9の9年周期で巡るとされ、今がどの段階かがわかります。そこに今月を足したものがパーソナルマンスナンバー、さらに今日の日付を足したものがパーソナルデイナンバーです。</p></div>
 </div>`;
+
+/* ---------- 鑑定書 ---------- */
+const GOODWITH={a:'同じ「自立グループ」（1・5・7）の人とは、互いのペースを尊重し合える心地よい関係に',b:'同じ「現実グループ」（2・4・8）の人とは、価値観や生活のテンポが合う安定した関係に',c:'同じ「感性グループ」（3・6・9）の人とは、気持ちが通じ合う温かな関係に'};
+function setupYears(p){
+  const sel=$('ry'),keep=+sel.value,ty=today().y,key=`${p.y}-${p.m}-${p.d}`;
+  sel.innerHTML=Array.from({length:Math.max(ty-p.y+11,12)},(_,i)=>p.y+i).map(y=>`<option value="${y}">${y}年（${y-p.y}歳になる年）</option>`).join('');
+  sel.value=(sel.dataset.who===key&&keep)?keep:ty;sel.dataset.who=key;
+}
+const pyOf=(p,Y)=>reduce(dsum(p.m)+dsum(p.d)+dsum(Y),false).n;
+function build(Y){
+  const {p,r}=cur,L=N[r.life],nm=p.name?p.name+'さん':'あなた',g=GROUP[base(r.life)];
+  const R={title:`ライフパスナンバー${r.life}「${L.t}」――${L.short}で人生を切りひらく人`};
+  R.intro=[`${nm}のライフパスナンバー（運命数）は${r.life}です。${L.core}`];
+  if(MASTER.includes(r.life))R.intro.push(`${r.life}はマスターナンバー。${base(r.life)}の性質を土台に持ちながら、より大きな使命を帯びた数とされます。力が強いぶん、心身のバランスを整えることが開運の鍵です。`);
+  if(r.exp)R.intro.push(`名前から出すディスティニーナンバーは${r.exp}「${N[r.exp].t}」。社会の中では「${N[r.exp].kw.join('・')}」の人として求められ、${N[r.exp].short}を役立てる使命があります。${base(r.exp)===base(r.life)?'運命数と同じ性質なので、生き方と社会での役割が一致した、迷いの少ない人生になりやすい組み合わせです。':`生年月日が示す「歩む道」と、名前が示す「果たす役割」。この2つを掛け合わせたところに、${nm}らしい活躍の形があります。`}`);
+  if(r.soul)R.intro.push(`心の奥にある願いを表すソウルナンバーは${r.soul}。${SOUL[r.soul]}`);
+  R.strengths=[...L.strong.replace(/。$/,'').split('、'),`生まれ持った才能（バースデーナンバー${r.birth}）：${N[r.birth].short}`];
+  R.cautions=[L.weak,...(r.soul&&r.exp&&base(r.soul)!==base(r.exp)?[`心が求めるもの（ソウル${r.soul}：${N[r.soul].kw[0]}）と、社会で求められる役割（ディスティニー${r.exp}：${N[r.exp].kw[0]}）にずれを感じることがあります。どちらも大切な自分の一部として、場面ごとに使い分けましょう。`]:[])];
+  R.areas=[
+    ['仕事・適職',`${L.work}${r.exp&&base(r.exp)!==base(r.life)?`さらにディスティニーナンバー${r.exp}の力を活かすなら、${N[r.exp].work.split('など')[0]}などの分野も向いています。`:''}`],
+    ['恋愛・パートナーシップ',`${L.love}${r.soul?`心の奥では「${N[r.soul].kw.join('・')}」を求めているので、その気持ちを分かち合える相手と深い絆を結べます。`:''}`],
+    ['人間関係',`${r.pers?`周りからは「${PERS[r.pers].replace(/。$/,'')}」と見られやすい人。`:''}${GOODWITH[g]}なりやすいでしょう。違うグループの人は、自分にない視点を運んでくれる大切な存在です。`],
+    [`生まれ持った才能（バースデーナンバー${r.birth}）`,`${p.d}日生まれのあなたの武器は「${N[r.birth].short}」。${N[r.birth].strong}意識して使うほど磨かれ、人生の後押しになります。`],
+    ...(r.mat?[[`人生後半のテーマ（マチュリティナンバー${r.mat}）`,`40代以降、年齢を重ねるほど「${N[r.mat].short}」が花開いていきます。${N[r.mat].kw.join('・')}が、人生の後半の実りになるでしょう。`]]:[])];
+  R.actions=[`ラッキーカラーは${L.color}、守護石は${L.stone}`,`迷ったときは「${L.kw[0]}」を合言葉に`,...(r.exp?[`ディスティニーナンバー${r.exp}のカラー、${N[r.exp].color}を身につけて社会運アップ`]:[])];
+  const py=pyOf(p,Y),age=Y-p.y;
+  R.year={Y,age,py,lead:`${Y}年のパーソナルイヤーナンバーは${py}。9年サイクルの${py}年目、「${PY[py][0]}」にあたります。${PY[py][1]}`,
+    lead2:`${base(py)===base(r.life)?`運命数と同じ数が巡る年。${L.t}としての持ち味をそのまま発揮しやすく、自分らしさが際立つ1年です。`:`いつもの「${L.kw[0]}」の持ち味に、${py}の「${PM[py]}」姿勢を取り入れると流れに乗れます。`}${py===1?'新しい9年の始まり。ここで決めたことが、この先9年の土台になります。':py===9?'9年の締めくくり。来年から新しいサイクルが始まるので、身の回りを整えて準備しましょう。':''}`,
+    points:PYDO[py].map(x=>`${x}。`),
+    months:Array.from({length:12},(_,i)=>{const pm=reduce(py+i+1,false).n;return {h:`${i+1}月<small>パーソナルマンス ${pm}</small>`,t:`「${PM[pm]}」月。${PML[pm].split('。')[1]}。`};}),
+    next:Array.from({length:5},(_,i)=>{const y=Y+i,n=pyOf(p,y);return {h:`${y}年<small>${y-p.y}歳になる年</small>`,t:`パーソナルイヤー ${n}「${PY[n][0]}」。${PY[n][1].split('。')[0]}。`};})};
+  return R;
+}
+let REP=null;
+function renderDoc(){
+  const R=REP,y=R.year,ce=esc;
+  $('doc').innerHTML=`<h2>総合鑑定 ― どんな人か</h2><p class="ttl" contenteditable="true">${ce(R.title)}</p>${R.intro.map(x=>`<p contenteditable="true">${ce(x)}</p>`).join('')}
+  <h3>強み・才能</h3><ul>${R.strengths.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
+  <h3>気をつけたいこと</h3><ul>${R.cautions.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
+  ${R.areas.map(([h,t])=>`<h3>${ce(h)}</h3><p contenteditable="true">${ce(t)}</p>`).join('')}
+  <h3>開運のヒント</h3><ul>${R.actions.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
+  <h2>${y.Y}年の運勢</h2><p class="ttl" contenteditable="true">${ce(`パーソナルイヤーナンバー ${y.py}「${PY[y.py][0]}」`)}</p>
+  <p contenteditable="true">${ce(y.lead)}</p><p contenteditable="true">${ce(y.lead2)}</p>
+  <h3>この1年にやるといいこと</h3><ul>${y.points.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
+  <h3>月ごとの流れ</h3><div class="yrs">${y.months.map(m=>`<div><b>${m.h}</b><span contenteditable="true">${ce(m.t)}</span></div>`).join('')}</div>
+  <h3>これから5年の流れ</h3><div class="yrs">${y.next.map(m=>`<div><b>${m.h}</b><span contenteditable="true">${ce(m.t)}</span></div>`).join('')}</div>`;
+}
+function report(){REP=build(+$('ry').value);renderDoc();$('pvWrap').hidden=true;$('rmsg').textContent='';}
+$('ry').addEventListener('change',()=>cur&&report());
+const loadJs=src=>new Promise((ok,ng)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>ng(new Error(src+' を読み込めませんでした'));document.head.appendChild(e)});
+function blocks(){
+  const {p,r}=cur,cn=$('cnm').value.trim(),t=today(),out=[],Y=+$('ry').value,py=pyOf(p,Y);
+  out.push({h:`<div class="cov"><div><h1>数秘術 鑑定書</h1><p>${Y}年版　作成日 ${t.y}/${t.m}/${t.d}${cn?'　鑑定：'+esc(cn):''}</p></div><div class="who">${p.name?esc(p.name)+' 様':''}<small>${p.y}年${p.m}月${p.d}日生まれ${r.roma?'　'+esc(r.roma):''}</small></div></div>`});
+  const row=(h,n)=>n==null?'':`<b>${h}</b><span>${n}　${N[n].t}</span>`;
+  out.push({h:`<div class="covfig">${ring(r)}<div><div class="kbig">LIFE PATH<b>${r.life}</b></div><div class="kname">${N[r.life].t}</div><div class="basic">
+    ${row('ライフパス',r.life)}${row('ディスティニー',r.exp)}${row('ソウル',r.soul)}${row('パーソナリティ',r.pers)}${row('バースデー',r.birth)}${row('マチュリティ',r.mat)}
+    <b>${Y}年</b><span>パーソナルイヤー ${py}　${PY[py][0]}</span><b>ラッキー</b><span>${N[r.life].color}・${N[r.life].stone}</span></div></div></div>`});
+  let brk=true;
+  for(const n of $('doc').children){
+    if(n.classList.contains('yrs')){for(const x of n.children)out.push({h:`<div class="yrow"><b>${x.querySelector('b').innerHTML}</b><span>${esc(x.querySelector('[contenteditable]').innerText)}</span></div>`});continue}
+    if(n.tagName==='UL'){for(const li of n.children)out.push({h:`<ul><li>${esc(li.innerText)}</li></ul>`});continue}
+    const tag=n.tagName.toLowerCase(),isH=tag==='h2'||tag==='h3';
+    const pb=tag==='h2'&&brk;if(tag==='h2')brk=true;
+    out.push({h:isH?n.outerHTML:`<${tag}${n.classList.contains('ttl')?' class="ttl"':''}>${esc(n.innerText)}</${tag}>`,brk:pb,keep:isH});
+  }
+  const m=$('cmsg').value.trim();if(m)out.push({h:`<div class="msg"><h3 style="margin-top:0">鑑定士からのメッセージ</h3><p style="white-space:pre-wrap">${esc(m)}</p></div>`});
+  out.push({h:`<p class="disc">本鑑定書はピタゴラス式数秘術にもとづく参考情報です。重要な判断はご自身の状況に合わせて行ってください。</p>`});
+  return out;
+}
+
+
+function paginate(bl){
+  const st=$('stage');st.innerHTML='';const pages=[];let inner=null;
+  const np=()=>{const pg=document.createElement('div');pg.className='a4';pg.innerHTML=`<div class="a4in"></div><div class="pg"><span>数秘術 鑑定書${cur.p.name?' ／ '+esc(cur.p.name)+' 様':''}</span><span class="no"></span></div>`;st.appendChild(pg);pages.push(pg);inner=pg.firstChild};
+  np();
+  for(let i=0;i<bl.length;i++){const b=bl[i];
+    if(b.brk&&inner.children.length>2)np();
+    const w=document.createElement('div');w.innerHTML=b.h;inner.appendChild(w);
+    if(inner.scrollHeight>inner.clientHeight+1){inner.removeChild(w);np();inner.appendChild(w)}
+    else if(b.keep&&i+1<bl.length){const w2=document.createElement('div');w2.innerHTML=bl[i+1].h;inner.appendChild(w2);const over=inner.scrollHeight>inner.clientHeight+1;inner.removeChild(w2);if(over){inner.removeChild(w);np();inner.appendChild(w)}}}
+  pages.forEach((pg,i)=>pg.querySelector('.no').textContent=`${i+1} / ${pages.length}`);
+  return pages;
+}
+let pdfBlob=null;
+$('mk').addEventListener('click',async()=>{
+  if(!cur)return;const b=$('mk');b.disabled=true;$('rmsg').textContent='鑑定書を組んでいます…';pdfBlob=null;
+  try{const ld=(a,c)=>loadJs(a).catch(()=>loadJs(c));
+    await Promise.all([window.html2canvas?0:ld('html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),window.jspdf?0:ld('jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+    await document.fonts.ready;
+    const pages=paginate(blocks());const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});$('pv').innerHTML='';
+    for(let i=0;i<pages.length;i++){$('rmsg').textContent=`鑑定書を組んでいます…（${i+1}/${pages.length}ページ）`;
+      const cv=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});const url=cv.toDataURL('image/jpeg',.9);
+      if(i)pdf.addPage();pdf.addImage(url,'JPEG',0,0,210,297);const im=new Image();im.src=url;im.alt=`${i+1}ページ目`;$('pv').appendChild(im)}
+    pdfBlob=pdf.output('blob');$('stage').innerHTML='';$('pvWrap').hidden=false;$('rmsg').textContent=`${pages.length}ページの鑑定書ができました。内容を確認して「PDFを保存」を押してください。`;
+  }catch(e){$('rmsg').textContent='鑑定書を作れませんでした：'+(e.message||e)}
+  finally{b.disabled=false}
+});
+let downloads=null;(async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}})();
+$('dl').addEventListener('click',async()=>{
+  if(!pdfBlob)return;const fn=`数秘術鑑定書_${cur.p.name?cur.p.name.replace(/[\\/:*?"<>|\s]/g,''):'LP'+cur.r.life}_${$('ry').value}.pdf`;
+  if(downloads){try{await downloads.save({filename:fn,data:pdfBlob});$('dmsg').textContent='保存しました：'+fn}catch(e){$('dmsg').textContent='保存されませんでした（'+(e&&(e.message||e.code)||'キャンセル')+'）'}return}
+  try{const u=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);$('dmsg').textContent='ダウンロードしました：'+fn}catch(e){$('dmsg').textContent='保存できませんでした。'}
+});
 
 /* tabs */
 const tabs=[...document.querySelectorAll('#tabs [role=tab]')];
