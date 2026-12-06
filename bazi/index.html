@@ -7,8 +7,8 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="四柱の暦帖">
-  <meta property="og:title" content="四柱の暦帖｜四柱推命の命式をつくる">
+  <meta property="og:site_name" content="四柱推命">
+  <meta property="og:title" content="四柱推命｜命式をつくる">
   <meta property="og:description" content="生年月日と出生時刻から、四柱推命の命式・通変星・十二運・大運と、今日・今週の運勢を表示します。">
   <meta property="og:url" content="https://officenekonote.github.io/divination/bazi/">
   <meta property="og:image" content="https://officenekonote.github.io/divination/bazi/og-image.png">
@@ -16,11 +16,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image"><meta name="description" content="生年月日と出生時刻から、四柱推命の命式・通変星・十二運・大運と、今日・今週の運勢を表示します。">
-  <title>四柱の暦帖｜四柱推命の命式をつくる</title>
+  <title>四柱推命｜命式をつくる</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <style id="koyomi-screen-style">
-/* 星読みノートと同じ作り：深緑アクセント・明朝見出し・角丸カード・ダークモード対応 */
+/* 西洋占星術と同じ作り：深緑アクセント・明朝見出し・角丸カード・ダークモード対応 */
 :root{
   --bg:#f1f4f0; --surface:#ffffff; --sunk:#e5ece5; --ink:#1a2e26; --muted:#5a6b61; --line:#d3ded5;
   --accent:#2b6650; --accent-ink:#ffffff; --gold:#a07a2c; --hard:#c0432e; --good:#467233;
@@ -392,7 +392,7 @@ dialog::backdrop{background:#0d1a14a6}
   .combination-title,.combination-status{margin-left:.5rem}.combination-card > summary::after{display:none}.combination-body{margin:.15rem 0;padding:.15rem .4rem}
 }
 
-/* スマホ：項目の切り替えはプルダウン（星読みノートと同じ） */
+/* スマホ：項目の切り替えはプルダウン（西洋占星術と同じ） */
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tab-select-wrap{display:none;position:relative;margin-top:10px}
 .tab-select{width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--accent-ink);background:var(--accent);border:0;border-radius:14px;padding:14px 16px;appearance:auto}
@@ -599,9 +599,9 @@ button.small.danger{color:var(--hard)}button.small.danger.armed{background:var(-
 </section>
 <noscript><p>命式の計算には、ブラウザのJavaScriptを有効にしてください。</p></noscript>
 </main>
-<footer class="shell site-foot"><div><span class="footer-seal">暦</span>四柱の暦帖</div><nav aria-label="主なメニュー"><button type="button" class="nav-home current" id="nav-home">命式作成</button><button type="button" data-guide="guide-read">暦帖の読み方</button><button type="button" data-guide="guide-rules">計算基準・参考資料</button></nav></footer>
+<footer class="shell site-foot"><div><span class="footer-seal">暦</span>四柱推命</div><nav aria-label="主なメニュー"><button type="button" class="nav-home current" id="nav-home">命式作成</button><button type="button" data-guide="guide-read">暦帖の読み方</button><button type="button" data-guide="guide-rules">計算基準・参考資料</button></nav></footer>
 <dialog id="guide" aria-labelledby="guide-title">
-  <div class="dialog-head"><h2 id="guide-title">暦帖の手引き</h2><button type="button" class="close" id="close-guide" aria-label="閉じる">×</button></div>
+  <div class="dialog-head"><h2 id="guide-title">四柱推命の手引き</h2><button type="button" class="close" id="close-guide" aria-label="閉じる">×</button></div>
   <div class="guide-body">
   <section id="guide-read" tabindex="-1"><h3>命式の読み方</h3><p>命式は、生まれたときの暦を、右端の年柱から左へ、月柱・日柱・時柱の順に並べた表です。各柱の上が天干、下が地支です。初めての方は、日主、月令、通変星の順にたどってください。</p>
   <dl><div><dt>日主（にっしゅ）</dt><dd>生まれた日の天干。本人を表す一字として、ほかの干支との関係を読みます。</dd></div><div><dt>月令（げつれい）</dt><dd>生まれた季節を表す月支。日主がどんな季節に置かれたかを見る手がかりです。</dd></div><div><dt>蔵干（ぞうかん）・通変星（つうへんせい）</dt><dd>地支に含まれる天干が蔵干です。日主と、それぞれの天干や蔵干との五行・陰陽の関係に十種類の名を付けます。</dd></div><div><dt>十二運（じゅうにうん）</dt><dd>日主と地支の関係を十二段階で表す伝統的な名称です。「病」「死」も循環の段階を表します。</dd></div><div><dt>大運（たいうん）・歳運（さいうん）</dt><dd>大運はおよそ10年ずつ、歳運は毎年の立春ごとに巡る干支です。生まれた命式と重ねて読みます。</dd></div></dl>
@@ -614,7 +614,7 @@ button.small.danger{color:var(--hard)}button.small.danger.armed{background:var(-
     <div><dt>大運と歳運</dt><dd>陽年の男性・陰年の女性は順行、陰年の男性・陽年の女性は逆行。月柱の次または前の干支から始め、隣の節までの時間差を3日＝1年として、開始年齢を月単位で四捨五入します。時刻不明の場合は干支の順序を表示します。歳運は各年の立春から翌年の立春までです。</dd></div>
     <div><dt>空亡・官殺混雑・干合・支合・冲</dt><dd>空亡は日柱が属する旬に含まれない二支を求め、年支・月支・時支、大運支、選択年の歳運支に照合します。官殺混雑（かんさつこんざつ）の表示は、日主から見た正官と偏官（七殺）が年干・月干・時干にともに現れることを基準とし、地支の蔵干に出る位置も別に示します。干合・支合・冲は該当する二字と柱を示します。合化の成否や制化の強さには、季節や通根を含む総合判断が必要です。</dd></div>
     <div><dt>通変星の組み合わせ</dt><dd>官殺混雑・傷官見官・食神制殺・官印相生・殺印相生・食神生財・財生官・倒食を扱います。日干を除く天干と全蔵干を調べ、必要な星が天干にそろう場合と蔵干に含まれる場合を分けます。印星は印綬・偏印、財星は正財・偏財。格局の成否や吉凶には月令と命式全体の判断が必要です。天乙貴人などの神殺は、日干や日支と各柱の地支を早見表で照合します。</dd></div>
-    <div><dt>人物像と実践メモ</dt><dd>人物像は日主と各柱の通変星の象意を、日常の場面に重ねた読みです。場面の例や7日間の行動は、この暦帖のための振り返りの提案です。仕事の読み解きには、入力した職種名に含まれる言葉か、ご自身で選んだ仕事内容を用います。入力内容はブラウザ内で処理します。</dd></div>
+    <div><dt>人物像と実践メモ</dt><dd>人物像は日主と各柱の通変星の象意を、日常の場面に重ねた読みです。場面の例や7日間の行動は、このページのための振り返りの提案です。仕事の読み解きには、入力した職種名に含まれる言葉か、ご自身で選んだ仕事内容を用います。入力内容はブラウザ内で処理します。</dd></div>
   </dl></section>
   <section class="sources"><h3>参考資料</h3>
     <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/" target="_blank" rel="noreferrer">国立天文台 暦計算室「暦要項」</a><a href="https://eco2.mtk.nao.ac.jp/koyomi/wiki/BBFEB9EF2FB2C6BBFEB9EF.html" target="_blank" rel="noreferrer">国立天文台「夏時刻」</a><a href="https://www.hko.gov.hk/tc/gts/time/stemsandbranches.htm" target="_blank" rel="noreferrer">香港天文台「天干和地支」</a><a href="https://uranahi.com/meishiki/method/" target="_blank" rel="noreferrer">四柱推命の原典と計算規則</a><a href="https://banshoreki.com/nyumon/meishiki-yomu/" target="_blank" rel="noreferrer">萬象暦「命式を読む」照合例</a><a href="https://kanteinote.com/shichusuimei/daiun-saiun/" target="_blank" rel="noreferrer">鑑定ノート「四柱推命の大運・歳運」</a><a href="https://uranahi.com/meishiki/tsuhen/" target="_blank" rel="noreferrer">日干から引く通変星の早見表</a><a href="https://uranahi.com/meishiki/kuubou/" target="_blank" rel="noreferrer">六旬と空亡の対応表</a><a href="https://genten-suimeido.com/blog/kansatsu-konzatsu/" target="_blank" rel="noreferrer">原典推命堂「四柱推命の官殺混雑とは」</a><a href="https://ncc.com.tw/fate/paleo/bg/bg_033.htm" target="_blank" rel="noreferrer">『子平真詮評註』用神の成敗と救応</a><a href="https://zh.wikisource.org/zh-hant/三命通會/卷六#論倒食" target="_blank" rel="noreferrer">『三命通会』巻六「論倒食」</a><a href="https://ksuimei.com/html/05_lecture/13_12un.html" target="_blank" rel="noreferrer">十二運の意味</a><a href="https://sup.andyou.jp/shicyusuimei/junishi/sangou/" target="_blank" rel="noreferrer">三合の組み合わせ</a><a href="https://sup.andyou.jp/shicyusuimei/junishi/hougou/" target="_blank" rel="noreferrer">方合の組み合わせ</a><a href="https://genten-suimeido.com/blog/rikugai/" target="_blank" rel="noreferrer">六害の組み合わせ</a><a href="https://sup.andyou.jp/shicyusuimei/tokushusei/tokushusei/" target="_blank" rel="noreferrer">天乙貴人・文昌貴人・駅馬の早見表</a><a href="https://sup.andyou.jp/shicyusuimei/tokushusei/toukasatsu/" target="_blank" rel="noreferrer">桃花（咸池）の早見表</a><a href="https://www.kumokiri.net/data/1990/05.html" target="_blank" rel="noreferrer">雲切ネット　1990年5月の命式表</a><a href="https://pymeeus.readthedocs.io/en/latest/bodies/Sun.html" target="_blank" rel="noreferrer">PyMeeus 太陽位置の計算</a>
@@ -1538,7 +1538,7 @@ const guide = [
   {
     id: 'wealth-officer', name: '財生官', kana: 'ざいせいかん', sides: [wealth, ['正官']],
     formula: '財星（正財・偏財）が正官を生じる', title: '時間や道具を整えて、引き受けた約束を支える',
-    meaning: '財星の表す人手・時間・物といった資源が、正官の表す役割や信用を支える関係です。この暦帖では正官との組を取り上げます。',
+    meaning: '財星の表す人手・時間・物といった資源が、正官の表す役割や信用を支える関係です。このページでは正官との組を取り上げます。',
     example: '地域の催しで受付を任されたとき。名簿、筆記具、交代する人を開催前に揃えると、受付を開けるという約束を守りやすくなります。',
     tip: '引き受けた予定を一つ見て、果たすために必要な人手・物・時間を具体的に数えてみましょう。',
   },
@@ -1594,7 +1594,7 @@ const CLOSE_PUNCT='、。）」』】・，：！？％', OPEN_PUNCT='（「『�
 function createReportPdf(JsPDF, fontBase64, report){
   const doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true,putOnlyUsedFonts:true});
   doc.addFileToVFS('koyomi-jp.ttf',fontBase64);doc.addFont('koyomi-jp.ttf','Koyomi','normal');doc.setFont('Koyomi','normal');
-  doc.setProperties({title:report.example?'四柱の暦帖　鑑定書の見本':'四柱の暦帖　四柱推命鑑定書',subject:'命式・基本性質・空亡と官殺混雑・大運・歳運',creator:'四柱の暦帖'});
+  doc.setProperties({title:report.example?'四柱推命　鑑定書の見本':'四柱推命　鑑定書',subject:'命式・基本性質・空亡と官殺混雑・大運・歳運',creator:'四柱推命'});
   const L=PAPER.left,R=PAPER.right,W=R-L;
   let y=0, pageCount=0, section='', heading='';
   const widths=new Map();
@@ -1626,7 +1626,7 @@ function createReportPdf(JsPDF, fontBase64, report){
   }
   function nextPage(part,title,continuation=false){
     if(pageCount)doc.addPage();pageCount++;section=part;heading=title;
-    fill(L,10,7,7,BRICK);paint('暦',L+3.5,15.3,11,WHITE,'center');paint('四柱の暦帖',L+10,15.2,10,TEAL);
+    fill(L,10,7,7,BRICK);paint('暦',L+3.5,15.3,11,WHITE,'center');paint('四柱推命',L+10,15.2,10,TEAL);
     paint(report.example?`鑑定書の見本　／　${part}`:`四柱推命鑑定書　／　${part}`,R,15.2,8.5,MUTED,'right');rule(L,20,R,20);
     paint(title+(continuation?'（続き）':''),L,33,19,TEAL);y=41;
   }
@@ -1883,7 +1883,7 @@ function createReportPdf(JsPDF, fontBase64, report){
   }
   firstPage();basicPage();starPage();officerPage();combinationPages();branchPairsPage();detailPages();report.series.forEach(decadePages);workPage();
   for(let i=1;i<=pageCount;i++){
-    doc.setPage(i);rule(L,281,R,281);paint('四柱の暦帖　｜　'+report.asOfDate+' 作成',L,287,8.2,MUTED);paint(`${i} / ${pageCount}`,R,287,8.8,TEAL,'right');
+    doc.setPage(i);rule(L,281,R,281);paint('四柱推命　｜　'+report.asOfDate+' 作成',L,287,8.2,MUTED);paint(`${i} / ${pageCount}`,R,287,8.8,TEAL,'right');
   }
   return doc;
 }
@@ -1899,7 +1899,7 @@ async function downloadReport(report){
   if(!dependencies)dependencies=loadDependencies().catch(e=>{dependencies=null;throw e;});
   const [JsPDF,font]=await dependencies,doc=createReportPdf(JsPDF,font,report);
   const blob=doc.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a'),i=report.input;
-  a.href=url;a.download=`四柱の暦帖_${report.example?'鑑定書見本':'鑑定書'}_${i.year}-${pad(i.month)}-${pad(i.day)}.pdf`;
+  a.href=url;a.download=`四柱推命_${report.example?'鑑定書見本':'鑑定書'}_${i.year}-${pad(i.month)}-${pad(i.day)}.pdf`;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
 }
 
@@ -2988,8 +2988,8 @@ function features(chart,asOf,stars) {
   const officer=combinations.find(item=>item.id==='officers');
   const bothSurface=officer.state==='surface',bothAnywhere=officer.state!=='missing';
   let officerStatus,officerReading;
-  if(bothSurface){officerStatus='正官と偏官がともに天干に出ています';officerReading=officers.map(o=>`${o.star}は${join(o.visible)}`).join('、')+'にあり、この暦帖の官殺混雑の基準に当たります。';}
-  else if(bothAnywhere){officerStatus='蔵干まで見ると正官と偏官の両方があります';officerReading='表に見える天干と、地支に含まれる蔵干では働きの現れ方を分けて読みます。この暦帖では天干に両方が出る形を官殺混雑の判定基準としています。';}
+  if(bothSurface){officerStatus='正官と偏官がともに天干に出ています';officerReading=officers.map(o=>`${o.star}は${join(o.visible)}`).join('、')+'にあり、このページの官殺混雑の基準に当たります。';}
+  else if(bothAnywhere){officerStatus='蔵干まで見ると正官と偏官の両方があります';officerReading='表に見える天干と、地支に含まれる蔵干では働きの現れ方を分けて読みます。このページでは天干に両方が出る形を官殺混雑の判定基準としています。';}
   else {officerStatus=incomplete?'判明している三柱では天干に両星はそろいません':'天干に正官と偏官がそろう配置には該当しません';officerReading='正官と偏官は、日主を剋す五行を陰陽で分けた星です。下の位置を見れば、この命式のどの柱にどちらの星があるかを確かめられます。';}
   const pairs=Object.entries(PAIRS).map(([kind])=>{
     const found=[];
@@ -3291,7 +3291,7 @@ function patternAdditions(d){
     ${uniqueStages.map(stage=>{const cols=knownStages.filter(c=>c.stage===stage),c=cols[0];return `<div class="story-row"><strong>${c.stage}（${c.kana}）</strong><p>${c.meaning}</p><p class="story-basis">${cols.map(s=>s.name+'「'+s.branch+'」').join('、')}</p></div>`;}).join('')}${foot}</section>
     <section class="result-block"><h2 id="pattern-branches" tabindex="-1">三合・方合・六害</h2><p>三合・方合は三つの地支がすべてある場合に、組み合わせの候補として示します。合化の判断には季節などの条件も関わります。</p>
     ${d.groups.map(g=>`<div class="story-row"><strong>${g.name}（${g.kana}）</strong><p>${g.meaning}</p>${exampleLine(g.example)}<p class="pattern-verdict">${g.hits.map(h=>h.branches.join('・')+(h.effect?'（'+h.effect+'）':'')+'　'+h.locations.join('、')).join(' ／ ')||'判明している地支に該当する組はありません。'}</p></div>`).join('')}${foot}</section>
-    <section class="result-block"><h2 id="pattern-symbols" tabindex="-1">神殺・特殊星</h2><p>天乙貴人・文昌貴人は日干、駅馬・桃花は日支から引き、各柱の地支と照合します。この暦帖では天乙貴人に昼夜の区分を設けていません。</p>
+    <section class="result-block"><h2 id="pattern-symbols" tabindex="-1">神殺・特殊星</h2><p>天乙貴人・文昌貴人は日干、駅馬・桃花は日支から引き、各柱の地支と照合します。このページでは天乙貴人に昼夜の区分を設けていません。</p>
     <div class="stars-grid">${d.symbols.map(v=>`<section class="star-card"><h3>${v.name}<small>${v.kana}</small></h3><p class="pattern-verdict">${v.hits.join('、')||'判明している柱には該当なし'}</p><p>${v.meaning}</p>${exampleLine(v.example)}<p class="story-basis">${v.criterion}</p></section>`).join('')}</div>${foot}</section>`;
 }
 $('pattern-panel').addEventListener('click',event=>{
@@ -3398,7 +3398,7 @@ document.addEventListener('click',event=>{const btn=event.target.closest('[data-
 $('close-guide').addEventListener('click',()=>$('guide').close());
 $('guide').addEventListener('click',event=>{if(event.target!==$('guide'))return;const rect=$('guide').getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)$('guide').close();});
 function buildReadingHtml(report) {
-  const book = document.implementation.createHTMLDocument(report.example ? '四柱の暦帖｜鑑定書の見本' : '四柱の暦帖｜四柱推命鑑定書');
+  const book = document.implementation.createHTMLDocument(report.example ? '四柱推命｜鑑定書の見本' : '四柱推命｜鑑定書');
   book.documentElement.lang = 'ja';
   const element = (tag, text, className) => {
     const node = book.createElement(tag);
@@ -3416,7 +3416,7 @@ function buildReadingHtml(report) {
   const head = element('header',null,'book-head'); main.append(head);
   const brand=element('p',null,'book-brand');
   const seal=element('span','暦','book-seal');seal.setAttribute('aria-hidden','true');
-  brand.append(seal,book.createTextNode('四柱の暦帖'));head.append(brand);
+  brand.append(seal,book.createTextNode('四柱推命'));head.append(brand);
   head.append(element('h1',report.example?'四柱推命 鑑定書の見本':'四柱推命 鑑定書'));
   head.append(element('p',report.input.unknown ? report.birth : report.birth + ' 生まれ','book-birth'));
   head.append(element('p',report.settings + '　／　' + report.ruleLabel + '　／　作成 ' + report.asOfDate,'book-meta'));
@@ -3466,7 +3466,7 @@ function buildReadingHtml(report) {
   const method=element('section',null,'result-block book-method');method.id='book-method';
   method.append(element('h2','計算基準・参考資料'));
   method.append(book.importNode(document.querySelector('#guide .guide-body'),true));main.append(method);
-  const foot=element('footer',null,'book-foot');foot.append(element('span','四柱の暦帖'));
+  const foot=element('footer',null,'book-foot');foot.append(element('span','四柱推命'));
   const top=element('a','目次へ戻る');top.setAttribute('href','#book-top');foot.append(top);main.append(foot);
   return '<!doctype html>\n'+book.documentElement.outerHTML+'\n';
 }
@@ -3477,7 +3477,7 @@ function downloadReadingHtml() {
   const blob=new Blob([buildReadingHtml(report)],{type:'text/html;charset=utf-8'});
   const a=document.createElement('a'),i=report.input;
   const url=URL.createObjectURL(blob);a.href=url;
-  a.download=`四柱の暦帖_${report.example?'鑑定書見本':'鑑定書'}_${i.year}-${pad(i.month)}-${pad(i.day)}.html`;
+  a.download=`四柱推命_${report.example?'鑑定書見本':'鑑定書'}_${i.year}-${pad(i.month)}-${pad(i.day)}.html`;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
   $('pdf-status').textContent='鑑定書のHTMLを作成しました。';
 }

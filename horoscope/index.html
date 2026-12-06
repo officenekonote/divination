@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>星読みノート</title>
+<title>西洋占星術</title>
 <meta name="description" content="生まれた日時と場所から、ホロスコープと星の読み解き・いまの運勢を表示します。">
 <meta name="theme-color" content="#1b1844">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="星読みノート">
-<meta property="og:title" content="星読みノート">
+<meta property="og:site_name" content="西洋占星術">
+<meta property="og:title" content="西洋占星術">
 <meta property="og:description" content="生まれた日時と場所から、ホロスコープと星の読み解き・いまの運勢を表示します。">
 <meta property="og:url" content="https://officenekonote.github.io/divination/horoscope/">
 <meta property="og:image" content="https://officenekonote.github.io/divination/horoscope/og-image.png">
@@ -294,7 +294,7 @@ footer{margin-top:40px;font-size:12px;color:var(--muted)}
 <body>
 <div class="wrap">
 <header class="hero" id="hero">
-  <div class="txt"><span class="eyebrow">HOROSCOPE NOTE</span><h1>星読みノート</h1>
+  <div class="txt"><span class="eyebrow">HOROSCOPE</span><h1>西洋占星術</h1>
   <p>生まれた日時と場所から、あなたのホロスコープと星の読み解きを作ります</p></div>
 </header>
 <div style="height:16px"></div>
@@ -1271,7 +1271,7 @@ async function makePDF(){
     newPage();
     // 表紙部分
     const head=document.createElement('div'); head.className='pdf-title';
-    head.innerHTML=`<div><div class="eb">HOROSCOPE NOTE</div><div class="tt">星読みノート</div></div><div class="who"><b></b><span></span><span></span></div>`;
+    head.innerHTML=`<div><div class="eb">HOROSCOPE</div><div class="tt">西洋占星術</div></div><div class="who"><b></b><span></span><span></span></div>`;
     const w=head.querySelector('.who'); w.children[0].textContent=$('pName').textContent; w.children[1].textContent=$('pDate').textContent; w.children[2].textContent=$('pPlace').textContent;
     add(head);
     add(cleanClone($('big3')));
@@ -1288,7 +1288,7 @@ async function makePDF(){
     section('バランス', fromPane('pane-balance'));
     section('ハウス', fromPane('pane-house'));
     const today=new Date(), made=`${today.getFullYear()}/${today.getMonth()+1}/${today.getDate()} 作成`;
-    pages.forEach((p,i)=>{ const f=document.createElement('div'); f.className='pdf-foot'; f.innerHTML=`<span>星読みノート　${made}</span><span>${i+1} / ${pages.length}</span>`; p.appendChild(f); });
+    pages.forEach((p,i)=>{ const f=document.createElement('div'); f.className='pdf-foot'; f.innerHTML=`<span>西洋占星術　${made}</span><span>${i+1} / ${pages.length}</span>`; p.appendChild(f); });
 
     const { jsPDF } = window.jspdf;
     const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
@@ -1299,7 +1299,7 @@ async function makePDF(){
       pdf.addImage(canvas.toDataURL('image/jpeg',0.86),'JPEG',0,0,210,297,undefined,'FAST');
     }
     const nm=($('pName').textContent||'').replace(/\s*さん$/,'').replace(/[\\/:*?"<>|]/g,'').trim();
-    const filename=`星読みノート_${nm||'ホロスコープ'}_${(lastState&&lastState.date)||''}.pdf`.replace('_.pdf','.pdf');
+    const filename=`西洋占星術_${nm||'ホロスコープ'}_${(lastState&&lastState.date)||''}.pdf`.replace('_.pdf','.pdf');
     const blob=pdf.output('blob');
     const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
     if(dl){
