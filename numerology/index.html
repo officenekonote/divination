@@ -152,6 +152,44 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .matrix th{background:var(--sunk);font-weight:700}
 .scroll{overflow-x:auto}
 footer{margin-top:40px;font-size:13px;color:var(--muted)}
+.subh{font-size:19px;margin:26px 0 10px}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acc details+details{border-top:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 18px;min-height:52px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary b{font:600 24px/1 var(--f-num);color:var(--accent);min-width:1.6em}
+.acc summary .m{color:var(--coral)}
+.acc summary span{font-weight:700}
+.acc summary small{color:var(--muted);font-size:13px}
+.acc summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none}
+.acc details[open] summary::after{transform:rotate(-135deg)}
+.acc .body{padding:0 18px 16px 18px}
+.acc .body p{margin:0 0 8px;max-width:64ch}
+.acc .body .note{margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px 14px 0 0;overflow:hidden;background:var(--sunk)}
+.seg button{background:none;border:0;border-bottom:2px solid transparent;font-weight:700;color:var(--muted);padding:10px}
+.seg button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);background:var(--surface)}
+.fcard{border-radius:0 0 16px 16px;border-top:0}
+.fcard .pnum b{font-size:52px}
+.fcard p{margin:8px 0 0;max-width:64ch}
+.fcard ul{margin:10px 0 0;padding-left:1.3em}
+.share{display:flex;flex-wrap:wrap;gap:8px}
+.share a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:14px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 16px}
+.share a:hover{border-color:var(--accent);color:var(--accent)}
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.next{grid-template-columns:minmax(0,1fr)}}
+.next button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px}
+.next button:hover{border-color:var(--accent)}
+.next button i{font:600 italic 22px/1 var(--f-num);color:var(--accent);width:32px;text-align:center;font-style:italic}
+.next button::after{content:"→";margin-left:auto;color:var(--muted)}
+.numlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.numlist .read{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px}
+.numlist .read>b{grid-row:span 3;font:600 38px/1 var(--f-num);color:var(--accent);text-align:center;align-self:center}
+.numlist .read>b.m{color:var(--coral)}
+.sisters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 16px}
+.sisters a{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sisters a:hover{border-color:var(--accent)}
+.sisters a small{display:block;color:var(--muted);font-size:12px}
 @media(prefers-reduced-motion:no-preference){.glow{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.35}to{opacity:.8}}}
 </style></head><body>
 
@@ -190,18 +228,49 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <h2>コアナンバー</h2>
   <p class="note">数秘術では、生年月日と名前から出る複数の数を組み合わせて、その人を立体的に読みます</p>
   <div class="cores" id="cores"></div>
+  <h3 class="subh">コアナンバー詳細</h3>
+  <div class="acc" id="acc"></div>
+</section>
+
+<section class="sec" id="fortune">
+  <h2 id="fTitle">今日の運勢</h2>
+  <p class="note">生年月日と今日の日付から出す「パーソナルナンバー」で、日・月・年の流れを読みます</p>
+  <div class="seg" role="tablist" id="seg">
+    <button role="tab" aria-selected="true" data-s="d">今日</button><button role="tab" aria-selected="false" data-s="m">今月</button><button role="tab" aria-selected="false" data-s="y">今年</button>
+  </div>
+  <div class="card fcard" id="fbody"></div>
+  <h3 class="subh">9年サイクル</h3>
+  <p class="note">人生は1〜9の9年周期で巡るとされます。いまどの段階にいるかの目安に</p>
+  <div class="cycle" id="cycle"></div>
+</section>
+
+<section class="sec">
+  <h2>結果をシェアする</h2>
+  <p class="note" style="margin-bottom:10px">運命数とその名前だけが送られます（生年月日や名前は含みません）</p>
+  <div class="share"><a id="shX" target="_blank" rel="noopener">𝕏　Xでシェア</a><a id="shL" target="_blank" rel="noopener">LINEで送る</a></div>
+</section>
+
+<section class="sec">
+  <h2>次にできること</h2>
+  <p class="note" style="margin-bottom:10px">あなたの数秘術の世界を、さらに深く</p>
+  <div class="next">
+    <button type="button" data-go="new"><i>+</i>家族や友人も診断してみる</button>
+    <button type="button" data-go="cmp"><i>2</i>気になる人との相性を見る</button>
+    <button type="button" data-go="nums"><i>#</i>数秘術の各ナンバーについて</button>
+    <button type="button" data-go="fortune"><i>9</i>数秘術の運勢について</button>
+  </div>
 </section>
 
 <section class="sec">
   <div class="tabs-head"><h2>くわしく読む</h2><span class="note">見たい項目を選ぶと、下に表示されます</span></div>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" aria-selected="true" data-t="read"><span class="ti">1</span><span class="tl">運命数を読む</span><span class="ts">性格・仕事・恋愛</span></button>
-    <button role="tab" aria-selected="false" data-t="now"><span class="ti">9</span><span class="tl">今年・今月・今日</span><span class="ts">9年サイクルの運勢</span></button>
     <button role="tab" aria-selected="false" data-t="cmp"><span class="ti">2</span><span class="tl">相性を見る</span><span class="ts">ふたりの数の関係</span></button>
+    <button role="tab" aria-selected="false" data-t="nums"><span class="ti">#</span><span class="tl">各ナンバーの意味</span><span class="ts">1〜9と11・22・33</span></button>
     <button role="tab" aria-selected="false" data-t="about"><span class="ti">?</span><span class="tl">数秘術とは</span><span class="ts">計算のしかた</span></button>
   </div>
   <div class="pane" id="p-read"></div>
-  <div class="pane" id="p-now" hidden></div>
+  <div class="pane" id="p-nums" hidden></div>
   <div class="pane" id="p-cmp" hidden>
     <div class="card">
       <form class="cmp-form" id="cf" novalidate>
@@ -226,6 +295,12 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
   <div class="saved-list" id="saved"></div>
 </section>
 
+<section class="sec"><h2 style="font-size:20px">ほかの占い</h2>
+  <div class="sisters">
+    <a href="https://officenekonote.github.io/divination/horoscope/">星読みノート<small>ホロスコープ（西洋占星術）</small></a>
+    <a href="https://officenekonote.github.io/divination/bazi/">四柱推命<small>生年月日時の命式</small></a>
+    <a href="https://officenekonote.github.io/divination/kigaku/">九星氣学<small>本命星と日盤吉方</small></a>
+  </div></section>
 <footer>ピタゴラス式数秘術。運命数は生年月日のすべての数字を足し、1桁になるまで足し合わせます（途中で11・22・33になった場合はマスターナンバーとして残します）。名前の数は A・J・S＝1、B・K・T＝2 … I・R＝9 の対応表で計算しています。占いの結果は自分を知るためのヒントとしてお楽しみください。</footer>
 </main>
 
@@ -320,6 +395,19 @@ const PY={
 8:['収穫の年','努力が成果として実る年。仕事やお金の面で飛躍のチャンス。責任ある役割を引き受けるほど評価が高まります。'],
 9:['完成と手放しの年','9年サイクルの締めくくり。不要なものを手放し、次のサイクルへ向けて身の回りを整える年です。'],
 };
+const SOUL={1:'誰かに決められるのではなく、自分の意思で人生を選びたい。自分の力で道を切りひらき、「一番」をつかむことに深い満足を感じます。',2:'大切な人と心が通い合う、穏やかな関係の中にいたい。誰かの役に立てた実感が、何よりも心を満たします。',3:'楽しく、自由に、自分を表現していたい。笑い合える仲間と、心がはずむ毎日を求めています。',4:'安心できる土台と、確かな見通しがほしい。毎日をきちんと整え、積み重ねたものが形になることに喜びを感じます。',5:'いつも新鮮な体験とワクワクを求めています。縛られず、行きたい場所へ行ける自由こそが心の栄養です。',6:'愛し愛される関係と、温かな居場所を望んでいます。家族や仲間の笑顔が、何よりの幸せです。',7:'物事の本当の意味を知りたい。ひとりで考え、深く理解できたときに心が満たされます。',8:'認められる成果と、豊かさを手にしたい。目標を達成し、影響力を持つことに強い意欲があります。',9:'人や世界のために役立ちたい。理想を追い、誰かの痛みを癒やせたとき、心から満たされます。',11:'目に見えない世界や、魂のつながりを感じていたい。受け取ったインスピレーションを誰かに届けることを願っています。',22:'自分ひとりのためではなく、多くの人のためになる大きなものを残したい。その使命感が心の奥で燃えています。',33:'見返りを求めず、ただ人を愛し、癒やしていたい。すべての人が笑顔でいられる世界を夢見ています。'};
+const PERS={1:'頼もしく、はっきりした人。自信にあふれ、ときに近寄りがたいほど堂々として見えます。',2:'優しく穏やかで、話しやすい人。控えめで、そばにいると安心できる雰囲気があります。',3:'明るく華やかで、いつも楽しそうな人。親しみやすく、自然と場の中心にいる印象です。',4:'真面目で、きちんとした人。信頼でき、仕事を任せたくなる堅実さが伝わります。',5:'若々しく、エネルギッシュで自由な人。おしゃれで話題が豊富な魅力があります。',6:'温かく、面倒見のよい人。品があり、人を包み込むような優しさがにじみます。',7:'知的でクール、少しミステリアスな人。落ち着いていて、簡単には本心を見せない印象です。',8:'堂々として、力のある人。「仕事ができる」「成功している」というオーラがあります。',9:'おおらかで懐の深い人。洗練されていて、どこか浮世離れした魅力があります。',11:'繊細で、独特の雰囲気を持つ人。不思議な存在感があり、一度会うと印象に残ります。',22:'落ち着いた貫禄のある人。スケールの大きさと頼もしさを感じさせます。',33:'無邪気で、ふんわりした人。誰にでも分け隔てなく優しく、癒やしのオーラがあります。'};
+const PDL={1:['始めること','新しい習慣、気になっていた連絡、小さな挑戦など、何かひとつスタートさせてみましょう。迷ったときは自分の直感を信じて、先に一歩を踏み出すのが吉。','今日まいた種が、これから数日の流れをつくります。完璧な準備がなくても大丈夫。「まずやってみる」が今日の正解です。'],
+2:['待つこと・合わせること','自分から押すより、相手の話を聞き、タイミングを見る日です。サポート役に回ると、思わぬ感謝や信頼が返ってきます。','白黒つけるのは明日以降でかまいません。細かな気配りや、やわらかな言葉選びが、関係を一段深めてくれます。'],
+3:['楽しむこと・伝えること','おしゃべり、SNS、創作など、表現することで運が開く日。気の合う人と食事をしたり、思いきり笑ったりする時間を大切に。','気分が乗ることを優先してかまいません。楽しんでいるあなたの姿が、自然と人やチャンスを引き寄せます。'],
+4:['整えること・積み上げること','片づけ、事務処理、家計の見直しなど、地道な作業がはかどる日です。派手さはなくても、きちんとこなしたことが確かな土台になります。','予定を詰め込みすぎず、ひとつずつ確実に。早めに休んで体調を整えることも、今日の大事な仕事です。'],
+5:['変化を楽しむこと','予定外の出来事やお誘いには、思い切って乗ってみて。いつもと違う道、初めてのお店、新しい情報がラッキーを運びます。','ただし勢いまかせの買い物や、言いすぎには注意を。身軽さと、ひと呼吸おく余裕の両方を持っておきましょう。'],
+6:['愛情を注ぐこと','家族やパートナー、身近な人のために時間を使うと、心が満たされる日です。感謝の言葉を伝えたり、部屋に花を飾ったりするのも◎。','人のために頑張りすぎて疲れないように。自分にも同じだけ優しくすることで、愛情が気持ちよく巡ります。'],
+7:['ひとりで深めること','読書、勉強、考えごとなど、内側に向かう時間が実りをもたらす日です。人付き合いは控えめでかまいません。','静かな場所で過ごすと、直感やひらめきが冴えてきます。浮かんだアイデアはメモしておくと、あとで役に立ちます。'],
+8:['結果を取りにいくこと','仕事やお金に関する決断、交渉、大事な連絡におすすめの日です。自信を持って堂々と振る舞うほど評価が高まります。','がんばった自分へのごほうびも◎。ただし強引になりすぎず、周りへの感謝を忘れずに。'],
+9:['一区切りつけること','後回しにしていた用事を片づける、使わないものを手放すなど、小さなことでもひとつ「完了」させてみましょう。','全部を終わらせなくて大丈夫。ひとつ終えるだけで頭と心に余白が生まれ、次の流れが気持ちよく入ってきます。']};
+const PML={1:'新しいスタートの月。今月始めたことが、この先の流れをつくります。目標を書き出し、ひとつ行動に移してみましょう。自分で決めて動くほど、追い風が吹きます。',2:'人との協力がカギになる月。焦って結果を求めるより、関係づくりと準備に力を注いで。誰かと組むことで、ひとりでは届かなかった成果が見えてきます。',3:'楽しみと交流が広がる月。イベントや集まり、発信にツキがあります。好きなことに素直に時間を使うと、新しいご縁やアイデアが舞い込みます。',4:'足元を固める月。仕事・お金・健康の基盤づくりにぴったりです。計画を立ててコツコツ実行すると、来月以降の飛躍につながります。',5:'変化と動きの月。旅行や引っ越し、仕事の変化など、新しい風が吹き込みます。身軽でいることを意識すると、チャンスをつかみやすくなります。',6:'愛と責任の月。家族やパートナー、仲間との関係がテーマです。人のために動いた分だけ、温かな形で返ってきます。住まいを整えるのにも◎。',7:'内面を見つめる月。立ち止まって学び、考える時間を持ちましょう。無理に外へ広げず、専門性を磨いたり心身を休めたりすることで、次の力が蓄えられます。',8:'実りと成果の月。これまでの努力が評価や収入として形になりやすいときです。大きな決断や挑戦にも向いています。ただし働きすぎには注意を。',9:'締めくくりの月。終わらせること、手放すことがテーマです。不要なものや役目を終えた関係を整理し、感謝とともに区切りをつけると、次のサイクルを気持ちよく迎えられます。'};
+const PYDO={1:['新しい仕事・勉強・習慣を始める','目標を決めて紙に書く','自分の名前で何かを発表する'],2:['人とのつながりを丁寧に育てる','パートナーや協力者を見つける','準備と情報収集に時間をかける'],3:['発信・創作・趣味を楽しむ','人が集まる場に顔を出す','気軽に新しい人と話してみる'],4:['仕事やお金の仕組みを整える','健康習慣をつくる','長く続けたいことをコツコツ積む'],5:['旅や移動で新しい世界に触れる','転職・引っ越しなどの変化を前向きに検討する','やり方を柔軟に変えてみる'],6:['家族やパートナーとの時間を増やす','住まいを整える','人の世話や教える役割を引き受ける'],7:['専門分野を深く学ぶ','ひとりの時間で考えを整理する','心と体をしっかり休める'],8:['昇進・独立・大きな契約に挑む','お金の計画を立て直す','責任ある役割を引き受ける'],9:['不要なもの・習慣を手放す','これまでの経験をまとめる','お世話になった人に感謝を伝える']};
 const PM={1:'新しく始める',2:'人と協力する',3:'楽しんで発信する',4:'地道に整える',5:'変化に乗る',6:'身近な人を大切にする',7:'ひとりで深める',8:'成果を取りにいく',9:'手放して整理する'};
 const PD={1:'今日は自分から最初の一歩を。迷ったら「やる」ほうを選んで。',2:'聞き役に回ると吉。誰かのサポートが自分にも返ってきます。',3:'楽しいことを優先して。会話や発信がよいご縁を運びます。',4:'やるべきことを一つずつ片づける日。整理整頓も◎。',5:'予定外の出来事を楽しんで。いつもと違う道が当たりです。',6:'家族や身近な人に優しさを。感謝を言葉にすると運気アップ。',7:'ひとりで考える時間を。読書や学び、静かな場所が吉。',8:'仕事やお金のことを前に進める日。思い切った判断が実ります。',9:'終わらせる・手放す日。不要なものを捨てると気分も軽く。'};
 const GROUP={1:'a',5:'a',7:'a',2:'b',4:'b',8:'b',3:'c',6:'c',9:'c'};
@@ -425,7 +513,19 @@ function render(p,isSample){
     ['成熟数','運命数＋ディスティニー','人生後半のテーマ',r.mat,r.mat?`年齢を重ねるほど「${N[r.mat].short}」が花開きます。`:null],
   ];
   $('cores').innerHTML=cores.map(([h,s,role,n,t])=>`<div class="core"><div class="n${n==null?' off':MASTER.includes(n)?' m':''}">${n??'—'}</div><h3>${h}<span class="s">　${s}</span></h3><div class="s">${role}${n!=null?'｜'+N[n].t:''}</div><p>${t??'ローマ字のお名前を入れると表示されます'}</p></div>`).join('');
-  renderRead(r);renderNow(p);
+  const det=[
+    ['ライフパスナンバー','運命数・生年月日から',r.life,n=>`<p>${N[n].core}</p><p><b>強み：</b>${N[n].strong}</p><p><b>成長のヒント：</b>${N[n].weak}</p>`],
+    ['ディスティニーナンバー','名前のすべての文字から',r.exp,n=>`<p>社会の中で求められる役割と、外に向かって発揮する力を表します。あなたは「${N[n].short}」を世の中に役立てる使命を持つ人です。</p><p><b>活躍の場：</b>${N[n].work}</p>`],
+    ['ソウルナンバー','名前の母音から',r.soul,n=>`<p>心の奥にある本当の願い、満たされると幸せを感じるものを表します。</p><p>${SOUL[n]}</p>`],
+    ['パーソナリティナンバー','名前の子音から',r.pers,n=>`<p>初対面の人や周りから、どんなふうに見られやすいかを表します。</p><p>${PERS[n]}</p>`],
+    ['バースデーナンバー','誕生日から',r.birth,n=>`<p>生まれ持った才能や、自然と得意なことを表します。あなたの武器は「${N[n].short}」。</p><p>${N[n].strong}この力は、とくに${N[n].work.split('など')[0]}などの場面で活きてきます。</p>`],
+    ['マチュリティナンバー','成熟数・ライフパス＋ディスティニー',r.mat,n=>`<p>40代以降、人生の後半にかけて育っていくテーマを表します。年齢を重ねるほど「${N[n].short}」が花開き、${N[n].kw.join('・')}が人生の実りになっていきます。</p><p>${N[n].core.split('。')[0]}。</p>`],
+  ];
+  $('acc').innerHTML=det.map(([h,s,n,f],i)=>`<details${i===0?' open':''}><summary><span>${h}</span><b class="${MASTER.includes(n)?'m':''}">${n??'—'}</b><small>${n!=null?N[n].t:'名前の読みを入れると表示されます'}</small></summary><div class="body">${n!=null?f(n)+`<p class="note">${s}</p>`:`<p class="note">${s}出す数です。フォームの「名前の読み」に、ひらがな・カタカナ・ローマ字で入力してください。</p>`}</div></details>`).join('');
+  const share=`私のライフパスナンバー（運命数）は「${r.life}　${L.t}」でした。 #数秘術`, url='https://officenekonote.github.io/divination/numerology/';
+  $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(share)+'&url='+encodeURIComponent(url);
+  $('shL').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(share);
+  renderRead(r);renderNow(p);renderNums(r);
   $('cmpOut').innerHTML='';
 }
 function renderRead(r){
@@ -436,18 +536,29 @@ function renderRead(r){
   ${r.exp?`<div class="read"><h4>ディスティニーナンバー ${r.exp}「${N[r.exp].t}」</h4><p>名前が示す、社会での使命と役割。${N[r.exp].core}</p><p class="note" style="margin-top:6px">${base(r.exp)===base(r.life)?'運命数と同じ性質なので、生き方と社会での役割が一致した、迷いの少ない人生になりやすい組み合わせです。':`生年月日の運命数${r.life}が「歩む道」、名前の${r.exp}が「社会で果たす役割」。ふたつを掛け合わせることで、あなたらしい活躍の形が見えてきます。`}</p></div>`:''}
   <div class="read"><h4>ラッキーアイテム</h4><p>カラーは${L.color}、守護石は${L.stone}。大切な日の服や小物に取り入れて、運命数のエネルギーを味方にしましょう。</p></div></div>`;
 }
+let segSel='d';
 function renderNow(p){
   const t=today(),ps=personal(p,t),start=t.y-(ps.y-1);
   const cyc=Array.from({length:9},(_,i)=>({y:start+i,n:i+1}));
-  $('p-now').innerHTML=`<div class="lead"><h3>${t.y}年は「${PY[ps.y][0]}」（個人年数 ${ps.y}）</h3><p>${PY[ps.y][1]}</p></div>
-  <div class="lbl">9年サイクル　（個人年数は 誕生月＋誕生日＋その年 の数字を1桁まで足して出します）</div>
-  <div class="cycle">${cyc.map(c=>`<div class="cy${c.y===t.y?' now':''}"><b>${c.n}</b><span class="num">${c.y}</span><span>${PY[c.n][0].replace('の年','')}</span></div>`).join('')}</div>
-  <div class="trio">
-   <div class="read"><div class="lbl">今年</div><div class="pnum"><b>${ps.y}</b><h4>${PY[ps.y][0]}</h4></div><p>テーマは「${PM[ps.y]}」こと。</p></div>
-   <div class="read"><div class="lbl">${t.m}月（個人月数）</div><div class="pnum"><b>${ps.mo}</b><h4>${PM[ps.mo]}月</h4></div><p>今年の流れの中で、今月は「${PM[ps.mo]}」ことを意識すると物事がスムーズに進みます。</p></div>
-   <div class="read"><div class="lbl">今日 ${t.m}/${t.d}（個人日数）</div><div class="pnum"><b>${ps.da}</b><h4>${PM[ps.da]}日</h4></div><p>${PD[ps.da]}</p></div>
-  </div>`;
+  $('fTitle').textContent=`${t.y}年${t.m}月${t.d}日の運勢`;
+  $('cycle').innerHTML=cyc.map(c=>`<div class="cy${c.y===t.y?' now':''}"><b>${c.n}</b><span class="num">${c.y}</span><span>${PY[c.n][0].replace('の年','')}</span></div>`).join('');
+  const D=PDL[ps.da];
+  const body={
+    d:`<div class="lbl">パーソナルデイナンバー</div><div class="pnum"><b>${ps.da}</b><h4>「${D[0]}」の日</h4></div><p>パーソナルデイナンバーが${ps.da}の今日は、「${D[0]}」がキーワードです。${D[1]}</p><p>${D[2]}</p><p class="note">計算：今月のパーソナルマンスナンバー ${ps.mo} ＋ 今日の日付 ${t.d} → ${ps.da}</p>`,
+    m:`<div class="lbl">パーソナルマンスナンバー（${t.m}月）</div><div class="pnum"><b>${ps.mo}</b><h4>「${PM[ps.mo]}」月</h4></div><p>${PML[ps.mo]}</p><p>今年は「${PY[ps.y][0]}」。その大きな流れの中で、今月は「${PM[ps.mo]}」ことを意識すると物事がスムーズに進みます。</p><p class="note">計算：今年のパーソナルイヤーナンバー ${ps.y} ＋ 今月 ${t.m} → ${ps.mo}</p>`,
+    y:`<div class="lbl">パーソナルイヤーナンバー（${t.y}年）</div><div class="pnum"><b>${ps.y}</b><h4>${PY[ps.y][0]}</h4></div><p>${PY[ps.y][1]}</p><p><b>この年にやるといいこと</b></p><ul>${PYDO[ps.y].map(x=>`<li>${x}</li>`).join('')}</ul><p>9年サイクルの${ps.y}年目。${ps.y===9?'来年から新しい9年が始まります。':`${t.y+9-ps.y}年に今のサイクルが締めくくられ、${t.y+10-ps.y}年から新しい9年が始まります。`}</p><p class="note">計算：誕生月 ${p.m} ＋ 誕生日 ${p.d} ＋ ${t.y}年 の数字をすべて足して1桁に → ${ps.y}</p>`};
+  $('fbody').innerHTML=body[segSel];
+
 }
+function renderNums(r){
+  const mine=new Set([r.life,r.exp,r.soul,r.pers,r.birth,r.mat].filter(Boolean));
+  $('p-nums').innerHTML=`<div class="lead"><h3>各ナンバーの意味</h3><p>数秘術で使う1〜9と、特別なマスターナンバー11・22・33の意味です。<b style="color:var(--coral)">★</b>はあなたのコアナンバーに含まれる数です。</p></div><div class="numlist">${[1,2,3,4,5,6,7,8,9,11,22,33].map(n=>`<div class="read"><b class="${MASTER.includes(n)?'m':''}">${n}</b><h4>${mine.has(n)?'<span style="color:var(--coral)">★ </span>':''}${N[n].t}</h4><div class="note">${N[n].kw.join('・')}｜${N[n].color}・${N[n].stone}</div><p style="font-size:14px">${N[n].core.split('。')[0]}。</p></div>`).join('')}</div>`;
+}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;segSel=b.dataset.s;[...$('seg').children].forEach(x=>x.setAttribute('aria-selected',x===b));renderNow(cur.p);});
+document.querySelector('.next').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;
+  if(g==='new'){$('name').value='';$('roma').value='';window.scrollTo({top:0,behavior:'smooth'});$('name').focus({preventScroll:true});}
+  if(g==='cmp'||g==='nums'){tabs.find(t=>t.dataset.t===g).click();$('tabs').scrollIntoView({behavior:'smooth'});}
+  if(g==='fortune'){tabs.find(t=>t.dataset.t==='about').click();$('tabs').scrollIntoView({behavior:'smooth'});}});
 $('groups').innerHTML='<thead><tr><th>グループ</th><th>数</th><th>特徴</th></tr></thead><tbody>'+Object.values(GNAME).map(g=>`<tr><td>${g[0]}</td><td class="num">${g[1]}</td><td>${g[2]}</td></tr>`).join('')+'</tbody>';
 
 function compat(other){
@@ -467,11 +578,11 @@ $('p-about').innerHTML=`<div class="lead"><h3>数秘術（ヌメロロジー）�
  <div class="read"><h4>運命数の出し方</h4><p>生年月日の数字をすべてばらばらにして足し、1桁になるまで足し合わせます。例：1990年7月24日 → 1+9+9+0+0+7+2+4 = 32 → 3+2 = 5。</p></div>
  <div class="read"><h4>マスターナンバー</h4><p>足していく途中で11・22・33になった場合は、それ以上足さずに特別な数として扱います。基本の性質はそれぞれ2・4・6です。</p></div>
  <div class="read"><h4>名前から出す数</h4><p>ローマ字の各文字を数に置きかえて足します（A・J・S＝1 … I・R＝9）。すべての文字がディスティニーナンバー（表現数とも呼ばれます）、母音（A・I・U・E・O）がソウル数、子音がパーソナリティ数です。</p></div>
- <div class="read"><h4>個人年数・9年サイクル</h4><p>誕生月と誕生日に、その年の数字を足して1桁にしたもの。人生は1〜9の9年周期で巡るとされ、今がどの段階かがわかります。</p></div>
+ <div class="read"><h4>運勢（パーソナルナンバー）の出し方</h4><p>パーソナルイヤーナンバーは、誕生月と誕生日にその年の数字を足して1桁にしたもの。人生は1〜9の9年周期で巡るとされ、今がどの段階かがわかります。そこに今月を足したものがパーソナルマンスナンバー、さらに今日の日付を足したものがパーソナルデイナンバーです。</p></div>
 </div>`;
 
 /* tabs */
-const tabs=[...document.querySelectorAll('[role=tab]')];
+const tabs=[...document.querySelectorAll('#tabs [role=tab]')];
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('p-'+x.dataset.t).hidden=!on;});}));
 
 /* saved */
@@ -489,7 +600,7 @@ function renderSaved(){
 $('saved').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=load(),s=a[i];
   if(b.dataset.a==='show'){fill(s);render(s);window.scrollTo({top:0,behavior:'smooth'});}
-  if(b.dataset.a==='cmp'){if(cur){tabs[2].click();$('cname').value=s.name||'';setCmp(s.y,s.m,s.d);compat(s);$('p-cmp').scrollIntoView({behavior:'smooth'});}}
+  if(b.dataset.a==='cmp'){if(cur){tabs.find(t=>t.dataset.t==='cmp').click();$('cname').value=s.name||'';setCmp(s.y,s.m,s.d);compat(s);$('p-cmp').scrollIntoView({behavior:'smooth'});}}
   if(b.dataset.a==='me'){a.forEach((x,j)=>x.me=j===i&&!s.me);store(a);}
   if(b.dataset.a==='del'){if(armed===i){a.splice(i,1);store(a);armed=null;}else{armed=i;}}
   else armed=null;
