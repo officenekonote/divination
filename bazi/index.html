@@ -599,7 +599,7 @@ button.small.danger{color:var(--hard)}button.small.danger.armed{background:var(-
 </section>
 <noscript><p>命式の計算には、ブラウザのJavaScriptを有効にしてください。</p></noscript>
 </main>
-<footer class="shell site-foot"><div><span class="footer-seal">暦</span>四柱推命</div><nav aria-label="主なメニュー"><button type="button" class="nav-home current" id="nav-home">命式作成</button><button type="button" data-guide="guide-read">暦帖の読み方</button><button type="button" data-guide="guide-rules">計算基準・参考資料</button></nav></footer>
+<footer class="shell site-foot"><div><span class="footer-seal">命</span>四柱推命</div><nav aria-label="主なメニュー"><button type="button" class="nav-home current" id="nav-home">命式作成</button><button type="button" data-guide="guide-read">暦帖の読み方</button><button type="button" data-guide="guide-rules">計算基準・参考資料</button></nav></footer>
 <dialog id="guide" aria-labelledby="guide-title">
   <div class="dialog-head"><h2 id="guide-title">四柱推命の手引き</h2><button type="button" class="close" id="close-guide" aria-label="閉じる">×</button></div>
   <div class="guide-body">
@@ -1626,7 +1626,7 @@ function createReportPdf(JsPDF, fontBase64, report){
   }
   function nextPage(part,title,continuation=false){
     if(pageCount)doc.addPage();pageCount++;section=part;heading=title;
-    fill(L,10,7,7,BRICK);paint('暦',L+3.5,15.3,11,WHITE,'center');paint('四柱推命',L+10,15.2,10,TEAL);
+    fill(L,10,7,7,BRICK);paint('命',L+3.5,15.3,11,WHITE,'center');paint('四柱推命',L+10,15.2,10,TEAL);
     paint(report.example?`鑑定書の見本　／　${part}`:`四柱推命鑑定書　／　${part}`,R,15.2,8.5,MUTED,'right');rule(L,20,R,20);
     paint(title+(continuation?'（続き）':''),L,33,19,TEAL);y=41;
   }
@@ -3415,7 +3415,7 @@ function buildReadingHtml(report) {
   const main = element('main',null,'shell paper-reading'); main.id='book-top'; book.body.append(main);
   const head = element('header',null,'book-head'); main.append(head);
   const brand=element('p',null,'book-brand');
-  const seal=element('span','暦','book-seal');seal.setAttribute('aria-hidden','true');
+  const seal=element('span','命','book-seal');seal.setAttribute('aria-hidden','true');
   brand.append(seal,book.createTextNode('四柱推命'));head.append(brand);
   head.append(element('h1',report.example?'四柱推命 鑑定書の見本':'四柱推命 鑑定書'));
   head.append(element('p',report.input.unknown ? report.birth : report.birth + ' 生まれ','book-birth'));
