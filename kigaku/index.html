@@ -278,6 +278,50 @@ details.howto .inner p{margin:0 0 10px}
 .site-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:30px;padding:18px 0 32px;color:var(--muted);font-size:12px;flex-wrap:wrap}
 .site-foot>div{display:flex;align-items:center;gap:8px;font-family:var(--f-display);letter-spacing:.06em;font-weight:700;font-size:14px;color:var(--ink)}
 .site-foot .oct-seal{width:22px;height:22px;font-size:11px}
+/* ---------- 鑑定書 ---------- */
+.rep-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:6px 0}
+.rep-bar .field{max-width:300px}
+.rep-bar select,.rep-bar input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+.rmsg{font-size:13px;color:var(--accent);font-weight:700;margin:6px 0}
+.rep-dl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.pv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px}
+.pv img{flex:none;width:min(300px,70vw);scroll-snap-align:start;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);background:#fff}
+#sec-report textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:90px;resize:vertical}
+.doc{margin-top:14px;max-width:780px}
+.doc h2{font-family:var(--f-display);font-size:20px;margin:24px 0 8px;padding-bottom:4px;border-bottom:1.5px solid var(--accent);color:var(--accent)}
+.doc h2:first-child{margin-top:4px}
+.doc h3{font-family:var(--f-display);font-size:16px;margin:14px 0 4px;color:var(--gold)}
+.doc p{margin:0 0 8px}.doc ul{margin:0 0 8px;padding-left:1.3em}
+.doc .ttl{font-family:var(--f-display);font-size:19px;font-weight:700;margin:4px 0 8px}
+.doc .yrs{border-top:1px solid var(--line);margin-bottom:8px}
+.doc .yrs div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.doc .yrs b{font-family:var(--f-display)}.doc .yrs small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.doc [contenteditable]{border-radius:4px;padding:1px 3px;margin-inline:-3px}.doc [contenteditable]:hover{background:var(--sunk)}
+#stage{position:fixed;left:-30000px;top:0}
+.a4{--bg:#fff;--surface:#fff;--sunk:#efe6da;--ink:#2e2118;--muted:#6e5f53;--line:#e3d7c8;--accent:#c8621b;--accent-ink:#fff;--accent-t:#fbe6d4;--gold:#a07a2c;--gold-t:#f6ecd2;color-scheme:light;
+ width:794px;height:1123px;background:#fff;color:#2e2118;padding:52px 60px 40px;position:relative;font:14px/1.8 "Zen Kaku Gothic New",sans-serif;overflow:hidden;margin-bottom:20px}
+.a4in{height:1003px;overflow:hidden}
+.a4 .pg{position:absolute;bottom:22px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:10px;color:#a3907f;border-top:1px solid #efe4d6;padding-top:6px}
+.a4 .cov{border-bottom:3px double #c8621b;padding:12px 0 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.a4 .cov h1{font:700 34px/1.4 "Shippori Mincho B1",serif;margin:0;color:#c8621b;letter-spacing:.06em}
+.a4 .cov p{margin:4px 0 0;font-size:13px;color:#6e5f53}
+.a4 .cov .who{text-align:right;font:700 22px/1.3 "Shippori Mincho B1",serif}
+.a4 .cov .who small{display:block;font:400 12px "Zen Kaku Gothic New",sans-serif;color:#6e5f53}
+.a4 .covfig{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:center;margin:4px 0 8px}
+.a4 .covfig svg{width:300px!important;max-width:300px!important}
+.a4 .kbig{font:700 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:.1em;color:#a07a2c}
+.a4 .kname{font:700 28px/1.4 "Shippori Mincho B1",serif;margin:2px 0 10px}
+.a4 .basic{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
+.a4 .basic b{color:#6e5f53;font-weight:400}
+.a4 .cap{font-size:11px;color:#6e5f53;text-align:center;margin-top:2px}
+.a4 h2{font:700 21px/1.3 "Shippori Mincho B1",serif;margin:14px 0 6px;color:#c8621b;border-bottom:1px solid #c8621b;padding-bottom:4px}
+.a4 h3{font:700 16px/1.4 "Shippori Mincho B1",serif;margin:12px 0 2px;color:#a07a2c}
+.a4 p{margin:0 0 6px}.a4 ul{margin:0 0 6px;padding-left:1.3em}
+.a4 .ttl{font:700 19px/1.5 "Shippori Mincho B1",serif;margin:6px 0 8px}
+.a4 .yrow{display:grid;grid-template-columns:8em 1fr;gap:10px;border-bottom:1px solid #efe4d6;padding:4px 0;font-size:13px;line-height:1.6}
+.a4 .yrow small{display:block;font-size:10px;color:#a3907f;font-weight:400;line-height:1.3}
+.a4 .msg{font-size:14px;border:1px solid #e3d7c8;border-radius:6px;padding:10px 14px;margin-top:10px}
+.a4 .disc{font-size:10.5px;color:#a3907f;margin-top:10px}
 </style>
 </head>
 <body>
@@ -312,6 +356,7 @@ details.howto .inner p{margin:0 0 10px}
       <a href="#sec-fortune">その日の運勢</a>
       <a href="#sec-board">日盤吉方</a>
       <a href="#sec-map">方位地図</a>
+      <a href="#sec-report">鑑定書</a>
     </nav>
   </div>
 
@@ -471,6 +516,26 @@ details.howto .inner p{margin:0 0 10px}
       地図：最初はOpenStreetMapで表示します。右上で国土地理院の淡色地図・標準地図に切り替えられます。</div>
     </div>
   </section>
+
+  <!-- ===== 鑑定書 ===== -->
+  <section class="sec" id="sec-report">
+    <div class="sec-head"><div><div class="sec-kicker"><span class="oct-mark"></span>本命星・年運・月ごとの吉方位</div><h2>鑑定書</h2></div></div>
+    <div class="card">
+      <p style="margin:0 0 10px">表示中の人の本命星・月命星から、性格、その年の運勢と年盤の吉方位、月ごとの吉方位と天道をまとめた鑑定書を作ります。文章はクリックして直接書きかえられます。</p>
+      <div class="rep-bar">
+        <div class="field"><label for="ry">対象年</label><select id="ry"></select></div>
+        <div class="field"><label for="cnm">鑑定士名（鑑定書に記載）</label><input id="cnm" maxlength="30" placeholder="例：〇〇鑑定室"></div>
+        <button type="button" class="btn" id="mk">鑑定書PDFを作る</button>
+      </div>
+      <p class="rmsg" id="rmsg" aria-live="polite"></p>
+      <div id="pvWrap" hidden><div class="pv" id="pv"></div><div class="rep-dl"><button type="button" class="btn" id="dl">PDFを保存</button><span id="dmsg"></span></div></div>
+      <div class="doc" id="doc"><div class="placeholder">生年月日を入力（または星を保存）すると、鑑定書の内容が表示されます</div></div>
+      <h3 style="font-size:16px;margin:20px 0 6px">鑑定士からのメッセージ<span style="font-size:12px;color:var(--muted);font-weight:400">（任意・鑑定書の最後に入ります）</span></h3>
+      <textarea id="cmsg" placeholder="例：今年は東の方位が味方です。月の吉方位も取り入れて、流れをつかんでください。"></textarea>
+      <div class="note">鑑定書PDFは html2canvas・jsPDF（MIT、<a href="licenses.txt">ライセンス全文</a>）で作ります。押したときだけ読み込みます。</div>
+    </div>
+  </section>
+  <div id="stage" aria-hidden="true"></div>
 
 </main>
 <footer class="shell site-foot"><div><span class="oct-seal">氣</span>九星氣学</div><span>村山流 九星氣学</span></footer>
@@ -1835,6 +1900,113 @@ document.querySelectorAll('section.sec').forEach(s=>io.observe(s));
 render();
 initMap();
 render();
+</script>
+<script>
+/* ---------- 鑑定書 ---------- */
+(function(){
+const g=id=>document.getElementById(id);
+const HT={
+ 1:{t:'水のようにしなやかに、人の心に寄り添う人',core:'一白水星は、器に合わせて形を変える水の星。柔軟で人の気持ちに敏感、誰とでも合わせられる適応力があります。穏やかに見えて芯は強く、困難にも粘り強く向き合います。',strong:['人の気持ちを察する力','どんな環境にもなじむ柔軟さ','あきらめない粘り強さ','秘密を守る口の堅さ'],weak:'本音を見せずにひとりで抱え込みがち。信頼できる人には、早めに気持ちを打ち明けましょう。',work:'人と人をつなぐ仕事、研究・医療・福祉、夜や水に関わる仕事、カウンセリングなど、人の心に寄り添う分野で力を発揮します。',love:'情が深く、相手に尽くすタイプ。ゆっくり信頼を育てた相手と、深く長い関係を築きます。'},
+ 2:{t:'大地のように育て、支える努力の人',core:'二黒土星は、作物を育てる大地の星。まじめで面倒見がよく、こつこつと努力を積み重ねます。人を支え、育てることに喜びを感じる、頼れる補佐役です。',strong:['こつこつ続ける努力','面倒見のよさ','誠実さと責任感','人を育てる力'],weak:'慎重で心配性なところがあり、決断に時間がかかりがち。ときには「まずやってみる」を選んで。',work:'サポート役・教育・不動産・福祉・家庭に関わる仕事など、積み重ねと信頼が生きる分野が向いています。',love:'献身的で家庭的。安心できる相手と、穏やかで温かい家庭を築きます。'},
+ 3:{t:'若木のように伸びる、明るい行動派',core:'三碧木星は、雷とともに芽吹く若木の星。明るく元気で行動的、新しいことに一番に飛び込む勇気があります。言葉の力にも恵まれ、周りに活気を運びます。',strong:['行動力とスピード','明るさと若々しさ','新しいことに挑む勇気','発信力'],weak:'早とちりや言いすぎで誤解を招くことも。勢いのあとに、ひと呼吸おく習慣を。',work:'企画・営業・音楽や放送・IT・発信の仕事など、スピードと新しさが求められる分野で活躍します。',love:'情熱的でストレート。気持ちを素直に伝え合える相手と、にぎやかな関係を。'},
+ 4:{t:'風のように縁を運ぶ、穏やかな調整役',core:'四緑木星は、遠くまで吹きわたる風の星。穏やかで人当たりがよく、調和を大切にします。人望と信用に恵まれ、人と人、物と物の縁をまとめる才能があります。',strong:['人当たりのよさ','信用を得る誠実さ','調整力・まとめる力','縁を運ぶ力'],weak:'迷いやすく、決断を先延ばしにしがち。大事なことは期限を決めて決めましょう。',work:'営業・旅行・物流・接客・仲介・広告など、人や物の流れに関わる仕事に向いています。',love:'やさしく自然体。良縁に恵まれやすく、結婚との縁も深い星です。'},
+ 5:{t:'中央に立つ、強いエネルギーのリーダー',core:'五黄土星は、九星の中央に位置する帝王の星。強いエネルギーと存在感を持ち、周りを引っ張るリーダーシップがあります。面倒見がよく、頼られるほど力を発揮します。',strong:['リーダーシップ','困難に負けない強さ','面倒見のよさ','物事を動かす影響力'],weak:'強引になったり、白黒をつけすぎたりすることも。人の意見を聞く余裕が、さらに人を集めます。',work:'経営者・独立・管理職・リーダー的な立場など、自分の裁量で大きく動かせる仕事が向いています。',love:'包容力があり、相手を守る人。大切に思うほど独占したくなるので、相手の自由も尊重して。'},
+ 6:{t:'天のように高く、誇りと責任を持つ人',core:'六白金星は、天を表す星。誇り高く、責任感と正義感にあふれています。高い理想を掲げて努力し、人の上に立つ器を持っています。',strong:['責任感','正義感と誇り','向上心','やり遂げる力'],weak:'完璧を求め、人に頼るのが苦手。弱みを見せることで、かえって信頼が深まります。',work:'管理職・公務・専門職・経営・技術職など、責任と信用が求められる仕事で力を発揮します。',love:'理想が高く誠実。尊敬し合える相手と、まじめで堅実な関係を築きます。'},
+ 7:{t:'沢のように喜びを集める、社交の人',core:'七赤金星は、喜びと実りを表す沢の星。社交的で話し上手、人を楽しませる魅力があります。華やかな場が似合い、お金や楽しみとの縁にも恵まれています。',strong:['社交性と話術','場を明るくする魅力','楽しむ力','金銭感覚'],weak:'気分に左右されたり、楽しさを優先して出費が増えたりしがち。お楽しみに予算を決めて。',work:'接客・飲食・金融・話す仕事・エンターテインメントなど、人を楽しませる分野で輝きます。',love:'華やかでモテるタイプ。一緒に楽しめる相手と、明るい関係を育てます。'},
+ 8:{t:'山のように動じない、やり抜く人',core:'八白土星は、どっしりとそびえる山の星。粘り強く、一度決めたことは最後までやり抜きます。変化の節目に強く、受け継いだものを守り育てる力があります。',strong:['粘り強さ','やり抜く意志','堅実さ','変化の節目に強いこと'],weak:'頑固になると周りと衝突しがち。ときには柔らかく、人の意見を受け入れて。',work:'不動産・金融・家業の継承・技術職・建築など、積み重ねと継続が生きる仕事が向いています。',love:'誠実で家族思い。時間をかけて信頼を育て、長く寄り添う関係を築きます。'},
+ 9:{t:'太陽のように輝く、華やかな知性の人',core:'九紫火星は、燃える火と太陽の星。華やかで美意識が高く、直感力と知性に恵まれています。人の目を引く存在感があり、表舞台で輝きます。',strong:['直感力とひらめき','美意識・センス','知性','人を惹きつける華やかさ'],weak:'熱しやすく冷めやすい面や、見栄を張りすぎる面も。続けることを意識すると実りが増えます。',work:'デザイン・美容・芸術・学問・メディアなど、センスと知性が生きる仕事で活躍します。',love:'情熱的で、ひと目ぼれもしやすいタイプ。尊敬できる、刺激をくれる相手に惹かれます。'}};
+const YP={
+ C:{k:'中宮',t:'運気の頂点と転換の年',tx:'本命星が中宮に入る年は、注目と責任が集まる運気の転換点。「八方塞がり」ともいわれ、新しく大きく広げるより、今あるものを整え、足元を固めることが大切です。',do:['新しく広げるより、今あるものを整える','体調管理を最優先にする','周りの支えに感謝し、相談役に回る']},
+ N:{k:'坎宮',t:'静かに力を蓄える年',tx:'本命星が坎宮（北）に入る年は、季節でいえば冬。運気は低めですが、内面を充実させ、学びや休養で次の芽吹きに備える大切な時期です。',do:['資格や勉強など、自分の内側を磨く','無理をせず、休養をしっかりとる','人間関係を静かに見直す']},
+ SW:{k:'坤宮',t:'地道に基盤をつくる年',tx:'本命星が坤宮（南西）に入る年は、種をまき、土台を固める準備の時期。派手な成果より、こつこつとした努力が後の大きな実りにつながります。',do:['毎日続けられる習慣を始める','家庭や身近な人を大切にする','裏方の仕事を丁寧にこなす']},
+ E:{k:'震宮',t:'芽吹き、動き出す年',tx:'本命星が震宮（東）に入る年は、新しいことが動き出す発展の時期。温めていた計画を実行に移したり、発信を始めたりするのに向いています。',do:['温めていた計画を始める','SNSや発表など、外に向けて発信する','新しい人との出会いを大切にする']},
+ SE:{k:'巽宮',t:'縁と信用がまとまる年',tx:'本命星が巽宮（南東）に入る年は、これまでの努力が信用となり、縁がまとまる時期。取引・結婚・人の紹介など、良いご縁が運ばれてきます。',do:['人とのつながりを丁寧に育てる','約束や期限をきちんと守る','遠方との縁や旅を楽しむ']},
+ NW:{k:'乾宮',t:'充実し、活躍する年',tx:'本命星が乾宮（北西）に入る年は、運気が充実し、責任ある立場で活躍する時期。目上からの引き立ても受けやすく、忙しくも実りのある1年です。',do:['責任ある役割を引き受ける','目上の人との縁を大切にする','忙しくても休む日を決めておく']},
+ W:{k:'兌宮',t:'実りと喜びの年',tx:'本命星が兌宮（西）に入る年は、これまでの努力が実り、楽しみや喜びが増える収穫の時期。人付き合いや金運にも恵まれますが、使いすぎには注意を。',do:['人との食事や交流を楽しむ','お金の使い方を見直し、貯める','頑張った自分にごほうびを']},
+ NE:{k:'艮宮',t:'変化と転機の年',tx:'本命星が艮宮（北東）に入る年は、物事の変わり目。仕事や住まい、生き方を見直すタイミングです。無理に流れに逆らわず、変化を次への準備ととらえましょう。',do:['これまでのやり方を見直す','住まいや身の回りを整理する','家族や親族とのつながりを大切にする']},
+ S:{k:'離宮',t:'表舞台で輝く年',tx:'本命星が離宮（南）に入る年は、注目を浴び、評価されやすい頂点の時期。ひらめきが冴える一方、隠れていたことが明らかになりやすいので、誠実さを大切に。',do:['自分の実力を表に出してみる','見た目や発信を整える','別れや出会いを前向きに受け止める']}};
+const palaceOf=(board,center,h)=>center===h?'C':DIR_ORDER.find(k=>board.positions[k]===h)||'C';
+const dirs=(o)=>DIR_ORDER.filter(k=>o[k]).map(k=>DIR_LABEL[k]);
+function who(){const st=STATE;if(!st||!st.honmei)return null;let birth=g('birth').value||(st.person&&st.person.birth)||'';const b=birth?birth.split('-').map(Number):null;return {st,b,name:st.name||''}}
+function setupYears(){const w=who(),sel=g('ry'),keep=+sel.value,ty=new Date().getFullYear(),by=w&&w.b?w.b[0]:ty-30;
+  sel.innerHTML=Array.from({length:Math.max(ty-by+11,12)},(_,i)=>by+i).map(y=>`<option value="${y}">${y}年（${y-by}歳になる年）</option>`).join('');sel.value=keep&&keep>=by?keep:ty}
+function yearData(Y){const {st}=who(),yc=yearStar(Y),yb=yearBranchIndex(Y),bd=computeBoardData(yc,st.honmei,st.tsukimei,st.row,yb);return {yc,bd,pal:palaceOf(bd,yc,st.honmei)}}
+function monthData(Y){const {st}=who();return Array.from({length:12},(_,i)=>{const m=i<11?i+2:1,yy=i<11?Y:Y+1,info=SETSU_BY_MONTH[m],s=cachedSetsuDate(yy,info.deg,info.guess[0],info.guess[1]),{tsukimei:mc}=calcStars(yy,m,15),mb=monthBranchIndex(yy,m,15),bd=computeBoardData(mc,st.honmei,st.tsukimei,st.row,mb,mb);
+  return {m,yy,s,mc,bd,pal:palaceOf(bd,mc,st.honmei),br:BRANCH_NAMES[mb]}})}
+function build(Y){const {st,b,name}=who(),H=HT[st.honmei],T=HT[st.tsukimei],r=st.row,nm=name?name+'さん':'あなた',yd=yearData(Y),P=YP[yd.pal];
+  const R={title:`本命星「${STAR_NAME[st.honmei]}」――${H.t}`};
+  R.intro=[`${nm}の本命星は${STAR_NAME[st.honmei]}、月命星は${STAR_NAME[st.tsukimei]}です。${H.core}`,`月命星の${STAR_NAME[st.tsukimei]}は、心の内側や子どものころの性質を表します。${T.core.split('。')[1]||''}。外に見せる${STAR_SHORT[st.honmei]}の顔と、内に持つ${STAR_SHORT[st.tsukimei]}の性質の両方が、あなたらしさをつくっています。`];
+  R.strengths=H.strong;R.cautions=[H.weak];
+  R.areas=[['仕事・適性',H.work],['恋愛・結婚',H.love],
+   ['生涯の吉方位',r?`あなたにとって生涯変わらない吉方位をもたらす星は、最大吉方が${r.sd.split('・').map(n=>STAR_NAME[+n]).join('・')}${r.hk?`、本命吉方が${r.hk.split('・').map(n=>STAR_NAME[+n]).join('・')}`:''}です。年盤・月盤・日盤でこれらの星が回っている方位が、その時期のあなたの吉方位になります。`:'']];
+  if(r)R.areas.push(['同会・傾斜',`同会は${STAR_NAME[r.d]}、傾斜は${STAR_NAME[r.k]}。傾斜は、生まれ持った心の傾きや、本質的な性質を表すとされます。`]);
+  const goods=dirs(yd.bd.goodDirs),ngs=DIR_ORDER.filter(k=>(yd.bd.ngLabels[k]||[]).length).map(k=>`${DIR_LABEL[k]}（${yd.bd.ngLabels[k].map(l=>l.text).join('・')}）`);
+  R.year={Y,yc:yd.yc,pal:yd.pal,P,lead:`${Y}年の年盤は${STAR_NAME[yd.yc]}が中宮。あなたの本命星は${P.k}${yd.pal==='C'?'':'（'+DIR_LABEL[yd.pal]+'）'}に回り、「${P.t}」になります。${P.tx}`,
+   lead2:`${Y}年の年盤での吉方位は${goods.length?goods.join('・'):'ありません'}。${goods.length?'この方位への引っ越しや長期の旅行は、1年を通じて良い気を受けられるとされます。':'年盤での大きな移動は控えめにし、月盤・日盤の吉方位を活用しましょう。'}凶方位は${ngs.join('、')}です。`,
+   points:P.do.map(x=>x+'。'),
+   months:monthData(Y).map(x=>{const g2=dirs(x.bd.goodDirs),t=x.bd.tendou;return {h:`${x.m}月${x.s.d}日〜<small>${x.br}月・${STAR_SHORT[x.mc]}中宮</small>`,t:`本命星は${YP[x.pal].k}「${YP[x.pal].t.replace('年','月')}」。吉方位：${g2.length?g2.join('・'):'なし'}${t?`　天道：${DIR_LABEL[t.dir]}`:''}`}}),
+   next:Array.from({length:5},(_,i)=>{const y=Y+i,d=yearData(y);return {h:`${y}年<small>${STAR_SHORT[d.yc]}中宮</small>`,t:`${YP[d.pal].k}「${YP[d.pal].t}」。吉方位：${dirs(d.bd.goodDirs).join('・')||'なし'}`}})};
+  return R}
+let REP=null;
+function renderDoc(){const R=REP,y=R.year,ce=esc;
+  g('doc').innerHTML=`<h2>総合鑑定 ― どんな人か</h2><p class="ttl" contenteditable="true">${ce(R.title)}</p>${R.intro.map(x=>`<p contenteditable="true">${ce(x)}</p>`).join('')}
+  <h3>強み・才能</h3><ul>${R.strengths.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
+  <h3>気をつけたいこと</h3><ul>${R.cautions.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
+  ${R.areas.map(([h,t])=>`<h3>${ce(h)}</h3><p contenteditable="true">${ce(t)}</p>`).join('')}
+  <h2>${y.Y}年の運勢</h2><p class="ttl" contenteditable="true">${ce(`${y.P.k}に回る「${y.P.t}」`)}</p>
+  <p contenteditable="true">${ce(y.lead)}</p><p contenteditable="true">${ce(y.lead2)}</p>
+  <h3>この1年にやるといいこと</h3><ul>${y.points.map(x=>`<li contenteditable="true">${ce(x)}</li>`).join('')}</ul>
+  <h3>月ごとの運勢と吉方位（節月）</h3><div class="yrs">${y.months.map(m=>`<div><b>${m.h}</b><span contenteditable="true">${ce(m.t)}</span></div>`).join('')}</div>
+  <h3>これから5年の流れ</h3><div class="yrs">${y.next.map(m=>`<div><b>${m.h}</b><span contenteditable="true">${ce(m.t)}</span></div>`).join('')}</div>`}
+function report(){const w=who();if(!w){g('doc').innerHTML='<div class="placeholder">生年月日を入力（または星を保存）すると、鑑定書の内容が表示されます</div>';REP=null;return}
+  REP=build(+g('ry').value);renderDoc();g('pvWrap').hidden=true;g('rmsg').textContent=''}
+let lastKey='';
+const _render=window.render;window.render=function(){_render();const w=who(),k=w?`${w.st.honmei}-${w.st.tsukimei}-${w.name}-${w.b}`:'';if(k!==lastKey){lastKey=k;setupYears();report()}};
+g('ry').addEventListener('change',report);
+const loadJs=src=>new Promise((ok,ng)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>ng(new Error(src+' を読み込めませんでした'));document.head.appendChild(e)});
+function blocks(){const {st,b,name}=who(),cn=g('cnm').value.trim(),t=new Date(),Y=+g('ry').value,yd=yearData(Y),r=st.row,out=[];
+  out.push({h:`<div class="cov"><div><h1>九星氣学 鑑定書</h1><p>${Y}年版　作成日 ${t.getFullYear()}/${t.getMonth()+1}/${t.getDate()}${cn?'　鑑定：'+esc(cn):''}</p></div><div class="who">${name?esc(name)+' 様':''}<small>${b?`${b[0]}年${b[1]}月${b[2]}日生まれ`:''}</small></div></div>`});
+  out.push({h:`<div class="covfig"><div>${renderBoardSVG(yd.yc,yd.bd)}<div class="cap">${Y}年の年盤（ピンク＝あなたの吉方位・グレー＝凶方位）</div></div><div><div class="kbig">本命星</div><div class="kname">${STAR_NAME[st.honmei]}</div><div class="basic">
+   <b>月命星</b><span>${STAR_NAME[st.tsukimei]}</span>${r?`<b>同会・傾斜</b><span>${STAR_SHORT[r.d]}・${STAR_SHORT[r.k]}</span><b>安心・対面</b><span>${STAR_SHORT[r.a]}・${STAR_SHORT[r.t]}</span><b>最大吉方</b><span>${r.sd.split('・').map(n=>STAR_SHORT[+n]).join('・')}</span><b>本命吉方</b><span>${r.hk?r.hk.split('・').map(n=>STAR_SHORT[+n]).join('・'):'なし'}</span>`:''}
+   <b>${Y}年</b><span>${YP[yd.pal].k}「${YP[yd.pal].t}」</span><b>年の吉方位</b><span>${dirs(yd.bd.goodDirs).join('・')||'なし'}</span></div></div></div>`});
+  for(const n of g('doc').children){
+    if(n.classList.contains('yrs')){for(const x of n.children)out.push({h:`<div class="yrow"><b>${x.querySelector('b').innerHTML}</b><span>${esc(x.querySelector('[contenteditable]').innerText)}</span></div>`});continue}
+    if(n.tagName==='UL'){for(const li of n.children)out.push({h:`<ul><li>${esc(li.innerText)}</li></ul>`});continue}
+    const tag=n.tagName.toLowerCase(),isH=tag==='h2'||tag==='h3';
+    out.push({h:isH?n.outerHTML:`<${tag}${n.classList.contains('ttl')?' class="ttl"':''}>${esc(n.innerText)}</${tag}>`,brk:tag==='h2',keep:isH})}
+  const m=g('cmsg').value.trim();if(m)out.push({h:`<div class="msg"><h3 style="margin-top:0">鑑定士からのメッセージ</h3><p style="white-space:pre-wrap">${esc(m)}</p></div>`});
+  out.push({h:`<p class="disc">本鑑定書は九星氣学（村山流の方位）にもとづく参考情報です。吉方位を使うときは、ご自身の体調や状況に合わせてください。</p>`});
+  return out}
+function paginate(bl){const st=g('stage');st.innerHTML='';const pages=[];let inner=null,nm=who().name;
+  const np=()=>{const pg=document.createElement('div');pg.className='a4';pg.innerHTML=`<div class="a4in"></div><div class="pg"><span>九星氣学 鑑定書${nm?' ／ '+esc(nm)+' 様':''}</span><span class="no"></span></div>`;st.appendChild(pg);pages.push(pg);inner=pg.firstChild};
+  np();
+  for(let i=0;i<bl.length;i++){const b=bl[i];
+    if(b.brk&&inner.children.length>2)np();
+    const w=document.createElement('div');w.innerHTML=b.h;inner.appendChild(w);
+    if(inner.scrollHeight>inner.clientHeight+1){inner.removeChild(w);np();inner.appendChild(w)}
+    else if(b.keep&&i+1<bl.length){const w2=document.createElement('div');w2.innerHTML=bl[i+1].h;inner.appendChild(w2);const over=inner.scrollHeight>inner.clientHeight+1;inner.removeChild(w2);if(over){inner.removeChild(w);np();inner.appendChild(w)}}}
+  pages.forEach((pg,i)=>pg.querySelector('.no').textContent=`${i+1} / ${pages.length}`);return pages}
+let pdfBlob=null;
+g('mk').addEventListener('click',async()=>{
+  if(!REP){g('rmsg').textContent='先に生年月日を入力するか、保存した人を表示してください。';return}
+  const bt=g('mk');bt.disabled=true;g('rmsg').textContent='鑑定書を組んでいます…';pdfBlob=null;
+  try{const ld=(a,c)=>loadJs(a).catch(()=>loadJs(c));
+    await Promise.all([window.html2canvas?0:ld('html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),window.jspdf?0:ld('jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+    await document.fonts.ready;
+    const pages=paginate(blocks());const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});g('pv').innerHTML='';
+    for(let i=0;i<pages.length;i++){g('rmsg').textContent=`鑑定書を組んでいます…（${i+1}/${pages.length}ページ）`;
+      const cv=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});const url=cv.toDataURL('image/jpeg',.9);
+      if(i)pdf.addPage();pdf.addImage(url,'JPEG',0,0,210,297);const im=new Image();im.src=url;im.alt=`${i+1}ページ目`;g('pv').appendChild(im)}
+    pdfBlob=pdf.output('blob');g('stage').innerHTML='';g('pvWrap').hidden=false;g('rmsg').textContent=`${pages.length}ページの鑑定書ができました。内容を確認して「PDFを保存」を押してください。`;
+  }catch(e){g('rmsg').textContent='鑑定書を作れませんでした：'+(e.message||e)}
+  finally{bt.disabled=false}});
+let downloads=null;(async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}})();
+g('dl').addEventListener('click',async()=>{
+  if(!pdfBlob)return;const w=who(),fn=`九星氣学鑑定書_${w.name?w.name.replace(/[\\/:*?"<>|\s]/g,''):STAR_NAME[w.st.honmei]}_${g('ry').value}.pdf`;
+  if(downloads){try{await downloads.save({filename:fn,data:pdfBlob});g('dmsg').textContent='保存しました：'+fn}catch(e){g('dmsg').textContent='保存されませんでした（'+(e&&(e.message||e.code)||'キャンセル')+'）'}return}
+  try{const u=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);g('dmsg').textContent='ダウンロードしました：'+fn}catch(e){g('dmsg').textContent='保存できませんでした。'}});
+window.render();
+})();
 </script>
 </body>
 </html>
