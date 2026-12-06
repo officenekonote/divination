@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#3b2a6e">
+<meta name="theme-color" content="#6b4a00">
 <title>宿曜占星術｜本命宿・相性・今日の吉凶</title>
 <meta name="description" content="生年月日から宿曜占星術の本命宿（二十七宿）を出し、性格・相性（三九の秘法）・毎日の吉凶カレンダー・凌犯期間・六害宿を読み解きます。鑑定書PDFも作れます。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,10 +22,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#f7f4fb,#15111d);--surface:light-dark(#ffffff,#1f1929);--sunk:light-dark(#efe8f6,#2a2236);
-  --ink:light-dark(#2a1f3a,#efe9f7);--muted:light-dark(#6e6182,#b6a9c8);--line:light-dark(#e2d8ee,#3c3150);
-  --accent:light-dark(#6a4c9c,#c3aef0);--accent-ink:light-dark(#ffffff,#1d1430);--coral:light-dark(#a07a2c,#d8b36a);
-  --coral-t:light-dark(#f6ecd2,#352d18);--teal-t:light-dark(#ece3f7,#2e2442);--red:light-dark(#b8344a,#f08a9a);
+  --bg:light-dark(#fcf9ee,#16130b);--surface:light-dark(#ffffff,#221d10);--sunk:light-dark(#f6efd5,#2d2615);
+  --ink:light-dark(#2e2612,#f6f0de);--muted:light-dark(#6e624a,#c7bb98);--line:light-dark(#ebdfba,#463b20);
+  --accent:light-dark(#8a6100,#f2c94c);--accent-ink:light-dark(#ffffff,#231a00);--coral:light-dark(#5a4a9a,#b3a6ee);
+  --coral-t:light-dark(#ebe6f7,#2a2540);--teal-t:light-dark(#f8edc6,#3a3016);--red:light-dark(#b8344a,#f08a9a);
   --f-display:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --f-num:"Playfair Display","Shippori Mincho B1",serif}
@@ -34,12 +34,12 @@
 body{font-feature-settings:'lnum' 1;margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body);overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.35;text-wrap:balance}
 /* バナー（夜空のイラスト。テーマに関係なく同じ配色） */
-.banner{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;background:#2b1f55;color:#f7f3ff;min-height:230px;display:flex;align-items:flex-end}
+.banner{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;background:#3a2700;color:#fffaea;min-height:230px;display:flex;align-items:flex-end}
 .banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .banner .txt{position:relative;padding:28px 28px 26px;display:flex;flex-direction:column;gap:6px;max-width:640px}
 .banner h1{font-size:clamp(30px,5vw,42px);letter-spacing:.1em;color:#fff;line-height:1.1}
-.banner p{margin:0;font-size:14px;color:#ddd3f0;max-width:30em}
-.banner .eyebrow{font-size:12px;letter-spacing:.2em;color:#e3c27c;font-weight:700}
+.banner p{margin:0;font-size:14px;color:#f6e9c4;max-width:30em}
+.banner .eyebrow{font-size:12px;letter-spacing:.2em;color:#ffe08a;font-weight:700}
 @media(max-width:560px){.banner{min-height:210px}.banner .txt{padding:20px}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 56px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:18px;margin-top:16px;position:relative}
@@ -165,29 +165,29 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);borde
 .pv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px}
 .pv img{flex:none;width:min(300px,70vw);scroll-snap-align:start;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.15);background:#fff}
 #stage{position:fixed;left:-30000px;top:0}
-.a4{--bg:#fff;--surface:#fff;--sunk:#efe8f6;--ink:#2a1f3a;--muted:#6e6182;--line:#e2d8ee;--accent:#6a4c9c;--accent-ink:#fff;--coral:#a07a2c;--coral-t:#f6ecd2;--teal-t:#ece3f7;color-scheme:light;
- width:794px;height:1123px;background:#fff;color:#2a1f3a;padding:52px 60px 40px;position:relative;font:14px/1.8 "Zen Kaku Gothic New",sans-serif;overflow:hidden;margin-bottom:20px}
+.a4{--bg:#fff;--surface:#fff;--sunk:#f6efd5;--ink:#2e2612;--muted:#6e624a;--line:#ebdfba;--accent:#8a6100;--accent-ink:#fff;--coral:#5a4a9a;--coral-t:#ebe6f7;--teal-t:#f8edc6;color-scheme:light;
+ width:794px;height:1123px;background:#fff;color:#2e2612;padding:52px 60px 40px;position:relative;font:14px/1.8 "Zen Kaku Gothic New",sans-serif;overflow:hidden;margin-bottom:20px}
 .a4in{height:1003px;overflow:hidden}
-.a4 .pg{position:absolute;bottom:22px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:10px;color:#9a8cab;border-top:1px solid #ece6f3;padding-top:6px}
-.a4 .cov{border-bottom:3px double #6a4c9c;padding:12px 0 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.a4 .cov h1{font:700 34px/1.4 "Shippori Mincho B1",serif;margin:0;color:#6a4c9c;letter-spacing:.06em}
-.a4 .cov p{margin:4px 0 0;font-size:13px;color:#6e6182}
+.a4 .pg{position:absolute;bottom:22px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:10px;color:#a3977a;border-top:1px solid #f2ebd5;padding-top:6px}
+.a4 .cov{border-bottom:3px double #8a6100;padding:12px 0 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.a4 .cov h1{font:700 34px/1.4 "Shippori Mincho B1",serif;margin:0;color:#8a6100;letter-spacing:.06em}
+.a4 .cov p{margin:4px 0 0;font-size:13px;color:#6e624a}
 .a4 .cov .who{text-align:right;font:700 22px/1.3 "Shippori Mincho B1",serif}
-.a4 .cov .who small{display:block;font:400 12px "Zen Kaku Gothic New";color:#6e6182}
+.a4 .cov .who small{display:block;font:400 12px "Zen Kaku Gothic New";color:#6e624a}
 .a4 .covfig{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;margin:6px 0 8px}
 .a4 .covfig svg{width:300px;height:300px;display:block}
-.a4 .kbig{font:600 15px/1 "Playfair Display",serif;letter-spacing:.06em;color:#a07a2c}.a4 .kbig b{font-size:40px;letter-spacing:0;margin-left:6px}
+.a4 .kbig{font:600 15px/1 "Playfair Display",serif;letter-spacing:.06em;color:#5a4a9a}.a4 .kbig b{font-size:40px;letter-spacing:0;margin-left:6px}
 .a4 .kname{font:700 26px/1.4 "Shippori Mincho B1",serif;margin:6px 0 10px}
 .a4 .basic{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px}
-.a4 .basic b{color:#6e6182;font-weight:400}
-.a4 h2{font:700 21px/1.3 "Shippori Mincho B1",serif;margin:14px 0 6px;color:#6a4c9c;border-bottom:1px solid #6a4c9c;padding-bottom:4px}
-.a4 h3{font:700 16px/1.4 "Shippori Mincho B1",serif;margin:12px 0 2px;color:#a07a2c}
+.a4 .basic b{color:#6e624a;font-weight:400}
+.a4 h2{font:700 21px/1.3 "Shippori Mincho B1",serif;margin:14px 0 6px;color:#8a6100;border-bottom:1px solid #8a6100;padding-bottom:4px}
+.a4 h3{font:700 16px/1.4 "Shippori Mincho B1",serif;margin:12px 0 2px;color:#5a4a9a}
 .a4 p{margin:0 0 6px}.a4 ul{margin:0 0 6px;padding-left:1.3em}
 .a4 .ttl{font:700 19px/1.5 "Shippori Mincho B1",serif;margin:6px 0 8px}
-.a4 .yrow{display:grid;grid-template-columns:8.5em 1fr;gap:10px;border-bottom:1px solid #ece6f3;padding:4px 0;font-size:13px;line-height:1.6}
-.a4 .yrow small{display:block;font-size:10px;color:#9a8cab;font-weight:400;line-height:1.3}
-.a4 .msg{color:#2a1f3a;font-weight:400;font-size:14px;border:1px solid #e2d8ee;border-radius:6px;padding:10px 14px;margin-top:10px}
-.a4 .disc{font-size:10.5px;color:#9a8cab;margin-top:10px}
+.a4 .yrow{display:grid;grid-template-columns:8.5em 1fr;gap:10px;border-bottom:1px solid #f2ebd5;padding:4px 0;font-size:13px;line-height:1.6}
+.a4 .yrow small{display:block;font-size:10px;color:#a3977a;font-weight:400;line-height:1.3}
+.a4 .msg{color:#2e2612;font-weight:400;font-size:14px;border:1px solid #ebdfba;border-radius:6px;padding:10px 14px;margin-top:10px}
+.a4 .disc{font-size:10.5px;color:#a3977a;margin-top:10px}
 .a4 .glow{animation:none;opacity:.45}
 .subh{font-size:19px;margin:26px 0 10px}
 .acc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -266,7 +266,7 @@ nav.ur-home{display:flex;padding:12px 0 4px;position:relative;z-index:2}
 nav.ur-more{display:block;margin:44px auto 8px;padding-top:28px;border-top:1px solid var(--line,#ddd)}
 .ur-more h2{margin:0 0 14px;font-size:18px;letter-spacing:.06em;color:var(--ink,#222)}
 .ur-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.ur-card{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px 8px 8px;border-radius:14px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.ur-card{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px 8px 8px;border-radius:14px;color:var(--fg,#fff);text-decoration:none;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
 .ur-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .ur-card:focus-visible{outline:3px solid var(--accent,#555);outline-offset:2px}
 .ur-card img{width:40px;height:40px;flex:none;border-radius:10px;background:rgba(255,255,255,.14)}
@@ -748,10 +748,10 @@ function bannerSVG(){
   let seed=19;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const W=1200,H=280,F='Shippori Mincho B1,serif',f=n=>n.toFixed(1);
   let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1238"/><stop offset=".55" stop-color="#3b2a6e"/><stop offset="1" stop-color="#7a62b0"/></linearGradient>
-  <radialGradient id="bg2" cx=".8" cy=".5" r=".45"><stop offset="0" stop-color="#e8e2ff" stop-opacity=".22"/><stop offset="1" stop-color="#e8e2ff" stop-opacity="0"/></radialGradient>
+  <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1c00"/><stop offset=".55" stop-color="#6b4a00"/><stop offset="1" stop-color="#c8900a"/></linearGradient>
+  <radialGradient id="bg2" cx=".8" cy=".5" r=".45"><stop offset="0" stop-color="#fff3c4" stop-opacity=".22"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
   <radialGradient id="moon" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#e9dcb4"/></radialGradient>
-  <linearGradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#1a1238" stop-opacity=".88"/><stop offset=".5" stop-color="#1a1238" stop-opacity="0"/></linearGradient></defs>
+  <linearGradient id="bg3" x1="0" x2="1"><stop offset="0" stop-color="#2a1c00" stop-opacity=".88"/><stop offset=".5" stop-color="#2a1c00" stop-opacity="0"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#bg1)"/><rect width="${W}" height="${H}" fill="url(#bg2)"/>`;
   for(let i=0;i<200;i++){const x=rnd()*W,y=rnd()*H,big=rnd()>.92,r=big?rnd()*1.4+1.1:rnd()*1.1+.3;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`;}
   const spark=(x,y,k)=>`<path d="M${x} ${y-k}Q${x} ${y} ${x+k} ${y}Q${x} ${y} ${x} ${y+k}Q${x} ${y} ${x-k} ${y}Q${x} ${y} ${x} ${y-k}Z" fill="#f6efd8"/>`;
@@ -760,13 +760,13 @@ function bannerSVG(){
   [[380,60,9,-.55],[460,52,10,-1],[540,48,11,9],[620,52,10,1],[700,60,9,.55]].forEach(([x,y,r,k],i)=>{if(k===9){s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#f1e7c4" opacity=".6"/>`;return}
     s+=`<mask id="mp${i}"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${x+k*r*1.1}" cy="${y}" r="${r}" fill="#000"/></mask><circle cx="${x}" cy="${y}" r="${r}" fill="#f1e7c4" opacity=".6" mask="url(#mp${i})"/>`});
   const cx=975,cy=145;
-  [228,196,150].forEach((r,i)=>s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e3c27c" stroke-width="${i===0?1.6:.9}" opacity="${i===0?.7:.45}"/>`);
+  [228,196,150].forEach((r,i)=>s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffe08a" stroke-width="${i===0?1.6:.9}" opacity="${i===0?.7:.45}"/>`);
   for(let k=0;k<27;k++){const a=(k*360/27-90)*Math.PI/180,a2=((k+.5)*360/27-90)*Math.PI/180;
-    s+=`<line x1="${f(cx+196*Math.cos(a))}" y1="${f(cy+196*Math.sin(a))}" x2="${f(cx+228*Math.cos(a))}" y2="${f(cy+228*Math.sin(a))}" stroke="#e3c27c" stroke-width=".7" opacity=".4"/>`;
-    s+=`<text x="${f(cx+212*Math.cos(a2))}" y="${f(cy+212*Math.sin(a2))}" text-anchor="middle" dominant-baseline="central" font-size="17" font-family="${F}" font-weight="700" fill="#f1dca8" opacity=".9">${SKN[k]}</text>`;
+    s+=`<line x1="${f(cx+196*Math.cos(a))}" y1="${f(cy+196*Math.sin(a))}" x2="${f(cx+228*Math.cos(a))}" y2="${f(cy+228*Math.sin(a))}" stroke="#ffe08a" stroke-width=".7" opacity=".4"/>`;
+    s+=`<text x="${f(cx+212*Math.cos(a2))}" y="${f(cy+212*Math.sin(a2))}" text-anchor="middle" dominant-baseline="central" font-size="17" font-family="${F}" font-weight="700" fill="#fff0c2" opacity=".9">${SKN[k]}</text>`;
     const [px,py]=[cx+150*Math.cos(a2),cy+150*Math.sin(a2)];s+=`<circle cx="${f(px)}" cy="${f(py)}" r="${k%9===0?3.2:1.8}" fill="#f6efd8" opacity="${k%9===0?1:.7}"/>`;}
-  s+=`<circle cx="${cx}" cy="${cy}" r="84" fill="#e8e2ff" opacity=".08"/><mask id="mm"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${cx+28}" cy="${cy-16}" r="56" fill="#000"/></mask><circle cx="${cx}" cy="${cy}" r="62" fill="url(#moon)" mask="url(#mm)"/>`;
-  s+=`<circle cx="118" cy="62" r="26" fill="#f6e7c1" opacity=".92"/><circle cx="130" cy="54" r="24" fill="#22184a"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="84" fill="#fff3c4" opacity=".08"/><mask id="mm"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${cx+28}" cy="${cy-16}" r="56" fill="#000"/></mask><circle cx="${cx}" cy="${cy}" r="62" fill="url(#moon)" mask="url(#mm)"/>`;
+  s+=`<circle cx="118" cy="62" r="26" fill="#f6e7c1" opacity=".92"/><circle cx="130" cy="54" r="24" fill="#2e1f02"/>`;
   s+=`<rect width="${W}" height="${H}" fill="url(#bg3)"/></svg>`;
   return s;
 }
