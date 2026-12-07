@@ -523,7 +523,7 @@ details.howto .inner p{margin:0 0 10px}
       <div class="map-tools dest-tools">
         <div class="field">
           <label for="destInput">行きたい場所を探す（お店・駅・施設・会場の名前、住所）</label>
-          <input type="text" id="destInput" placeholder="例：名張駅、名古屋城、ポートメッセなごや、コメダ珈琲 名張、三重県津市栄町1丁目">
+          <input type="text" id="destInput" placeholder="例：名張駅、名古屋城、コメダ珈琲 名張、三重県津市栄町1丁目、34.6276, 136.1086">
         </div>
         <button type="button" class="btn" id="destBtn">方角と距離を調べる</button>
       </div>
@@ -548,7 +548,7 @@ details.howto .inner p{margin:0 0 10px}
       </div>
       <div class="note">東西南北を各30°、北東・南東・南西・北西を各60°として方位線を引いています。ピンクが吉方位、グレーが凶方位です。方位は真北（地図の上）を基準に、自宅の位置から見ています。点線の円は自宅から750m・1kmの目安です。750mが最低ライン、できれば1km以上離れた場所を選びましょう。<br>
       自宅の位置を決めたあと地図をクリックすると、その地点が自宅からどの方位・何mかを表示します。自宅のピンはドラッグで微調整でき、位置はこのブラウザの中だけに保存されます（外部には送信されません。住所や行き先を検索するときだけ、入力した言葉が国土地理院・OpenStreetMapの検索サービスに送られます）。<br>
-      「行きたい場所を探す」にお店・駅・施設・会場の名前や住所を入れると、自宅から見た方位と距離（直線距離）、その日の吉凶を表示します。候補が複数あるときは、下のボタンで切り替えられます。「コメダ珈琲 名張」のようにお店の名前のあとに地名を入れると、その地域のお店から探します（地名がないときは自宅の近くから）。お店や会場の情報はOpenStreetMap（みんなで作る地図データ）のため、載っていない場所は住所で探してください。<br>
+      「行きたい場所を探す」にお店・駅・施設・会場の名前や住所を入れると、自宅から見た方位と距離（直線距離）、その日の吉凶を表示します。候補が複数あるときは、下のボタンで切り替えられます。「コメダ珈琲 名張」のようにお店の名前のあとに地名を入れると、その地域のお店から探します（地名がないときは自宅の近くから）。お店や会場の情報はOpenStreetMap（みんなで作る地図データ）のため、載っていない場所もあります。見つからないときは「Googleマップで探す」を押し、Googleマップで目的地を右クリックして出てくる数字（緯度・経度。例：34.6276, 136.1086）か、Googleマップのページのアドレスを、この欄に貼り付けてください。<br>
       コンビニは <b style="color:#D63B6E;">●ピンク＝吉方位</b>・<b style="color:#8A8DA0;">●グレー＝凶方位</b>・<b style="color:#3E7FBF;">●青＝どちらでもない</b>で表示し、750m未満のお店は薄く表示します（吉方位の件数にも数えません）。お店をクリックすると「Googleマップで開く」から詳しい場所や営業時間を確認できます。コンビニの情報はOpenStreetMap（みんなで作る地図データ）から取得するため、新しいお店が載っていないこともあります。取得のときだけ、自宅付近の座標がOpenStreetMapの検索サービスに送られます。<br>
       ※地図は一般的な地図と同じく北が上です（盤面は「盤の向き」で南が上／北が上を切り替えられます）。<br>
       地図：最初はOpenStreetMapで表示します。右上で国土地理院の淡色地図・標準地図に切り替えられます。</div>
@@ -1666,7 +1666,7 @@ function initMap(){
   if(home){ placeHome(home.lat, home.lng, false); }
   map.on('click', e=>{
     if(settingHome || !homeMarker){ setHome(e.latlng.lat, e.latlng.lng); settingHome=false; updateSetHomeBtn(); return; }
-    destCands = []; placeDest(e.latlng, '');
+    destCands = []; destQuery = ''; placeDest(e.latlng, '');
   });
   updateMapStatus();
 }
@@ -1786,7 +1786,7 @@ function renderDestResult(j){
       <div class="dm-dir">${DIR_LABEL[j.dir]}<small>${branch}・${Math.round(j.brBoard)}°</small></div>
       <div class="dm-name">${destName ? esc(destName) : '選んだ地点'}</div>
       <div class="dm-line">自宅から <b>${DIR_LABEL[j.dir]}</b> の方角、約 <b>${km}</b>　${boardName}：${v}${near?`<div class="dm-note">${near}</div>`:''}</div>
-    </div>${cands}`;
+    </div>${cands}${destQuery ? `<div class="dest-cands">探している場所と違うときは：${gmapsHelp(destQuery, true)}</div>` : ''}`;
 }
 document.getElementById('destResult').addEventListener('click', e=>{
   const b = e.target.closest('button[data-i]'); if(!b) return;
@@ -1821,11 +1821,33 @@ function toCands(list, near){
   return list.map(x=>({lat:+x.lat, lng:+x.lon, name:candName(x), rank:rank(x), imp:x.importance||0,
                        d: near ? map.distance(near, L.latLng(+x.lat, +x.lon)) : 0}));
 }
+// 貼り付けられた緯度・経度／Googleマップのアドレスを読み取る
+let destQuery = '';
+function parseLatLng(q){
+  const t = q.replace(/[　]/g,' ').replace(/[，、]/g, ',').replace(/[０-９．－]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+  if(/(maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(t)) return {err:'短いリンク（maps.app.goo.gl）は読み取れません。Googleマップで目的地を右クリックすると出てくる数字（緯度・経度）を貼り付けるか、パソコンのGoogleマップのページ上部のアドレスを貼り付けてください。'};
+  const ok = (a,b)=> isFinite(a) && isFinite(b) && Math.abs(a)<=90 && Math.abs(b)<=180;
+  let m, name = '';
+  const pm = t.match(/\/place\/([^/@?]+)/); if(pm){ try{ name = decodeURIComponent(pm[1].replace(/\+/g,' ')); }catch(e){} }
+  if((m = t.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)) && ok(+m[1],+m[2])) return {lat:+m[1], lng:+m[2], name: name || 'Googleマップで選んだ場所'};
+  if((m = t.match(/[?&](?:q|query|ll|destination|center)=(-?\d+(?:\.\d+)?)(?:,|%2C)\s*(-?\d+(?:\.\d+)?)/i)) && ok(+m[1],+m[2])) return {lat:+m[1], lng:+m[2], name: name || 'Googleマップで選んだ場所'};
+  if((m = t.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)) && ok(+m[1],+m[2])) return {lat:+m[1], lng:+m[2], name: name || 'Googleマップで選んだ場所'};
+  if((m = t.match(/^\s*\(?\s*(-?\d{1,3}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)\s*\)?\s*$/)) && ok(+m[1],+m[2])) return {lat:+m[1], lng:+m[2], name:`緯度・経度で指定した場所（${(+m[1]).toFixed(5)}, ${(+m[2]).toFixed(5)}）`};
+  return null;
+}
+function gmapsHelp(q, small){
+  const url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  return `${small?'':'<br>'}<a class="btn ghost small" href="${url}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;margin:6px 6px 0 0">Googleマップで「${esc(q)}」を探す</a>${small?'':'<br>'}<span style="font-size:12px">Googleマップで目的地を<b>右クリック</b>（スマホは長押し）すると出てくる数字（緯度・経度）をコピーして、上の欄に貼り付けて「方角と距離を調べる」を押してください。Googleマップのページのアドレスを貼り付けても使えます。</span>`;
+}
 async function searchDest(){
   const q = document.getElementById('destInput').value.trim().replace(/\s+/g,' ');
   if(!q) return;
   const box = document.getElementById('destResult');
   if(!homeMarker){ box.innerHTML = '<div class="g-sum none">先に自宅の位置を設定してください（住所検索・現在地・地図クリックのいずれか）。</div>'; return; }
+  const pasted = parseLatLng(q);
+  if(pasted && pasted.err){ box.innerHTML = `<div class="g-sum none">${pasted.err}</div>`; return; }
+  if(pasted){ destQuery = ''; destCands = [pasted]; showDestCand(0); return; }
+  destQuery = q;
   box.innerHTML = '<div class="g-sum none">検索しています…</div>';
   let cands = [];
   const gsiSearch = async ()=>{
@@ -1859,7 +1881,7 @@ async function searchDest(){
   if(!cands.length && !looksAddress) cands = await gsiSearch(); // 住所は国土地理院でも探す
   cands = cands.filter(c=>isFinite(c.lat) && isFinite(c.lng));
   cands = cands.filter((c,i)=>!cands.slice(0,i).some(o=>Math.abs(o.lat-c.lat)<0.0015 && Math.abs(o.lng-c.lng)<0.0015)).slice(0,8);
-  if(!cands.length){ box.innerHTML = '<div class="g-sum none">見つかりませんでした。「〇〇駅」「お店の名前＋市町村名」「〇〇市〇〇町」など、表記を変えてお試しください。地図をクリックして選ぶこともできます。</div>'; return; }
+  if(!cands.length){ if(destMarker){ map.removeLayer(destMarker); destMarker=null; } destCands=[]; box.innerHTML = `<div class="g-sum none" style="display:block">見つかりませんでした。「〇〇駅」「お店の名前＋市町村名」「〇〇市〇〇町」など、表記を変えてお試しください。${gmapsHelp(q)}</div>`; return; }
   destCands = cands; showDestCand(0);
 }
 document.getElementById('destBtn').addEventListener('click', searchDest);
