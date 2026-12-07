@@ -250,6 +250,23 @@ details.howto .inner p{margin:0 0 10px}
 /* ---------- 地図 ---------- */
 .map-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
 .map-tools .field{min-width:240px}
+.dest-tools{padding-top:12px;border-top:1px dashed var(--line)}
+.dest-result:empty{display:none}
+.dest-result{margin:0 0 12px}
+.dest-main{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding:12px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent-t)}
+.dest-main .dm-dir{grid-row:span 2;font-family:var(--f-display);font-weight:800;font-size:30px;color:var(--accent);line-height:1.1;text-align:center;min-width:3.2em}
+.dest-main .dm-dir small{display:block;font-size:11px;font-weight:500;color:var(--muted);font-family:var(--f-body)}
+.dest-main .dm-name{font-family:var(--f-display);font-weight:700;font-size:17px}
+.dest-main .dm-line{font-size:14px}
+.dest-main .dm-line b{font-family:var(--f-display);font-size:18px}
+.dm-v{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 10px;margin-left:6px}
+.dm-v.good{background:var(--good-t);color:var(--good);border:1px solid var(--good)}
+.dm-v.ng{background:var(--ng-t);color:var(--ng);border:1px solid var(--line)}
+.dm-v.none{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.dm-note{font-size:12.5px;color:#9a6a12;margin-top:2px}
+.dest-cands{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.dest-cands button{margin:4px 6px 0 0;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--ink)}
+.dest-cands button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
 #map{height:520px;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--sunk)}
 @media (max-width:640px){#map{height:420px}}
 .map-status{font-size:13px;color:var(--muted);margin-top:10px;min-height:1.5em}
@@ -503,6 +520,14 @@ details.howto .inner p{margin:0 0 10px}
         <button type="button" class="btn ghost" id="geoBtn">現在地を自宅にする</button>
         <button type="button" class="btn ghost" id="setHomeBtn">地図をクリックして自宅を設定</button>
       </div>
+      <div class="map-tools dest-tools">
+        <div class="field">
+          <label for="destInput">行きたい場所を探す（お店・駅・施設・会場の名前、住所）</label>
+          <input type="text" id="destInput" placeholder="例：名張駅、名古屋城、ポートメッセなごや、コメダ珈琲 名張、三重県津市栄町1丁目">
+        </div>
+        <button type="button" class="btn" id="destBtn">方角と距離を調べる</button>
+      </div>
+      <div class="dest-result" id="destResult"></div>
       <div id="map"></div>
       <div class="map-status" id="mapStatus"></div>
       <div class="opt-row">
@@ -522,7 +547,8 @@ details.howto .inner p{margin:0 0 10px}
         <span id="conbiniStatus"></span>
       </div>
       <div class="note">東西南北を各30°、北東・南東・南西・北西を各60°として方位線を引いています。ピンクが吉方位、グレーが凶方位です。方位は真北（地図の上）を基準に、自宅の位置から見ています。点線の円は自宅から750m・1kmの目安です。750mが最低ライン、できれば1km以上離れた場所を選びましょう。<br>
-      自宅の位置を決めたあと地図をクリックすると、その地点が自宅からどの方位・何mかを表示します。自宅のピンはドラッグで微調整でき、位置はこのブラウザの中だけに保存されます（外部には送信されません。住所検索のときだけ、入力した住所が国土地理院の検索サービスに送られます）。<br>
+      自宅の位置を決めたあと地図をクリックすると、その地点が自宅からどの方位・何mかを表示します。自宅のピンはドラッグで微調整でき、位置はこのブラウザの中だけに保存されます（外部には送信されません。住所や行き先を検索するときだけ、入力した言葉が国土地理院・OpenStreetMapの検索サービスに送られます）。<br>
+      「行きたい場所を探す」にお店・駅・施設・会場の名前や住所を入れると、自宅から見た方位と距離（直線距離）、その日の吉凶を表示します。候補が複数あるときは、下のボタンで切り替えられます。「コメダ珈琲 名張」のようにお店の名前のあとに地名を入れると、その地域のお店から探します（地名がないときは自宅の近くから）。お店や会場の情報はOpenStreetMap（みんなで作る地図データ）のため、載っていない場所は住所で探してください。<br>
       コンビニは <b style="color:#D63B6E;">●ピンク＝吉方位</b>・<b style="color:#8A8DA0;">●グレー＝凶方位</b>・<b style="color:#3E7FBF;">●青＝どちらでもない</b>で表示し、750m未満のお店は薄く表示します（吉方位の件数にも数えません）。お店をクリックすると「Googleマップで開く」から詳しい場所や営業時間を確認できます。コンビニの情報はOpenStreetMap（みんなで作る地図データ）から取得するため、新しいお店が載っていないこともあります。取得のときだけ、自宅付近の座標がOpenStreetMapの検索サービスに送られます。<br>
       ※地図は一般的な地図と同じく北が上です（盤面は「盤の向き」で南が上／北が上を切り替えられます）。<br>
       地図：最初はOpenStreetMapで表示します。右上で国土地理院の淡色地図・標準地図に切り替えられます。</div>
@@ -1640,7 +1666,7 @@ function initMap(){
   if(home){ placeHome(home.lat, home.lng, false); }
   map.on('click', e=>{
     if(settingHome || !homeMarker){ setHome(e.latlng.lat, e.latlng.lng); settingHome=false; updateSetHomeBtn(); return; }
-    placeDest(e.latlng);
+    destCands = []; placeDest(e.latlng, '');
   });
   updateMapStatus();
 }
@@ -1659,6 +1685,7 @@ function setHome(lat,lng,keepView){
   placeHome(lat,lng);
   if(!keepView) map.setView([lat,lng], 15);
   if(destMarker){ map.removeLayer(destMarker); destMarker=null; }
+  destCands=[]; renderDestResult(null);
   updateMapStatus();
 }
 function drawSectors(){
@@ -1729,12 +1756,114 @@ function judgeHtml(j, title){
 function gmapLink(lat,lng){
   return `<br><a href="https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}" target="_blank" rel="noopener">Googleマップで開く</a>`;
 }
-function placeDest(latlng){
-  const html = judgeHtml(judgePoint(latlng)) + gmapLink(latlng.lat, latlng.lng);
+let destName = '', destCands = [], destIdx = 0;
+function placeDest(latlng, name){
+  if(name !== undefined) destName = name;
+  const j = judgePoint(latlng);
+  const html = judgeHtml(j, destName ? esc(destName) : '') + gmapLink(latlng.lat, latlng.lng);
   if(destMarker) destMarker.setLatLng(latlng);
   else destMarker = L.marker(latlng, {icon:L.divIcon({className:'', html:'<div class="dest-pin"></div>', iconSize:[16,16], iconAnchor:[8,8]})}).addTo(map);
   destMarker.bindPopup(html).openPopup();
+  renderDestResult(j);
 }
+// 行き先の結果（地図の上に大きく表示）
+function renderDestResult(j){
+  const box = document.getElementById('destResult');
+  if(!j){ box.innerHTML=''; return; }
+  const km = j.dist>=1000 ? (j.dist/1000).toFixed(1)+' km' : Math.round(j.dist)+' m';
+  const branch = CORNER_DIRS.includes(j.dir) ? (j.half==='a'?DIR_BRANCHES[j.dir][0]:DIR_BRANCHES[j.dir][1]) : DIR_BRANCHES[j.dir][0];
+  const boardName = {day:'日盤',month:'月盤',year:'年盤',group:'一緒に出かける人'}[document.getElementById('mapBoard').value];
+  let v = '<span class="dm-v none">吉凶の印なし</span>';
+  const isGroup = document.getElementById('mapBoard').value==='group';
+  if(!j.board || (!isGroup && STATE && !STATE.honmei)) v = `<span class="dm-v none">${isGroup?'一緒に出かける人を選ぶと吉凶も表示':'あなたの星を入れると吉凶も表示'}</span>`;
+  else if(j.s.kind==='good') v = `<span class="dm-v good">◎ ${j.s.text}</span>`;
+  else if(j.s.kind==='ng') v = `<span class="dm-v ng">× ${j.s.text}</span>`;
+  const near = j.dist < 750 ? '※ 自宅から750m未満です（750mが最低ライン）。できれば1km以上離れた場所へ。'
+    : (j.dist < 1000 ? '※ 750m以上あるので取れますが、できれば1km以上がおすすめです。' : '');
+  const cands = destCands.length > 1
+    ? `<div class="dest-cands">ほかの候補：${destCands.map((c,i)=>`<button type="button" data-i="${i}" class="${i===destIdx?'on':''}">${esc(c.name)}</button>`).join('')}</div>` : '';
+  box.innerHTML = `<div class="dest-main">
+      <div class="dm-dir">${DIR_LABEL[j.dir]}<small>${branch}・${Math.round(j.brBoard)}°</small></div>
+      <div class="dm-name">${destName ? esc(destName) : '選んだ地点'}</div>
+      <div class="dm-line">自宅から <b>${DIR_LABEL[j.dir]}</b> の方角、約 <b>${km}</b>　${boardName}：${v}${near?`<div class="dm-note">${near}</div>`:''}</div>
+    </div>${cands}`;
+}
+document.getElementById('destResult').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-i]'); if(!b) return;
+  showDestCand(+b.dataset.i);
+});
+function showDestCand(i){
+  destIdx = i; const c = destCands[i]; const ll = L.latLng(c.lat, c.lng);
+  placeDest(ll, c.name);
+  map.fitBounds(L.latLngBounds([homeMarker.getLatLng(), ll]).pad(0.25), {maxZoom:15});
+}
+// 行き先検索：お店・駅・施設・会場・住所（OpenStreetMap Nominatim → 国土地理院の住所検索）
+const NOMI = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&countrycodes=jp&accept-language=ja';
+const sleep = ms => new Promise(r=>setTimeout(r, ms));
+let lastNomi = 0;
+async function nomi(params){ // 利用ルール（1秒に1回まで）を守って呼ぶ
+  const wait = 1100 - (Date.now() - lastNomi); if(wait > 0) await sleep(wait);
+  lastNomi = Date.now();
+  const r = await fetch(NOMI + params); if(!r.ok) return [];
+  return await r.json();
+}
+function candName(x){
+  const a = x.address || {};
+  const name = (x.name || String(x.display_name||'').split(',')[0] || '').trim();
+  const kind = (x.category==='railway' && /station|stop|halt/.test(x.type)) ? '駅'
+             : (x.category==='highway' && x.type==='bus_stop') ? 'バス停' : '';
+  const area = [a.city || a.town || a.village || a.county, a.city_district || a.suburb || a.quarter || a.neighbourhood]
+               .filter((v,i,arr)=>v && arr.indexOf(v)===i).join(' ');
+  return name + (kind && !name.endsWith(kind) ? `・${kind}` : '') + (area ? `（${area}）` : '');
+}
+function toCands(list, near){
+  const rank = x => (x.category==='highway' ? 1 : 0); // バス停・道路は後ろへ
+  return list.map(x=>({lat:+x.lat, lng:+x.lon, name:candName(x), rank:rank(x), imp:x.importance||0,
+                       d: near ? map.distance(near, L.latLng(+x.lat, +x.lon)) : 0}));
+}
+async function searchDest(){
+  const q = document.getElementById('destInput').value.trim().replace(/\s+/g,' ');
+  if(!q) return;
+  const box = document.getElementById('destResult');
+  if(!homeMarker){ box.innerHTML = '<div class="g-sum none">先に自宅の位置を設定してください（住所検索・現在地・地図クリックのいずれか）。</div>'; return; }
+  box.innerHTML = '<div class="g-sum none">検索しています…</div>';
+  let cands = [];
+  const gsiSearch = async ()=>{
+    try{
+      const r = await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q));
+      const list = await r.json();
+      return list.slice(0,6).map(x=>({lat:x.geometry.coordinates[1], lng:x.geometry.coordinates[0], name:x.properties.title}));
+    }catch(e){ return []; }
+  };
+  // 住所らしい入力（〇〇市〇〇町1丁目、〇〇県… など）は、住所検索を先に使う
+  const looksAddress = /(都|道|府|県|市|区|町|村|郡).*([0-9０-９]|丁目|番地?|号)/.test(q) || /^(東京都|北海道|(京都|大阪)府|.{2,3}県)/.test(q);
+  if(looksAddress) cands = await gsiSearch();
+  if(!cands.length) try{
+    // 「お店の名前 地名」の形なら、まず地名の場所を調べて、その近くで探す
+    let near = homeMarker.getLatLng(), what = q;
+    const parts = q.split(' ');
+    if(parts.length >= 2){
+      const area = await nomi('&limit=1&q=' + encodeURIComponent(parts[parts.length-1]));
+      if(area.length){ near = L.latLng(+area[0].lat, +area[0].lon); what = parts.slice(0,-1).join(' '); }
+    }
+    // 近く（約40km四方）で探す → 近い順
+    const d = 0.4, vb = [near.lng-d, near.lat+d, near.lng+d, near.lat-d].map(v=>v.toFixed(4)).join(',');
+    const local = await nomi(`&limit=15&bounded=1&viewbox=${vb}&q=` + encodeURIComponent(what));
+    cands = toCands(local, near).sort((p,r)=> p.rank-r.rank || p.d-r.d);
+    // 近くになければ全国から → 有名な順
+    if(!cands.length){
+      const all = await nomi('&limit=10&q=' + encodeURIComponent(q));
+      cands = toCands(all, null).sort((p,r)=> p.rank-r.rank || r.imp-p.imp);
+    }
+  }catch(e){}
+  if(!cands.length && !looksAddress) cands = await gsiSearch(); // 住所は国土地理院でも探す
+  cands = cands.filter(c=>isFinite(c.lat) && isFinite(c.lng));
+  cands = cands.filter((c,i)=>!cands.slice(0,i).some(o=>Math.abs(o.lat-c.lat)<0.0015 && Math.abs(o.lng-c.lng)<0.0015)).slice(0,8);
+  if(!cands.length){ box.innerHTML = '<div class="g-sum none">見つかりませんでした。「〇〇駅」「お店の名前＋市町村名」「〇〇市〇〇町」など、表記を変えてお試しください。地図をクリックして選ぶこともできます。</div>'; return; }
+  destCands = cands; showDestCand(0);
+}
+document.getElementById('destBtn').addEventListener('click', searchDest);
+document.getElementById('destInput').addEventListener('keydown', e=>{ if(e.key==='Enter') searchDest(); });
 function updateMapStatus(){
   const el = document.getElementById('mapStatus');
   if(!map) return;
