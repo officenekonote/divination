@@ -282,6 +282,27 @@ details.howto .inner p{margin:0 0 10px}
 .dir-label small{display:block;font-size:10px;font-weight:500;font-family:"Zen Kaku Gothic New",sans-serif}
 .home-pin{width:30px;height:30px;border-radius:50% 50% 50% 0;background:#c8621b;border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .home-pin::after{content:'家';display:block;transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:24px}
+.dm-act{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.dm-act .saved{font-size:12.5px;font-weight:700;color:var(--accent)}
+.places{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.places h4{font-family:var(--f-display);font-size:15px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.places .p-sum{font-size:13px;margin:0 0 8px;color:var(--muted)}
+.places .p-sum b{color:var(--good)}
+.place-list{display:grid;gap:6px}
+.prow{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.prow.good{border-color:var(--good);background:var(--good-t)}
+.prow .pd{font-family:var(--f-display);font-weight:800;font-size:18px;text-align:center;line-height:1.1;color:var(--accent)}
+.prow.good .pd{color:var(--good)}
+.prow .pd small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);font-family:var(--f-body)}
+.prow .pn{min-width:0}
+.prow .pn b{font-family:var(--f-display);font-size:15px;word-break:break-all}
+.prow .pn .pm{font-size:12.5px;color:var(--muted)}
+.prow .pa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:560px){.prow{grid-template-columns:4.2em minmax(0,1fr)}.prow .pa{grid-column:1/-1;justify-content:flex-start}}
+.place-pin{display:inline-block;transform:translate(-50%,-100%);white-space:nowrap;font-size:11.5px;font-weight:700;padding:2px 8px 2px 6px;border-radius:999px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);color:#fff;background:#3E7FBF}
+.place-pin::before{content:'★ '}
+.place-pin.good{background:#D63B6E}
+.place-pin.ng{background:#8A8DA0}
 .conbini-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .conbini-dot.good{background:#D63B6E;width:18px;height:18px}
 .conbini-dot.ng{background:#8A8DA0}
@@ -545,6 +566,11 @@ details.howto .inner p{margin:0 0 10px}
         <button type="button" class="btn small" id="conbiniBtn">周辺のコンビニを表示（3km以内）</button>
         <label><input type="checkbox" id="conbiniGoodOnly"> 吉方位のコンビニだけ表示</label>
         <span id="conbiniStatus"></span>
+      </div>
+      <div class="places" id="placesBox">
+        <h4><span class="oct-mark"></span>登録した場所</h4>
+        <div class="p-sum" id="placesSum"></div>
+        <div class="place-list" id="placesList"></div>
       </div>
       <div class="note">東西南北を各30°、北東・南東・南西・北西を各60°として方位線を引いています。ピンクが吉方位、グレーが凶方位です。方位は真北（地図の上）を基準に、自宅の位置から見ています。点線の円は自宅から750m・1kmの目安です。750mが最低ライン、できれば1km以上離れた場所を選びましょう。<br>
       自宅の位置を決めたあと地図をクリックすると、その地点が自宅からどの方位・何mかを表示します。自宅のピンはドラッグで微調整でき、位置はこのブラウザの中だけに保存されます（外部には送信されません。住所や行き先を検索するときだけ、入力した言葉が国土地理院・OpenStreetMapの検索サービスに送られます）。<br>
@@ -1661,6 +1687,7 @@ function initMap(){
   bases[Object.keys(bases)[0]].addTo(map);
   L.control.layers(bases, null, {collapsed:false}).addTo(map);
   conbiniLayer = L.layerGroup().addTo(map);
+  placesLayer = L.layerGroup().addTo(map);
   sectorLayer = L.layerGroup().addTo(map);
   map.on('zoomend', drawSectors);
   if(home){ placeHome(home.lat, home.lng, false); }
@@ -1669,6 +1696,7 @@ function initMap(){
     destCands = []; destQuery = ''; placeDest(e.latlng, '');
   });
   updateMapStatus();
+  renderPlaces();
 }
 function homeIcon(){ return L.divIcon({className:'', html:'<div class="home-pin"></div>', iconSize:[30,30], iconAnchor:[15,30]}); }
 function placeHome(lat,lng){
@@ -1720,6 +1748,7 @@ function drawSectors(){
     L.marker(destPoint(h.lat,h.lng,180+off-8,r), {icon:L.divIcon({className:'', html:`<span style="font-size:11px;color:#C4436B;font-weight:700;background:rgba(255,255,255,.8);padding:0 4px;border-radius:4px;">${t}</span>`, iconSize:[0,0]}), interactive:false}).addTo(sectorLayer);
   });
   renderConbini();
+  renderPlaces();
   // 方位ラベル
   const zoom = map.getZoom();
   const labelR = Math.max(200, 720 * Math.pow(2, 15-zoom));
@@ -1786,6 +1815,7 @@ function renderDestResult(j){
       <div class="dm-dir">${DIR_LABEL[j.dir]}<small>${branch}・${Math.round(j.brBoard)}°</small></div>
       <div class="dm-name">${destName ? esc(destName) : '選んだ地点'}</div>
       <div class="dm-line">自宅から <b>${DIR_LABEL[j.dir]}</b> の方角、約 <b>${km}</b>　${boardName}：${v}${near?`<div class="dm-note">${near}</div>`:''}</div>
+      <div class="dm-act">${(()=>{ const ll = destMarker && destMarker.getLatLng(); const sp = ll && findPlace(ll.lat, ll.lng); return sp ? `<span class="saved">★「${esc(sp.name)}」として登録済み</span>` : '<button type="button" class="btn small" data-act="saveplace">★ この場所を登録</button>'; })()}</div>
     </div>${cands}${destQuery ? `<div class="dest-cands">探している場所と違うときは：${gmapsHelp(destQuery, true)}</div>` : ''}`;
 }
 document.getElementById('destResult').addEventListener('click', e=>{
@@ -1821,6 +1851,82 @@ function toCands(list, near){
   return list.map(x=>({lat:+x.lat, lng:+x.lon, name:candName(x), rank:rank(x), imp:x.importance||0,
                        d: near ? map.distance(near, L.latLng(+x.lat, +x.lon)) : 0}));
 }
+// ---------- 登録した場所（よく行く場所） ----------
+const PLACES_KEY = 'kigaku_places';
+let placesLayer = null;
+function loadPlaces(){ try{ const a = JSON.parse(localStorage.getItem(PLACES_KEY)||'[]'); return Array.isArray(a) ? a.filter(p=>isFinite(p.lat)&&isFinite(p.lng)) : []; }catch(e){ return []; } }
+function savePlaces(a){ try{ localStorage.setItem(PLACES_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }
+function findPlace(lat,lng){ return loadPlaces().find(p=>Math.abs(p.lat-lat)<0.0002 && Math.abs(p.lng-lng)<0.0002); }
+function kmTxt(d){ return d>=1000 ? (d/1000).toFixed(1)+' km' : Math.round(d)+' m'; }
+function renderPlaces(){
+  const list = document.getElementById('placesList'), sum = document.getElementById('placesSum');
+  if(!list) return;
+  const places = loadPlaces();
+  if(placesLayer) placesLayer.clearLayers();
+  if(!places.length){
+    sum.textContent = '';
+    list.innerHTML = '<p class="placeholder" style="padding:6px 0;margin:0;text-align:left">まだ登録した場所はありません。「行きたい場所を探す」や地図のクリックで目的地を出して、「この場所を登録」を押すと、ここに並びます。</p>';
+    return;
+  }
+  const home = homeMarker ? homeMarker.getLatLng() : null;
+  const boardName = {day:'日盤',month:'月盤',year:'年盤',group:'一緒に出かける人'}[document.getElementById('mapBoard').value];
+  const rows = places.map(p=>{ const j = home ? judgePoint(L.latLng(p.lat,p.lng)) : null; return {p, j}; });
+  const goods = rows.filter(r=>r.j && r.j.board && r.j.s.kind==='good' && r.j.dist>=750);
+  sum.innerHTML = !home ? '自宅を設定すると、方角・距離・吉凶が表示されます。'
+    : `表示中の盤（${boardName}）で吉方位にある場所：` + (goods.length ? goods.map(r=>`<b>${esc(r.p.name)}</b>`).join('、') : 'なし');
+  list.innerHTML = rows.map(({p,j})=>{
+    const kind = j && j.board ? j.s.kind : 'none';
+    const branch = j ? (CORNER_DIRS.includes(j.dir) ? (j.half==='a'?DIR_BRANCHES[j.dir][0]:DIR_BRANCHES[j.dir][1]) : DIR_BRANCHES[j.dir][0]) : '';
+    const v = !j ? '' : !j.board ? '' : kind==='good' ? `<span class="dm-v good">◎ ${j.s.text}</span>` : kind==='ng' ? `<span class="dm-v ng">× ${j.s.text}</span>` : '<span class="dm-v none">吉凶の印なし</span>';
+    return `<div class="prow ${kind==='good'?'good':''}" data-id="${esc(p.id)}">
+      <div class="pd">${j ? DIR_LABEL[j.dir] : '－'}<small>${j ? branch+'・'+Math.round(j.brBoard)+'°' : ''}</small></div>
+      <div class="pn"><b>${esc(p.name)}</b><div class="pm">${j ? '自宅から約 '+kmTxt(j.dist) : ''} ${v}</div></div>
+      <div class="pa"><button type="button" class="btn ghost small" data-pact="show">地図で見る</button><button type="button" class="btn ghost small" data-pact="rename">名前を変える</button><button type="button" class="btn ghost small danger" data-pact="del">削除</button></div>
+    </div>`;
+  }).join('');
+  if(placesLayer){
+    rows.forEach(({p,j})=>{
+      const kind = j && j.board ? j.s.kind : 'none';
+      L.marker([p.lat,p.lng], {icon:L.divIcon({className:'', html:`<span class="place-pin ${kind}">${esc(p.name)}</span>`, iconSize:[0,0]}), zIndexOffset:400})
+        .on('click', ()=>{ destCands=[]; destQuery=''; placeDest(L.latLng(p.lat,p.lng), p.name); })
+        .addTo(placesLayer);
+    });
+  }
+}
+function addPlaceFromDest(){
+  if(!destMarker) return;
+  const ll = destMarker.getLatLng();
+  if(findPlace(ll.lat, ll.lng)) return;
+  const def = (destName || '').replace(/（[^）]*）$/, '').trim() || '登録した場所';
+  const name = prompt('登録する名前を入れてください（例：実家、よく行くカフェ）', def);
+  if(name === null) return;
+  const places = loadPlaces();
+  places.push({id:'pl'+Date.now().toString(36), name: name.trim() || def, lat: ll.lat, lng: ll.lng, savedAt: Date.now()});
+  if(!savePlaces(places)){ alert('保存できませんでした（このブラウザでは保存領域が使えません）'); return; }
+  renderPlaces(); placeDest(ll);
+}
+document.getElementById('destResult').addEventListener('click', e=>{
+  if(e.target.closest('[data-act="saveplace"]')) addPlaceFromDest();
+});
+document.getElementById('placesList').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-pact]'); if(!b) return;
+  const id = b.closest('.prow').dataset.id;
+  let places = loadPlaces(); const p = places.find(x=>x.id===id); if(!p) return;
+  if(b.dataset.pact==='show'){
+    destCands=[]; destQuery='';
+    const ll = L.latLng(p.lat,p.lng);
+    placeDest(ll, p.name);
+    if(homeMarker) map.fitBounds(L.latLngBounds([homeMarker.getLatLng(), ll]).pad(0.25), {maxZoom:15}); else map.setView(ll, 15);
+    document.getElementById('destResult').scrollIntoView({block:'center'});
+  } else if(b.dataset.pact==='rename'){
+    const n = prompt('新しい名前', p.name); if(n===null || !n.trim()) return;
+    p.name = n.trim(); savePlaces(places); renderPlaces();
+  } else if(b.dataset.pact==='del'){
+    if(!confirm(`「${p.name}」を登録から削除しますか？`)) return;
+    savePlaces(places.filter(x=>x.id!==id)); renderPlaces();
+    if(destMarker) placeDest(destMarker.getLatLng());
+  }
+});
 // 貼り付けられた緯度・経度／Googleマップのアドレスを読み取る
 let destQuery = '';
 function parseLatLng(q){
