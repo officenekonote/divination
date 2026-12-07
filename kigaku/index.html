@@ -1937,14 +1937,62 @@ function renderConbini(){
 }
 document.getElementById('conbiniBtn').addEventListener('click', loadConbini);
 document.getElementById('conbiniGoodOnly').addEventListener('change', renderConbini);
+// 現在地：最大10秒間、いちばん誤差の小さい位置を待つ。誤差が大きいとき（パソコンなど）は自宅に保存せず、確認してもらう
+const GEO_OK_M = 150; // この誤差（m）以内なら、そのまま自宅に設定
+let geoPreview = null, geoPending = null;
+function clearGeoPreview(){ if(geoPreview && map){ map.removeLayer(geoPreview); } geoPreview = null; }
+function fmtAcc(m){ return m >= 1000 ? (m/1000).toFixed(1)+' km' : Math.round(m)+' m'; }
 document.getElementById('geoBtn').addEventListener('click', ()=>{
-  if(!navigator.geolocation){ alert('この端末では現在地を取得できません。'); return; }
-  document.getElementById('mapStatus').textContent = '現在地を取得しています…';
-  navigator.geolocation.getCurrentPosition(
-    p=>setHome(p.coords.latitude, p.coords.longitude),
-    ()=>{ document.getElementById('mapStatus').textContent = '現在地を取得できませんでした。住所検索か地図クリックで設定してください。'; },
-    {enableHighAccuracy:true, timeout:10000}
+  const st = document.getElementById('mapStatus');
+  if(!navigator.geolocation){ st.textContent = 'この端末では現在地を取得できません。住所検索か地図クリックで設定してください。'; return; }
+  if(!map) return;
+  clearGeoPreview(); geoPending = null;
+  st.textContent = '現在地を取得しています（10秒ほどかかることがあります）…';
+  let best = null, lastErr = null, done = false, wid = null, timer = null;
+  const finish = ()=>{
+    if(done) return; done = true;
+    if(wid !== null) navigator.geolocation.clearWatch(wid);
+    clearTimeout(timer);
+    if(!best){
+      st.textContent = (lastErr && lastErr.code === 1)
+        ? '位置情報の利用が許可されていません。ブラウザの設定で許可するか、住所検索・地図クリックで設定してください。'
+        : '現在地を取得できませんでした。住所検索か地図クリックで設定してください。';
+      return;
+    }
+    const lat = best.coords.latitude, lng = best.coords.longitude, acc = best.coords.accuracy || 99999;
+    geoPreview = L.layerGroup([
+      L.circle([lat,lng], {radius:acc, color:'#3E7FBF', weight:1.5, fillColor:'#3E7FBF', fillOpacity:.08, interactive:false}),
+      L.circleMarker([lat,lng], {radius:7, color:'#fff', weight:2, fillColor:'#3E7FBF', fillOpacity:1, interactive:false})
+    ]).addTo(map);
+    if(acc <= GEO_OK_M){
+      setHome(lat, lng);
+      st.innerHTML = `現在地を自宅に設定しました（誤差 約${fmtAcc(acc)}）。ずれている場合は、家のピンをドラッグして合わせてください。`;
+      setTimeout(clearGeoPreview, 8000);
+      return;
+    }
+    geoPending = {lat, lng};
+    map.fitBounds(geoPreview.getLayers()[0].getBounds(), {maxZoom:15});
+    st.innerHTML = `<b>現在地の誤差が大きいため、自宅には設定していません（誤差 約${fmtAcc(acc)}）。</b>青い円のどこかが現在地です。パソコンなどGPSのない端末では、Wi-Fiや回線の情報から位置を推定するため、実際の場所から大きくずれることがあります。住所検索か「地図をクリックして自宅を設定」で設定するのがおすすめです。<br>
+      <button type="button" class="btn ghost small" data-geo="use" style="margin-top:6px">それでもこの位置を自宅にする</button>
+      <button type="button" class="btn ghost small" data-geo="cancel" style="margin-top:6px">やめる</button>`;
+  };
+  wid = navigator.geolocation.watchPosition(
+    p=>{ if(!best || p.coords.accuracy < best.coords.accuracy) best = p;
+         if(p.coords.accuracy <= 30) finish(); else if(p.coords.accuracy <= GEO_OK_M) setTimeout(finish, 2000); },
+    err=>{ lastErr = err; if(err.code === 1) finish(); },
+    {enableHighAccuracy:true, maximumAge:0, timeout:12000}
   );
+  timer = setTimeout(finish, 10000);
+});
+document.getElementById('mapStatus').addEventListener('click', e=>{
+  const b = e.target.closest('[data-geo]'); if(!b) return;
+  const pend = geoPending; geoPending = null; clearGeoPreview();
+  if(b.dataset.geo === 'use' && pend){
+    setHome(pend.lat, pend.lng);
+    document.getElementById('mapStatus').innerHTML = '推定した現在地を自宅に設定しました。家のピンをドラッグして、正しい場所に合わせてください。';
+  } else {
+    updateMapStatus();
+  }
 });
 async function searchAddress(){
   const q = document.getElementById('addrInput').value.trim();
