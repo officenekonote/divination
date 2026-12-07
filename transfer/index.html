@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d1840">
+<meta name="robots" content="noindex">
+<title>パソコン・スマホで引き継ぐ｜占い</title>
+<meta name="description" content="占いのページに保存した人や場所を、パソコンとスマホの間で引き継ぎます。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f8,#121019);--surface:light-dark(#fff,#1c1926);--sunk:light-dark(#efecf5,#252131);--ink:light-dark(#221d33,#efeaf7);--muted:light-dark(#6b6480,#b0a8c4);--line:light-dark(#e3dfec,#332e45);
+ --accent:light-dark(#3b3796,#a9a5ff);--accent-ink:light-dark(#fff,#14132a);--good:light-dark(#2f7d4f,#8fd1a8);--warn:light-dark(#a0602c,#f0b27a);
+ --f-display:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;--f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--f-body)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 56px}
+.banner{margin-top:16px;border-radius:18px;background:linear-gradient(135deg,#1d1840,#3b3796);color:#fff;padding:26px 28px}
+.eyebrow{font-size:12px;letter-spacing:.24em;color:#e3c27c;font-weight:700}
+.banner h1{font:800 clamp(26px,4.6vw,36px)/1.25 var(--f-display);letter-spacing:.08em;margin:4px 0 6px}
+.banner p{margin:0;font-size:14px;color:#ddd8ee}
+.back{display:inline-block;margin:14px 0 0;font-size:14px;color:var(--accent);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+.card.hi{border:1.5px solid var(--accent)}
+.card h2{font:700 19px/1.4 var(--f-display);margin:0 0 8px;letter-spacing:.04em}
+.card p{margin:0 0 8px;font-size:14.5px}
+.muted{color:var(--muted);font-size:13px}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0 4px}
+.inv div{background:var(--sunk);border-radius:10px;padding:8px 12px;font-size:13.5px}
+.inv b{font-family:var(--f-display);font-size:15px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);padding:8px 20px;font:700 15px var(--f-body);cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.qr{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:12px}
+.qr .code{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);line-height:0}
+.qr .code svg{width:220px;height:220px;display:block}
+.steps{margin:0;padding-left:1.3em;font-size:14px}
+.steps li{margin:2px 0}
+.url{width:100%;font:12px/1.5 ui-monospace,monospace;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);resize:vertical;min-height:70px;margin-top:10px}
+.msg{font-size:14px;font-weight:700;color:var(--good);margin-top:8px;min-height:1.5em}
+.msg.warn{color:var(--warn)}
+.choice{display:grid;gap:8px;margin-top:10px}
+.choice label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14px}
+.choice input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px}
+.choice b{display:block}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:14px}
+.links a{color:var(--accent);font-weight:700}
+footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
+</style></head><body>
+<main class="wrap">
+<header class="banner"><div class="eyebrow">URANAI</div><h1>パソコン・スマホで引き継ぐ</h1><p>占いのページに保存した人・自宅・登録した場所などを、ほかの端末に引き継ぎます。</p></header>
+<a class="back" href="../">← 占いの一覧へ</a>
+
+<!-- 受け取ったとき -->
+<section class="card hi" id="importCard" hidden>
+  <h2>引き継ぎデータを受け取りました</h2>
+  <p id="impSummary"></p>
+  <div class="inv" id="impInv"></div>
+  <div class="choice">
+    <label><input type="radio" name="mode" value="merge" checked><span><b>この端末の内容とまとめる（おすすめ）</b><span class="muted">保存した人や場所は、重ならないように足し合わせます。自宅の位置など1つしかないものは、送られてきた内容にします。</span></span></label>
+    <label><input type="radio" name="mode" value="replace"><span><b>送られてきた内容で置き換える</b><span class="muted">この端末の占いの保存内容を、送られてきた内容と同じにします。</span></span></label>
+  </div>
+  <div class="row"><button type="button" class="btn" id="impBtn">この端末に取り込む</button><button type="button" class="btn ghost" id="impCancel">取り込まない</button></div>
+  <div class="msg" id="impMsg"></div>
+  <div class="links" id="impLinks" hidden></div>
+</section>
+
+<!-- 送るとき -->
+<section class="card">
+  <h2>この端末の保存内容</h2>
+  <div class="inv" id="inv"></div>
+  <p class="muted" id="invNone" hidden>この端末には、まだ占いの保存内容がありません。</p>
+</section>
+
+<section class="card" id="sendCard">
+  <h2>ほかの端末へ送る</h2>
+  <ol class="steps">
+    <li>下の「引き継ぎ用のQRコードを作る」を押します。</li>
+    <li><b>パソコン → スマホ</b>：スマホのカメラでQRコードを読み取ると、このページが開きます。「この端末に取り込む」を押せば完了です。</li>
+    <li><b>スマホ → パソコン</b>：「アドレスを共有」でLINEやメールの<b>自分あて</b>に送り、パソコンでそのアドレスを開きます。</li>
+  </ol>
+  <div class="row"><button type="button" class="btn" id="mkBtn">引き継ぎ用のQRコードを作る</button></div>
+  <div id="out" hidden>
+    <div class="qr"><div class="code" id="qr"></div>
+      <div><p style="margin:0 0 6px"><b>スマホのカメラで読み取ってください。</b></p><p class="muted" id="qrNote" style="margin:0"></p>
+        <div class="row"><button type="button" class="btn ghost" id="copyBtn">アドレスをコピー</button><button type="button" class="btn ghost" id="shareBtn" hidden>アドレスを共有</button></div>
+      </div></div>
+    <textarea class="url" id="url" readonly aria-label="引き継ぎ用のアドレス"></textarea>
+    <p class="muted" style="margin-top:8px">このアドレスやQRコードには、生年月日・自宅の位置などがそのまま入っています。<b>自分以外の人には送らないでください。</b>（中身はインターネット上のどこにも保存されず、アドレスを開いた端末の中で読み取ります）</p>
+  </div>
+  <div class="msg" id="sendMsg"></div>
+</section>
+
+<footer>引き継ぐのは、この占いサイト（西洋占星術・四柱推命・九星氣学・算命学・紫微斗数・宿曜占星術・インド占星術・マヤ暦・数秘術）がブラウザに保存した内容だけです。自動では同期しないので、片方で追加や変更をしたら、もう一度引き継いでください。QRコードの作成には qrcode-generator（Kazuhiko Arase、MIT License）を使っています。</footer>
+</main>
+
+<script>
+// この占いサイトが使う保存キー（前方一致）
+const APPS = [
+  {name:'西洋占星術', href:'../horoscope/', keys:['hs-']},
+  {name:'四柱推命', href:'../bazi/', keys:['koyomi-']},
+  {name:'九星氣学', href:'../kigaku/', keys:['kigaku_']},
+  {name:'算命学', href:'../sanmeigaku/', keys:['sanmei-']},
+  {name:'紫微斗数', href:'../ziwei/', keys:['zw-']},
+  {name:'宿曜占星術', href:'../sukuyo/', keys:['sukuyo-']},
+  {name:'インド占星術', href:'../jyotish/', keys:['jyotish-','jyo-']},
+  {name:'マヤ暦', href:'../maya/', keys:['maya-']},
+  {name:'数秘術', href:'../numerology/', keys:['suhi-']},
+];
+const $ = id => document.getElementById(id);
+const appOf = k => APPS.find(a=>a.keys.some(p=>k.startsWith(p)));
+function ourKeys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(appOf(k)) out.push(k); } }catch(e){} return out.sort(); }
+function snapshot(){ const d={}; for(const k of ourKeys()){ d[k]=localStorage.getItem(k); } return d; }
+
+// 保存内容の要約（アプリごとの件数）
+function countOf(v){ try{ const x=JSON.parse(v); if(Array.isArray(x)) return x.length; }catch(e){} return 0; }
+function summarize(d){
+  return APPS.map(a=>{
+    const ks=Object.keys(d).filter(k=>appOf(k)===a); if(!ks.length) return null;
+    const parts=[];
+    if(a.name==='九星氣学'){
+      if(d.kigaku_people) parts.push(`保存した人 ${countOf(d.kigaku_people)}人`);
+      if(d.kigaku_places) parts.push(`登録した場所 ${countOf(d.kigaku_places)}か所`);
+      if(d.kigaku_home) parts.push('自宅の位置');
+      if(!parts.length && d.kigaku_saved_star) parts.push('わたしの星');
+    } else {
+      const n = ks.map(k=>countOf(d[k])).reduce((s,x)=>s+x,0);
+      if(n) parts.push(`保存した人 ${n}件`);
+    }
+    if(!parts.length) parts.push('設定など');
+    return {a, text: parts.join('・')};
+  }).filter(Boolean);
+}
+function invHtml(list){ return list.map(x=>`<div><b>${x.a.name}</b>${x.text}</div>`).join(''); }
+function renderInv(){ const s=summarize(snapshot()); $('inv').innerHTML=invHtml(s); $('invNone').hidden=!!s.length; $('mkBtn').disabled=!s.length; }
+
+// 圧縮して、アドレスの # 以降に入れる（# 以降はサーバーに送られない）
+const b64u = {
+  enc: bytes => { let s=''; bytes.forEach(b=>s+=String.fromCharCode(b)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  dec: str => { const s=atob(str.replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(s, c=>c.charCodeAt(0)); }
+};
+async function pack(obj){
+  const raw = new TextEncoder().encode(JSON.stringify({v:1, t:Date.now(), d:obj}));
+  if('CompressionStream' in window){
+    const z = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+    return 'z' + b64u.enc(new Uint8Array(z));
+  }
+  return 'j' + b64u.enc(raw);
+}
+async function unpack(s){
+  const kind = s[0], bytes = b64u.dec(s.slice(1));
+  let raw = bytes;
+  if(kind==='z'){ raw = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
+  else if(kind!=='j') throw new Error('形式が違います');
+  const o = JSON.parse(new TextDecoder().decode(raw));
+  if(!o || o.v!==1 || typeof o.d!=='object') throw new Error('形式が違います');
+  for(const k of Object.keys(o.d)){ if(!appOf(k) || typeof o.d[k]!=='string') delete o.d[k]; }
+  return o;
+}
+
+// QRコード（qrcode-generator を必要なときだけ読み込む）
+function loadQr(){ return new Promise((ok,ng)=>{ if(window.qrcode) return ok(); const s=document.createElement('script'); s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'; s.onload=ok; s.onerror=()=>ng(new Error('QRコードの部品を読み込めませんでした')); document.head.appendChild(s); }); }
+
+$('mkBtn').addEventListener('click', async ()=>{
+  $('sendMsg').textContent=''; $('sendMsg').className='msg';
+  const url = location.origin + location.pathname + '#d=' + await pack(snapshot());
+  $('url').value = url; $('out').hidden = false;
+  $('shareBtn').hidden = !navigator.share;
+  try{
+    await loadQr();
+    const qr = qrcode(0,'L'); qr.addData(url); qr.make();
+    $('qr').innerHTML = qr.createSvgTag({cellSize:4, margin:2, scalable:true});
+    $('qr').parentElement.hidden = false;
+    $('qrNote').textContent = `（データの長さ：${url.length}文字）`;
+  }catch(e){
+    $('qr').parentElement.hidden = false;
+    $('qr').innerHTML = '<div style="width:220px;padding:20px;line-height:1.6;color:#555;font-size:13px">QRコードにするには内容が多すぎるか、QRコードの部品を読み込めませんでした。下のアドレスを「コピー」や「共有」で送ってください。</div>';
+    $('qrNote').textContent = '';
+  }
+});
+$('copyBtn').addEventListener('click', async ()=>{
+  try{ await navigator.clipboard.writeText($('url').value); $('sendMsg').textContent='アドレスをコピーしました。自分あてのLINEやメールに貼り付けて送ってください。'; }
+  catch(e){ $('url').select(); $('sendMsg').textContent='下のアドレスを選択しました。コピーして送ってください。'; }
+});
+$('shareBtn').addEventListener('click', async ()=>{ try{ await navigator.share({title:'占いの引き継ぎ（自分用）', url:$('url').value}); }catch(e){} });
+
+// 受け取り
+function isSame(x,y){
+  if(x && y && typeof x==='object' && typeof y==='object'){
+    if(x.id!=null && y.id!=null && x.id===y.id) return true;
+    const strip = o => { const c={...o}; for(const f of ['id','savedAt','isMe','ts','time','updatedAt','createdAt']) delete c[f]; return JSON.stringify(c); };
+    return strip(x)===strip(y);
+  }
+  return JSON.stringify(x)===JSON.stringify(y);
+}
+function mergeValue(local, inc){
+  if(local==null) return inc;
+  let a,b; try{ a=JSON.parse(local); b=JSON.parse(inc); }catch(e){ return inc; }
+  if(Array.isArray(a) && Array.isArray(b)){
+    const out=[...a];
+    for(const x of b){ if(!out.some(y=>isSame(x,y))) out.push(x); }
+    // 「わたし（★）」は1人だけに
+    let me=false; for(const o of out){ if(o && typeof o==='object' && 'isMe' in o){ if(o.isMe && me) o.isMe=false; else if(o.isMe) me=true; } }
+    return JSON.stringify(out);
+  }
+  return inc; // 1つしかない設定（自宅の位置など）は送られてきた内容にする
+}
+let incoming = null;
+async function checkHash(){
+  const m = location.hash.match(/^#d=([A-Za-z0-9_-]+)$/);
+  if(!m) return;
+  $('importCard').hidden = false;
+  try{
+    incoming = await unpack(m[1]);
+    const s = summarize(incoming.d);
+    const when = new Date(incoming.t);
+    $('impSummary').textContent = `${when.getMonth()+1}月${when.getDate()}日 ${when.getHours()}:${String(when.getMinutes()).padStart(2,'0')} に作られた引き継ぎデータです。中身は次のとおりです。`;
+    $('impInv').innerHTML = invHtml(s) || '<div>保存内容がありません</div>';
+    $('importCard').scrollIntoView({block:'start'});
+  }catch(e){
+    $('impSummary').textContent = '引き継ぎデータを読み取れませんでした。アドレスが途中で切れていないか確かめて、もう一度送ってください。';
+    $('impBtn').disabled = true;
+  }
+}
+$('impBtn').addEventListener('click', ()=>{
+  if(!incoming) return;
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  try{
+    if(mode==='replace'){ for(const k of ourKeys()) localStorage.removeItem(k); }
+    for(const [k,v] of Object.entries(incoming.d)){ localStorage.setItem(k, mode==='replace' ? v : mergeValue(localStorage.getItem(k), v)); }
+  }catch(e){ $('impMsg').className='msg warn'; $('impMsg').textContent='取り込めませんでした（この端末では保存領域が使えません）。'; return; }
+  history.replaceState(null, '', location.pathname); // アドレスから引き継ぎデータを消す
+  $('impMsg').className='msg'; $('impMsg').textContent='取り込みました。それぞれの占いのページを開くと、保存した内容が表示されます。';
+  $('impBtn').disabled = true; $('impCancel').hidden = true;
+  const used = summarize(incoming.d).map(x=>x.a);
+  $('impLinks').innerHTML = used.map(a=>`<a href="${a.href}">${a.name}を開く →</a>`).join('');
+  $('impLinks').hidden = false;
+  renderInv();
+});
+$('impCancel').addEventListener('click', ()=>{ history.replaceState(null,'',location.pathname); $('importCard').hidden = true; incoming = null; });
+
+renderInv();
+checkHash();
+window.addEventListener('hashchange', checkHash);
+</script>
+</body></html>
