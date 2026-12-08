@@ -933,7 +933,7 @@ const HEX={},BYNUM={};
 const bits=TRG[o.lo].b+TRG[o.up].b;HEX[bits]=o;BYNUM[o.no]=o}}
 const POS=[["初爻","物事の始まり・足元","まだ表に出ていない準備段階。動き出す前の心構えが問われます。時期を問うなら、すぐではなく準備が整ってから。"],["二爻","内側の中心・現場","内卦の中心で、身近な人・家庭・現場の力。協力者を得やすく、穏やかに進めれば通りやすい位置。"],["三爻","内から外への境目","内卦の終わりで、行き過ぎや焦りが出やすい不安定な位置。慎重さが鍵。"],["四爻","外への入り口・上の人の近く","外の世界に踏み出す所。上に立つ人の側近の位置で、進むか控えるかの判断が問われます。"],["五爻","中心・最も力のある位置","君位。全体の中心で、決断と実行の時。正しく臨めば最も成果が出やすい位置。"],["上爻","終わり・極まり","物事が極まり、行き過ぎや終わり、次への転換を示します。引き際や区切りを考える時。"]];
 const NUM=["初","二","三","四","五","上"];
-const yaoName=(i,y)=>{const t=y?"九":"六";return i===0?"初"+t:i===5?"上"+t:t+NUM[i]};
+const yaoName=i=>POS[i][0];
 const $=id=>document.getElementById(id);
 const tl=n=>`https://tankyuu.net/eki/iching${n}.html`;
 const jl=n=>`https://joe.g1.xrea.com/kaisetsu/k${String(n).padStart(2,'0')}.html`;
@@ -988,7 +988,7 @@ $('verdict').innerHTML=`<div class="v ${V.c}">${V.t}</div><h3>${V.h}</h3><div><p
 if(st.chg<0){$('yao').innerHTML=`<div class="ladder">${ladder(-1)}</div><div><h3 class="ytitle">変爻なし</h3><p>色違いのコインがない場合は、本卦の卦辞だけで判断します。答えは本卦のメッセージを読んでください。之卦は出ません。</p></div>`}
 else{const i=st.chg,L=H.lines[i],y=st.lines[i],P=POS[i];const sei=(i%2===0)===!!y,chu=i===1||i===4,ou=st.lines[i]!==st.lines[(i+3)%6];
 const lab=['凶','注意','中','吉','大吉'][L.s+2];
-$('yao').innerHTML=`<div class="ladder">${ladder(i)}</div><div><h3 class="ytitle">${yaoName(i,y)}<small>${P[0]}・${P[1]}</small></h3>
+$('yao').innerHTML=`<div class="ladder">${ladder(i)}</div><div><h3 class="ytitle">${yaoName(i,y)}<small>${P[1]}</small></h3>
 <div class="kanbun">${L.k}</div><p><b>読み：</b>${L.r}</p>
 <div class="wline"><h4>ライン ${'①②③④⑤⑥'[i]}（ウィルヘルム版）</h4><div class="poem">${BOOK[H.no].L[i]}</div></div>
 <div class="chips"><span class="chip g">爻の吉凶：${lab}</span><span class="chip">${sei?'位が正しい（正）':'位が正しくない（不正）'}</span>${chu?'<span class="chip">中を得る</span>':''}<span class="chip">${ou?'応あり（'+NUM[(i+3)%6]+'爻と呼応）':'応なし'}</span></div>
