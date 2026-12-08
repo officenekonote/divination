@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7a1c1f">
+<title>易占</title>
+<meta name="claude:search" content="6枚のコインで易を立てる占いツール。コインの表裏と、色の違う1枚（変爻）の位置を画面で選ぶと、本卦・変爻の爻辞・之卦・錯卦・綜卦・互卦と、YES／NOの判定が出ます。赤を基調にした和風の占いノートで、周易・六十四卦・コイン占い・擲銭法の一種です。">
+<meta name="description" content="10円玉と100円玉、6枚のコインで易を立て、本卦・変爻・之卦・錯卦・綜卦・互卦とYES／NOの答え、冬至占で翌年の運勢を読み解きます。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="易占">
+<meta property="og:title" content="易占｜6枚のコインで立てる易">
+<meta property="og:description" content="10円玉と100円玉、6枚のコインで易を立て、本卦・変爻・之卦・錯卦・綜卦・互卦とYES／NOの答え、冬至占で翌年の運勢を読み解きます。">
+<meta property="og:url" content="https://officenekonote.github.io/uranai/eki/">
+<meta property="og:image" content="https://officenekonote.github.io/uranai/eki/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+/* VOICE: 静かで品のある占いノート。数秘術・宿曜などと同じシリーズ
+   IDEA: 机に縦に並べた6枚のコインが、そのまま易の卦になる
+   PICTURE: 夜の朱色のバナーに硬貨と爻。結果では大きな卦と、変爻に朱の印
+   COLOUR and TYPE: 朱赤を主役に、シリーズ共通の金を差し色。明朝見出し＋Playfairの数字
+   LAYOUT: 左にコイン盤、右に答え。下に変爻・本卦・四つの卦・履歴 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf4f2,#1a0e0d);--surface:light-dark(#ffffff,#251514);--sunk:light-dark(#f7e6e2,#321c1a);
+  --ink:light-dark(#33181a,#f8ebe9);--muted:light-dark(#7a5a58,#c7a9a6);--line:light-dark(#efd6d1,#4d2c29);
+  --accent:light-dark(#b5262b,#f08a86);--accent-ink:light-dark(#ffffff,#2a0c0c);--gold:light-dark(#9a7426,#d8b36a);
+  --gold-t:light-dark(#f6ecd2,#352d18);--red-t:light-dark(#fbe0dd,#3f1f1d);
+  --yes:light-dark(#1f7a4d,#7fd3a5);--no:light-dark(#9a2a2a,#f29a9a);
+  --f-display:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-num:"Playfair Display","Shippori Mincho B1",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--f-body);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.35;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 56px}
+.banner{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;background:#5a1517;color:#fff3f2;min-height:220px;display:flex;align-items:flex-end}
+.banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.banner .txt{position:relative;padding:28px 28px 26px;display:flex;flex-direction:column;gap:6px;max-width:620px}
+.banner h1{font-size:clamp(30px,5vw,42px);letter-spacing:.1em;color:#fff;line-height:1.1}
+.banner p{margin:0;font-size:14px;color:#f6d6d3;max-width:30em}
+.banner .eyebrow{font-size:12px;letter-spacing:.2em;color:#e3c27c;font-weight:700}
+@media(max-width:560px){.banner .txt{padding:20px}.banner .coins{display:none}}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;margin-top:16px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+@media(max-width:480px){.card{padding:16px 14px}}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.lbl,.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:10px}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer;min-height:44px}
+.note{font-size:13px;color:var(--muted);margin:0}
+/* themes */
+.themes{display:flex;flex-wrap:wrap;gap:6px}
+.themes button{font-size:14px;font-weight:700;background:var(--surface);color:var(--muted);border:1.5px solid var(--line);border-radius:999px;padding:4px 14px}
+.themes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.vdom{grid-column:1/-1;display:grid;gap:6px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.vdom div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px}
+@media(max-width:520px){.vdom div{grid-template-columns:minmax(0,1fr);gap:0}}
+.fk>*:not(.mini){grid-column:2}.fk .mini{grid-column:1;grid-row:1/span 6}
+@media(max-width:420px){.fk{grid-template-columns:minmax(0,1fr)}.fk>*:not(.mini){grid-column:1}.fk .mini{grid-row:auto}}
+.vdom b{color:var(--accent)}
+.doms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:600px){.doms{grid-template-columns:minmax(0,1fr)}}
+.dom{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.dom h4{font-size:15px;color:var(--gold);margin-bottom:2px}
+.dom p{margin:0;font-size:14px}
+.dom.on{border-color:var(--accent);background:var(--red-t)}
+.dom.on h4{color:var(--accent)}
+.fk .td{font-size:13px;background:var(--sunk);border-radius:8px;padding:6px 10px;margin-top:6px}
+.fk .td b{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+/* fortune */
+.fc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--sunk);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.fc .wx{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:12px;padding:8px 14px}
+.fc .wx small{display:block;font-size:11px;color:var(--muted)}
+.fc .wx b{font-family:var(--f-display);font-size:18px;white-space:nowrap}
+.fc h4{font-size:15px;color:var(--accent)}.fc p{margin:2px 0 0;max-width:66ch}
+@media(max-width:560px){.fc{grid-template-columns:minmax(0,1fr)}.fc .wx{justify-self:start}}
+.alines{display:grid;gap:6px}
+.al{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.al>b{font-family:var(--f-display);color:var(--muted)}
+.al .k{font-family:var(--f-display);font-size:15px}
+.al p{margin:0;font-size:14px;color:var(--muted)}
+.al .j{font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 8px;white-space:nowrap}
+.al.on{border-color:var(--accent);background:var(--red-t)}.al.on>b{color:var(--accent)}.al.on p{color:var(--ink)}
+.dom.tj{grid-column:1/-1}
+/* book */
+.poem{white-space:pre-line;font-family:var(--f-display);font-size:16px;line-height:1.9}
+.wb{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.wb .src{font-size:12px;color:var(--muted);margin:0 0 8px;max-width:none}
+.wbg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.wbg{grid-template-columns:minmax(0,1fr)}}
+.wbc{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
+.wbc h4{font-size:15px;color:var(--gold);margin-bottom:4px}
+.wbc.full{grid-column:1/-1}
+.wbc details summary{cursor:pointer;font-family:var(--f-display);font-weight:700;color:var(--gold);min-height:32px}
+.wline{background:var(--red-t);border-radius:12px;padding:12px 16px;margin-top:10px}
+.wline h4{font-size:14px;color:var(--accent);margin-bottom:4px}
+.hsub{font-family:var(--f-display);font-size:18px;color:var(--accent);margin-top:2px}
+.fk .sub{font-family:var(--f-display);font-size:14px;color:var(--accent)}
+.fk .poem{font-size:14px;line-height:1.75;margin-top:4px}
+/* coin board */
+.coinset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 4px}
+.cset{display:flex;align-items:center;gap:8px;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;font-size:14px;font-weight:700;line-height:1.35}
+.cset svg{width:28px;height:28px;flex:none;display:block}
+.cset small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.cset[aria-pressed=true]{border-color:var(--accent);background:var(--red-t)}
+.coinset label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.coinset .pick{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center}
+.coinset .pick svg{width:34px;height:34px;display:block}
+.coinset select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:44px;width:100%}
+.coinset .warn{grid-column:1/-1;font-size:12px;color:var(--accent);margin:0}
+@media(max-width:420px){.coinset{grid-template-columns:minmax(0,1fr)}}
+.board{display:grid;gap:6px;margin:6px 0 10px}
+.row{display:grid;grid-template-columns:62px 48px minmax(0,1fr) 74px;gap:10px;align-items:center;padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.row.chg{border-color:var(--accent);background:var(--red-t)}
+.row .pos{font-size:12px;line-height:1.35;color:var(--muted)}
+.row .pos b{display:block;font-family:var(--f-display);font-size:15px;color:var(--ink)}
+.coin{width:48px;height:48px;border-radius:50%;border:0;padding:0;background:none;min-height:0}
+.coin svg{width:48px;height:48px;display:block}
+.seg2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg2 button{border:0;background:none;font-size:13px;font-weight:700;color:var(--muted);padding:4px 2px;line-height:1.25;min-height:44px}
+.seg2 button small{display:block;font-weight:400;font-size:11px}
+.seg2 button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.chk{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:999px;background:var(--surface);padding:0 8px}
+.chk i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;flex:none}
+.chk[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.chk[aria-pressed=true] i{background:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
+@media(max-width:420px){.row{grid-template-columns:44px 40px minmax(0,1fr) 66px;gap:6px;padding:6px}.coin,.coin svg{width:40px;height:40px}.chk{padding:0 6px;font-size:12px;gap:4px}.chk i{width:13px;height:13px}.seg2 button small{font-size:10px}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.go{font-weight:700;font-size:16px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 24px}
+.go:hover{filter:brightness(1.08)}
+.ghost{font-size:14px;font-weight:700;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:8px 16px}
+.ghost:hover{background:var(--red-t)}
+.small{font-size:13px;font-weight:700;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.small:hover{border-color:var(--accent);color:var(--accent)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr)}.hero .big{max-width:170px;margin:0 auto}}
+.big svg{width:100%;height:auto;display:block}
+.q{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.q b{color:var(--ink);font-weight:700}
+.sample{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:0 10px;margin-left:6px}
+.hname{font-size:clamp(28px,4vw,38px);margin:4px 0 0;letter-spacing:.04em}
+.kana{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 12px;background:var(--bg)}
+.chip.g{border-color:var(--gold);color:var(--gold)}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--sunk)}
+.verdict .v{grid-row:span 2;font:700 26px/1 var(--f-display);padding:12px 14px;border-radius:12px;background:var(--accent);color:var(--accent-ink);text-align:center;white-space:nowrap}
+.verdict .v.y{background:var(--yes);color:var(--surface)}
+.verdict .v.n{background:var(--no);color:var(--surface)}
+.verdict .v.m{background:var(--gold);color:var(--surface)}
+.verdict h3{font-size:18px}
+.verdict p{margin:0;font-size:14px}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:8px}
+.meter span{height:6px;border-radius:3px;background:var(--line)}
+.meter span.on{background:var(--accent)}
+.meter-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+/* sections */
+.sec{margin-top:34px}
+.sec>h2{font-size:24px;margin-bottom:4px}
+.sec>.note{margin-bottom:14px}
+.yao{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px}
+@media(max-width:640px){.yao{grid-template-columns:minmax(0,1fr)}}
+.ladder{display:grid;gap:4px}
+.ladder div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--muted);padding:3px 8px;border-radius:8px}
+.ladder div.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.ladder b{font-family:var(--f-display)}
+.ytitle{font-size:22px}
+.ytitle small{font-size:14px;color:var(--muted);font-family:var(--f-body);font-weight:400;margin-left:8px}
+.kanbun{font-family:var(--f-display);font-size:18px;color:var(--accent);margin:8px 0 6px;padding-left:12px;border-left:3px solid var(--accent)}
+.yao p{margin:0 0 8px;max-width:62ch}
+.posbox{background:var(--sunk);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:8px}
+.posbox b{color:var(--gold)}
+.hexmsg p{margin:0 0 6px;max-width:64ch}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.four{grid-template-columns:minmax(0,1fr)}}
+.fk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fk .mini{grid-row:span 4}
+.fk .mini svg{width:64px;height:auto;display:block}
+.fk .role{font-size:12px;font-weight:700;color:var(--gold)}
+.fk h3{font-size:19px}
+.fk h3 small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.fk .how{font-size:12px;color:var(--muted)}
+.fk p{margin:2px 0 0;font-size:14px}
+.fk a,.yao a,.hero a{font-size:13px;color:var(--accent)}
+.fk.main{border-color:var(--accent)}
+.hist{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}
+.rec svg{width:36px;height:auto;display:block}
+.rec .t{font-weight:700;overflow-wrap:anywhere}
+.rec .m{font-size:13px;color:var(--muted)}
+.rec .acts{display:flex;gap:6px}
+@media(max-width:520px){.rec{grid-template-columns:36px minmax(0,1fr)}.rec .acts{grid-column:1/-1}}
+.empty{font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:14px}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acc details+details{border-top:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 18px;min-height:52px;font-weight:700}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none}
+.acc details[open] summary::after{transform:rotate(-135deg)}
+.acc .body{padding:0 18px 16px}
+.acc .body p,.acc .body li{max-width:66ch}
+.acc ol,.acc ul{margin:0 0 8px;padding-left:1.3em}
+.tbl{border-collapse:collapse;font-size:14px;width:100%}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+.tbl th{background:var(--sunk)}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+footer a{color:var(--accent)}
+footer{margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.flip{animation:flip .45s ease}@keyframes flip{from{transform:rotateY(90deg)}to{transform:none}}}
+@media(max-width:520px){.verdict{grid-template-columns:minmax(0,1fr)}.verdict .v{grid-row:auto;justify-self:start}}
+nav.ur-home{display:flex;padding:12px 0 4px;position:relative;z-index:2}
+.ur-home a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--ink,#222);font-size:14px;font-weight:600;text-decoration:none;line-height:1}
+.ur-home a:hover{border-color:var(--accent,#555);color:var(--accent,#555)}
+nav.ur-more{display:block;margin:44px auto 8px;padding-top:28px;border-top:1px solid var(--line,#ddd)}
+.ur-more h2{margin:0 0 14px;font-size:18px;letter-spacing:.06em;color:var(--ink,#222)}
+.ur-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ur-card{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px 8px 8px;border-radius:14px;color:var(--fg,#fff);text-decoration:none;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.ur-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.ur-card:focus-visible{outline:3px solid var(--accent,#555);outline-offset:2px}
+.ur-card img{width:40px;height:40px;flex:none;border-radius:10px;background:rgba(255,255,255,.14)}
+.ur-card span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ur-card b{font-size:15px;font-weight:700}
+.ur-card small{font-size:9.5px;letter-spacing:.12em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ur-more .ur-all{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--accent,#555);font-weight:600;font-size:14px}
+@media print{.ur-home,.ur-more{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ur-card{transition:none}.ur-card:hover{transform:none}}
+</style></head><body>
+<main class="wrap">
+<nav class="ur-home" aria-label="サイト内"><a href="../">← 占い一覧</a></nav>
+<header class="banner" style="margin-top:4px">
+  <svg viewBox="0 0 1000 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><radialGradient id="bg" cx="78%" cy="30%" r="80%"><stop offset="0" stop-color="#8f2a26"/><stop offset=".6" stop-color="#5a1517"/><stop offset="1" stop-color="#3a0c0e"/></radialGradient>
+    <radialGradient id="sv" cx="35%" cy="30%"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#a9a49a"/></radialGradient>
+    <radialGradient id="cu" cx="35%" cy="30%"><stop offset="0" stop-color="#f0b27a"/><stop offset="1" stop-color="#9a4f22"/></radialGradient></defs>
+    <rect width="1000" height="240" fill="url(#bg)"/>
+    <g fill="#e3c27c" opacity=".12"><rect x="560" y="30" width="300" height="14" rx="3"/><rect x="560" y="62" width="135" height="14" rx="3"/><rect x="725" y="62" width="135" height="14" rx="3"/><rect x="560" y="94" width="300" height="14" rx="3"/><rect x="560" y="126" width="300" height="14" rx="3"/><rect x="560" y="158" width="135" height="14" rx="3"/><rect x="725" y="158" width="135" height="14" rx="3"/><rect x="560" y="190" width="300" height="14" rx="3"/></g>
+    <g class="coins"><g transform="translate(920 37)"><circle r="15" fill="url(#sv)"/></g><g transform="translate(920 69)"><circle r="15" fill="url(#sv)"/></g><g transform="translate(920 101)"><circle r="15" fill="url(#cu)"/></g><g transform="translate(920 133)"><circle r="15" fill="url(#sv)"/></g><g transform="translate(920 165)"><circle r="15" fill="url(#sv)"/></g><g transform="translate(920 197)"><circle r="15" fill="url(#sv)"/></g></g>
+  </svg>
+  <div class="txt"><span class="eyebrow">I CHING · 6 COINS</span><h1>易占</h1>
+  <p>6枚のコインを縦に並べ、表裏と色の違う1枚（変爻）の位置から、本卦・変爻・之卦・錯卦・綜卦・互卦とYES／NOの答えを読み解きます</p></div>
+</header>
+
+<section class="stage">
+  <div class="card">
+    <div class="two">
+      <div class="field"><label for="q">占うこと（YES／NOで答えられる形に）</label><input id="q" autocomplete="off" placeholder="例：1月8日に東京へ行ってもよいか"></div>
+      <div class="field"><label for="dt">占った日</label><input id="dt" type="date"></div>
+    </div>
+    <div class="field"><span class="lbl">テーマ（選ぶと、そのテーマの読み方を中心に表示します）</span><div class="themes" id="themes"></div><p class="note" id="tjNote" hidden>冬至占：冬至の日に、翌年一年の運勢を占います。2026年の冬至は12月22日です。本卦が一年の流れ、変爻の位置が転機の時期（初爻＝1〜2月 … 上爻＝11〜12月、このツールでの目安）、之卦が年の後半の流れです。</p></div>
+    <div class="lbl">使うコイン（10円玉と100円玉の組み合わせ）</div>
+    <div class="coinset" id="coinset"></div>
+    <div class="lbl" style="margin-top:10px">コイン（上から並べた順に、表か裏か・色違いの1枚に印）</div>
+    <div class="board" id="board"></div>
+    <p class="note" style="margin-bottom:10px">表＝絵柄（陽 ━━━）、裏＝数字（陰 ━ ━）。コインをタップしても表裏が切り替わります。易は下から数えるので、いちばん下が初爻、いちばん上が上爻です。</p>
+    <div class="btns"><button class="go" id="read" type="button">読み解く</button><button class="ghost" id="shake" type="button">画面でコインを振る</button><button class="small" id="save" type="button">結果を保存</button><button class="small" id="copy" type="button">結果をコピー</button></div>
+  </div>
+
+  <section class="card" id="result" aria-live="polite">
+    <div class="hero">
+      <div class="big" id="big"></div>
+      <div>
+        <div class="q" id="qv"></div>
+        <div class="lbl" style="margin-top:8px">本卦</div>
+        <h2 class="hname" id="hname"></h2>
+        <div class="hsub" id="hsub"></div>
+        <div class="kana" id="hkana"></div>
+        <div class="chips" id="hchips"></div>
+      </div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </section>
+</section>
+
+<section class="sec" id="secYao">
+  <h2>変爻の読み</h2>
+  <p class="note">色の違う1枚の位置が、いまの状況と答えの焦点です。YES／NOは主にこの爻で判断します。</p>
+  <div class="card yao" id="yao"></div>
+</section>
+
+<section class="sec">
+  <h2>本卦のメッセージ</h2>
+  <p class="note">出た卦そのもの。いまの全体の流れ、基本のメッセージと、仕事・恋愛・お金・旅行／移動ごとの読み方です。</p>
+  <div class="card hexmsg" id="hexmsg"></div>
+</section>
+
+<section class="sec">
+  <h2>之卦・錯卦・綜卦・互卦</h2>
+  <p class="note">本卦をひっくり返したり、裏返したりして、別の角度から読みます。変爻を陰陽反転させるのは之卦だけで、ほかの3つは変爻を見ません。</p>
+  <div class="four" id="four"></div>
+</section>
+
+<section class="sec">
+  <h2>保存した占い</h2>
+  <p class="note">このブラウザにだけ保存されます。</p>
+  <div class="hist" id="hist"></div>
+</section>
+
+<section class="sec">
+  <h2>立て方と読み方</h2>
+  <div class="acc">
+    <details open><summary>コインの準備と並べ方</summary><div class="body"><ol>
+      <li>コインを6枚用意します。同じ種類5枚と、色の違う1枚（100円玉5枚と10円玉1枚、または10円玉5枚と100円玉1枚）。色違いの1枚が変爻になります。画面の「使うコイン」でどちらかを選べます。</li>
+      <li>迷いがあるときに使います。手に入る情報をもとに考え抜き、「こうするなら結果がどうなっても後悔しない」という道を頭の中にはっきり思い描いてから立てます。</li>
+      <li>問いを心の中ではっきり決めます。「●月○日に東京へ行ってもよいか」のように、YES／NOで答えられる形がおすすめです。</li>
+      <li>6枚を両手で包んでよく振り、上から順に縦一列に並べます。</li>
+      <li>上から1枚目＝上爻、6枚目（いちばん下）＝初爻です。易は下から数え、氣は下から立ち上がります。</li>
+      <li>絵柄の面が表（陽・一本線）、数字の面が裏（陰・二つに割れた線）。色違いのコインの行に「変爻」の印をつけます。</li>
+    </ol></div></details>
+    <details><summary>変爻の位置の意味</summary><div class="body"><div class="scroll"><table class="tbl" id="posTbl"></table></div></div></details>
+    <details><summary>YES／NOの判定について</summary><div class="body">
+      <p>判定は、変爻の爻辞の吉凶をいちばん重く見て、本卦の勢いを少し加えて決めています。変爻がない場合は本卦だけで判断します。</p>
+      <p>易は「今このまま進むとどうなるか」を示すものです。NOが出ても、時期や方法、関わる人を変えれば答えが変わることがあります。気になるときは条件を変えた問いで、日をあらためて占ってください。同じ問いを何度も続けて占うのは避けます（山水蒙「再三すれば瀆る」）。</p>
+    </div></details>
+    <details><summary>八卦の象意と九星（後天定位）</summary><div class="body"><div class="scroll"><table class="tbl" id="trgTbl"></table></div><p class="note" style="margin-top:8px">易の世界は氣学の世界であり、氣学は易の世界。上卦・下卦の九星から、方位や人の気質に結びつけて読むこともできます。八卦のくわしい解説は<a href="https://joe.g1.xrea.com/kaisetsu/8k.html" style="color:var(--accent)">太極・陰陽・八卦の解説（joe.g1.xrea.com）</a>へ。</p></div></details>
+  </div>
+</section>
+
+<nav class="ur-more" aria-labelledby="ur-more-h"><h2 id="ur-more-h">ほかの占いも見る</h2><div class="ur-grid"><a class="ur-card" href="../horoscope/" style="--c1:#1b1844;--c2:#3b3796"><img src="../horoscope/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>西洋占星術</b><small>HOROSCOPE</small></span></a><a class="ur-card" href="../bazi/" style="--c1:#173328;--c2:#2f6b52"><img src="../bazi/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>四柱推命</b><small>SHICHU SUIMEI</small></span></a><a class="ur-card" href="../kigaku/" style="--c1:#4a2310;--c2:#b5602a"><img src="../kigaku/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>九星氣学</b><small>KYUSEI KIGAKU</small></span></a><a class="ur-card" href="../sanmeigaku/" style="--c1:#173f6b;--c2:#2f6a9a"><img src="../sanmeigaku/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>算命学</b><small>SANMEIGAKU</small></span></a><a class="ur-card" href="../ziwei/" style="--c1:#231f4f;--c2:#4a3f8c"><img src="../ziwei/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>紫微斗数</b><small>ZI WEI DOU SHU</small></span></a><a class="ur-card" href="../sukuyo/" style="--c1:#e8b100;--c2:#ffdc4f;--fg:#3a2800;--en:#5a3e00"><img src="../sukuyo/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>宿曜占星術</b><small>SUKUYO</small></span></a><a class="ur-card" href="../jyotish/" style="--c1:#8a3412;--c2:#c25a1c"><img src="../jyotish/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>インド占星術</b><small>JYOTISH</small></span></a><a class="ur-card" href="../maya/" style="--c1:#1f5a52;--c2:#2e8a76"><img src="../maya/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>マヤ暦</b><small>MAYAN CALENDAR</small></span></a><a class="ur-card" href="../numerology/" style="--c1:#7a2a5e;--c2:#c25488"><img src="../numerology/favicon.svg" alt="" width="40" height="40" loading="lazy"><span><b>数秘術</b><small>NUMEROLOGY</small></span></a></div><a class="ur-all" href="../">すべての占いを一覧で見る →</a><a class="ur-all" href="../transfer/" style="margin-left:18px">パソコン・スマホで保存内容を引き継ぐ →</a></nav>
+<footer>コインの表裏と保存した占いは、お使いのブラウザの中だけで扱います。占いの結果は、迷ったときに考えを整えるヒントとしてお使いください。</footer>
+<div class="toast" id="toast"></div>
+</main>
+
+<script>
+{
+const TRG={"乾":{b:"111",n:"天",s:"六白金星",f:"父",q:"剛健・積極",p:"目上・リーダー・社長",l:"大都市・官庁・高層ビル",w:"晴れ"},
+"兌":{b:"110",n:"沢",s:"七赤金星",f:"少女（三女）",q:"喜び・口・語らい",p:"若い女性・話し上手",l:"飲食店・娯楽の場・池",w:"曇り（雨の前）"},
+"離":{b:"101",n:"火",s:"九紫火星",f:"中女（次女）",q:"明るさ・美・つく",p:"芸術家・華やかな人・学者",l:"劇場・美容院・図書館",w:"晴れ"},
+"震":{b:"100",n:"雷",s:"三碧木星",f:"長男",q:"動く・驚き・響く",p:"若者・勢いのある人",l:"放送局・電気・音の出る場所",w:"雷・晴れ"},
+"巽":{b:"011",n:"風",s:"四緑木星",f:"長女",q:"入る・従う・行き来",p:"商売人・旅人・迷いがちな人",l:"商店・道・空港",w:"風"},
+"坎":{b:"010",n:"水",s:"一白水星",f:"中男（次男）",q:"険しさ・悩み・流れる",p:"苦労人・思索家・病人",l:"水辺・地下・裏通り",w:"雨・雪"},
+"艮":{b:"001",n:"山",s:"八白土星",f:"少男（三男）",q:"止まる・どっしり",p:"子ども・頑固な人",l:"山・家・倉庫・門",w:"曇り"},
+"坤":{b:"000",n:"地",s:"二黒土星",f:"母",q:"柔順・受け容れる",p:"母・大衆・働き手",l:"田畑・郊外・平地",w:"曇り"}};
+const RAW=`1|乾為天|けんいてん|乾乾|天・創造・剛健|元いに亨る、貞しきに利ろし。天の運行のように力強く、勢いと創造力に満ちた時。ただし強すぎて独走すると失敗します。志を正しく保てば大きく通ります。|1
+潜龍用うる勿れ|水中に潜む龍。実力を蓄える段階で、今は表に出て動かない方がよい。|-1
+見龍田に在り、大人を見るに利ろし|龍が地上に現れる。力のある人に会い、引き立てを得るとよい。|2
+君子終日乾乾し、夕べに惕若たり、厲うけれど咎无し|一日中励み、夜も気を引き締める。危うい立場だが、慎重なら問題なし。|0
+或いは躍りて淵に在り、咎无し|跳ぶか留まるか迷う時。状況をよく見て進退を選べば咎はない。|0
+飛龍天に在り、大人を見るに利ろし|龍が天を飛ぶ最盛期。思い切って進んでよい。協力者も得られる。|2
+亢龍悔い有り|昇りつめた龍は後悔する。行き過ぎに注意し、引き際を考える時。|-2
+2|坤為地|こんいち|坤坤|大地・受容・従順|牝馬の貞に利ろし。先んずれば迷い、後るれば主を得る。自分が先頭に立つより、よき導き手に従い支える側に回ると吉。西南に朋を得ます。|1
+霜を履みて堅氷至る|霜を踏めばやがて厚い氷の季節が来る。小さな兆しを見逃さず、早めに備えを。|-1
+直方大なり、習わずして利ろしからざる无し|素直で正しく大らか。自然体で臨めば何事もうまく運ぶ。|2
+章を含みて貞にすべし、或いは王事に従うも成す无くして終り有り|才能を内に秘めて控えめに。手柄を求めず務めれば、よい結果に終わる。|1
+嚢を括る、咎も无く誉れも无し|袋の口を締めるように慎む。目立たず静かにしていれば無難。|-1
+黄裳、元いに吉|黄色の裳は謙虚な徳の象徴。控えめに中庸を守れば大吉。|2
+龍野に戦う、其の血玄黄|陰が極まり龍と争う。対立が激しくなり双方が傷つく。張り合わないこと。|-2
+3|水雷屯|すいらいちゅん|坎震|産みの苦しみ|元いに亨る、貞しきに利ろし。往く攸有るに用うる勿れ。芽が地面を割って出ようとする苦しみの時。焦らず足場を固め、協力者を得ることが先です。|-1
+磐桓たり、貞に居るに利ろし、侯を建つるに利ろし|進みかねて行きつ戻りつ。無理に動かず、仲間と基盤を作るとよい。|0
+屯如たり邅如たり、馬に乗りて班如たり|進もうにも進めない。今は話がまとまらないが、時を待てば通じる。急がない。|-1
+鹿に即くに虞无し、惟林中に入る|案内人なしに鹿を追い、林に迷い込む。準備のない深追いはやめる。|-2
+馬に乗りて班如たり、婚媾を求めて往けば吉|一人では進めないが、相手や協力者を求めて行けば吉。人の力を借りて進む。|2
+其の膏を屯す、小貞は吉、大貞は凶|恵みが行き渡らない。小さなことはよいが、大きな事を強行すると凶。|-1
+馬に乗りて班如たり、泣血漣如たり|進退窮まって涙する苦境。今は無理をせず立て直しを。|-2
+4|山水蒙|さんすいもう|艮坎|未熟・啓蒙|亨る。我童蒙に求むるに匪ず、童蒙我に求む。霧の中のように、まだ物事がはっきり見えない時。よき師に学び、謙虚に教えを請えば道が開けます。|0
+蒙を発くには人を刑するに用うるに利ろし|未熟さを正すには、ある程度の決まりが必要。ただし縛りすぎは失敗のもと。|0
+蒙を包む、吉|未熟な者を包み込む寛容さが吉。受け入れる姿勢で進めてよい。|2
+女を取るに用うる勿れ、躬を有たず|目先の利に飛びつき自分を見失う。その話には乗らない方がよい。|-2
+蒙に困しむ、吝|助けや学びの機会から離れて行き詰まる。独りよがりをやめ、助言を求めて。|-1
+童蒙、吉|素直な子どものように教えを受け入れる。謙虚に人を頼れば吉。|2
+蒙を撃つ、寇を為すに利ろしからず、寇を禦ぐに利ろし|厳しく正す時だが、攻めに出るより守りに徹するのがよい。|0
+5|水天需|すいてんじゅ|坎乾|待つ|孚有り、光いに亨る、貞しくして吉、大川を渉るに利ろし。雨雲が天にかかり、雨を待つ時。必ず時は来るので、焦らず力を養って待てば吉です。|1
+郊に需つ、恒を用うるに利ろし|まだ遠くで待つ段階。いつも通りの暮らしを続ければ問題なし。今は動かない。|0
+沙に需つ、小しく言有り、終に吉|少し近づき、小言や噂も出るが、最終的には吉。|1
+泥に需つ、寇の至るを致す|ぬかるみに踏み込み災いを招く。進み過ぎ。慎重に身を守って。|-1
+血に需つ、穴より出ず|危険の渦中で待つ。逆らわずに従って、その場から抜け出すこと。|-1
+酒食に需つ、貞しくして吉|ご馳走を前に悠々と待つ。準備は整っている。正しく待てば吉。|2
+穴に入る、速かざるの客三人来る有り、之を敬すれば終に吉|思わぬ来訪者や援助が来る。丁寧に迎えれば最終的に吉。|1
+6|天水訟|てんすいしょう|乾坎|争い・訴え|孚有りて窒がる、惕れて中すれば吉、終うれば凶。大川を渉るに利ろしからず。意見の対立が起こる時。途中で和解すれば吉、最後まで争えば凶。大きな冒険は避けます。|-1
+事とする所を永くせず、小しく言有るも終に吉|争いを長引かせない。多少言われても早めに引けば吉。|1
+訟に克たず、帰りて逋る|争っても勝てない。退いて身を引けば災いを免れる。|-1
+旧徳に食む、貞しけれども厲うし、終に吉|これまでの立場や蓄えを守る。出しゃばらなければ吉。|0
+訟に克たず、復りて命に即き、渝わりて貞に安んずれば吉|争いを思いとどまり、方針を改めて落ち着けば吉。|1
+訟、元いに吉|公正な裁き手が現れ、正しい側が通る。大吉。|2
+或いは之に鞶帯を錫うも、終朝に三たび之を褫わる|争って得た褒美は一日で三度奪われる。勝っても益はない。|-2
+7|地水師|ちすいし|坤坎|軍・統率|貞し、丈人なれば吉にして咎无し。人を率いて事に当たる時。正しい大義と、経験ある指導者のもとでなら成功します。規律が要です。|0
+師出ずるに律を以てす、否らずんば臧きも凶|始めは規律と段取りが肝心。乱れたまま出れば凶。|-1
+師に在りて中す、吉にして咎无し|中心となって指揮をとる。信任を得て吉。|2
+師或いは尸を輿う、凶|力不足の者が指揮をとり失敗。任せる人や方法を誤らないで。|-2
+師左き次る、咎无し|一歩退いて陣を構える。無理をせず退くのは正しい判断。|0
+田に禽有り、言を執るに利ろし、咎无し|大義名分があるなら動いてよい。ただし任せる人を選んで。|1
+大君命有り、国を開き家を承く、小人は用うる勿れ|成果を得て報われる。人選を誤らなければよい結果。|1
+8|水地比|すいちひ|坎坤|親しむ・協力|吉。原ねて筮し、元永貞にして咎无し。後るる夫は凶。人と親しみ助け合う時。ためらわず早めに輪に加わることが大切です。|1
+孚有りて之に比す、咎无し|誠実な心で親しめば問題なし。思わぬ幸運も来る。|2
+之に比すること内よりす、貞しくして吉|心の内からの信頼で結びつく。自分を見失わなければ吉。|2
+之に比するに人に匪ず|親しむ相手を誤る。その付き合いは距離を置いた方がよい。|-2
+外之に比す、貞しくして吉|外の優れた人に親しみ従う。正しくすれば吉。|1
+比を顕かにす、王三駆を用いて前禽を失う|公明正大に人を集める。去る者は追わずでよい。吉。|2
+之に比するに首无し、凶|親しむ機会を逃し、出遅れて孤立する。凶。|-2
+9|風天小畜|ふうてんしょうちく|巽乾|小さく止める・足止め|亨る。密雲雨ふらず、我が西郊よりす。雲は厚いが雨はまだ降らない。小さな障害で足止めされる時。少しずつ蓄えて時を待ちます。|0
+復ること道よりす、何ぞ其れ咎あらん、吉|本来の道に引き返す。それで問題なし、吉。|1
+牽きて復る、吉|仲間と連れ立って引き返す。無理に進まなければ吉。|1
+輿輻を説く、夫妻反目す|車輪がはずれて進めない。身内とのいさかいに注意。|-2
+孚有り、血去り惕れ出ず、咎无し|誠意をもって臨めば、心配事が去り問題なし。|1
+孚有りて攣如たり、富むに其の隣を以てす|誠意で結ばれ、周囲とともに豊かになる。協力で吉。|2
+既に雨ふり既に処る|ついに雨が降り落ち着く。ここで止めておく。これ以上進むと凶。|0
+10|天沢履|てんたくり|乾兌|虎の尾を履む|虎の尾を履むも人を咥わず、亨る。危険な相手や状況でも、礼儀と柔らかさをもって慎重に進めば無事に通ります。|0
+素履して往く、咎无し|飾らず素直に進む。初心のままなら問題なし。|1
+道を履むこと坦坦たり、幽人貞にして吉|平らな道を淡々と進む。欲を出さず静かに行けば吉。|2
+眇にして能く視、跛にして能く履む、虎の尾を履みて人を咥う、凶|力不足なのに過信して進み、虎にかまれる。凶。やめる。|-2
+虎の尾を履む、愬愬たれば終に吉|危ない場面だが、恐れ慎んで進めば最後は吉。|1
+夬めて履む、貞しけれども厲うし|決断して進むが、強引さには危うさが伴う。|-1
+履むを視て祥を考う、其れ旋れば元いに吉|これまでの歩みを振り返り、整え直せば大吉。|2
+11|地天泰|ちてんたい|坤乾|安泰・通じる|小往き大来る、吉にして亨る。天地の気が交わり、物事が順調に通じる時。ただし泰平はずっとは続きません。好調なうちに備えを。|2
+茅を抜くに茹たり、其の彙を以てす、征けば吉|仲間と連なって進めば吉。動いてよい。|2
+荒を包み、用て河を馮渉す|大らかに受け入れ、大胆に進む。偏らなければ吉。|2
+平らかにして陂かざる无く、往きて復らざる无し|好調にも陰りが見え始める。正しく守れば問題なし。|0
+翩翩として富めりとせず、其の隣を以てす|謙虚に人と協力する。おごらなければよい。|1
+帝乙妹を帰がしむ、以て祉あり元いに吉|立場を越えた良縁や協力。大吉。|2
+城隍に復る、師を用うる勿れ|泰平が崩れ始める。動かず守りに。無理をすると恥をかく。|-2
+12|天地否|てんちひ|乾坤|閉塞・通じない|之を否ぐは人に匪ず、君子の貞に利ろしからず、大往き小来る。天地が交わらず、物事が通じない時。表に出ず、力を蓄えて時を待ちます。|-2
+茅を抜くに茹たり、貞しくして吉|仲間と共に身を守り、正しくしていれば吉。今は動かない。|0
+包承す、小人は吉、大人は否にして亨る|上におもねれば一時は得をするが、志ある人は今は我慢の時。|-1
+羞を包む|恥ずべきことを内に抱える。立場に合わないことは控える。|-2
+命有り、咎无し|天命を得て閉塞が解け始める。仲間とともに動いてよい。|1
+否を休む、大人は吉|閉塞を止める。油断せず慎重さを保てば吉。|2
+否を傾く、先には否がり後には喜ぶ|閉塞がひっくり返る。はじめは苦しいが、後に喜び。|2
+13|天火同人|てんかどうじん|乾離|同志・協力|人に同じくするに野に于てす、亨る。大川を渉るに利ろし。私心を離れ、広く人と志を同じくすれば大事も成ります。公正な連携が鍵です。|2
+人に同じくするに門に于てす、咎无し|門を出て広く人と交わる。問題なし。|1
+人に同じくするに宗に于てす、吝|身内ばかりで固まる。偏った付き合いは失敗のもと。|-1
+戎を莽に伏せ、其の高陵に升る、三歳興らず|争いを構えて様子をうかがうが、三年たっても機は来ない。やめる。|-2
+其の墉に乗るも攻むる克わず、吉|攻めようとして思いとどまる。引けば吉。|1
+人に同じくするに先には号咷して後には笑う|はじめは泣き叫ぶほど苦労するが、のちに同志と出会い笑う。|1
+人に同じくするに郊に于てす、悔い无し|大きな成果はないが後悔もない。|0
+14|火天大有|かてんたいゆう|離乾|大いに有つ・豊かさ|元いに亨る。太陽が天高く照らし、多くを所有する盛運の時。謙虚さを忘れず、善を広めれば大いに通ります。|2
+害に交わる无し、咎に匪ず、艱しめば咎无し|まだ害に関わっていない。苦労を忘れず慎重にすれば問題なし。|0
+大車以て載す、往く攸有り、咎无し|大きな車に荷を載せて進む。任されたことを果たせる。進んでよい。|2
+公用て天子に亨せらる、小人は克わず|得たものを公のために差し出せば認められる。私欲は禁物。|1
+其の彭んなるに匪ず、咎无し|盛んさを誇らず控えめに。そうすれば問題なし。|1
+厥の孚交如たり、威如たれば吉|誠意で人と交わり、威厳も保てば吉。|2
+天より之を祐く、吉にして利ろしからざる无し|天の助けがある。何をしても吉。|2
+15|地山謙|ちざんけん|坤艮|謙虚|亨る、君子終り有り。高い山が地の下にへりくだる。謙虚であれば、最後には必ずよい結果を得ます。|2
+謙謙たる君子、用て大川を渉る、吉|謙虚の上にも謙虚。困難も乗り越えられる。吉。|2
+鳴謙、貞しくして吉|謙虚さが評判となる。正しくして吉。|2
+労謙す、君子終り有り、吉|功労があっても謙虚。皆が従い、最後まで吉。|2
+利ろしからざる无し、謙を撝う|謙虚さを発揮すれば何でもうまくいく。|1
+富まず其の隣を以てす、用て侵伐するに利ろし|謙虚さだけでなく、時には断固とした行動も必要。|1
+鳴謙、用て師を行り邑国を征するに利ろし|身近なところを正すのにはよい。大きく出るのは控えめに。|0
+16|雷地豫|らいちよ|震坤|喜び・準備|侯を建て師を行るに利ろし。雷が地上に出て万物が喜ぶ時。楽しみつつも、あらかじめ準備しておけば事は順調です。|1
+鳴豫、凶|喜びを吹聴して浮かれる。凶。|-2
+石に介たり、日を終えず、貞しくして吉|石のように堅く、兆しを見てすぐ動く。吉。|2
+盱豫、悔ゆ|上の顔色をうかがって楽を求める。後悔する。|-1
+由豫、大いに得る有り|喜びの中心となる。疑わずに進めば大いに得る。|2
+貞にして疾む、恒にして死せず|病を抱えつつ持ちこたえる。無理せず現状維持。|-1
+冥豫、成るも渝わる有れば咎无し|楽しみに溺れる。今改めれば問題なし。|-1
+17|沢雷随|たくらいずい|兌震|従う|元いに亨る、貞しきに利ろし、咎无し。時の流れや良き人に従うことで道が開ける時。自分を押し通さないことです。|1
+官渝わる有り、貞しくして吉、門を出でて交われば功有り|状況が変わる。外に出て人と交われば成果あり。|2
+小子に係りて丈夫を失う|つまらないものにこだわり、大事なものを失う。選択に注意。|-1
+丈夫に係りて小子を失う、随いて求むる有れば得|大きなものを選び小さなものを捨てる。求めれば得る。|1
+随いて獲る有り、貞しけれども凶|得るものはあるが、出過ぎると疑われる。誠意を示せば咎なし。|-1
+嘉に孚あり、吉|よいもの、よい人への誠実な信頼。吉。|2
+之に拘係し、乃ち従いて之を維ぐ|固く結ばれる強い信頼関係。誠を尽くせば吉。|1
+18|山風蠱|さんぷうこ|艮巽|腐敗・立て直し|元いに亨る、大川を渉るに利ろし。甲に先だつこと三日、甲に後るること三日。器の中に虫がわくような乱れ。前後をよく考えて改めれば、大きく通ります。|0
+父の蠱を幹す、子有れば考咎无し|親の代からの問題を正す。危ういが最後は吉。|1
+母の蠱を幹す、貞にす可からず|柔らかい問題を正す。厳しすぎずに。|0
+父の蠱を幹す、小しく悔い有れど大咎无し|強引に正して少し後悔するが、大きな問題はない。|0
+父の蠱を裕にす、往けば吝を見る|問題を先送りする。このまま進めば恥をかく。|-2
+父の蠱を幹す、用て誉れあり|人の力を得て立て直し、名誉を得る。|2
+王侯に事えず、其の事を高尚にす|世事から離れ、志を高く保つ。今は表に出ない。|0
+19|地沢臨|ちたくりん|坤兌|臨む・勢いの到来|元いに亨る、貞しきに利ろし。八月に至りて凶有り。春に向かう勢いのある時。積極的に臨んでよいが、盛りはいずれ衰えることを忘れずに。|2
+咸じて臨む、貞しくして吉|心を通わせて臨む。正しく進めば吉。|2
+咸じて臨む、吉にして利ろしからざる无し|人と通じ合い、何をしてもよい。吉。|2
+甘く臨む、利ろしき攸无し、既に之を憂えば咎无し|甘い言葉で臨む。気づいて改めれば問題なし。|-1
+至りて臨む、咎无し|真心で臨む。問題なし。|1
+知もて臨む、大君の宜しきなり、吉|知恵をもって人に任せて臨む。吉。|2
+敦く臨む、吉にして咎无し|手厚く臨む。吉。|2
+20|風地観|ふうちかん|巽坤|観る・観察|盥いて薦めず、孚有りて顒若たり。物事をよく観察し、また人に観られる時。すぐ動くより、全体をよく見て、内面を整えることです。|0
+童観、小人は咎无し、君子は吝|子どものような浅い見方。表面だけで判断しない。|-1
+闚い観る、女の貞に利ろし|すきまから覗く狭い視野。大きな判断には向かない。|-1
+我が生を観て進退す|自分のこれまでを省みて進退を決める。慎重に。|0
+国の光を観る、用て王に賓たるに利ろし|よい環境や人を見る。招かれて活躍できる。吉。|2
+我が生を観る、君子なれば咎无し|自分の行いを振り返る。正しければ問題なし。|1
+其の生を観る、君子なれば咎无し|人々の様子を見て、自らを正す。問題なし。|0
+21|火雷噬嗑|からいぜいごう|離震|噛み砕く|亨る、獄を用うるに利ろし。口の中の邪魔物を噛み砕いて通じさせる。障害をはっきり取り除けば、物事が通じます。|0
+校を履きて趾を滅る、咎无し|小さな過ちで軽くとがめられる。早めに懲りれば問題なし。|0
+膚を噬みて鼻を滅る、咎无し|勢い余ってやりすぎるが、問題なし。|1
+腊肉を噬みて毒に遇う、小しく吝なれど咎无し|干し肉で毒に当たる。少し嫌な目にあうが大事なし。|-1
+乾胏を噬みて金矢を得、艱貞に利ろし、吉|固い骨付き肉を噛み、矢を得る。苦労して貫けば吉。|1
+乾肉を噬みて黄金を得、貞しけれど厲うし、咎无し|干し肉で黄金を得る。危うさを意識すれば問題なし。|1
+校を何いて耳を滅る、凶|重い首かせで耳まで隠れる。聞く耳を持たず凶。|-2
+22|山火賁|さんかひ|艮離|飾る|亨る、小しく往く攸有るに利ろし。山の下に火が照り、美しく飾る時。外見を整えるのはよいが、中身が伴わなければ意味がありません。小さなことなら吉。|0
+其の趾を賁り、車を舎てて徒す|車を捨てて歩く。見栄を張らず地道に。|1
+其の須を賁る|あごひげを飾る。上の人に付き従えばよい。|0
+賁如たり濡如たり、永貞なれば吉|美しく潤う。ずっと正しく保てば吉。|1
+賁如たり皤如たり、白馬翰如たり、寇するに匪ず婚媾せん|飾りを捨てて清らかに。相手は敵ではない、話はまとまる。|1
+丘園に賁る、束帛戔戔たり、吝なれども終に吉|質素な贈り物。見劣りするが最後は吉。|1
+白く賁る、咎无し|飾らず素のまま。問題なし。|1
+23|山地剥|さんちはく|艮坤|剥がれる・崩れる|往く攸有るに利ろしからず。陰が下から陽を剥ぎ取り、最後の一本が残る時。動くと損をします。今は静かに守り、時を待ちます。|-2
+牀を剥ぐに足を以てす、貞を蔑ぼす、凶|寝台の脚から崩れていく。土台が崩れ始めている。凶。|-2
+牀を剥ぐに弁を以てす、貞を蔑ぼす、凶|崩れが寝台の枠まで進む。凶。|-2
+之を剥す、咎无し|悪い仲間から離れる。それで問題なし。|0
+牀を剥ぐに膚を以てす、凶|崩れが身に及ぶ。危険。動かない。|-2
+魚を貫き宮人を以て寵せらる、利ろしからざる无し|順序立てて人をまとめれば、よい結果に。|1
+碩果食われず、君子は輿を得|大きな果実が残る。希望が残り、再生の兆し。|1
+24|地雷復|ちらいふく|坤震|復る・再出発|亨る、出入疾无く、朋来りて咎无し。七日にして来復す。冬至の一陽来復。陽が戻り始める再スタートの時。焦らず少しずつ進めます。|1
+遠からずして復る、悔いに祗ること无し、元いに吉|すぐに引き返す。誤りに早く気づいて大吉。|2
+休く復る、吉|立派な人にならって戻る。吉。|2
+頻りに復る、厲うけれど咎无し|何度も行きつ戻りつ。危ういが問題なし。|0
+中行して独り復る|周囲に流されず、一人正しい道に戻る。|1
+敦く復る、悔い无し|手厚く戻る。後悔なし。|1
+復るに迷う、凶|戻るべき時に迷う。災い。凶。|-2
+25|天雷无妄|てんらいむぼう|乾震|無心・自然体|元いに亨る、貞しきに利ろし。其れ正に匪ざれば眚有り。作為や欲を捨て、自然の流れに任せる時。下心があると思わぬ災いを招きます。|0
+无妄にして往けば吉|偽りなく自然に進めば吉。|2
+耕さずして穫り、菑せずして畬す|計算せず目の前のことをすれば、自然に結果が出る。|1
+无妄の災い|身に覚えのない災難。巻き込まれに注意。|-2
+貞にす可し、咎无し|今の立場を守れば問題なし。|0
+无妄の疾、薬すること勿れ、喜び有り|思いがけないトラブルも、余計な手を打たなければ自然に治まる。|1
+无妄にして行けば眚有り、利ろしき攸无し|自然体でも、今は動くと災い。動かない。|-2
+26|山天大畜|さんてんたいちく|艮乾|大きく蓄える|貞しきに利ろし、家食せずして吉、大川を渉るに利ろし。大きな力を蓄える時。外に出て働けば吉。大きな挑戦もできます。|1
+厲うき有り、已むに利ろし|危ないので止めておく。今は待つ。|-1
+輿輹を説く|車の軸を外して止まる。無理に進まない。|-1
+良馬逐う、艱貞に利ろし|名馬で駆ける。苦労を忘れず慎重に進めば吉。|1
+童牛の牿、元いに吉|若い牛の角に板をつける。早めに手を打てば大吉。|2
+豶豕の牙、吉|去勢した豚の牙。原因を抑えれば吉。|2
+何ぞ天の衢なる、亨る|天の大通り。障害がなくなり大いに通じる。|2
+27|山雷頤|さんらいい|艮震|養う・口|貞しくして吉。頤を観て自ら口実を求む。心と体をどう養うか、言葉と食を慎む時。正しく養えば吉です。|0
+爾の霊亀を舎て、我を観て頤を朶る、凶|自分の宝を捨て、人をうらやむ。凶。|-2
+顛に頤わる、経に払る、征けば凶|人に養ってもらおうとして道に反する。凶。|-2
+頤に払る、貞しけれども凶|養い方を誤る。長く続けない。凶。|-2
+顛に頤わる、吉|上の者が下に支えられる。賢者を求めて吉。|1
+経に払る、貞に居れば吉|常道に外れるが、正しく留まれば吉。大きなことは不可。|0
+由りて頤わる、厲うけれど吉|人々を養う中心。責任は重いが吉。大きな挑戦も可。|2
+28|沢風大過|たくふうたいか|兌巽|大いに過ぎる|棟撓む、往く攸有るに利ろし、亨る。梁がたわむほど負担が大きすぎる非常時。思い切った手を打つ必要があります。|-1
+藉くに白茅を用う、咎无し|白い茅を敷き、慎重にする。問題なし。|1
+枯楊稊を生ず、老夫其の女妻を得|枯れた柳に新芽。再生の兆し。吉。|2
+棟撓む、凶|梁がたわむ。無理が限界。凶。|-2
+棟隆し、吉|梁が持ち直す。支えがあり吉。|1
+枯楊華を生ず、老婦其の士夫を得|枯れた柳に花。一時の華やかさで長続きしない。|-1
+過ぎて渉り頂を滅す、凶なれど咎无し|無理に渡って溺れる。凶だが、志は責められない。|-2
+29|坎為水|かんいすい|坎坎|重なる困難・険難|孚有り、維れ心亨る、行けば尚ばるる有り。険しさが重なる時。誠意と信念を保ち、水が流れ続けるように粘り強く進めば道が開けます。|-2
+習坎、坎窞に入る、凶|穴の底に落ちる。凶。|-2
+坎に険有り、求めて小しく得|危険の中でも、小さなことなら得られる。|0
+来るも之くも坎坎たり、用うる勿れ|進んでも退いても危険。動かないで。|-2
+樽酒簋貳、缶を用う|質素な誠意を示す。真心で接すれば最後は問題なし。|0
+坎盈たず、既に平らかなるに祗る、咎无し|まだ満ちないが、平らになりつつある。問題なし。|1
+係ぐに徽纆を用い、叢棘に寘く、三歳得ず、凶|縄で縛られ茨の中。三年は得られない。凶。|-2
+30|離為火|りいか|離離|明るさ・つく|貞しきに利ろし、亨る。牝牛を畜えば吉。火は何かについて燃える。よき人・よき場に付き従い、明るく正しく保てば吉です。|1
+履むこと錯然たり、之を敬めば咎无し|足取りが乱れる。慎重に敬えば問題なし。|0
+黄離、元いに吉|中庸の明るさ。大吉。|2
+日昃くの離|日が傾く。盛りを過ぎる。嘆かず、楽しむ心を。|-1
+突如として其れ来如たり、焚如たり、死如たり、棄如たり|突然燃え上がり、すぐ消える。急な行動は凶。|-2
+涕を出すこと沱若たり、戚えて嗟若たり、吉|悲しみ嘆くが、その謙虚さゆえに吉。|1
+王用て出征す、嘉き有り|要点を押さえて動けば成果あり。|1
+31|沢山咸|たくさんかん|兌艮|感じる・感応|亨る、貞しきに利ろし、女を取れば吉。若い男女が心を通わせる時。素直に感じ合えば物事はうまく運びます。恋愛・縁談には吉。|2
+其の拇に咸ず|足の親指が動く。まだ感じ始めで、気持ちだけ。|0
+其の腓に咸ず、凶、居れば吉|ふくらはぎが動く。焦って動くと凶。留まれば吉。|-1
+其の股に咸ず、其の随うを執る、往けば吝|人につられて軽く動く。軽率に動くと恥。|-1
+貞しくして吉、悔い亡ぶ、憧憧として往来す|心が揺れ動く。正しく保てば吉。|1
+其の脢に咸ず、悔い无し|背中で感じる。影響は小さいが後悔はない。|0
+其の輔頬舌に咸ず|口先だけで感じる。言葉だけで中身がない。|-1
+32|雷風恒|らいふうこう|震巽|恒常・続ける|亨る、咎无し、貞しきに利ろし、往く攸有るに利ろし。変わらず続けることに価値がある時。今の方針を貫けば吉です。|1
+恒を浚くす、貞しけれど凶|いきなり深く求めすぎる。焦りは凶。|-2
+悔い亡ぶ|中庸を保てば後悔なし。|1
+其の徳を恒にせず、或いは之に羞を承く|方針がぶれて恥をかく。|-2
+田して禽无し|狩りに出ても獲物なし。場所や方法が違う。|-1
+其の徳を恒にす、貞し、婦人は吉、夫子は凶|従順を貫くのはよいが、決断すべき時には向かない。|0
+恒を振るう、凶|落ち着かず動き回る。凶。|-2
+33|天山遯|てんざんとん|乾艮|退く・逃れる|亨る、小しく貞しきに利ろし。陰の勢いが増し、身を引くべき時。うまく退くことで身を守れます。大きなことは控えます。|-1
+遯の尾なり、厲うし、往く攸有るに用うる勿れ|逃げ遅れ。危険。動かないで。|-2
+之を執うるに黄牛の革を用う|固く結ばれ離れられない。立場を守る。|0
+係遯、疾有りて厲うし|しがらみで退けない。危うい。|-1
+好みて遯る、君子は吉|好きなものも捨てて退く。思い切りが吉。|1
+嘉く遯る、貞しくして吉|見事に退く。正しくて吉。|2
+肥かに遯る、利ろしからざる无し|悠々と退く。すべてよし。|2
+34|雷天大壮|らいてんたいそう|震乾|大いに盛ん|貞しきに利ろし。勢いが盛んな時。ただし力任せに突進すると失敗します。正しさを保つことです。|1
+趾に壮んなり、征けば凶|足に力が入り突進。今進むと凶。|-2
+貞しくして吉|中庸を保てば吉。|2
+小人は壮を用い君子は罔を用う、羝羊藩に触れて其の角を羸しむ|雄羊が垣根に角を引っかける。力押しは失敗。|-2
+貞しくして吉、悔い亡ぶ、藩決けて羸しまず|垣根が開けて障害がなくなる。進んでよい。|2
+羊を易に喪う、悔い无し|勢いを失うが後悔はない。争わない。|0
+羝羊藩に触れ、退く能わず遂む能わず|進退窮まる。苦労を経れば吉。|-1
+35|火地晋|かちしん|離坤|進む・昇進|康侯用て馬を錫うこと蕃庶、昼日に三たび接す。太陽が地上に昇るように、順調に前進・昇進する時です。|2
+晋如たり摧如たり、貞しくして吉|進もうとして挫かれるが、正しく保てば吉。|0
+晋如たり愁如たり、貞しくして吉|進んで悩むが、正しくて吉。大きな助けを得る。|1
+衆允とす、悔い亡ぶ|皆に信頼される。後悔なし。|2
+晋如たり鼫鼠、貞しけれども厲うし|ねずみのように欲深く進む。危うい。|-2
+悔い亡ぶ、失得恤うる勿れ、往けば吉|損得を気にせず進めば吉。|2
+其の角に晋む、維れ用て邑を伐つ|進みすぎて頂点に。身近なことに限れば吉。|-1
+36|地火明夷|ちかめいい|坤離|明るさが傷つく|艱貞に利ろし。太陽が地中に沈む闇の時。才能を隠し、表立たずに耐えます。|-2
+明夷于に飛んで其の翼を垂る|翼を垂れて飛ぶ。身を隠し、早めに去る。|-1
+明夷左の股を夷る、用て拯うに馬壮んなれば吉|傷を負うが、強い助けがあり吉。|1
+明夷于に南狩して其の大首を得|根本の原因を捕らえる。焦らずに。|1
+左の腹に入り、明夷の心を獲て、門庭を出ず|闇の本質を知り、その場から去る。|0
+箕子の明夷、貞しきに利ろし|才能を隠して耐える。正しくして時を待つ。|0
+明らかならずして晦し|最後の闇。いずれ自滅する。今は動かない。|-2
+37|風火家人|ふうかかじん|巽離|家庭・身内|女の貞に利ろし。家庭や身内の秩序を整える時。外より内を大切にします。|1
+閑ぎて家に有り、悔い亡ぶ|初めに決まりを作って守る。後悔なし。|1
+遂ぐる攸无し、中饋に在り、貞しくして吉|家の中の務めに専念すれば吉。|2
+家人嗃嗃たり、厲しきを悔ゆれど吉|厳しすぎて悔やむが、だらしないよりは吉。|0
+家を富ます、大吉|家を豊かにする。大吉。|2
+王有家に仮る、恤うる勿れ、吉|家に誠をもって臨めば吉。心配いらない。|2
+孚有りて威如たり、終に吉|誠と威厳がある。最後は吉。|1
+38|火沢睽|かたくけい|離兌|そむく・食い違い|小事は吉。火は上に、沢は下に向かい、互いにそむき合う時。大きな事は難しいが、小さなことなら進められます。|-1
+悔い亡ぶ、馬を喪うも逐う勿れ、自ら復る|去ったものは追わなくても戻ってくる。|1
+主に巷に遇う、咎无し|思いがけず路地で相手と会う。問題なし。|1
+輿の曳かるるを見、其の牛掣かる、初め无くして終り有り|最初は妨げられるが、最後はうまくいく。|0
+睽きて孤なり、元夫に遇い交孚す|孤立するが、よい人に出会い信頼し合う。|1
+悔い亡ぶ、厥の宗膚を噬む、往けば何の咎あらん|仲間と結ばれる。進んで問題なし。|2
+睽きて孤なり、往きて雨に遇えば吉|疑心暗鬼から誤解するが、解ければ吉。|0
+39|水山蹇|すいざんけん|坎艮|足が止まる・困難|西南に利ろしく、東北に利ろしからず。大人を見るに利ろし。前に険しい川、後ろに山。進めない時。止まって、力のある人の助けを求めます。|-2
+往けば蹇み、来れば誉れあり|進めば困難、引き返せば名誉。待つ。|-1
+王臣蹇蹇たり、躬の故に匪ず|自分のためでなく人のために苦労する。咎なし。|0
+往けば蹇み、来れば反る|進めば困難、戻れば喜ばれる。|-1
+往けば蹇み、来れば連なる|進めば困難、戻れば仲間と連帯できる。|0
+大いに蹇むも朋来る|大きな困難だが、仲間が助けに来る。|1
+往けば蹇み、来れば碩いなり、吉|戻ると大きな成果。力ある人を頼って吉。|1
+40|雷水解|らいすいかい|震坎|解ける・解放|西南に利ろし。往く攸有れば夙くして吉。困難が解け、雪解けのように動き出す時。早めに処理すると吉です。|1
+咎无し|問題なし。|1
+田して三狐を獲、黄矢を得、貞しくして吉|狩りで三匹の狐を得る。障害を取り除いて吉。|2
+負い且つ乗る、寇の至るを致す|身の丈に合わないことをして災いを招く。|-2
+而の拇を解く、朋至りて斯に孚あり|悪い縁を切れば、よい仲間が来る。|1
+君子維れ解く有り、吉|自分で問題を解く。吉。|2
+公用て隼を高墉の上に射る、之を獲て利ろしからざる无し|最後の障害を撃ち落とす。すべてよし。|2
+41|山沢損|さんたくそん|艮兌|減らす・損して得取る|孚有り、元いに吉、咎无し、往く攸有るに利ろし。下を減らして上を益す。今の損が後の益になる時。簡素な誠意で足ります。|1
+事を已めて遄やかに往く、咎无し|自分のことを止めて人を助けに行く。問題なし。|1
+貞しきに利ろし、征けば凶、損せずして之を益す|自分を損なわずに人を助ける。無理に進めば凶。|0
+三人行けば一人を損し、一人行けば其の友を得|三人なら一人が減り、一人なら友を得る。|1
+其の疾を損す、遄やかならしめば喜び有り|悪いところを早く直せば喜び。|1
+或いは之を益す十朋の亀、違う克わず、元いに吉|思わぬ大きな恵み。大吉。|2
+損せずして之を益す、咎无し、貞しくして吉|損せずに益を得る。進んでよい。|2
+42|風雷益|ふうらいえき|巽震|増やす・ふえる|往く攸有るに利ろし、大川を渉るに利ろし。上を減らして下を益す。利益や援助が増える時。積極的に動いてよいです。|2
+用て大作を為すに利ろし、元いに吉|大きな事業に向く。大吉。|2
+或いは之を益す十朋の亀、違う克わず|思わぬ大きな恵み。正しく保てば吉。|2
+之を益すに凶事を用う、咎无し|困難が逆に益となる。誠実なら問題なし。|0
+中行もて公に告げば従わる|中正な提案は受け入れられる。|1
+孚有りて恵心あり、問う勿れ、元いに吉|真心で施す。問うまでもなく大吉。|2
+之を益すこと莫く、或いは之を撃つ|欲張ると攻撃される。凶。|-2
+43|沢天夬|たくてんかい|兌乾|決断・決壊|王庭に揚ぐ、孚ありて号ぶ、厲うき有り。戎に即くに利ろしからず。最後の陰を断ち切る決断の時。力ずくでなく、筋道を立てて公明正大に。|0
+趾を前むるに壮んなり、往きて勝たず|勢いだけで進み、勝てない。|-2
+惕れて号ぶ、莫夜に戎有るも恤うる勿れ|警戒していれば、夜襲も心配ない。|1
+頄に壮んなり、凶有り|感情を顔に出すと凶。決断は冷静に。|-1
+臀に膚无く、其の行くこと次且たり|腰が落ち着かずためらう。人の言を聞かない。|-1
+莧陸夬夬、中行なれば咎无し|根の深い草をきっぱり断つ。問題なし。|1
+号ぶ无し、終に凶有り|頼る人もなく、最後は凶。|-2
+44|天風姤|てんぷうこう|乾巽|出会う・遭遇|女壮んなり、女を取るに用うる勿れ。思いがけない出会いの時。ただし相手が強すぎます。長く関わる約束はしない方がよいでしょう。|-1
+金柅に繫ぐ、貞しくして吉、往く攸有れば凶を見る|ブレーキをかけて止める。進めば凶。|-1
+包に魚有り、咎无し、賓に利ろしからず|手の内に魚あり。自分のところで止めておく。|1
+臀に膚无く、其の行くこと次且たり|ためらって進めない。大きな過ちはない。|-1
+包に魚无し、凶を起こす|魚がいない。人心が離れて凶。|-2
+杞を以て瓜を包む、章を含む、天より隕つる有り|才能を内に秘めて待つ。天から降りてくる。吉。|2
+其の角に姤う、吝なれども咎无し|角で出会う。孤立するが咎はない。|-1
+45|沢地萃|たくちすい|兌坤|集まる|亨る、王有廟に仮る、大人を見るに利ろし。人や物が集まる時。リーダーのもとに集まり、祭りのように盛り上がります。|2
+孚有りて終えず、乃ち乱れ乃ち萃まる|誠意が続かず乱れる。助けを求めれば笑顔に。|0
+引けば吉、咎无し|引き寄せられて集まる。吉。|2
+萃如たり嗟如たり|集まろうとして嘆く。小さな恥はあるが咎なし。|-1
+大吉にして咎无し|大吉。ただし立場をわきまえて。|2
+萃まりて位有り、咎无し|地位があって人が集まる。誠を示せば問題なし。|1
+齎咨涕洟す、咎无し|嘆いて涙するが、咎はない。|-1
+46|地風升|ちふうしょう|坤巽|昇る・成長|元いに亨る、用て大人を見る、恤うる勿れ、南征すれば吉。木が地中から伸びるように、少しずつ上昇する時です。|2
+允に升る、大吉|信頼されて昇る。大吉。|2
+孚ありて乃ち禴を用うるに利ろし|誠意があれば質素でも通じる。|1
+虚邑に升る|空の町に昇る。抵抗なく進める。|2
+王用て岐山に亨す、吉|神に供え物をする。吉。|2
+貞しくして吉、階に升る|階段を一段ずつ昇る。吉。|2
+冥くして升る、息まざるの貞に利ろし|行き過ぎて昇る。止めるべき時。|-1
+47|沢水困|たくすいこん|兌坎|困窮|亨る、貞し、大人は吉、咎无し。言有るも信ぜられず。沢の水が枯れる困窮の時。弁解しても信じてもらえません。黙して耐えれば道が開けます。|-2
+臀株木に困しむ、幽谷に入る|深い谷に入り込む。三年は出られない。|-2
+酒食に困しむ、朱紱方に来る|困っているところに援助が来る。待てば吉。|1
+石に困しみ、蒺藜に拠る|石につまずき茨に寄りかかる。凶。|-2
+来ること徐徐たり、金車に困しむ|ゆっくり来る。恥はあるが最後は吉。|0
+劓刖す、赤紱に困しむ、乃ち徐に説び有り|苦しむが、時間をかけて喜びに。|0
+葛藟に困しむ、動けば悔ゆ、征けば吉|蔓に絡まる。反省してから動けば吉。|1
+48|水風井|すいふうせい|坎巽|井戸・変わらない源|邑を改めて井を改めず、喪う无く得る无し。井戸は町が変わっても変わらない。日々の積み重ね、変わらぬ価値を大事にする時です。|0
+井泥して食われず|泥の井戸は使われない。古くなっている。|-2
+井谷鮒に射ぐ|水が漏れる井戸。役に立たない。|-1
+井渫えて食われず|井戸はきれいでも使われない。実力が埋もれる。|0
+井甃す、咎无し|井戸を修理する。今は手入れの時。|1
+井洌くして寒泉食わる|冷たくきれいな泉が飲まれる。吉。|2
+井収めて幕う勿れ、孚有りて元いに吉|井戸を覆わず人々に開放。大吉。|2
+49|沢火革|たくかかく|兌離|改革|已日にして乃ち孚あり、元いに亨る、貞しきに利ろし、悔い亡ぶ。古いものを改める変革の時。機が熟して行えば、人々は信じて従います。|1
+鞏むるに黄牛の革を用う|まだ動く時ではない。固く守る。|-1
+已日にして乃ち之を革む、征けば吉|時期が来たら改める。進めば吉。|2
+征けば凶、貞しけれども厲うし、革言三たび就る|焦れば凶。三度検討してから。|-1
+悔い亡ぶ、孚有りて命を改む、吉|信を得て改める。吉。|2
+大人虎変す、未だ占わずして孚有り|リーダーが鮮やかに変わる。占うまでもなく吉。|2
+君子豹変す、小人面を革む、征けば凶|改革は終わった。これ以上進めば凶。|0
+50|火風鼎|かふうてい|離巽|鼎・新しい秩序|元いに吉、亨る。三本足の鼎で煮炊きし、新しいものを生み出す時。協力して事業を確立します。|2
+鼎趾を顚にす、否を出すに利ろし|鼎をひっくり返して古いものを出す。結果として吉。|1
+鼎実有り、我が仇疾めども我に即く能わず|中身が充実。邪魔は入らない。吉。|2
+鼎耳革まり、其の行塞がる|取っ手が外れ、動かせない。後に吉。|0
+鼎足を折り、公の餗を覆す|鼎の足が折れ、ご馳走がこぼれる。凶。|-2
+鼎黄耳金鉉、貞しきに利ろし|黄色い取っ手に金の鉉。立派。吉。|2
+鼎玉鉉、大吉|玉の鉉。大吉。|2
+51|震為雷|しんいらい|震震|雷・驚き|亨る。震来りて虩虩たり、笑言啞啞たり。雷が轟き驚く時。驚いても落ち着いて対応すれば、あとで笑って過ごせます。|0
+震来りて虩虩たり、後に笑言啞啞たり、吉|驚くがあとで笑う。吉。|1
+震来りて厲うし、億いに貝を喪う、逐う勿れ、七日にして得|失っても追わない。七日で戻る。|0
+震いて蘇蘇たり|驚いてうろたえる。今は動かず落ち着く。|-1
+震いて遂に泥む|泥にはまって動けない。|-2
+震往来して厲うし、億いに喪う无く事有り|危険の中でも、大事なことは失わない。|0
+震いて索索たり、視ること矍矍たり、征けば凶|恐れて目をきょろきょろ。進めば凶。|-2
+52|艮為山|ごんいざん|艮艮|止まる|其の背に艮まりて其の身を獲ず。山が重なり動かない時。止まるべき時に止まる。今は動かないのが正解です。|-1
+其の趾に艮まる、咎无し|足元で止まる。問題なし。|1
+其の腓に艮まる|ふくらはぎで止まる。人に従って不満が残る。|-1
+其の限に艮まる、其の夤を列く、厲うし|腰で止まり背が裂ける。無理に止めて危うい。|-2
+其の身に艮まる、咎无し|身体ごと止まる。問題なし。|1
+其の輔に艮まる、言序有り|口を止め、言葉に順序がある。後悔なし。|1
+艮まるに敦し、吉|手厚く止まる。吉。|2
+53|風山漸|ふうざんぜん|巽艮|少しずつ進む|女帰ぐに吉、貞しきに利ろし。木が山で少しずつ育つように、順を追って進む時。焦らず段階を踏めば吉です。|1
+鴻干に漸む|水鳥が岸辺に進む。小さな危うさあり。咎なし。|0
+鴻磐に漸む、飲食衎衎たり、吉|岩に落ち着き、楽しく食べる。吉。|2
+鴻陸に漸む、夫征きて復らず|陸地に進み、戻れなくなる。凶。|-2
+鴻木に漸む、或いは其の桷を得|木の枝に止まる。安定した場を得る。|1
+鴻陵に漸む、終に之に勝つ莫し、吉|丘に進む。最後は邪魔に勝つ。吉。|2
+鴻逵に漸む、其の羽用て儀と為すべし、吉|空を飛ぶ。人の模範となる。吉。|2
+54|雷沢帰妹|らいたくきまい|震兌|嫁ぐ・順序違い|征けば凶、利ろしき攸无し。若い女性が自ら嫁ぐ。順序が違い、立場が不安定な時。進めば凶です。|-2
+帰妹するに娣を以てす、跛能く履む、征けば吉|控えの立場で行く。それなら吉。|1
+眇能く視る、幽人の貞に利ろし|片目で見る。静かに保てばよい。|0
+帰妹するに須を以てす、反って帰ぐに娣を以てす|待つ。立場を下げてから行く。|-1
+帰妹期を愆る、遅く帰ぐに時有り|時期が遅れる。待てばよい時が来る。|0
+帝乙妹を帰がしむ、月望に幾し、吉|飾らず謙虚。満月に近い。吉。|2
+女筐を承けて実无し、利ろしき攸无し|かごに中身がない。実がない。凶。|-2
+55|雷火豊|らいかほう|震離|豊か・盛大|亨る、王之に仮る、憂うる勿れ、日中に宜し。盛運の絶頂。日は南中すれば傾きます。今のうちに為すべきことを。|1
+其の配主に遇う、旬しと雖も咎无し|よき相手に出会う。対等で問題なし。|1
+其の蔀を豊いにし、日中に斗を見る|覆いが厚く、昼でも暗い。疑われる。誠を示して吉。|0
+其の沛を豊いにし、日中に沬を見る、其の右肱を折る|暗さが増し右腕を折る。動かない。|-1
+其の蔀を豊いにし、日中に斗を見る、其の夷主に遇う、吉|仲間に出会う。吉。|1
+章を来す、慶誉有り、吉|才能ある人を呼ぶ。慶びと名誉。吉。|2
+其の屋を豊いにし、其の家を蔀う、三歳覿えず、凶|家を飾り閉じこもる。三年誰も来ない。凶。|-2
+56|火山旅|かざんりょ|離艮|旅・仮の宿|小しく亨る、旅は貞にして吉。旅人のように安定しない時。大きなことより、小さなことを謙虚に行えば吉です。|-1
+旅瑣瑣たり、斯れ其の災いを取る所|旅先でこせこせする。災いを招く。|-2
+旅次に即き、其の資を懐き、童僕の貞を得|宿を得て、資金と従者もある。吉。|2
+旅其の次を焚き、其の童僕の貞を喪う、厲うし|宿を焼かれ従者を失う。危険。|-2
+旅処り、其の資斧を得、我が心快からず|宿と資金を得るが、心は晴れない。|0
+雉を射て一矢亡う、終に以て誉命あり|小さな損で大きな誉れ。吉。|2
+鳥其の巣を焚く、旅人先には笑い後には号咷す|巣を焼かれ、笑いが泣きに変わる。凶。|-2
+57|巽為風|そんいふう|巽巽|風・従う|小しく亨る、往く攸有るに利ろし、大人を見るに利ろし。風のように柔軟に、力ある人に従う時。小さなことは通ります。|0
+進退す、武人の貞に利ろし|進むか退くか迷う。きっぱり決断すること。|-1
+巽いて牀下に在り、史巫を用うること紛若たれば吉|へりくだり、丁寧に尽くせば吉。|1
+頻りに巽う、吝|何度も従いすぎる。恥をかく。|-1
+悔い亡ぶ、田して三品を獲|狩りで三種の獲物。成果あり。吉。|2
+貞しくして吉、悔い亡ぶ、初め无くして終り有り|はじめは悪いが、最後はよい。吉。|2
+巽いて牀下に在り、其の資斧を喪う、貞しけれども凶|へりくだりすぎて財を失う。凶。|-2
+58|兌為沢|だいたく|兌兌|喜び・楽しむ|亨る、貞しきに利ろし。喜びに満ちた時。人と語り合い楽しみます。ただし口先だけの喜びや快楽に溺れないこと。|1
+和して兌ぶ、吉|和やかに喜ぶ。吉。|2
+孚ありて兌ぶ、吉、悔い亡ぶ|誠意で喜ぶ。吉。|2
+来りて兌ぶ、凶|自分から喜びを求めて寄っていく。凶。|-2
+商りて兌ぶ、未だ寧からず|あれこれ比べて迷う。邪を断てば喜び。|0
+剥に孚あり、厲うき有り|自分を損なうものを信じる。危険。|-2
+引きて兌ぶ|引き込まれて喜ぶ。流されやすい。|-1
+59|風水渙|ふうすいかん|巽坎|散る・ほどける|亨る、王有廟に仮る、大川を渉るに利ろし。氷が風で解けて散る時。わだかまりが解けます。散ったものを、大義でまとめ直します。|1
+用て拯うに馬壮んなれば吉|早いうちに強い助けを得れば吉。|2
+渙きて其の机に奔る、悔い亡ぶ|頼れる場所に駆け込む。後悔なし。|1
+其の躬を渙す、悔い无し|私心を散らす。後悔なし。|1
+其の群を渙す、元いに吉|小さな派閥を解いて大きくまとめる。大吉。|2
+渙して其の大号を汗す|号令を出して人を救う。問題なし。|1
+其の血を渙す、去りて逖く出ず|危険から遠ざかる。問題なし。|1
+60|水沢節|すいたくせつ|坎兌|節度・区切り|亨る、苦節は貞にす可からず。竹の節のように、ほどよい区切りと節度をもつ時。ただし、厳しすぎる節制は続きません。|0
+戸庭を出でず、咎无し|家の中に留まる。問題なし。動かない。|0
+門庭を出でず、凶|出るべき時に出ない。凶。|-2
+節若たらざれば嗟若たり|節度がなく嘆く。自業自得。|-1
+節に安んず、亨る|節度に安んじて通じる。|1
+節に甘んず、吉|節度を楽しむ。吉。進めば尊ばれる。|2
+苦節、貞しけれど凶|厳しすぎる節制。凶だが、改めれば後悔は消える。|-1
+61|風沢中孚|ふうたくちゅうふ|巽兌|真心|豚魚にして吉、大川を渉るに利ろし。真心が誰にでも通じる時。誠実さが鍵です。|2
+虞れば吉、他有れば燕からず|心を一つにすれば吉。迷いがあると安らがない。|1
+鳴鶴陰に在り、其の子之に和す|鳴く鶴に子が応える。心が通じ合う。吉。|2
+敵を得、或いは鼓し或いは罷め、或いは泣き或いは歌う|相手に振り回される。気持ちが定まらない。|-2
+月望に幾し、馬匹亡う、咎无し|満月に近い。仲間と離れても問題なし。|1
+孚有りて攣如たり、咎无し|誠意で結びつく。問題なし。|2
+翰音天に登る、貞しけれど凶|声だけが天に昇る。中身がない。凶。|-2
+62|雷山小過|らいざんしょうか|震艮|少し過ぎる|亨る、貞しきに利ろし。小事に可、大事に可ならず。上るに宜しからず下るに宜し。大事は控え、小さな事、低い姿勢なら吉です。|-1
+飛鳥以て凶|飛び立つ鳥。高望みで凶。|-2
+其の祖を過ぎて其の妣に遇う|直接でなく間接的に。行き過ぎなければ問題なし。|1
+過ぎず之を防ぐ、従いて或いは之を戕う、凶|油断すると傷つけられる。凶。|-2
+咎无し、過ぎずして之に遇う|行き過ぎず出会う。自分から動くと危険。|0
+密雲雨ふらず、公弋して彼の穴に在るを取る|雲はあるが雨は降らない。人の助けを得て小さな成果。|0
+遇わずして之を過ぐ、飛鳥之に離る、凶|行き過ぎて網にかかる。凶。|-2
+63|水火既済|すいかきせい|坎離|すでに整う・完成|亨ること小なり、貞しきに利ろし。初めは吉、終りは乱る。すべてが整った完成の時。ただし完成は崩れの始まり。守りに入ります。|0
+其の輪を曳き、其の尾を濡らす、咎无し|ブレーキをかける。問題なし。|1
+婦其の茀を喪う、逐う勿れ、七日にして得|失っても追わない。七日で戻る。|0
+高宗鬼方を伐つ、三年にして之に克つ|三年かけて勝つ長期戦。小人は用いない。|-1
+繻に衣袽有り、終日戒む|船の穴に備える。一日中警戒。|-1
+東隣の牛を殺すは、西隣の禴祭に如かず|派手な祭りより、質素な誠意。|1
+其の首を濡らす、厲うし|頭まで濡れる。危険。|-2
+64|火水未済|かすいびせい|離坎|未完成|亨る、小狐汔ど済らんとして其の尾を濡らす、利ろしき攸无し。まだ完成していないが、これから整う可能性に満ちた時。最後まで気を抜かないことです。|0
+其の尾を濡らす、吝|尾を濡らして恥をかく。焦らない。|-1
+其の輪を曳く、貞しくして吉|ブレーキをかけて待つ。吉。|1
+未だ済らず、征けば凶、大川を渉るに利ろし|まだ渡れない。今進めば凶。準備を整えて挑戦を。|-1
+貞しくして吉、悔い亡ぶ、震いて用て鬼方を伐つ|奮い立って困難を克服。時間をかけて報われる。吉。|2
+貞しくして吉、悔い无し、君子の光、孚有り|君子の輝き。誠がある。吉。|2
+孚有りて酒を飲む、咎无し、其の首を濡らせば孚を失う|喜んで祝う。ただし溺れると失う。|0`;
+const BOOK={"1":{"s":"今こそ進むとき","u":"宇宙　限りなき創造　父","l":"宇宙　限りなき創造　父","i":"見よ！　宇宙は　創造の気に満ちて\n天翔ける竜の　住むところ\nあらゆるものが　動きだし\n広く　明るい　世界を創りだす\n今こそ創造の時！","o":"黒雲に乗って　竜が昇る\n心正しければ　願いごとは大いに通る","j":"宇宙は　蒼黒い混沌の中に\n創造の力を　秘めている　その力は\n空を舞う竜の群のように\nたくましい　男の力だ\n新たに輝く　太陽の下で\n新しい秩序が生まれる\n宇宙は父だ　変容の力だ　永遠の循環だ\n日が昇り　日が沈み　星が輝く\n宇宙の動きは　いつも正確だ\nこの大自然の摂理のように\n君が正しく　行動すれば\n世の中に　不可能なことはない","a":"心の内も外も\n黒雲を巻き起こして　空に昇る\n竜の群のように　勇ましい\n外の世界は　創造の気に燃えている\n君の心もそれに和して　ふるい立つ\n目を閉じて　耳をすまして　心に聞けば\n竜に乗った騎士たちが\nごうごうと空を行く音が　ひびくだろう\n造化の神の仕事に　参加するために\n翔べ！　今こそ　君も空を行く\n希望は　大いにかなう時だ","L":["蒼黒い　淵の深みに\n竜はまだ　静かに潜んでいる\n今は動く時ではない","竜は　野に放たれた\n隠れた賢人に　逢うがいい\nその人は　今に世界を制覇する","一日中　努力して\n夜もまだ　反省をやめない\n危険は迫っているが\nきっと　切り抜けられる","翔び立とうとする　竜\nあたりはまだ　薄暗く　夜明けは遠い\n進退をきめる時ではない","地鳴りと共に　竜が昇る\n王を求めて　騎士たちが行く\n見えるだろうか　あの勇ましい姿が\n今こそ　君も　翔び立つ時だ","昇りすぎた竜\n君はそこから降りられない\n慢心は危険　進めば後悔する"],"A":"占って　すべてのラインが当れば\n群がる竜が空を舞い　頭を雲に隠す\n強い態度で　人の上に立たないように\nそうすれば　すべてがうまくいく"},"2":{"s":"豊かに生きる","u":"大地　心からの受容　母","l":"大地　心からの受容　母","i":"大地は　すべてを包みこむ\nこの宇宙に　たった一つの地球\nそして　たった一人の母\nその力は　やさしく　強く\nすべてを生みだす　豊かな泉だ","o":"願いごとは大いに通る\n牝馬（ひんば）のように　やさしく　賢く\nおだやかに行動するがいい\n自ら先を行けば迷い　人に従えば進む\n東北に行けば友を失い\n西南に行けば友を得る\n静かに時を待てば　いいことがある","j":"地　水　火　風の四つの要素の\n最初にあるのが　大地だ\n勇ましい竜が　天に属するように\nやさしい牝馬は　大地のもの\n限りなく　すこやかだ\n宇宙の運行に従って\nのびのびと　春の野を　かけまわる\n陰の方角である　西南に行けば\n願いごとが通り　友が得られる　しかし\n陽の方角である　東北では\nただ　孤立するばかりだ\n偉大な　母の心のように\nやさしく　暖かく　人を受け入れれば\nあらゆることが　まるくおさまる","a":"君は　あらゆるものを　受け入れる\n豊かな母なる　大地の心のように\nやさしく　暖かく生きよ\n先を争っても　得るものは何もない\n人の上に立とうとすると　迷い\n人のあとにつけば　賢者に出合う\nあせることなく　自分の道を守ろう","L":["霜が降り　やがては水も凍る\nいやます影に追われて　日も暗い\n陰の気がつもり　厳しい冬が来る","心正しく　まじめに進めば\n人にものを聞くことはない\n自然に　人生の道が開かれる","才能を秘めて　いつも正しくあれ\n求められても　功を誇るな\n君の素質は　いつかは認められる","袋の口をくくったように\nものを言わずに　知恵を貯えよ\n損も得も先のこと　今は語る時ではない","黄色い衣裳は　母なる大地のもの\n内なる輝きは　自ずからあらわれる\nいいことばかり　願いごとが通る","竜と竜が　野で戦う　流れる血の色は\n大地の黄と真夜中の空の青\n争えば　ともに滅びる"],"A":"占って　すべてのラインが当れば\n陰極まって　陽となる\n強く　たくましく　生きよ"},"3":{"s":"初めに困難がある","u":"水　底知れぬ深さ　二男","l":"雷　荒れ狂う力　長男","i":"闇に雷鳴がとどろいて　稲妻が走る\n混沌の中に　秩序が生まれる\nすべて　最初は　困難が伴う\n周囲は寒く　形も定まらないのに\n外に出ようとする　芽ばえの苦しさ","o":"願いごとは　大いに通る\n心正しければ　すべてうまくいく\nしかし　先を急いではならない\nものごとを整理し　友だちをつくろう","j":"外は　まだ暗く　霧がたちこめ\n眼前に　急流が渦巻く\nあせって　事を急いではならない\n危険を　よく見すえることだ\n今は　友を集めて　未来に備える時\nしかし　人に頼って　事の成り行きを\n見ているだけでは　何も始まりはしない\n自分のインスピレーションを信じよ\nそれに従って　自ら進んで動くことだ\nこんがらがった　糸をほどくように\n一方でよりわけながら\n一方では　まとめよう\n最初の努力を怠る者は　敗れる\n初心を忘れなければ　願いはかなう","a":"目先がきかず　状況が読めない\n心の外と内との　調和がとれなければ\nあせるばかりで　ことは成就しない\nはやる心の　手綱をとって\n落着いて　ものごとを整理することだ\n夢と現実の　区別もつかない時だから\n誘われても　即決してはならない","L":["危険を前に　ためらわざるを得ない\n友を集め　行いを正し\n謙虚に励んで　時を待とう","馬車が　思うように進まない\nあっちによろよろ　こっちによろよろ\n突然　馬に乗った人があらわれる\n君を襲うのではない　求めにきたのだ\nしかし　その誘いは　まだ早い\n十年待てば　よい縁がある","鹿を追って　森に入るが\n道案内がいないので　迷うばかり\n賢いものは　時と場所を選ぶ\nそのまま進めば　いいことはない","馬車をひく馬が　荒れ放題\nこのままでは　方向を見失う\n意外なところに　君を求める人がいる\nそれに応じても　間違いはない","思うことが言えないうちに　邪魔が入る\n小さいことなら　なんとかやれるが\n大きなことは　まだ成就できない","馬車と馬が　荒れ狂う\n道を見失って　血の涙が出るばかり\nもう　あきらめるより他はない\nすべて　最初から出直そう"],"A":""},"4":{"s":"若気の愚かさ","u":"山　内にこもる静けさ　三男","l":"水　底知れぬ深さ　二男","i":"山のふもとの泉から\nこんこんと　水が涌き出す\n春はまだ浅く　水は溢れて\n大地の上を　若気の愚かさで　跳びはねる\nどこまで水は　流れていくことやら","o":"若気の愚かさは　許される\n愚かな若さを　求めるわけではないが\nそれが　私をとらえるのだ\n最初の占いの答えは　与えられよう\nしかし　二度　三度と占うことはできない\n疑うものに　答えはない\nいつも心正しく　つつましくあれ","j":"雪どけの　春の小川に　水が溢れ\n道なき道を求めて　八方に散る\n危険な穴だらけの　山あいの道を\n障害をも押しのけて　流れ進む\nもし　道を教える導師（グル）がいれば\n多少の危険は　乗り越えられる\nしかし　君はまだ\n人生の道を問うための　礼儀を知らない\nうるさく　助言を求めても\n教えを与えられるのは一度だけ\n導師の言葉を信じて　あくまで謙虚に\n一つ一つ困難を乗りきることだ","a":"今の君は　山のように動かず\n心ばかり　急流のように　あせる\nなにかを始めようとしても\nどこから手をつけていいのか　わからない\nそんな時には　人生の道を知ることだ\n賢者の家の門をたたいて　教えを乞おう\n刑罰と規律で　溢れる力に枠を与え\n若さを練り上げてこそ　成功する\n自分の力と未来を信じて\n迷うことなく一つの道を行こう","L":["若気の愚かさを　知らせるためには\n厳しい規律も必要だ　しかし\n度を越しては　ためにならない","愚かなものには　やさしく教えることだ\n弱いものは　かばってやろう\nそうすれば　幼いものも　立派に育つ","金に目がくらんで　男に身をまかせる\nそんな女は　家に入れられない\nこの女は危険だ　行いを慎もう","いつまでも　若さに甘えて\n夢ばかり　考えていてもダメだ\n現実をしっかり　見すえることだ","子どものように　無心であれば\n幸運に恵まれる　愚かであっても\nまごころがあれば　すべてうまくいく","愚か者を　罰するのに\n怒りにまかせて　叱ってはならない\n行きすぎだけを　とがめるように\n自己規制も　やりすぎては　意味がない\n刑罰は　調和を計るためにあるのだ"],"A":""},"5":{"s":"潮時を待つ","u":"水　底知れぬ深さ　二男","l":"宇宙　限りなき創造　父","i":"天には　暗く雨雲が垂れ\n決戦の時は　近づいている\n水の中には　竜が潜む\n今は静かに　動きをとめて\n飲食に興じ　潮時を待とう","o":"まごころがあって　待つならば\n成功のきざしが　見えるだろう\n正しい行いは　かならず報われる\n大河を渡る時は近い","j":"心に大望を抱くものは\n今はじっと待つ時だ\n秘めた想いを　あらわして\n新しい世界を開く　日は近い　しかし\nそれはやさしいことではない\n自分のすべてを賭けて　戦うことだ\n決戦に備えて　力を貯え\n今はただ　友と共に　静かな時を持とう\nあたりの空気は水をはらみ\n今にも　嵐が襲うだろう\n前方に危険なわなが　見え隠れする\n状況は　決して安全とはいえないが\n運命に　勇敢に挑戦するものこそ\n大河を渡り　最後の勝ちを得るものだ\n友を招き　宴を開いて　楽しもう\n危険を見つめて待つことのできる人は\n真に勇気のある人だ","a":"前方には　危険な嵐が渦を巻き\n大志を抱く君を　呑みこもうとしている\nしかし　心は創造の気に満ちて\n大事を決行する日の近いことを　告げる\n父と息子は心を合わせて　決戦を挑み\n大河を渡って　新しい天地を開くだろう\n今はただ　来るべき日の成功を祈って\nゆったりと　英気を養う時だ","L":["危険はまだ　はるかに遠い　しかし\nなにかが起こる予感がする\n河から遠い　野で待つ時には\nそのまま　静かにしていれば間違いない","大河の砂地で　決戦を挑む\n小ぜり合いは　あるかもしれないが\n落着いて　ゆっくりとチャンスを待て","大河の泥中で　戦いを待つ\nこちらから挑む場ではないが\n慎重に進めば　敗れることはない","危険な水に　足を踏みこむ\n血の雨が降る合戦の最中でも\n傷をこらえて　時を待てば\n最後の勝利は得られる","戦いの場にも　ひと時の平和がある\n盃をかたむけ　飲食を楽しもう\n心正しければ　恐れることはない","敵の本陣に近づき　穴に落ちる\n招かないのに三人の客が来るが\n彼らを敬まえば　すべてはおさまる"],"A":""},"6":{"s":"争いに巻き込まれる","u":"宇宙　限りなき創造　父","l":"水　底知れぬ深さ　二男","i":"天は　どこまでも　上昇を続け\n水は　あくまで　下に流れる\n二つの力は　はなればなれになって\n争いに巻き込まれる\n心をひきしめて　かかろう","o":"まごころだけでは　ものごとは成就しない\nそのまま進めば　災いがある\n賢い人に問うのもよい　しかし\n大河を渡る時ではない","j":"たとえ　自分が正しくても\n争いに　巻き込まれることがある\nそれに気づいたら　すぐに身を引き\n力のある人に　助けを求めよう\n強気で　無理に　押し進まないことだ\n立場や考え方の違う者同士は\nとかく　争いやすい　しかし\n同じ指紋を持つ人は　二人といないように\n人の考えは　千差万別\n人は人　自分は自分\nそれがわかれば　お互いの立場を尊重し\n争うことはないはずだ\n自分のことのように　相手を理解すれば\n和を計ることもできる\n争いごとのある時には\n大きなことは成就しない\nどちらに本当の理があっても\nこのまま進めば　幸運には恵まれない\n内と外の違いを知って\nものごとの　調和を計ることだ","a":"なにごともよく知る　父のように\n偉ぶった態度で　人に接しても\n君の心は　迷いだらけで危険な状態\n争う気もないのに　喧嘩に巻き込まれる\n無益な争いは　人を小さくする\n自尊心を棄てて　人との和を考える時だ","L":["争っても　勝ち目はない\nあきらめの時を　知ることだ\n問題は残っても　結果は悪くない","争いに負けて　逃げ帰る\nふるさとの村は　小さいが\n潜んでいれば　罪をのがれられる","チャンスがあっても　力は発揮できない\n外に出ようとしても　認められない\nこれまで通りに　心正しく\n静かに暮らすのなら　最後に微笑が戻る","争っても　敗れる\n運命に従って　心正しく　時を待てば\nきっと　いいことがある","正しければ　争いに勝つ\n裁きの庭には　公正な人がいる\n理のあるものに　勝利は輝く","争いに勝っても　長続きはしない\n一時は　得意になっても\n最後には　すべてを失う"],"A":""},"7":{"s":"集団を組織する","u":"大地　心からの受容　母","l":"水　底知れぬ深さ　二男","i":"大地の下に　水が流れる\n地下水は隠れた　さまざまな力だ\n天命に従って　戦う時は\n目に見えない人たちの力を集めて\n集団を組織することだ","o":"悪をこらし　正しさをあらわすには\n集団が求められる　そして\nそれを率いる　賢者も要る","j":"時には　悪をこらしめるために\n人は戦わなければならない\nそれには　多くの人の力が必要だ\n多くの人が集まれば\nそれを統率するリーダーが求められ\n厳しい規律も　必要となる\n戦いが続く限り　リーダーは\n心の主の信頼と　人々の支持を得て\n最後まで　責任を持たなければならない\nそれは　力では　得られない\nリーダーの役割は　人々の心をとらえ\n全員を奮い立たせることだ\n戦いの目的を説明し　人々の労をいたわり\nみんなが力を合わせるように努めてこそ\n勝利は　はじめて　頭上に輝く\n武器をとり　戦うために集まる人も\n終われば　散って　それぞれの場に帰る\n勝利に酔って\n行きすぎた行為の　ないように\nリーダーは　最後まで　気を配ることだ\nそうすれば　すべてはうまくいく","a":"大地のような豊かさで　心の扉を開こう\nそこにはまだ多くの　隠された\n未知の可能性が　潜んでいる\n世の中の現実に　立ち向かう前に\n精神を統一して　内なる世界を旅しよう\nあるがままの自分を受け容れる心の広さを\n持ってこそ　初めて他人を受け容れられる","L":["集団を組織するには\n正しく　公平な　規律がいる\nそれがなければ　失敗に終わる","リーダーは　集団の真中にいて\nみんなと労苦を共にする　そうすれば\n心の主から　三度　嘗められる","リーダーに才能がなければ　彼は死に\nみんなは　彼の遺骸をかついで帰る\nいいことはない","戦いに勝ち目がない　そういう時には\n退いても　恥ではない","鳥が森を出て　野を飛びまわる\n敵が近いきざしだ\n戦って　敵を討つがいい　しかし\n賢いリーダーに　まかせることだ","戦いに勝って　功に報いる時に\n小ものに地位を授けてはいけない\nきっと　後で間違いを起こす"],"A":""},"8":{"s":"みんなが手をつなぐ","u":"水　底知れぬ深さ　二男","l":"大地　心からの受容　母","i":"大地の上を　水が流れる\n水は水を呼び一つになって\nやがて　大洋に　流れ込む\nみんなで　仲良く　手をつなぎ\n新しい世界を切り開くのだ","o":"みんなで手をつなげば　いいことがある\n君が本当に徳があり　正しいかどうか\nもう一度　占ってみるがいい\n疑い深く　心が落着かないものも\n向こうから　寄ってくるだろう　しかし\nあまり遅れてくる人には　つきがない","j":"他の人と親しみ合うことが\n今こそ　求められている時だ\nお互いに助け合って団結すれば\nすべてが　うまくいく　しかし\nみんなで仲良く　暮すには\n中心になる人が必要だ\n君は　その責任がとれるだろうか\n正しく　強く　力があるだろうか\nもう一度よく　心に聞いてみるがいい\n人を集める柄でもないものが\n先に立って　団結を計れば　混乱が起こる\nもし　素質があって　人と親しめば\nためらうものも　寄ってくる\n友と語り　体験を分かち合うことは\nなによりも貴重なことだ\n遅れてくるものは\n仲間入りすることは　許されない","a":"君の心は　大地の母なるもののように\n豊かに　人を受け容れる\n形式を嫌い　誰とでも対等に　つき合い\n水が流れるように　なめらかに\nそして　さわやかに　友をつくる\nかなり危険な相手も　いるかもしれないが\nしっかりした自主性と　明確な態度で\n誰でも　心広く　受け容れるなら\n多くの人と親しむことができる","L":["まごころを持って　人に親しめば\nうまくいかないわけはない\n真実に溢れていれば\n外から幸運が　舞い込む","自分から　進んで　人に親しむ\n心正しければ　いいことがある","親しさを求めても　相手が悪ければ\n結果も悪い　悲しいことだ","外に向かって　賢者と親しむ\n心正しければ　いいことがある","貴人が狩をする時には\n三方からのみ　獲ものを追う\n前方はあけて　去るものは追わない\n友をつくる時も　同じように\n去るものは追わないでおこう","今はまだ　人の上に立つ資格がない\n自分自身を　鍛え上げることだ"],"A":""},"9":{"s":"チャンスを待つ","u":"風　木　柔軟な優しさ　長女","l":"宇宙　限りなき創造　父","i":"大空を風が吹き抜けて\n雲を集めて　雨をよぶ　しかし\n恵みの雨は　まだ降らない\n今はまだ　大事を成す時ではない\n力を貯えて　チャンスを待とう","o":"願いごとは　少しはかなう\n雨雲は低く垂れているが\n雨が降るには　まだ　間がある\n西の方　故郷の空に　創造の気が渦巻くが\n天地を結ぶ　雨には至らない","j":"小さな力は　押え　馴らされ　自制した\n暗い　影の世界が持つ力だ\n風が雲をせきとめて\n湧き上がる創造の力を　押えている\n大望を持つ人は　はやる心を押える時だ\n想いがもっとつのるまで\n心の中に秘めて　力を貯えることだ\n世の中に出るには　まだ早い\n柔軟な態度で　相手をかわし\n秘かに　計画を練る時だ\n周の文王は　捕われの身で\n一人静かに　イー・チンの言葉を書いた\n故郷の周は　西にあたる陰の方角\nそこから　風で黒雲が舞い昇るのを見た\nしかしまだ　雨が降って　天地の間の\n張りつめた緊張を解くには至らない\n今は　進む時ではない","a":"心には　大きな望みを抱いていても\n態度は　あくまで　やさしくありたい\n今はまだ　大事にとりかかる時ではない\n無理して決行しても　成功はおぼつかない\n春風のように　やわらかく　ふるまおう\n周囲の人たちと　競い合わずに\n時が熟すまで　じっと我慢して待つのだ","L":["正しい道に沿って\n自分の本来のあり方に戻るのに\nどうして　悪いことがあるだろうか","進もうとする道に　障害があるなら\n志を同じくする人と　手をつなぎ\n本来の道に戻れば　いいことがある","車の輪どめが　抜け落ちるように\nつまらない争いで　力を無駄にする\n夫婦喧嘩のような　内輪もめでは\nいつも強いものが勝つとは　限らない","まごころがあれば\n心いたむことも　恐れることも消える\nとがめられることはない","まごころをもって　隣人に\n手をさしのべれば\nお互いに　助け合うことができる","小さな力を集めて　成功を手に入れた\nしかし　それは月の持つ影の力だ\n満月に近い今の状態は　やがては欠ける\n今　成功に乗って動けば　危機に陥る"],"A":""},"10":{"s":"虎の尾を踏む","u":"宇宙　限りなき創造　父","l":"湖　澄みわたる喜び　三女","i":"青空を映す　瑠璃色の湖は\n澄みわたる喜びに　輝いている\n危険を冒して　進む時も\n無邪気な心で　礼儀をわきまえ\n素直に行動すれば　恐れることはない","o":"虎の尾をふんでも　喰われない\n思うことが　通る","j":"虎のような　猛獣の後について行くのは\nかなり危険な　道ではあるが\n君の無邪気な〔対応〕は\n百獣の王の心をも　和らげる\n壮大な蒼い空の　姿を真似て\n小さな湖が　きらきらと輝く\nこわい父親の　後について\nかわいい末娘が　跳びはねながら行く\n二人の心が　調和しているから\n少々の出すぎは　許してもらえるだろう\n和の心は　すばらしい美徳だ\n明るい心は　誰にも好かれる　しかし\n君の行為は　まだ人真似だ\n本当に　自分のものにはなっていない\nいつも　上下の区別を心にとめ\n礼儀正しさを　忘れないことだ\n虎を怒らせたら　すべてを失う","a":"君は天衣無縫！　こわいもののない人だ\nなにごとをするにも　こだわりがない\nいつも　喜びに　輝いている\n親にいつくしみ　育てられ\n皆に好かれて　疑うことを知らない\nしかし　周囲の人の助言はよく聞くことだ\nものごとの　けじめを　はっきりつけて\n素直な　礼儀正しさを\n忘れてはならない","L":["素直な行為は　好まれる\nひたすらに　自分の道を歩けば\n間違うことはない","一人静かに　道を行く\n影が暗く　後を追う\nまだ　自分の能力をあらわす時ではない\n隠れていれば　いいことがある","やっと片目が開いたばかり\n足もまだ　片方しか動かない\nそれでも　歩けないことはないが\nうっかり　虎の尾をふんでしまったら\nとても　助かりそうにない\nそれは戦場でのみ　許されよう","虎の尾をふんでしまった！　しかし\nおそるおそる　慎重に進めば\n最後には　幸運に恵まれる","ためらいもなしに　ふむ\n正しい行為であっても　危険である","もし　これまでの行いがよければ\n願いは満たされ　幸運に恵まれる\nすべては　君の行為にかかっている"],"A":""},"11":{"s":"平和の訪れ","u":"大地　心からの受容　母","l":"宇宙　限りなき創造　父","i":"時は春　あらゆるものが成長する\n天は無限に広がり　どこまでも高く\n大地は　天を受けて　ものを育む\n大自然の摂理に従って　天地が和合し\n平和が訪れ　願いごとはかなう","o":"小さいものが去り　大きいものが来る\n心強ければ　なんでも通る","j":"大地は　天の精気を受け\n天は　大地の心に感じて\n美しいハーモニーを奏でる\nそれは　豊かな　春の調べだ\nあらゆるものが　再び生まれ変わり\nすべては　光と喜びに　輝く\n君の心は　力強く　創造力に満ち\n周囲の人々は　それを迎えようとする\n天性の素質を　十分にのばすことだ\nそれが　世に認められる\n争いごとは　すべて終わって\nすべてのものが　調和する\n君の才能を　祝福する声が\nあたりに　満ち溢れて\n天地が和合し\n生命の讃歌が　とどろきわたるのだ","a":"限りなき創造性を　内に秘めながら\nあくまで　やさしく　心広く\n誰をも　差別なく　受けとめられる\n君は　成熟した　すばらしい人だ\n世の中の　あらゆる夢と幸福を\n一身に集めることができる　しかし\n天の運行は一つ所にとどまらない\n幸福に酔っている間に\n時は移り変わる","L":["思い切って　前進するときだ\nしかし　自分の利だけを追えば　敗れる\n同志と共に進めば　願いはかなう","他にやさしく　自分に厳しいものは\n危険を冒しても　大河を渡る\n寛容であっても　私情に溺れないことだ\n中道を行けば　いいことがある","安泰は　いつまでも続かない\n秤（はかり）は　必ず上下する\n上がって　下がらないものはない\n危険な時だが　心正しければ\n心配することは　なにもない","心から願えば　富はなくても同志は集まる\nしかし　小人の結束に気をつけよう","王女が臣下と結婚しても\n謙虚に自分を捧げて　相手につくせば\n幸いに恵まれ　すばらしいことがある","堀の土を積み上げてつくった城壁も\n崩れ落ちて　堀を埋める\n形あるものは　いつかは壊れる\n力で運命に抗してはならない\n自分を守ることに　力をそそげ"],"A":""},"12":{"s":"行きどまり","u":"宇宙　限りなき創造　父","l":"大地　心からの受容　母","i":"どこまでも軽く高い空と　重く沈む大地は\n互いに交わることがない\n暗い影が　次第にあたりに　広がり\n輝く太陽の光りを覆う　このままでは\nすべての道は　行きどまり","o":"これは　人の道ではない\nたとえ　心正しくても　いいことはない\n大きいものは去り　小さいものが来る","j":"心正しく　生きたくても\n今は　天地が味方しない\n暗い影が　迫りつつある\n世の中が乱れ　小人が跋扈する\n人望のある人も　周囲の者から去られ\n心は　ますます塞ぐ\nそれでも自分を　表に出せば\n心広き人も　追われる\n太陽は中天を過ぎて\n夕闇が　あたりを包む\n英雄もまた　いつかは死ぬ運命にある\nこの非情のときに　心正しいものは\nただ　自分を守って　時を待つことだ\n陰陽の気が　交わらなければ\nあらゆるものの　成長は止まり\n暗闇に　身を潜める\n理にかなわないことが　世の中を\n支配する時だ\nうろたえることなく\n天の時を　待つ強さを持つことだ","a":"限りない宇宙に向かって\n心ははやっても\nからだは　地球を離れられない\n心の内と外とで葛藤が起こり\nうつうつとして　考えることもできず\nものごとは　すべて停止する\n今は心を落ち着けて　自分を磨くことだ\nチャンスは　きっとくる","L":["小人がより集まって　悪事をたくらむ\nしかし　心を正せば\n偉大な人を　慕うようになる","君が心狭き者なら　賢者に従えば\nいいことがある\n偉大な人の　道は極まるが\n泰然と受けとめれば　心配はない","悪事を企むものにも　ためらいがある\nためらっているうちは　凶に至らない","塞がっていた運に　光が当り始めた\n時を得れば　思うことが通る\n仲間と共に　恵みの雨に浴するだろう","心正しき者には　運が開ける\nただし　いかなる時にも\n慢心は禁物だ\n危機は　泰平のなかにこそ　あるものだ","不運極まれば　幸運に転じる\n障害はとりのぞかれ　喜びが訪れる"],"A":""},"13":{"s":"人と交わる","u":"宇宙　限りなき創造　父","l":"火　輝く明るさ　二女","i":"燃え上がる火は　煙となって\nはるかに高い　蒼空にとけこむ\n天と火は　同じ志を持ち\n同じ方向に舞い上がる\n人の和が　新しい輪を開く","o":"広々とした野に　人が集まり\n願いごとが通る　今は　大河を渡る時\n心正しいものは　得るものがある","j":"広野には　火があかあかと　燃え上がり\n紫煙が　空にたなびき　やがて消える\n同じ興味を持つものたちが\n焚火を囲んで　集い合う　それは\n私的な会話を交す　場ではない\n人類に共通な　喜びを　わかち合うために\n同じ考えを持つものたちの　集いだ\n大河を渡る危険さえも\n同じ気持で結ばれたものには　こわくない\n火が燃え上がって　宇宙にとけこめば\n皆の心は　一つになる\n中心にある　明るい火のように\nすべてを見通す人がいる\nものごとを一つにまとめ\nそして　整理する\n外にあらわれた　力強さと\n内なる光の輝きこそ\n人の集いに　求められるものだ","a":"孔子の曰く、\n「考え深い人生は　あるいは曲がり　あるい\nは直線を描く　沈黙に沈みこむことも　言葉\nが溢れだすこともある　二人の人が心の\n奥でまじわる時は　金属も断ち切るほど鋭く\n二人が心の底からわかり合えば　その言葉は\n蘭の花が匂うように　かぐわしい」\n君の心は宇宙のように　外に開かれ\n火のような　明るさを秘めている\n疑うことなく　広い気持で人と交わろう","L":["門を出て　人とまじわる\n家族のものの考えではなく\n自分の考えで　人と交わるのに\nこれをとがめるものはいない","親族や縁者の間でのみ\n人と交わるのは　いいことではない","くさむらに　武器を隠し\n高い丘に登って　あたりを見渡す\n人と交わるのに　疑いを抱くものは\n三年経っても　なにもできない","垣根の上から　あたりを見るが\n自分の非を悟って\n相手を攻撃するには至らない","志の同じものが出合うのに\n最初は泣き叫び　後では笑う","国の外で　人と交わる\n志し広く　後悔することはない"],"A":""},"14":{"s":"善悪を越える","u":"火　輝く明るさ　二女","l":"宇宙　限りなき創造　父","i":"宇宙を照らす　太陽の力は\nあらゆるものに　生命を与える\n光り輝き　燃え上がる火の玉\nそれは　善も悪も越えて　暖かく\n人の生きる道（タオ）を　照らす","o":"大きく持つことは　すばらしい\n大いに通る","j":"宇宙は　限りない創造に向かい\n燃えさかる火は　万物を照らして\n暗闇に　その存在を　浮き出させる\nもののよく見える人は　誰とでも\n明るく　虚心につきあう\n人の世の善悪を　よく知る人は\n宇宙の運行を　よみとって\nいつも　正しい道を歩く\n悪を嫌わず　これをこらしめ\n善を選ばず　さらにこれを進める\n善も悪も一つの楯の両面にあるもの\n善が　いつ悪に変わるかもしれず\n悪もまた　善に変わりうるものだ\n大自然の摂理に従って\nあらゆることを　受けとめて\n正しく　ものごとを処理することだ\n君が　心正しく　強くあれば\n天は君に味方する\n真昼の空の太陽のように\nものは皆　光り輝き\n君の願いは　きっとかなう","a":"君は　中空にかかる　真昼の太陽のように\n明るく　強く　正しい人だ\n君の持つ　すばらしい才能が認められ\n世の中に　輝きでる　ただし\n幸運に　恵まれているときこそ\n自分の溢れんばかりの力を　押えて\n静かに　進め\n君は今　強い運勢に乗っている","L":["運勢は強い　しかし幕は開いたばかり\n才能あるものにも　慢心は禁物\n自戒を忘れなければ　悪いことはない","大きい車に　荷物を乗せて行く\n荷の重いことに耐えて　進めば\n間違いはない","自分の能力を尽くして　人に仕える\n心の狭い者が　これを真似れば\nかえって　災難がふりかかる","危機は　最も盛運のときに潜んでいる\n謙虚に身を慎むものは　運を逃がさない","きどらない　穏やかな　行為の中に\n自ずから　威厳が　あらわれる\nこのような人は　豊かに生きる","天の恵みを授かるとき\n賢者は　満ちても溢れはしない\n善悪を超越したものは\nすべてのものを所有する"],"A":""},"15":{"s":"つつましく生きる","u":"大地　心からの受容　母","l":"山　内にこもる静けさ　三男","i":"大地は　山のような気高さを秘めている\n輝く太陽は　沈み　満月も　再び欠ける\n心に思うことのある人は　運命を知り\n気高く　そして　つつましく\n自らの内に　静かに　とどまる","o":"謙虚であれば　通る\n初めは悪くても　終わりには運が開ける","j":"宇宙の動きは　正しく　時をきざむ\n今は　中天に輝く　太陽も\nやがては　西の海に沈み\n満ちたる月も　時が過ぎれば\n暗い影に　犯される\n地上の世界にも　盛衰がある\n高山は水でけずられ\n谷も　いつかは　砂礫で埋まる\n運命の鬼神は\nおごりたかぶるものに　害を与え\nつつましい人に　味方する\n世間もまた　自分を誇る人を好まず\n謙虚な人を愛する\n高さと低さは　お互いに\n補い合って　完全となる\n君がもし　内に誇るものがあるならば\n外にはあくまで　つつましく\nひたすら　謙虚であるがいい\n謙虚な人は　たとえ　地の底にあっても\nその人格の高さによって\n誰からも敬まわれ\n最後まで　ことをやりとげる","a":"心は静かに　山の如く動かず　落着いて\n人を受け入れることができる\n君は　謙虚な人である\n自らを誇らない　つつましさは\n人望を集め　大事をなすことができる\n自分を人前に押しだすよりも\n人を自分の中に　引き入れよう\n自分を抑制できれば　なにごとも成就する","L":["控え目に　ひたすら謙虚に進めば\n大河を渡り　幸運に出合う","つつましさが　自然と外に　にじみでる\n心正しければ　いいことがある","苦労は　自ら語らない\n功績があっても　誇らない\n最後には　功労を認められる","今の地位を　誇ってはならない\n分に過ぎた　ふるまいを慎めば\n悪いことは　起こらない","富あるところに　人は集まる\nまた　人徳ある人に　人は従う\n従わないものは　力をもって征してよい","謙虚な人は　集団を率いて戦い\n自国を征覇する\n自分自身を　収めるものは\n真実の勝利を得る"],"A":""},"16":{"s":"積極的に進む","u":"雷　荒れ狂う力　長男","l":"大地　心からの受容　母","i":"春雷が　山野に　とどろき\n大地の上に　ものの動く気配がする\n厳しい冬は過ぎ去り\n大自然は　再生の喜びに燃え上がる\n古代の王は　音楽を作り　祖先を祭った","o":"大きな喜びと共に　友を集め\n荒れ狂う力に乗って決戦に挑む","j":"燃え上がるような感激は\n決して一時のものではない\n心の中には　しっかりと\n自分の運命を読む　確かさがある\n春の野に　立ちのぼる　かげろうは\nうつろい易い　幻覚ではない\nそれは　再び起こる　創造の\n熱気を告げる　前兆だ\n君の情熱は　豊かな心と共に\n人々の信頼を得て　友を集めるだろう\n大自然が　春の喜びに輝くように\n君の心も　自然の摂理にかなっている\n今は　大きな喜びと共に\n人々を率いて　立上がる時\n心の中から　自然に　歌声が生まれ\nからだは　春のリズムに乗って揺れる\n心の内にも　外にも\n大自然の交響曲が　ひびきわたる\n古代の王は\nこの声なき声の新生のとどろきに\n形を与え　音楽を奏でて　祖霊に捧げた\n君の情熱は　姿なき人々の心から生まれ\n異次元の力に　支えられているのだ","a":"荒れ狂う情熱のほとばしりも\n心の中の　大地のような　豊かさと\nすべてを包む　やさしさとに\nつなぎとめられていれば　恐れはない\n君は今　大地の底から　湧き上がる\n歌声と共に　進む時だ","L":["喜びすぎて　得意になる時ではない\nよくないことが起こる","春の喜びに浮かれる人々の間で\nただ一人　自分の気持を　堅く守る\n真実の　心の声に合わない時には\n一日が過ぎないうちに　身を引く\n心正しい人は　いいことがある","人の顔色をうかがいながら\nあちらこちらに　へつらう人は\n早く　態度を改めないと　災いがある","ためらいなく　大きな喜びに輝く人は\nすばらしいことを　やりとげる\n疑ってはいけない\n君のまわりに　友が集まる","病気がちだが　死ぬには至らない\n行いを慎み　情熱に溺れるな","快楽に流されてはいけない　しかし\n態度を変えれば　災難はまぬがれる"],"A":""},"17":{"s":"自分の心に従う","u":"湖　澄みわたる喜び　三女","l":"雷　荒れ狂う力　長男","i":"暗い淵の底に　潜む竜　春は遠い\n今はじっと動かずに　時の流れに従う時\n大きな仕事をなしとげようとするものは\nまず　自らに従わねばならない\n今は休息の時　自分の心を養う時","o":"心正しければ　大いに通る\nそのままでいれば　間違いはない","j":"冬には雷も鳴りを潜め\n竜は湖の中に潜んで　時を待つ\n日中は　澄み渡る喜びに　輝いて\n明るく仕事にはげむ人も\n日が暮れて　夜に入れば　休息し\n無意識の世界の　夢にまどろむ\n昼と夜とのリズムに乗って\n宇宙の動きに　素直に従える人は\n自分の心に従う人である\n人も自分も　世の中の流れも\nお互いに　喜んで従い合えば\nものごとは　すべて成就する\n賢く　そして　正しくあれ\n心の声を知らず\n時の流れを読めないものは\n宇宙の秩序にそむき　自分を裏切る\n世間の人にも従えない\nじっと　自分を見つめて　時を待とう\n今は　自分の中にこもる時\n休息をとり　心を養うがいい","a":"心の中に荒れ狂う情熱を秘めながら\n山の静かな湖のように\nおだやかに　ふるまおう\n今はまだ　表立って　動く時ではない\n一歩下がって　人に従うべきだ\n真昼のざわめきを避けて\nじっと心の声を聞くのもいいだろう\nしっかりと心を　見つめ\nいつも喜びを抱いて　生きよう","L":["まわりの情勢が　変わりつつある\n門を出て　遠くから離れて全体を見よう\n心正しければ　いいことがある","劣った人に　かかずらわって\n優れた人を見逃す　目先の利を追うな","優れた人に従い　劣った人を棄てる\n相手に従って　得るところは多いが\n正しい心を　曲げてはいけない","人に従えば　得るところはあるが\n実力がありすぎて　かえって疑われる\nしかし　まごころを持って　道を行けば\nすべては明らかとなり　とがめられない","いいものに　まごころをつくせば\n悪かろうはずはない","互いにしばり合い　つながれる\n従うことも　ここまでくれば\nもう離れることはない　まごころを持ち\n神に仕えるように　従おう"],"A":""},"18":{"s":"腐敗を正す","u":"山　内にこもる静けさ　三男","l":"風　木　柔軟なやさしさ　長女","i":"高山の麓に　風が吹きすさみ\n作物を荒らし　落葉を散らす\nものは皆　朽ち果てて　終わりに近い\n今こそ　心ある人は　立ち上がり\nことを興すべき　時である","o":"思うことが　大いに通る\n大河を渡るのによい時だ\nその日に先立つこと　三日\nそして　遅れること　また三日","j":"きらびやかな城も　賑やかな町も\nいつかは崩れ　忘れられるが\n知らない間に　また人が集まり\n城も　町も　再建される\n人間が作ったものである限り\n永遠に続くことはない　しかし\n人間が生きている限り\n再び　ものの形は作られる\n大自然の動きと　人の営みに終わりはない\n秩序が乱れ　ものごとが崩壊した後は\n思い切った再建に着手できる\n大きな冒険を試みるのもいい　しかし\n同じ誤ちを　繰り返してはならない\n再建の時を　誤ってはならない\n心の底から　決断の力が湧き起こり\nあたりの情勢が　はっきりと見えるまで\nゆっくりと時間をとって　考えよう\n仕事が始まった後も　同じように\n時間をかけて　経過を見守ろう\n人々の意見に耳を傾け\n慎重に　行動することだ","a":"君は外からは　落着いて見えても\n心の中は　優柔不断だ\nもっと　しっかりしなければ\n規律が乱れ　ものごとが進まない\n今は　心を入れかえて　立上がる時だ\n乱れた生活を　再建し\n新しい道を　開くのだ","L":["父が壊したものを　子がつくろう\n後を継ぐものがあれば　間違いはない\n危機感を失わなければ　結果はいい","母が壊したものを　作り直す\n正しさのみを主張してはいけない\nやさしい　柔軟な態度で　再建しよう","父が壊したものを　つくろうが\n行き過ぎて　後悔することがある\nしかし　父を尊重する気持と\n正しさがあれば　大きな間違いはない","父の失敗を　広い心で許す\n寛容であればあるほど　後悔を招く","父の壊したものを　正す\n子の力は弱いが　強い助力を得れば\n復興し　名声を得る","人々に仕えずに　自分の目標を持つ\n強い意志で　最後までやりとげる"],"A":""},"19":{"s":"幸運が近づく","u":"大地　心からの受容　母","l":"湖　澄みわたる喜び　三女","i":"湖の岸辺に　静かに　たたずんで\n青く澄み渡る　水の深さを思う\n緑の草原は　水ぎわまで続き\n湖水の色と　不思議な調和を奏でる\n大地は　心から　近づく春を祝う","o":"願いごとは　大いに通る\n心正しく行動せよ　八月には災難がある","j":"湖を見下ろす　丘の上に立てば\n枯草の下に　緑が萌えだし\n大地は　春の訪れを　やさしく迎える\n心は幼い喜びに満ちて\n母の胸に　再び帰ろうとする\n長かった冬も　終わりに近く\nあたりには　春の気配が　満ち溢れる\n雪どけの　水かさを増した湖は\nまだ淡い　春の陽光を受けて\n緑の岸辺に　とどくばかりだ\n冬至を過ぎれば\n陽光は　日毎に強く　盛んになる\n君の運勢も　日ざしと共に　のび\n心正しく　身を保てば\nあらゆる願いがかなうだろう　しかし\nやがて　八月を過ぎれば　日ざしも弱まり\nまた　厳しい冬がやってくる\n春の喜びを忘れてはならない\n春のやさしい　大地のように　いつも\n心広く　喜びを持って　人々に近づこう","a":"いつも楽しそうにしている君は\n本当はかなり慎重で　受身な人だ\n目上の人や年長者に　甘えて\nまだ　世間の厳しさも知らずに\nのんびりと　明るく暮らしている\n今はそんな君を　誰もとがめはしない\nどこに行っても　かわいがられて\n問題はないだろう　しかし\nいつまでもそれは続きはしない\n他人に頼らずに　自分の道を築こう","L":["心を正して　人に摸すれば\n喜びを　分かち合うことができる","強い意志と　中道の心で進む\n相手の心が動けば　願いはかなう","甘い言葉を武器に　近づく\n相手をだます　偽りの行為だ\nしかし　自分から　悔い改めれば\n責めは受けない","心正しく　力を持つものが\n君に従う　能力のあるものに\n任せるなら　間違いはない","偉大な人は　自ら動くのを控え\n人に力を　発揮させる\nすべてに　いいことがある","君に従うものが　力強く昇ってくる\n豊かな心で　迎えれば\nいいことはあっても　間違いはない"],"A":""},"20":{"s":"自分の心と向き合う","u":"風　木　柔軟なやさしさ　長女","l":"大地　心からの受容　母","i":"しなやかに　しかも　力強く\n風が　大地のすみずみまで　吹き渡る\n空を行く風は　心の奥まで　しみ通り\n人々に　仰ぎ見られる\n観想の時　あらゆる姿が　眼前に浮かぶ","o":"手を洗い　身を清めて\n犠牲を捧げる前のひと時\n人々は　息をとめて\nその姿を　見上げる","j":"風にひらひらと　旗がひらめき\n祭司は　神前で　観想のひと時を持つ\n静けさの中に　人々の眼は\n神秘的な　その姿を　仰ぎ見る\n昔　中国の天子は　天の運行に従い\n季節毎に　四方の民を訪れて\n政治（まつりごと）を行なった\n風が地上を吹くように\n天の教えは　人々の心に　行き渡る\n空を仰いで　宇宙の動きを見るように\nひと時の瞑想の中で\n自分の心と向き合えば\nさまぎまなイメージの　饗宴が\n心の底から　湧き上がる\n大自然が　自由に　しかも\n正確に動くように\n心もまた　自由に　そして正確に\n千変万化して　とまることを知らない\n見るものは　外のものだけではない\n心の中も　おごそかに仰ぎ見よう","a":"やさしく　しかも温かい君は\n誰にも尊敬され　愛される\nしかし　人に気に入られるだけが\n人生ではない　もっと　自分の気持を\nしっかりと持ち　自信を養うべきだ\n他人の顔色ばかり見ていてはいけない\n自分の心の中も　のぞいてみるといい\nそして　新しい自己を確立するのだ","L":["子どものような　幼い見方は\n子どもなら　許される　しかし\n大人は　面目を失う","戸のすき聞から　のぞき見る\n女であれば　間違ってはいないが\n男がそうすれば　得るものも失う","一生の進退を決めるのに\n自分自身を　よく見る人は\n道を外すことはない","社会のあり方を　よく見る人は\n国に仕え　人々に仕える場に\n迎えられる","自分自身を　よく見る人は\n心正しければ　間違いはない","自分を離れて\n人の生きる道（タオ）を　よく見る人は\n世間を超越していても　緊張は忘れない"],"A":""},"21":{"s":"邪悪なものを罰する","u":"火　輝く明るさ　二女","l":"雷　荒れ狂う力　長男","i":"稲妻が一瞬　暗闇を照らし\n竜が大空に舞い昇る\n光と音が重なって　あたりをふるわす\n口の中に　邪魔ものがある時には\n噛みくだくより他はない","o":"思うことが　通る\n規律に照らして　罪を裁くといい","j":"闇夜にきらめく光は\n五穀の実りを告げる　稲妻だ\n天の光に導かれて　地上の竜が舞い昇る\n大空の下に　閃光がひらめき　雷が鳴る\n柔と剛　明と暗とが　噛み合って\n新しい創造を　生みだす\nこれを邪魔するものには\n厳しい刑罰を課すべきだ\n心正しい人々は　手をとり合って\n邪悪な力を　噛みくだく\n稲妻の光のように　力強く決断し\n雷のとどろきのように　威厳を持って\n悪を罰し　正しく導く\n自分の心の中で　明確でないもの\n厳しくないものを　まず噛みくだくことだ\n人間の本釆のあり方を邪魔するものは\n速やかに　確かな刑罰を課すことだ","a":"明るく　ものわかりがよく\nすべてに目が行きとどく君は\n他人に対して　厳しすぎる傾向がある\nしかし　こだわりのない\nさっぱりした性格だ\nなにごとも　やりすぎないように\n注意して行動すれば　間違いはない\n他人に厳しくする前に　自分自身を\nよく見つめ　自分に厳しくあるべきだ","L":["足かせをはめて　悪を罰する\n足は傷つくが　間違いはない","肉を噛むように　罰を下す\n鼻がめりこむほど　強く噛んでも\nとがめられはしない","古い干した肉を噛んで　毒にあたる\n多少の　面目を失っても\n気にするほどのことはない","固い骨つきの肉を噛んで\n中から金属の矢を見出す\n刑罰を課すことは　困難な道だが\n心正しければ　いいことがある","干した肉を噛んで　黄金にあたる\n心正しく　よく反省するものは\n刑罰を与えることで　幸運を得る\n悪いことは起こらない","かせをかついで　耳がつぶれる　凶\n言うことを聞かないものは\n首かせを背負わされて\n耳をつぶすほどの罰を受ける\nいつまでも　そのままでは災難に遇う"],"A":""},"22":{"s":"飾りたてる","u":"山　内にこもる静けさ　三男","l":"火　輝く明るさ　二女","i":"山の麓に　野火が燃える\n輝く野火の飾りをつけたように\n山は明るく　きわだつ\n大自然が　自らを飾る美しさ　しかし\n山あいの火は　遠くからは見えない","o":"思うことは通る\n小さなことなら　進んでやるといい","j":"ふと見た　あの日の　山旅の\n麓の草原を焼く　野火の輝きは美しかった\n暗くなりかけた　あたりを\nちらちらと照らし\n燃えては消える　火の広がり\n心に秘めた情熱も\n今はまだ　燃え上がる時を得ていない\n野火のように　山あいから\n見え隠れする\n知る人ぞ知る　君の才能は\n山のような大きさがある\n小さなことなら　願いはかなう\nしかし　大きなことに\n乗り出してはいけない\n今は　まだ　自分を押えて\n静かに　時を待つことだ\n人に知られることなく　秘かに\nこつこつと　形を整える時だ","a":"君の心は　情熱に燃えている　しかし\n人々は　君を認めない\n事を急いで　飾りたてても\n飾りは　飾りでしかない\n心にゆとりをもって　実力をつける時だ\nいつの日か　君の努力が\n山全体が　燃え上がるように\n美しく　花開くだろう","L":["足を飾る\n人の道を　わきまえた人は\n身にあまる富よりも　清貧に甘んじ\n車には乗らず　自分の足で堅実に歩む","あごひげを飾る\nひげは口と共に　動く\n近くにいる　実力者に従うといい","優雅に身を飾る\n今の生活は　居心地がいい\nしかし真の喜びにはならない\n虚飾に溺れることなく\n真実を求めれば　いいことがある","優雅と素朴さのどちらを選ぶか？\nしかし　たとえ身を飾れなくも\n節操を貫けば　間違いはない","倹約しすぎて　礼が粗末になる\nしかし　虚飾であるよりはいい\n陰口を言われても　結果は悪くない","真白な美しさ\n虚飾を棄てて　本来の自分に戻る\nそうすれば　問題はない"],"A":""},"23":{"s":"浸蝕される","u":"山　内にこもる静けさ　三男","l":"大地　心からの受容　母","i":"地をはうような　低い山\n山頂が　けずりとられて　のびられない\nごつごつと　山はだは荒れ　斜面は狭い\nこの山に登っても　いいことはない\n今は静かに　時を待つばかり","o":"なにをしても　うまくいかない","j":"山は　空高く　そびえてこそ\n本当に山らしい\n人もまた　心広く　気高くあってこそ\n生甲斐のある人生が開ける\n母なる大地に　しがみついたまま\nつまらない人々に　もまれて暮しても\nなにごとも　成就できない\nあちらこちらを　はぎとられ\nますます　やせ細るばかりだ\n目分の心を　かえりみて\n誇りと自信を　育てるべきだ\n二本の足で　大地を踏みしめ\nもう一度　自分で立つことを考えよう\nいつまでも　人に頭を下げ\n親や他人に頼っていても\n本当に　やりたいことは　なにもできない\n自分のむなしさを　棚にあげて\n周囲の人を恨むのは　よそう\n今は行動する時ではない\n寝ている場を　はぎとられる前に\n自分自身を　しっかりと見つめて\n自分の心を養うことだ","a":"母なる大地の手に　握られていては\n優れた末息子も　のびられない\nいつも家にいて　動こうとしない\n自分の足で　立とうとしなければ\nしまいには　寝台はおろか\n身まで　はがれる\n君は才能を持ちながら寝たままだ\n二本の足で　しっかりと立つことだ","L":["寝台（ベッド）の足を　はがれる\n心正しいものが　侵略される　凶","寝台のわくを　はずされる\n心正しいものは　ますます犯される　凶","わが身を　寝台からはぎとって\nしっかりと　心を定めよう\nそうすれば　間違いはない","寝台がこわれて\n自分の身まで　はがれる　凶\n早く逃げださないと　身も心もはがれる","目刺しのいわしのように\n心をそろえて　人に従えば\nかわいがられて　願いがかなう","あらゆるものが　はぎとられても\n大きな果物が　まだ一つ\n食べられずに　残っている\n優れたものは　車で迎えられ\nつまらない人は　家まではがれる"],"A":""},"24":{"s":"春が立ち帰る","u":"大地　心からの受容　母","l":"雷　荒れ狂う力　長男","i":"大地の下から伝わる　かすかな動き\n冬至をすぎれば　外は寒くても\n地下に埋もれた　種はふくらむ\n一陽来復　厳しい冬の最中でも\n春の気配が　静かに戻る","o":"ねがいがかなう　自然にものごとが変わり\n人が集まって　いいことがある\n旅に出ても　七日で戻る\n積極的に　ことを始めよう","j":"古いものが去って　新しいものが来る\n大自然の動きは　絶え間なく続き\n運命が　入れ変わる\nメリー・ゴーランドの動きのように\n春が過ぎ　夏が終わって\n厳しい冬に襲われても\n再び　春はめぐってくる\n万物はみな　生々流転を繰り返す\n心臓の鼓動のように\n心の底から　湧き上がる\n生命の流れのひびきを開こう\nあらゆるものが　もとに戻る時\n暗闇の中に　新しい生命が誕生する\n君のチャンスは　遠くない\n無理をせず　自然の流れに従って\n喜びと共に　動くのだ\n旅人をひきとめ　人々を集めて\n来るべき　春の祝いの祭典の\n準備に力をそそぐ時だ","a":"人の意見を　心から受け入れて\n将来の発展に備える時だ\nまわりのものの動きよりも\n自分の心の声を聞こう\n君のチャンスは　そこまできているが\n今はまだ　自分を主張する時ではない\n一から出直すつもりで　時を待つのだ","L":["間違いがあっても　すぐ戻れるように\n遠くにはいかない　そうすれば\n後悔することもなく　幸運に恵まれる","速やかに戻れば　いいことがある\nよい仲間と相談しよう","何度も戻る　危険な時に決断力がない\nしかし　用心して戻れば　間違いはない","小人が群れて進む途中一人で戻る\nまだ　ものごとを始めるには早い\n一人でも　途中から戻ろう","小さなことに　こだわらずに\n戻るべき時には　いさぎよく退こう\n誤ちを自ら認めて　引き下がれば\n後で後悔することはない","戻る時を誤れば　凶\n外からも　内からも　災いがある\nこれで決戦にのぞめば\n必ず負けて　人々に迷惑をかける\n十年経っても　立ち上がれない"],"A":""},"25":{"s":"偽りなき道を行く","u":"宇宙　限りなき創造　父","l":"雷　荒れ狂う力　長男","i":"稲妻が　雲に映えて\n広大な天に　雷鳴がとどろく\n大自然の力はとどまることを知らない\n天地は　素朴な力と　喜びに満ち\n限りない　創造の力を生む","o":"心正しければ　大いに通る　しかし\n術策を弄する人は　なにをしても無駄だ","j":"銀河宇宙が　どこまでも\n無限の彼方に　広がりつつあるように\n君の才能は　今　開かれて\n宇宙の動きと共に　八方に散る\n素朴に　無節気に　自分を信じ\n雷鳴のとどろきに乗って　空を舞おう\n疑いを棄てて　無心になった時に\n天の摂理が　心の中ではたらいて\nあらゆる才能が　動きだす\nどんな人にも　生まれつきの\n大きな天の働きがある\nそれを自然に　使うことだ　しかし\n小さな利益に　こだわって\n小細工を弄しても　うまくいかない\n卑屈になるのは　よそう\nいつでも　素直に　自然に\n心のおもむくまま\n自分の力を　使いきるのだ\nそうすれば　この宇宙に\n君の才能が　きらめいて\n雷鳴と共に　新しい世界を開くだろう","a":"心の中から湧き上がる力は\n宇宙に開かれた　動きと共に\n無限の創造に向かって　つき進む\n疑うこともなく　策略もなしに\n無心に進めば　成功する\n雷鳴のように　ためらいもなく\nこの宇宙を駆けめぐるのだ","L":["素直で　素朴に　ふるまえば\nどこにあっても　成功する","利益のために　開墾せず\n収穫のために　耕やさなければ\n何をやっても　いいことがあり\n予期せぬ幸運が　舞い込む","つないである牛を　誰かが引いていけば\n近くにいる者に　嫌疑がかかる\n罪はなくとも　災難に遇う\n心に偽りなき者にも　不運はやってくる","誠の心と素朴さが　あるのなら\n今まで通りに　生きることを\n固守することだ","罪もないのに　出遇った災難は\n放っておいても　もとに戻る\n自然の流れに　身をまかすがいい","無理して進めば　災いがある\n心に偽りがなくても\n運命の流れには　勝てない"],"A":""},"26":{"s":"力をたくわえる","u":"山　内にこもる静けさ　三男","l":"宇宙　限りなき創造　父","i":"静かな山は　その中に\n宇宙の歴史を秘めている\n山は　自分では語らないが\n人類の歴史を知っている\n沈黙の中にこそ　豊かな知識がつもる","o":"心正しければ　人に仕えるといい\n大河を渡る時である","j":"山のように　静かな人は\n大きな宝を持つ人だ\nやたらに　才能をひけらかして\n自分の力を　無駄にしたりはしない\nしっかりと精神を引きしめて\n心に秘められた宝を探すのだ\n山の中に　隠された宝物は\nインナー・スペースの　輝きだ\n宇宙の創成と共に生まれた\n金やダイヤモンドの　鉱脈は\n見知らぬ過去の　プレゼントだ\n一人一人の心の中には\n全人類の知識の集積と\n宇宙の神秘が　隠されているのだ\n山中に秘められた　もう一つの宇宙に\n意識の光が　きらめく時\n新しい内なる世界が　浮かび上がり\n心の中の賢者が　ほほえむ\n家を出て　人に仕えることは\n心の中の賢者に仕えることだ\n大河を渡って\nインナー・スペースの旅に出よう","a":"心の中に　すばらしい創造性を秘めて\n山のように　静かに　ふるまおう\n多くを持てる人は　少なく語る人だ\n内向的な三男は　父親の力に支えられて\n自分を守り　隠された才能を　育てる\n秘めた創造性は　いつか輝き\n偉い人に　認められて\n大きな仕事を　成しとげるだろう","L":["進めば　危険が待っている\n考え直したほうがいい","車軸がはずれる　車から降りて\n進めば　道に迷わず幸運がくる","良馬が疾走してしまった\n危険を察知して　心正しく自戒しょう\n車を守り　人々を訓練する\n注意して進めば　間違いはない","子牛のうちに　横木を当てる\n悪の芽ばえも　小さいうちに\nつみとれば　いいことがある","悪を正しても　直らない\n悪の原因を探り　それを根絶してこそ\nいいことが訪れる","宇宙に向かう道を得る\n心の中の宝が　輝きだして\nものごとが　成就する"],"A":""},"27":{"s":"自分を養う","u":"山　内にこもる静けさ　三男","l":"雷　荒れ狂う力　長男","i":"山の麓に　雷鳴がとどろき\nあらゆるものが　芽を吹き\n山野が　いっせいに　奮い立つ\n今は　自分を養う時\nそしてまた　人を養う時だ","o":"心正しければ　いいことがある\n養うものを見る　自分自身も養う","j":"上下を　二つの陽に囲まれた形は\n口を開けた姿だ\n口に入れるものが　正しければ\n間違いはない\n日頃の　自分の目標と　その手段とを\nよく考えてみる時だ\nどちらかを　誤れば\n努力しても　実りがない\n人には　それぞれ\n生れついての　素質がある\n自分の何たるかを　知らない人は\nやたらに　人を真似たがる\nつまらないことに　時間を費し\n大事なことを　忘れるのは愚かなことだ\n自分の長所を養う人は\n優れた人になる\n自分の欠点を　助長させる人は\nつまらない人になる\n賢い人は新しいことに　とびつく前に\n自分の素質を　よく考える\n言葉を慎み　飲食を節制し\nまず　自分自身を　見つめ直す","a":"心の奥から創造力が湧き上がるのに\n山のように　静かで動かない\n力を中に集めて　自分を養う時だ\n自分の才能や素質を　よく見極めるのだ\n自分自身を知ってこそ　人をも養える","L":["すばらしい素質を持つ人が\n自分を見失って他を真似たがる\nこれでは　幸運も逃げてしまう","衣食のために大望を棄てるのは\nさかさまの　行為だ\n偉い人にとり入って　食べようとする\nそのまま続ければ　災いに遇う","自分の欲から　悪事に染まる\n考え方が間違っていれば\n心正しいと思っていても　災いとなる\n十年間は動かずに　身を慎め　凶","身を養うために　大望を棄てる\n目を光らせて　機会を待つためなら\nそれも　悪いことではない","常識をはずれていても\n心正しければ　いいことがある\nしかし　大河を渡る時ではない","すべての人を養うものは\n養うことの危険を　忘れてはならない\nそうすれば　大河を渡りきれる"],"A":""},"28":{"s":"大きな重荷を背負う","u":"湖　澄みわたる喜び　三女","l":"風　木　柔軟なやさしさ　長女","i":"台風一過　湖の水が溢れる\n空はあくまで　青く澄み\n溢れた水が　芝地や木々を覆う\nひとり　我が道を行くものは\n過ぎた行為を　恐れない","o":"過度の重さで　横木がしない\n屋根は　今にも落ちそうだ　それでも\nものごとは成就し　願いがかなう","j":"どこからともなく　力が集まって\n台風のように　吹き荒れる\n湖の水は溢れ　屋根の横木がしなっても\nとどまることなく　動きまわる\n今は危険な時だ\n予想外の　高い所にのぼりつめ\n大きな責任が　肩にかかっている\n君には　やりとげる自信がない\nもし　素直な心で　道を進めば\n行き過ぎた　あやまちも　許されて\n必ず　願いはかなう\n風に乗って\n四方に吹き荒れるがいい\n嵐の後の　すがすがしい朝は\n大きな危険の後にくる\nしかし　徳も力もないものが\n嵐と共に　暴れまわれば\n後には悲しみが　残るばかりだ\n家は傾き　すべてを失う\n自信過剰にならないことだ\nひとり　心おだやかに\nこの危険な時を　乗りこえよう","a":"生まれつき　心やさしい君が\n世間知らずに　なんでも喜んでやれば\nどうしても　やりすぎる　危険な時だ\nしかし　ためらっていても　始まらない\n自分を信じて　運命に挑戦することだ","L":["必要以上に　従順でありすぎる\nしかし　そうであればこそ\n今は　悪いことが起こらない","枯れかけた柳のような老人が\n若い女性と　結ばれる\n常識をはずれた　行為だが\n二人が力を合わせれば　うまくいく","自信過剰で　やりすぎる\n屋根の横木が折れてしまう　凶","屋根の横木を　高々と上げる\n一人我が道を行けば　いいことがある\n他人に気を許すと　道を間違う","枯れかけた柳が　花を咲かせる\n老女が若い男性と　結ばれても\n悪くもなければ　よくもない","危険な大河を渡らねばならない\n溺れるが　それでも悪くない\nやるべきことをやって失敗しても\n間違いではない　小人は凶"],"A":""},"29":{"s":"落とし穴におちる","u":"水　底知れぬ深さ　二男","l":"水　底知れぬ深さ　二男","i":"水は絶え間なく　形を変えて\nあらゆるくぼみを満たしながら\n最後は　大洋に流れこむ\n青々と　水をたたえた　底知れない淵は\n無限の知恵を　秘めている","o":"重なる危険　深淵に落ちる\nまごころを持てば　その心は通る\nどんなことでも　達成できる","j":"休むことなく　形を変えては\n次々と　流れ去る水は\nとらえどころのない　無意識の流れだ\nあちらこちらに　淵をうがち\n深海の深みに　流れ込む\n青黒い淵の　静かな表面は\n鏡のように　人の姿を映し出す　しかし\nその映像の奥に　底知れぬ深さを隠す\nある時は　生命の源となり\n時には　その命を奪う恐さを見せる\n困難を乗り越えた　ところに\n次の災いが　やってくる\n恐れてはならない\n退いては敗ける　強くあれ\n誠を尽せば　切り抜けられる\n水は時に非情であっても\nその本質が　変わることはない\n非情である時は\nその必要があるからこそだ\nそれは　大自然の摂理だ\n度重なる困難を　必要悪と受けとめよ\n真の強さと　誠を貫き通す\n試練となれば　必ず報われる","a":"そこら中が　水だらけで\n底知れない　淵に落ちたようなものだ\n無意識の底から　不安が湧き上がり\n判断力をくもらす\nこんな時には　動かないことだ\n水が引いて　あたりが見えてくるまで\nじっと潜んで　心を養う時だ","L":["淵また淵　深淵の中で\n一番深いところに落ちる　凶","危険な淵の中にいる\n努力すれば　少しは得るものがある","前も後も　淵また淵\n危険の中で立ちどまり　待つ\n深淵に落ちたら　動いてはいけない","一樽の酒と一皿の米を\n質素な土器と共に　窓から差し入れる\n最後には危険から抜けだせるだろう","淵に　水が満たない\n縁（へり）のところで　水がとまる\n大事は成就しないが　危険はない","縄で縛られて　いばらの獄に入る\n三年間は　抜けだす道が　見つからない\nひどい悪運に出遇う　凶"],"A":""},"30":{"s":"正しいものにつく","u":"火　輝く明るさ　二女","l":"火　輝く明るさ　二女","i":"日が昇り　日が沈み　また日が昇る\n日の光が空に満ちて\n大空も地上も　黄金色に輝く\n太陽は宇宙の運行に従って　動く\n正しく光り輝くものこそ　美しい","o":"心正しければ得るものがある\n願いごとが通る\n牝牛のように　おとなしく　つき従えば\nいいことがある","j":"光は　ものに形を与え\nものは光のあることを示す\nたきぎが　なければ　火は燃えない\n明るさは　いつも　ものと共にある\n太陽が宇宙に従って　あるように\n草木が　大地に従って　育つように\nものがなければ　光は見えず\n光がなければ　ものも見えない\nものを見分ける　意識の光も\n正しいものについて　見なければ\n明るいとは　いえない\nすべてのものを　明るく照らし\n世の中の動きを　理解するには\nおとなしい牝牛が　ひかれていくように\n正しいものに　つくことだ\n暗い意識で　ものを見れば\n宇宙は暗く　この世も暗い\n心になにも　思うことなく\nじっと静かに　宇宙の動きを　受けとめて\n四方を照らした時に\nはじめて　明るくものが見えるのだ\n二つの陽に囲まれた陰の印は\n自分を棄てて　宇宙に従う　虚心の心だ","a":"燃え上がる火　昇る太陽\n君は晴れやかに　美しく\nものごとの動きを　よく知る人だ\n一人　傑出して　あたりを照らす\n明るさは　相手があってこそ　輝くのだ\n虚心に　人に従うことを忘れてはいけない","L":["足跡が乱れ　方向が定まらない\nしかし　本気でものごとを考えれば\n間違うことは　ない","真昼にかかる太陽は　黄色に輝く\nすばらしい幸運に恵まれる","日が沈みかける　酒がめをたたいて歌い\n老年の訪れを嘆く他はない　凶","突然にあらわれて\n燃え上がり　死に絶え　棄てられる\n藁火が燃えるように　人生の浮沈がある","涙を流して　ため息をつき　思い惑う\n悪い情況を自覚して　考え悩めば\nいいことがある","敵の頭を殺して　従者を捕虜にする\n心正しき者は　悪を討つべきである\n小人は　逆につぶされる"],"A":""},"31":{"s":"感じ合う喜び","u":"湖　澄みわたる喜び　三女","l":"山　内にこもる静けさ　三男","i":"山頂にある湖は\n不思議な青さを　たたえている\n下界の汚れを知らない　美しさ\n誇り高く　若々しい雰囲気をまき散らし\n若い男女は　無邪気に交わる","o":"心正しければ　思うことが通る\n異性と交われば　いいことがある","j":"山の頂きに　青い水をたたえた湖がある\n水は山肌を伝って　しみ通り\n山の乾きを　潤す\n下へ流れる水が　山の上にある\n男が女に従っている形だ　しかし\n若い男女は　喜びと共に\n心から　静かに感じ合う\n感じ合う心が　終生一つに結ばれる\nそれは　自然の神秘な働きだ\n天のもつ陽　地のもつ陰\nこの二つの気が　交感することに通じる\nその力は　万物を生み　育てる\n汚れを知らない　若ものたちの\n無邪気な愛は　美しい\n自然に湧き上がる　無心の愛こそ\nあらゆるものを　育てる力だ\n心の奥で感じ合う　喜びを\n忘れなければ　そして\n君の願う心が　正しければ\n望みは　必ずかなう","a":"慎重で　考え深く　静かな山と\nおおらかで　明るい湖の輝き\n君は感覚にすぐれた人だ\n心の中に　豊富なイメージを持つ人だ\n素直に　自分を表現しよう\nそうすれば　きっと認められる\n若さにまかせて　表面的な愛に走らずに\n心の底で感じ合う　そんな深さを持とう","L":["足の親指に感じる\n進む気持があっても　力が足りない\n自ら動かずに　時を待て","ふくらはぎに感じる\n自ら動けば　凶\nそのままでいれば　いいことがある","太ももに感じる\n人につられて動けば　後で後悔する","心正しければ　悔いなくいいことがある\n心がゆれて　定まらなければ\n表面だけで感じ合うものが\nこれに応じて　ついてくる","背中に感じる\nその心は　だれとも感じ合うことなく\n孤立するが　後悔には至らない\nしかし　他人を感動させることもない","あご　ほほ　舌に感じる\n口先だけを　動かしても\n心は人に通じない"],"A":""},"32":{"s":"変わることのない道","u":"雷　荒れ狂う力　長男","l":"風　木　柔軟なやさしさ　長女","i":"雷に風はつきもの\n嵐が吹き荒れ　雷が鳴り渡る時は\n心のよりどころを　求めよう\n自然の変化の中にこそ\n永遠に変わらないものがあるのだ","o":"願いが通る　心正しければ悔いはない\nなにをしても　成功する","j":"風に乗って　雷雲は集まる\n雲は雨を呼び　風を招く\n嵐の後には　青空が広がり\nさんさんと　日が照り輝く\n大自然の動きは　休むことを知らず\n同じところに　とどまらない　しかし\n自然の流れには　規律があり\n天候と　四季の動きには　法則がある\n運命の流れも同じだ\nある時は高く　ある時は低く\n一つのリズムに乗って　動く\n眼前に広がる光景は　変わっても\n宇宙のリズムは　同じだ\n運命の流れにそって　自然に動けば\n人の生きる道（タオ）も　変わらない\n変わるように見えるのは\n眼前の風景ばかり\n宇宙のリズムを　つかもう\n存在の根源を　見つめよう\nそうすれば　君の道は変わらず\n願いは成就する\n宇宙のリズムが　不変なのは\nその道が　正しいからだ","a":"心の中に柔軟な思考を持ち\n四方に向かって　自由に進む\n力強い長男と　やさしい長女は\n相性がよくて　いつも一緒だ\n内と外が　しっくりと合って\n心に葛藤がない時に\n人は初めて　自由に動ける\n時の流れ　宇宙の動きに乗って\n心正しく　力強く　自分の道を進むのだ","L":["恒久なるものを　急いで求める\n正義の押売りは　人を退ける\n心正しくても　いいことはない","場違いなところにたつ\n心の正しさを守れば　後悔はない","自分の場所に満足できず\n勝手に動けば　受け入れられず\n恥辱を受けることになる","狩にでても　獲物がいない\n探すところを誤れば　何も得られない","心正しく　変わらぬことを誓うのは\n女性にはいいが　男性には悪い\n一つのことに忠実でも　積極性に欠ける","いつも落着かず　揺れていれば\n何も得られず　災いが起こる"],"A":""},"33":{"s":"勇気をもって退く","u":"宇宙　限りなき創造　父","l":"山　内にこもる静けさ　三男","i":"夕空の下に　山なみが続く\n山はどんなに高くても\n天にはとどかない\n愚かなものたちが　はびこる時は\nただ退いて　距離を保とう","o":"思うことが通る　心正しければ\n小さなものにも　得ることはある","j":"世の中が乱れ　つまらない人たちが\n勢いを得る時には\n山の彼方に　隠遁しよう\n日が沈みかける　夕焼の空の下に\nくっきりと　山々が浮かび上がる\nあの山の果て　空の果てまで　退こう\n勇気を持って　退くことは\n相手を恐れて　逃げるのではない\n相手を憎んで　去るのではない\n天の運行を　さまたげないために\nただ　いさぎよく　退くのだ\n時に応じて戦い　時に応じて退く\n退く時を　逃してはならない\n力も地位もある間に\n厳しく　自分を守って　退こう\nその厳しさは　愚かな人たちにも\n教えることがあるだろう\nその力強さは　愚かな人たちを\n遠くに　とどめるだろう\n真実を守り通す力があるなら\nすべてを棄てて　恐れずに退く時だ","a":"限りない創造力があらわれて\n人に認められ　もてはやされる時だが\n君はもともと　内向的で　静かな人だ\n世間の評価と　自分自身が\nどこか　ぴったりとこない\n天まで昇るような勢いで外に向かう力と\n静かに内にこもる　山のような静けさが\n心の内で幕藤を続ける\nどこかに逃げだしたくなる時だ\n自分に自信があるなら　それも悪くはない","L":["最後に退く　危険は迫っているが\n今は　なにもする時ではない","牛皮でしばりつけたように\n考えを変えない\n誰も　これを解くことはできない","退くのに　かかわりのある人が多く\n自分の思うようにならない\n目下のものなら　邪魔にはならないが\nそれでは　大きなことはできない","自分から好んで　退く\n賢人の道だが　愚かものにはできない","喜んで　退く\n心正しく　意志が強ければ\n気の向くままに暮らし　いいことがある","余裕を持って　退く\nなにごとも　思うようになる"],"A":""},"34":{"s":"強運を握る","u":"雷　荒れ狂う力　長男","l":"宇宙　限りなき創造　父","i":"はるかな空の高みに　遠雷が響く\n人々が仰ぎ見る中で\n名声が　四方に広まる\nその名声に負けないように\n自分を磨き　礼を守ろう","o":"心正しい人は　得るものがある","j":"創造的な力が　竜のように舞い上がる\nなにをやっても成功する　しかし\n自分の力を　過信してはならない\n運勢は　まさに　君と共にあり\n今は　どんな望みも　かなう\nそれは　君の力だけではない\nものごとが栄える運勢の潮時に\nたまたま　出合ったからなのだ\n人生は　いつもいい時ばかりはない\n運が味方する時に　なすべきことは\n外に向かって　強さを誇るよりも\n内に向かって　礼を知ることだ\nものごとの　順と規律を学ぶことだ\n宇宙の運行を　羅針盤に\n自分の動きを知ることだ\nただ　やみくもに　運勢に乗って\n強い力を　ふりまわしてはならない\n人のためにも　自分のためにもよくない\n運勢は盛んな時だけではない\nどんな時にも　心正しく\n時の流れと共に生きよう\n宇宙の動きと　心の動きが調和する時に\nはじめて　本当の礼儀が生まれる","a":"昇り竜のように　勇ましく\nどこまでも発展しょうとする\n生来の創造的な素質があれば\n成功しないはずはない\n後は努力あるのみ","L":["足の先に力が集まる\nそのまま進めば　凶　必ず災難に遇う","心正しければ　いいことがある\n成功に酔って　進みすぎてはいけない","つまらない人は　強い運に乗って進む\n賢い人は　自分を戒める\n心正しくても　危険が多い\n勢いに乗って猛進すれば\n雄羊が垣根に頭を突きさして\n角を傷めるようなことになる","心正しければ　悔いることなく　吉\n障害は除かれ　大車の車軸は強い\nさらに先に　進むことができる","羊は　強さを失う　なにごとも\nうまくいきすぎて　押すことを忘れる\nそれでも　後悔することはない","雄羊が垣根に頭を突きさす\n進むことも　退くこともできない\n得ることはない　しかし　困難を自覚し\n耐え忍ぶならば　いいことがある"],"A":""},"35":{"s":"新しい英雄の誕生","u":"火　輝く明るさ　二女","l":"大地　心からの受容　母","i":"地平線に　明るみが増し\n昇る太陽の　最初の一線が\nきらりと　あたりを　照らしだす\n新しい英雄の誕生と共に\n一日の動きが　始まる時だ","o":"力強い王子が　何頭もの馬を\n褒美にもらい　日に三度も接見を許される","j":"暗闇から出た　意識の光が\nあたりを照らす時\nこの世に　新たな英雄が誕生する\nそれは　光り輝く　意識という英雄だ\n暗い心の深奥には\nあらゆるものの調和を計る\n内なる世界の統率者が住む\nその人から　もらった馬を駆って\n意識という若い王子は　空高く進むのだ\n内なる王の寵愛を受けて\n恐れることなく　世界を照らし\n自分を照らし　ものごとを明らかにしよう\n真の英雄は　持てる力を\n自分のためには　使わない\n心の深奥に住んで\n外の宇宙と　動きを共にする\nたった一人の真実の人に捧げるのだ\n太陽が　宇宙の正しい動きに従って\n人々に　熱と光を　そそぐように\n明るい意識は　心の正しい動きと共に\n鋭い洞察力を持って\n誇らかに　ものごとを　進めるのだ","a":"明るく　なにごともよくわかり\nしかも　暖かく　共感をもたれる\n皆に受け入れられて\nものごとが　大いに進む時だ\n自分自身の洞察を怠らないようにしよう","L":["進もうとしても　引き戻される\n心正しければ　いいことがある\n人の信用を得られなくても\n怒らずに　静かに待てば　間違いない","進もうとしても　心配ごとが多い\n心正しけれぼ　いいことがある\n祖母から　大きな幸運を授かる","人々の共感を集める\n後悔することは　なにもない","野ねずみのように　恐れて進む\n心正しくても　危険な時だ","なにも　悔いることはない\nものごとの損得を気にしてはいけない\n進んでことに当れば　いいことばかりだ","角で守りを囲めて　進めば\n自分の村の反乱を収めることができる\n危険はあるが　結果は悪くない\nしかし　心正しくても\n武力を使うのは賞められない"],"A":""},"36":{"s":"再生の時に備える","u":"大地　心からの受容　母","l":"火　輝く明るさ　二女","i":"西の大地に　日が沈む\n英雄は傷つき　地下に隠れて\n力を貯え　再生の日を待つ\n聡明な人は　自分の知恵を隠して\n危機を　乗り切る","o":"危険を自覚して　心正しく生きる","j":"英雄が傷つき　意識の光は消えて\nあたりは　次第に暗くなる\n一日が終って　太陽が西に沈む時\n人々は　夜の暗さを思って　心も沈む\n活動的な昼が過ぎて\n静かな夜が　足早に迫る\n心の深奥に沈んだ　太陽は\n無意識の闇に　横たわり\n傷つけたからだを　静かに休める\n今は　明日に備えて力を貯え\n深い眠りを　むさぼる時だ\n賢い人は　自分をあらわさず\n一人　瞑想の光を　楽しむ\n内なる世界の神秘を知るものは\n真夜中に　太陽が煌々と照り\n大地の下を　過ぎ行く姿を見るだろう\n海の底を行く　怪魚の腹中で\n生まれ変わろうとする　英雄が\nナイフを構えるのを　見るだろう\n傷つける太陽は　愚かな人の前では\nその光を隠すが\n賢い人には　再生の秘密を教えるのだ","a":"世の中は暗く　運命は君に味方しない\n自分自身を　しっかりと持ってから\n皆の意見を受け入れることだ\n無理をしてはいけない\n積極的に出なければ　間違いはない\nチャンスを待つ　気持のゆとりを持とう\n君の考えは　遠からず認められる","L":["暗闇に　飛び立って翼を傷つける\n三日も食べずに　さまよい歩き\n行きついた先の宿では　悪口をいわれる","暗闇の中で　左の太ももを傷つける\n力のある馬が助けてくれれば\nいいことがある","暗闇の中で　南方に狩をする\n狩の途中で　悪の大王と戦って勝つが\n悪を正すのに　急いではいけない","左の腹から入って　悪王の心を掴む\n自分の家を出て　悪王の腹中に住む","昔　箕子という人がいて\n異母弟の暴君　紆に仕え\n狂人の真似をして　心の正しさを守った\n世の中が乱れ　暗闇が襲っても\n心の太陽を失わずに　生きよう","光は失われ　暗闇ばかり\n暗闇の中で地位を得るものは\n最後には　自ら暗闇に葬られる"],"A":""},"37":{"s":"家庭を治める","u":"風　木　柔軟なやさしさ　長女","l":"火　輝く明るさ　二女","i":"かまどの火から煙が昇る\n一家団欒の時だ\nどんな山奥にも　荒野の果てにも\n一筋の煙の下に　人が住む\n人の行く道は　家族に始まる","o":"家にいる人の　心正しければ\n得るものがある","j":"火はエネルギーの源だ\n火が燃える時　力が生まれ\n風に乗って　四方に運ばれる\nものごとは　すべて\n内から始まり　外に広がる\n男女が一つになって　子どもが生まれ\n兄弟姉妹が協力して\n最初の小さな　社会が生まれる\n二人の男女が寄り集まれば\nそこに一つの社会が生まれ\n人の生きる暮らしが　始まる\n社会を治めるものは\nまず　自分の身を治めることだ\n家族の順を守って\n小さな社会を　正しく生きよう\n父が父らしく　子は子らしく\n兄は兄らしく　弟は弟らしく\n夫は夫らしく　妻は妻らしく\n家族のそれぞれが\n自分の役割を守ってこそ\n小さな社会は丸く治まる　そして\nそこから　世界の平和が生まれる\n自分の身の回りを治められないものが\n天下を治めることが　できようか\nすべて　ものごとは　身近から\n静かに　ゆっくりと　始まるのだ\n遠くを見るより　近くから始めることだ","a":"心の中では　しっかりと\nなんでも　ものごとがわかるのに\n表面は　風のように　やさしく\n人々に　さからわない\nどんな人にも　家族のようにやさしい\nそれでいて　自分を失わずに生きよう","L":["最初から　家族が結束していれば\n悔いることも　なくなる","人に従うばかりで　なにも成就できない\n家で　食事の仕度をする\n心正しければ　いいことがある","家を治めるものが　厳しすぎて\n家族は音を上げるが\n多少の後悔があっても　結果は吉\n甘やかしすぎると　不幸を招く","家に豊かな気分が溢れれば\nすばらしい幸運に恵まれる","王者の風格のあるものが　家にいれば\n気がかりなことはなく　うまくいく","家族の尊敬を受ければ\n終わりには　いいことがある"],"A":""},"38":{"s":"そむき合う","u":"火　輝く明るさ　二女","l":"湖　澄みわたる喜び　三女","i":"湖の上に　火が燃える\n夏の夜の　湖上にきらめく花火は\n一瞬　輝いて　八方に散る\n明るく　美しい二人の姉妹\n同じ明るさでも　そむき合う","o":"小さいことなら　悪くない","j":"燃え上がる　花火のきらめきは\n一瞬　湖に映えて　美しい　しかし\n後は冷たい水に消える\n燃えるものと　消すもの\n上がるものと　下がるもの\n性格の逢うもの同士が一緒になっても\nお互いに反発し合うだけで\n小さなことしか　やりとげられない\nしかし　皆が同じであっても\nなにも生まれないだろう\n天があり地があって　世界が生まれる\n男がいて　女がいるから\n子孫も生まれる\nすべてのものが　それぞれ異なり\nそむき合い　愛し合って\n一つの世界を　作るのだ\nすべてのものが　陰と陽との気を受けて\n両極に別れて　ひき合うのだ\n人と自分の違いを知って\n独自の道を切り開こう\n求めるものは　同じでも\n人それぞれの　考えは逢う\n軽々しく　妥協はしないことだ","a":"外向きは賢く　派手に見えても\n本当は無邪気で　素朴な君は\n周囲から誤解されることが多い\n他の考えに合わせて　ふるまうことはない\n自分の心のままに　生きればいいのだ","L":["悔いることはない　馬が逃げるが\n追わなくても　戻る\n悪い人に合っても　間違いは起こらない","求めている人に　思わぬ所で逢う\n一心に捜すことだ　間違いはない","無実の罪をかぶせられる　しかし\n邪は正に敗れる　結果はいい","人にそむいて　孤独をかこつ\nよい人に遇って　心を交す\n危険な時だが　悪いことはない","心配することはない\n仲間の強力な応援がある\n一緒に進めば　間違いはない","人々にそむいて　孤高を保つ\n仲間が泥をかぶった豚に見える\n車に溢れる幽霊が見える\n弓を引こうとするが　気がついて収める\n襲うのではなく　親交を求めるものだ\n疑いを棄てて　手をさしのべれば\n雨が降って地囲まり　幸運に恵まれる"],"A":""},"39":{"s":"一歩退く時","u":"水　底知れぬ深さ　二男","l":"山　内にこもる静けさ　三男","i":"暗い淵が　前をさえぎり\n後には　険しい山がそびえている\nどちらを向いても　進めない\nこの辺で一歩退き\n自分の心を見つめる時だ","o":"西南の方角にはいいことがあり\n東北に行けば　道がふさがる\n賢者にあって　教えを乞う\n心正しければ　幸運がくる","j":"なにをやっても　うまくいかない\n先の見通しも　悪く\nもとに戻ることも　できない\n八方ふさがりで　動けない\nこんな時には　無理して進まないことだ\n自分の中に退いて\n心の奥に住んでいる　賢者に尋ねよう\n無意識の底には\n自分のものでありながら\nまだ　見たこともない　賢者がいる\nその人を探し求めよう\n外の状況が暗い時には\n心の中は　明るく輝く\n自分の中の　老賢者に\n出遭うことさえ　できれば\n道は　自ら開け　幸運の女神がほほえむ\n東北は　退く道　心の中にこもる道だ\n前にも　後にも　進めない時は\n自分の心の中に　進もう\nそうすれば　必ず　いいことがある","a":"まわりが見えず　心も奮わない\nなにをやっているのか\n自分でも　さっぱりわからない\n静かに　自分の心をふり返り\n偉い人の意見を聞いて　考える時だ\nそのまま　進んでも　困難に出遇うだけだ","L":["進めば　困難に出通い\nとどまれば　名誉に恵まれる","困難は避けるべきだが\n正しいことを通すために\n身を棄てて　尽くすのならば\nことが成就しなくても　悪くない","障害があって　進めない時には\nもとに戻っても　間違いではない","進めば　困難に出通う\n退けば　友が集まり\n団結して　再起を計る","前にも進めず　後にもひけない\n大困難の最中でも\n勇敢に　戦っていれば\nかならず　同志が助けにくる","進みたくても　進めない\n自分の考えを棄てて\n賢者の言葉を聞こう\nこれに従えば　幸運に恵まれる"],"A":""},"40":{"s":"問題が解決する","u":"雷　荒れ狂う力　長男","l":"水　底知れぬ深さ　二男","i":"どしゃ降りの雨が降り\n雷鳴が鳴りひびく時は\n家に帰って一休みしよう\n雨は　張りつめた気分を解いてくれる\nしみじみと　雨だれの音を聞く時だ","o":"西南の方向に行くといい\n行くところがなければ　家に帰ろう\nいいことがある　行くところのある人は\n早く用をすまして　帰れば　悪くない","j":"雨降って　地固まる\n今は　心の緊張をといて\nゆっくりと　休む時だ\n一雨ごとに　草木が芽吹き\n春の訪れも　遠くない\n忙しい仕事の　合間にも\nしっとりとした　雨の情緒を　味わう時だ\n雨上がりの　濡れた町には\n香わしい　春の香りが　ただよう\nゆったりとした気分で　自分を受け容れ\n人々の誤ちを許す\n心の余裕を　持つ時だ\nまだ　やり残した仕事があれば\n早く　すませて　家路を急ごう\n人生には　水が流れるように\n気がかりなことを　棄てて\n心からくつろぐ　時が必要だ\nそれが人間の生活の　本当のあり方だ\n昨日を思わず　明日を憂えずに\n今　この時を　のびのびと生きる\nそれが　本当に生きることなのだ","a":"先に進もうと　気ばかりあせるが\nなにをやったらいいのか\n自分の本心が　定まらない\nこんな時には　家に帰って\n心の緊張を解き一休みすることだ\nこれまでの考えを棄てて　無心になり\nもう一度　心新たに出直す時だ","L":["自分に安住していれば\n間違うことはない","狩に出て　三匹の狐をしとめ\n褒美に　金の矢をもらう\n悪を退治して　心安まる","重荷を背負って　車に乗る\n苦労しなければならない時に\n車に乗って楽をすれば　盗賊に狙われる\n心正しくても　いいことはない","足の親指を切る\nつまらないものたちとの交際を切れば\n信頼できる同志が　集まる","心をしっかりと持って\n人々との交際を断ち切ろう\nそうすれば　小人は寄りつかなくなる","城壁から　隼（はやぶさ）を射る\n悪を除いて　心を解放する時だ"],"A":""},"41":{"s":"無心の境地につく","u":"山　内にこもる静けさ　三男","l":"湖　澄みわたる喜び　三女","i":"静かな湖面から　霧が立ち上り\n山の姿が　見え揺れする\n湖が霧を生み　自分を棄てて\n山を育て　木々を茂らす\n損することは　美しい行為だ","o":"まごころがあれば　すべてうまくいく\n間違いはない　心正しい人は\nきっと　なにかをやりとげる\n形式にとらわれず　質素に\nそして　敬虔に　生きよう","j":"私利私欲に走れば　きりがない\nしかし　自分の持っているものを\n人に与えるのは　限りがある\n損をして　また損をして\nしまいには　なにもなくなっても\n心に誠のある人は　恐れない\n私利私欲を棄てれば　棄てるほど\n無心の境地にたどりつく\n限りない　人間の創造力を信じれば\n失うことを　恐れることはない\n一度　自分を棄ててみることだ\nそうすれば　人生の真の喜びと自由が\nどこにあるかを　知るだろう\nあれもこれもと　欲しがるものは\nその欲望に　自分を縛りつけられ\n身動き一つ　できなくなる\n湖が　自分の土を捧げて\n山の高さに　尽すように\n澄んだ喜びとともに　自ら損するものは\n山のように　高い徳を得る\n向上心もぜいたくも　棄ててみることだ\n後には　ダイナミックな創造力が残る\nそれこそ真の自由だ","a":"君は美しい湖のように　輝く心の持主だ\nしかし　自分を守って動こうとしない\n自分を棄てる気で　思いきって行動しよう\nもっと　自由にふるまえば\n内に秘めた輝きが　あらわれる","L":["自分の仕事を中断し　人助けに行けば\n間違いはないが　ですぎないことだ","心正しい人は　自分を守るだけでいい\n泣きついてくる人を　つきはなすのは\nかえって　その人のためになる","三人連れでは一人あまる\n一人旅なら　友を得て\n幸運に恵まれる","悪い部分を　早目に損（へら）す\n喜びこそあれ　間違いはない","君がもし　徳に恵まれているなら\n何度　占っても　いいことばかり\nすばらしいことがある","心正しい人は　その道を守れば\n損することが得となる　間違いはない\nすべての人が　君に従う"],"A":""},"42":{"s":"人のために尽くす","u":"風　木　柔軟なやさしさ　長女","l":"雷　荒れ狂う力　長男","i":"風が吹き荒れ　雷鳴がとどろく\n壮大な　大自然の驚異の光景だ\n畏敬の念と共に　戦慄が走る\n小さな木舟が　嵐の中で揺れている\n慎重に　自分を反省しながら　進もう","o":"なにをするにもいい\n大河を渡る　決断の時だ","j":"風には形も姿もないが\n宇宙の気配を　四方に伝える\n荒れ狂う　宇宙の創造力を\n素直に受けとめ　あたりに告げる\n風が激しくなれば　雷はその響きを強め\n雷が鳴れば　風はさらに疾（はや）くなる\n風と雷は一つになって\n大河に浮かぶ　木舟を押しだす\n荒波にもまれ　満風の帆をはらませて\n稲妻の光の中を　進む舟\n今こそ　危険を冒して\n大自然の力を受けて　船出する時だ\n勇気をもって　試練に挑戦する灯だ\n君に　人に優る善さがあれば\nそれに従い\n誤ちがあれば　敬虔な心で改めよう\nそれは　自分を豊かにする道であり\n人を富ますことに通じる\n人に益する時に\nはじめて　自分が得をするのだ","a":"心の中に勇気がみなぎる時は\n勢いにまかせて　進んではいけない\nやさしく　柔軟な態度で\n世間の荒波を乗り越えるようにしよう\n気ばかりあせっても　うまくいかない\nチャンスを待てば　幸運が舞い込む","L":["大きな仕事をする時だ　成功するが\n邪悪な心があってはならない","人が君に尽してくれる\n何度占っても　心正しければ　吉\n幸運は　外からやってくる","凶事の時は　自分から益を求めてよい\nしかし　求めすぎてはいけない\n誠意と信じる心を　忘れてはならない\nそうすれば　間違いはない","私利私欲に走らず　正道を行けば\n必ず　力ある者の援助に授かる\n大事の時に　独断を避ければ\n人々の信頼を　失うことはない","まごころのあるものは\n人に求めることはしない\nすばらしい運に恵まれる\n心からやさしければ\n人もまた　やさしくしてくれる","いつも自分の益を求めるものは\n人に打たれるだけだ\n利益のために　心変りする人は　凶"],"A":""},"43":{"s":"裁きの時がくる","u":"湖　澄みわたる喜び　三女","l":"宇宙　限りなき創造　父","i":"湖の水が　天まで昇る\nものすごい　どしゃ降り\nダムが決壊して\n土や砂が　天から降ってくる\n裁きの時は近い","o":"ものごとを裁く時は　危険がある\nまごころと共に告げなければならない\nまず　自分をよくふり返り\nやたらに武器をとってはならない　しかし\nするべきことは思い切ってするといい","j":"危険！　高みにせきとめられた水は\nいつ溢れだすか　わからない\nのぼせあがった　小娘が\n親にかわって　支配するようなものだ\n麓のくぼみで　つつましく\n静かに輝く湖が\n天の高みに　のし上がり\n気違い雨を降らしたら\nすべてのものが　壊れてしまう\nダムが崩れて　土砂を飛ばし\n鉄砲水が　村を襲う\nものごとの上下と善悪は\nすばやく　厳しく　裁くべきだ\n小娘が　あまり調子に乗らないうちに\n小ものが　すべてを支配する前に\n決断が　なにより大事な時だ　しかし\n勢いに乗って　相手を攻めてはいけない\nそれでは　小娘と同じことだ\n落着いて　しかも　はっきりと裁くのだ","a":"礼儀も知らず　ものごともわきまえずに\nやたらに　なんでも口を出す\nそんな不遜な態度では\nなにごとも　成就しない\n今は決断の時だが\n自分の立場を考えて\n出すぎないように注意することだ\n力で押しても　ことは進まない","L":["進もうとして　足を踏みだすが\n気ばかりさかんで　勝算がない\n間違うことがある","警戒して叫ぶ　日暮れて敵に襲われても\n心配することはない","敵意を顔にあらわせば　災いを招く\nしっかりと心を決めて一人行けば\n雨にあって濡れても　間違いはない","太ももの皮膚がむけて　歩きにくい\n羊の後について行けば　後悔はないが\n耳があっても　聞こうとしない","はびこる雑草を　しっかりと抜く\n正しい道を行けば　間違いはない","叫ぶことはない　勝利はたやすいが\n終わりはよくない\n悪はしっかりと亡ぼさないと\n新しい悪が　再び芽生える"],"A":""},"44":{"s":"ふとした出遭い","u":"宇宙　限りなき創造　父","l":"風　木　柔軟なやさしさ　長女","i":"天の下で　風が渦巻き\n明るい日射しに　かげりが生まれる\n一人の女が　男たちと出遇って\n争いを巻き起こす\nつまらないものに　かかわらないことだ","o":"この女は気が強い　近よらないことだ","j":"この宇宙の中の　あらゆるものは\n陰と陽　暗と明　女と男の\n出遇いから　生まれる\n対立するものが　争えば\n不毛の天地を　作るばかりだ\n風が空を舞って　陰の気を生む\n暗さをふりまく　この女は\n最初は弱く　やさしく見えても\n次第に　あたりを支配する\n一人の女に　五人の男\n男たちが　女のために争えば\nすべてを得るのは一人の女だ\nやさしげな顔で　近づくものは\n不貞な女と似たようなものだ\n才能と力に頼って\n見かけの弱いものを　あなどれば\n争いに負けて　すべてを失う\n媚びを売るものや　甘言を弄（ろう）するものに\n心を許さないことだ\n風がしみ渡るように\n心の隅々まで　気を配ろう\n情緒に溺れて　人を見る目を失えば\n一人の女でも　生命とりとなる","a":"表向きばかり　権威的で\n心の中は　揺れ動くばかり\nそれでは人に　つけこまれる\nよからぬ友が　まわりに集まり\n君の心にとり入ろうとする\nたとえ　女のように　やさしく見えても\nあなどれば　足をすくわれる\n人を見る目を養おう","L":["青銅の車どめで　動きをとめる\n心正しければ　いいことがある\nそのまま進めば　災難に出遇う\nやせた小豚にも　気をつけよう","魚を包めば　間違いはない\nこの魚はつまらないものだ\n客の前に出してはならない","太ももの皮がむけて　歩くのがつらい\n危険はあっても　まだ大丈夫だ","包むべき魚がない\nつまらないものにまで　背かれる\n行動を起こせば　災難に遇う","柳の籠で　瓜をやさしく包む\n心の美しさを隠して　ふるまえば\n天から福が舞いこむ","誇り高く　人々から孤立するものは\nいいこともないが　間違いも犯さない"],"A":""},"45":{"s":"人の心が集まる","u":"湖　澄みわたる喜び　三女","l":"大地　心からの受容　母","i":"湖の水が溢れて　草木を沈め\n川に流れて　洪水となる\n情熱が溢れれば　混乱が起きる\n大事を成就させるために\n心を一つに集めよう","o":"古代の帝王が祭場に近づく\n賢者に遇えば　得るものがあり\n心正しければ　願いごとがかなう\n大きな犠牲を捧げれば　幸運に恵まれ\nなにをやっても　うまくいく","j":"広大な宇宙に　陰と陽との気が\nあちらこちらに　集まって\nものの形を作りあげ\n人の運命を　織り上げる\nものが集まれば　混乱が生じ\nこれを治める人が必要になる\n集まり方が　違っていれば\n運命の糸が乱れて　形にならをい\nあらゆるものを一身に集めるには\n天と祖先に　犠牲を捧げることだ\n宇宙の中に　身を投げだして\nすべてを棄てて　祈ることだ\n陰陽の気と一体になるには\n小さい自分を棄てなければならない\n一家が揃って　祭りをすれば\n祖先の霊も　集まってくる\n身を棄てて　宇宙と一つになった時\nあらゆる力が集まって\nはじめて大事が　成就するのだ","a":"大地のように　心から人を受け入れ\nいつも喜びに溢れていれば\n周囲に集まる人も多い　しかし\n多くの人を　混乱なくまとめるには\n自分の心を　統一することだ","L":["まごころはあっても　続かない\nどこに集中したらいいか　わからない\n泣き叫べば　助けてくれる人もある\n恐れずに共に進めば　喜びを得られる","人に引き上げてもらえば\nいいことがあり　間違いはない\nまごころがあれば\n供物は貧しくても　得るものがある","集まろうにも　仲間がいない\n嘆くばかりで　得るものがない\n立場の違う人と　親しむことはできるが\n間違いはなくても　よくもない","大いにいいことがある\n自分を賭けて　進むべきだ","人々の心を集めて　高い地位につく\n間違いはないが　忠誠でない人もいる\nさらに自分を磨けば　後悔はない","頼りにして　集まる友がいない\n孤立無援を嘆き悲しみ涙を流すのみ\n現状を打開する努力が必要だ"],"A":""},"46":{"s":"昇り進む","u":"大地　心からの受容　母","l":"風　木　柔軟なやさしさ　長女","i":"大地から　水を吸い上げて\n種から芽が生じ　木が育つ\n人の一生も　木のように　大地に根ざし\n毎日の生活の中で\n少しずつ　可能性を開くのだ","o":"願いごとは　大いにかなう\n賢者に合っても　恐れることはない\n南方に行けば　いいことがある","j":"大地にしっかりと　根をはる木は\n急ぐことなく　休むことなく\n静かに成長を続ける\n心の奥に流れる　生命力を吸い上げて\nしっかりと　自分に根ざして進めば\nどこまでも高く　成長できる\n地面の下を流れる水が\nすべての成長の源泉であるように\n心の奥の生命の泉は\n限りない可能性を開き\n汲めども尽きない　力を与える\n人の成長には　限りがない\n心を開いて　他人の意見を入れ\n積極的に　しかも　つつましく\nすくすくと　木がのびるように\n自分の心を　育てよう\n偉い人には　進んで合うことだ\nいずれは育つ　可能性を信じれば\n相手は誰であっても　恐れることはない\n明るく暖かい　南方に向かって\n心の希望を　ふくらませるのだ\n君は今　強い運勢に乗っている","a":"君が　自分の可能性を信じて\nどこまでも成長しようとするならば\n心を開いて　他人の意見を受け容れ\n深い経験を持つ人に　従うといい\n今は　なにも分からなくても\nそのうちに　いろいろなことが見えてくる\nあわてずに　しっかりと　進むことだ","L":["自信を持ち　年長者に従えば\n大きな幸運に恵まれる","まごころを持って　祭りごとをすれば\n粗末な供物でも　間違いはない\n形式に沿わないでも　認められる","無人の町を行くように\n障害もなく　進むことができる\n運勢の強いうちに　先を急ごう","目的を成就して　神に感謝する\n幸運に恵まれて　咎められることはない","心正しければ　いいことがある\n一段一段と　足を踏みしめて\nさらに高い目的に向かって　段を登る","盲目的に前進するだけでは　力を\n無駄に使うだけだ　私利私欲を棄てて\nどこまでも心正しく　生きてこそ\n本当に　成長することができる"],"A":""},"47":{"s":"苦しい道を行く","u":"湖　澄みわたる喜び　三女","l":"水　底知れぬ深さ　二男","i":"水が引いて　潮の底が干上がり\n灰色の風景が　どこまでも続く\n希望は枯れて　方策もつきる\n進もうにも　力がでない\n身を棄てて　努力するのみ","o":"願いごとが通る　正しい道を行こう\n賢者ならば　間違うことなく　悪くはない\n愚かな者は　意見を述べても信じられない","j":"水の枯れた湖は\n血が通わない　身体（からだ）のようなものだ\n生気が失せて　起きあがれない\n喜びの源泉が　消えれば\n後には　苦しみが残るばかり\n賢者は　困苦の中でも　道を楽しみ\n心の喜びを失わない　しかし\n愚かなものは　口先だけで\n苦しい立場を逃げようとする\n楽しい時も　苦しい時も　それは\n人の生きる道の　流れなのだ\n楽ばかりを　追い求めれば\n自分の道から　はずれるだけだ\nどんな運命も　素直に受けとめて\nその中に　生きる道を見出そう\n晴天が続き　喜びが大きければ\nその後には　水が引く時もある\n賢い人は　困難の中でも\n生命を投げだして　自分の道を行く\nそれが本当に　生きることなのだ","a":"心の中は水のように　わけもわからず\nただ　無邪気に前進すれば　苦しむだけだ\nしかし　それも人生の一つの場だ\n生命がけで努力する他はない","L":["切株に坐って考えれば　腰が痛む\n深い谷間に迷いこんで\n三年間も　世に出られない","飲食をとりすぎて　苦しむ\n高い地位に上がれば　生活には困らない\nしかし　心の犠牲を払わねばならない\nそのまま進めば　災難に出遇うが\n大きな間違いはない","石に道を塞がれて　苦しみ\nいばらの茂みに　腰を下ろす\n家に帰っても　妻が見えない\nゆっくり休む場所もない　凶","金の車に乗るものたちに　引きずられて\n友を助けるのに　時間がかかる\n最初は悪いが　終わりはいい","身体を傷つけられても　困らないが\n高い地位を押しつけられて　苦しむ\n自分の思うようにはならないが\n静かに喜びが訪れる　祭事を行う時だ","つる草にからまれ　険しい道に苦しむ\n今　動くと危険なようだが\n思いきって進めば　後悔しない"],"A":""},"48":{"s":"人の心をうるおす","u":"水　底知れぬ探さ・二男","l":"風　木　柔軟なやさしさ　長女","i":"水に沈む木\n井戸の水を汲み上げるように\n木は　水を吸い上げて　枝を茂らす\n井戸は　貴重な生命の水の源だが\n下に落ちこむと　恐ろしい","o":"町の様子は変わっても\n井戸は　いつも同じだ\n水が減りもせず　増えもしない\n水汲みの人たちが\n井戸のまわりに集まっては　去るが\n水はただ静かに　動かない\n縄がもう少しで　水にとどこうというのに\nつるべがこわれる　凶","j":"世代が移り　人々の姿は変わっても\n井戸のまわりには　生活がある\n草木も　動物も　人間も\n水と共に　生きるのだ\n原初の昔から\n地下には生命の水が　流れる\n大木が　根から水を吸い上げるように\n井戸は　人々の暮しをうるおす\n人の心の底にも\n汲めどもつきない　力が流れ\n我々の　生きる道を　うるおす\n水があるのに　汲み上げなければ\n新しい水は　湧いてこない\n井戸のつるべが壊れたら\nものは皆　成長をとめてしまう\n今は　進む時ではない\nじっと　自分を見つめる時だ\n心の水を汲みだして　自分を育て\n人々をうるおし　草木を育てよう","a":"心の中も定まらず\n日頃の態度も　はっきりしなければ\n他人から誤解されるばかりだ\n自分の中に閉じこもったまま\n才能を持てあまし一人で孤立する\n心を開いて　皆のことを考えよう","L":["泥にまみれた水は　飲めない\n古井戸には　鳥も釆ない\n井戸に埋れる人は　役に立たない","使わない井戸には　鮒ぐらいしか住まない\nつるべがこわれて　水が上がらない\n持てる才能も使わなければ\n人々も　寄ってこない","水は澄んでいるのに　人が汲み上げない\n飲める水なのに　悲しいことだ\nものを見る目を持つ人があれば\nこれをみつけて　共に喜ぶ","壊れた井戸をなおす　間違いはない","井戸の底の泉から　清く冷たい水が湧き\n心正しければ　人々をうるおす","皆が井戸から　水を汲む\nまごころを持って　ものごとにあたれば\nどんな願いも　通る"],"A":""},"49":{"s":"革命を行う","u":"湖　澄みわたる喜び　三女","l":"火　輝く明るさ　二女","i":"湖の底に　火が見える\n澄み渡る水を通して\nきらめく炎が燃えている\n水と火が争って\n大きな変化が起こるだろう","o":"盛りをすぎてものごとが変わる時に\nまごころを持っていれば\n願いごとは　大いに通る\n心正しければ　得るものがあり\n悔いることはない","j":"宇宙は規則正しく　循環し\n時を刻んで　四季を生みだす\n春がくれば　夏近く\n秋になれば　冬も遠くはないように\n人間の一生にも　春秋の時がある\n古い世代は過ぎ去って\n新しい人々を迎える　日も近い\n年老いたものは　いつかは去り\n若ものたちに　道をゆずる\nものごとは　変化と共に進むのだ\n春と秋　明と暗　火と水\nさまざまな　対立と和合が\n時を得て　新しい時代を作るのだ\n人々は　大きな輪を描くように\n古いものから新しいものへと　移り変わる\n変化の時　それは宇宙の再生の時だ\n老人も　若ものも\n季節の流れを　祭るのだ\nすべてが　新しく生まれ変わり\n誕生の喜びに湧きかえる\n大いなる　変革の時を祝おう","a":"君は決断が早く　素朴な性格だ\n思いたったら　黙ってはいられない\nすぐ行動に移してしまう\n積極的に　ものごとを改善するには\nそれも決して　悪くない\nしかし　革命を企てる前には\nしっかりと　計画を練ることだ","L":["黄牛の皮に身を包む\n真直ぐに従順に　時の来るのを待つ","変革の日は近い\n準備をすすめてもいい時だ\nとがめられることはない","進めば凶　心正しくても危険が多い\n三度話し合って　意見が合えば\n人々の信頼を得る　慎重に考えよう","人々に信じられ　悔いは残らない\n進んで変革すれば　いいことがある","偉大な人は　自分を虎の如く変える\n人々の信頼があれば　変革は成功する","賢人は　豹のように身を変える\n愚かなものは　ただ顔色を変える\n変革はすんだ　それ以上進めば　凶\n心正しく　その場にとどまろう"],"A":""},"50":{"s":"ものごとが成就する","u":"火　輝く明るさ　二女","l":"風　木　柔軟なやさしさ　長女","i":"木を積んで　火を燃やす\n鼎（かなえ）の中で　煮えているものは\n神への供物と　聖人への捧げものだ\n固いものは柔らかくなり\n鉛は金に変わって　ものごとが完成する","o":"願いごとが　大いに通る","j":"青銅の鼎（かなえ）は　王権の印だ\n悪霊を鎮め　神々に祈るために\n古代の王は　鼎を　作らせた\n美しい形と　不思議な紋様は\n天地の　霊気を集めて\nものごとを　成就させる\n鼎は　その中でものを煮て人々を養い\n賢者に捧げられる　食物を作る\n薪から燃え上がる火が　正しければ\n鼎の中の食物は　上手に煮えて\n人々は長寿を保つ\n古代の錬金術師たちは\nかまどの火を　調整して\n卑金属から　黄金を作りだしたという\n人間の体内でも　同じように\n丹田に火を燃やして　気をめぐらし\n新たな精神を　生みだしたという\n鼎こそ　永遠に続く生命の印\n精神の再生を司るものだ\n自分を清め　他人を養って\n長寿の福を　もたらすものだ","a":"君は火のように輝く才能と\n自由で柔軟な心をもっている\nすばらしいことを　やりとげるだろう\nしかし　自分の才に溺れて\n人々への尊敬の念を失ってはいけない","L":["鼎の足を上に向ける\n器をさかさまにして\n悪いものを出すといい\n妾を持てば　長寿は保てない　しかし\n子どもが生まれれば　咎めはない","鼎に中身があれば　友がうらやむ\n才能のあるものは　自分を守って\n悪友に引きずられなければ\n間違いはなく　いいことがある","鼎の耳がとれる\nものごとが　うまく進まない\n美味な雉肉も食べられない　しかし\n天地が和合して　雨が降り\n悔やむことなく　幸運に恵まれる","鼎の足が折れる\n賢者の食物がこぼれて\n役目が果たせない　凶","鼎に　黄金の耳と金環がある\n心正しければ　得るものがある","鼎に　貴石の環がある\nすばらしい幸運に恵まれ\n願いごとは　すべてかなう"],"A":""},"51":{"s":"大地が揺れる","u":"雷　荒れ狂う力　長男","l":"雷　荒れ狂う力　長男","i":"大地が揺れ動き\n天に光が走る\n地震か　雷か　いや　竜が舞い昇るのだ\n地底に潜む竜が　天上を駆ける時\n人々は恐れ　自らを省みる","o":"願いごとが通る　地面が揺れれば\n人は驚いて　あたりを見まわすが\nその後では　大いに笑う\n雷は　百里四方に鳴り響くが\n神に祈るものは　恐れることはない","j":"大地の底に住む　竜神が\n荒れ狂う力を　あらわす時\n空には稲妻が　ひらめき\n雷鳴がとどろいて　これに答える\nその震動は　人々を驚かし\n不安の渦に巻き込むが\nこの竜は　決して悪いものではない\nそれは　ものを動かし　進め\n新たな創造の力を生みだす鬼神だ\n心が揺れて　不安になるのは\n新しいものが　生まれるきざしだ\n心の揺れを　じっと見つめよう\n身を慎んで　自分をふり返ろう\n創造の神が　通り過ぎた後で\n新たな力を得た人々は　大いに笑う\n人間の小さなからだの中から\n汲めども尽きない　力があらわれる時に\nあわてふためいて　逃げまどえば\n自分の力に　つぶされるだけだ\n神に祈り　心を静めて\n湧き上がる力を　しっかりと掴むのだ","a":"君は今　やる気が十分にあって\n相手かまわず　自分を押し通そうとする\n情熱にまかせて　先ばかり急ぐより\n自分の創造力を　見つめ直すのだ","L":["地面が揺れれば　人は驚くが\nその後では　大いに笑う\n恐れて警戒すれば　幸運に恵まれる","地面が揺れて　危険が迫る\n財産を失って　高い丘に避難するが\n失ったものは　七日で戻る","地面が揺れて　恐れおののく\n誤ちを改めれば　災難をまぬがれる","雷は鳴りそうで　鳴らず\n地震は来そうで　来ない\n願いごとが　思うように通らない","地面が大いに揺れて　危険が迫る\n心を静め　落着いて行動すれば\n大きな不幸には　見舞われない","地震を恐れて　あたりを見まわす\nそのまま進めば　凶\n隣家の被害を見て　これに備えれば\n凶といえども　間違いはない\n隣人の文句を　気にすることはない"],"A":""},"52":{"s":"動きを止める","u":"山　内にこもる静けさ　三男","l":"山　内にこもる静けさ　三男","i":"険阻な山また山の間では\n人は静かに止まって　瞑想にふける\n天地の動きを　心に感じ\n進むべき時には　進み\n止まるべき時には　止まる","o":"手足は動いても　背筋は動かない\nからだは動いても　心は動かない\n人が歩く庭に出ても　誰も見ない\n自分に集中していれば　外は関係ない\nそうしていれば　間違いはない","j":"今は　歩を止める時\n妙なる楽の音がひびき\n美しい人々の影が動く\n木陰には　鳥が飛び交い\n川辺には　花が乱れ咲く\n空中に高くそびえる城郭は\nこの世のものの姿ではない\n瞑想の中に　開かれる風景は\n自分のものでありながら　自分を越え\nはるかかなたの　心の奥の\n異次元の世界を　映しだす\n外と内との二つの世界を\n振子のように揺れ動き\nお互いに　そむくもの同士の\n間を結ぶのが　人の心だ\nある時は　力強く　外の世界に進み\nある時は　静かに　心の内にとどまる\n二つの世界が調和して\n一つの心で結ばれる時　宇宙は一体となり\nどこにいても　なにをしても\n恐れることもなく　間違いもない","a":"過労で　いらだっている時は\nなにをやっても　うまくいかない\nとまるべき時には　止まって\n静かに　自分をふり返ろう\n限界を知って　欲を出さないことだ","L":["足が進まず　動き始めで止まる\n心の正しさを保てば　間違いはない","ふくらはぎが止まり　先に進めない\nやむを得ず　人に従っていては\n心から喜べない","腰が動かず　背中に緊張感が走る\n危険が多くて　心臓が止まりそうだ\n人々に憎まれて　そむかれる","胴体が動かない　自分の身を守り\n静かにしていれば　間違いはない","あごが動かない\n秩序を立てて　意見を述べ\n言葉に気をつければ　後悔はしない","高貴な心で　自らをとどめる\n心静かに　有終の美を飾ろう\nものごとには　終わりがある\n人には　とどまる時がある\nとどまれば　幸運に恵まれる"],"A":""},"53":{"s":"順序を踏んで進む","u":"風　木　柔軟なやさしさ　長女","l":"山　内にこもる静けさ　三男","i":"山の上に　高く木がそびえ\n雁（がん）が水辺を　静かに舞う\n山上の木は　少しずつ　のびる\n水が大地に　しみわたるように\nゆっくりと　誇り高く　進もう","o":"娘が男と結ばれるのにいい\n心正しければ　得るものがある","j":"ものごとには　すべて　順がある\n娘が結婚の支度をするようなものだ\n女と男が結ばれるには\n二人の出会いにはじまって\n婚約から　結婚まで\nそれぞれのきまりと　手続きがある\n心は嵐のように　はやっても\n態度は　あくまで　やわらかく\nあせらずに　ことを運ぼう\n二人が力を合わせて　生きるために\nお互いの愛と心を育てよう\n他人の気持を察することも　できないで\n人と共に暮らすことはできない\nしっかりと　自分を見つめることだ\nそして　自尊心を持って　進むことだ\n山の高みにそびえる　大木のように\n高貴な心を育てあげれば\nいつか必ず　得るものがある\n乾いた大地に　水がしみ通り\nあらゆるものが　やがては結ばれて\n心正しい人に　幸いをもたらす","a":"君はやさしく　しかも心は強い人だ\nなにごとも　今の調子で\nあわてずに　進めば間違いはない\nどんな境遇にあっても\n心の気高さを　忘れないようにしよう","L":["雁が　岸辺に　おずおずと近づく\n若いものには　危険が多い　しかし\nしかられても　大事に至らない","雁が　静かに　岩に近づく\n足場が固いから　ゆっくりと\n飲んだり　食べたりして　楽しもう\nいいことがある","雁が　陸地の空を舞う\n道を失って　夫は帰らず\n妻は　その子を　育てない　凶\nただし　敵から身を守るにはいい","高い木は　雁のとまる場所ではない\n不安は次第に高まるが\n確かな場所が見つかれば　間違いはない","雁が　高い丘を行く\n孤高な雁は　群からはずれ\n妻は三年経っても子を生まない　しかし\n最後には　幸運に恵まれる","雁が　はるかな雲間を飛び\n天に昇ったまま　帰らない\n志高ければ　幸いがある"],"A":""},"54":{"s":"不幸な結婚をする","u":"雷　荒れ狂う力　長男","l":"湖　澄みわたる喜び　三女","i":"湖上に雷鳴がとどろけば\n水面は荒れて　暗く波立ち\n稲妻が水にきらめく\n陰と陽とは　相交わり\n小さな娘が嫁に行く","o":"先に進めば　悪いことがある\nなにごとも　得ることはない","j":"荒れ狂う力に誘われて\n小娘が嫁に行く\nすべて男女が交わらなければ\n新しい進歩はない　しかし\n結婚は　娘にとって一度死ぬことだ\n君に　その覚悟があるだろうか\n心に備えもなく　前に進めば\nたとえ　陰陽は交わっても\nその仲は　長く続かない\n君に　愛情があるだろうか\nただ　相手の情熱に誘われて\n年上の男性にひきずられても\n後に残るのは　後悔だけ\n自然な愛情が　心から\n生まれてくるのを　待つべきだ\n愛とはなにかも　よくわからずに\n自から死をあせってはいけない\n愛することは　身を棄てることだ\n本当の愛があってこそ\n結ばれた後に　再生がくる\nその見通しも　ないのに\nただ　身を棄てても　得るところはない","a":"素朴で　心に悪意はないが\nそのまま　進めば障害が多い\n自分一人は　正しくても\n世の中は　それだけでは生きられない\nもっと　相手を知ろう\nそして　自分自身を　育てるのだ","L":["既婚の人と　結ばれる\n片足をひきずって\n結ばれるようなものだ　しかし\nつつましくふるまえば　進んでもいい","片目の人でも　見ることができる\nたとえ一人で　淋しくても\n心正しく　強い意志をもって生きよう","結ばれるまで　長いこと待つが\n家に戻って　愛人として身を立てる","心清く　婚期をのがす\nしばらく待てば　その時はくる","王が娘を　嫁がせる\nぬいとりのある　王女の衣裳は\n侍女のそれより　つつましいが\n満月のような　気高さがあれば\nいいことがある","嫁ぐ日の　手箱の中には　なにもない\n犠牲の羊を割いても　血が出ない\nいいことは　なにもない"],"A":""},"55":{"s":"盛運が極まる","u":"雷　荒れ狂う力　長男","l":"火　輝く明るさ　二女","i":"稲妻が一瞬　きらめいて\n雷鳴と共に襲う時には\n空中に火が散り\nエネルギーが　満ち溢れる\n明確な決断を　下す時だ","o":"願いごとが通る　王者の威厳を保つ\n真昼の太陽のようであれば\n心配することはない","j":"誰もが　偉大で　豊かなわけではない\n生まれついた　心の広さと\n自ずと備わった　威厳を持つものが\n天の力と共感した時に\nその偉大さを　発揮する\n空中を電流が走り抜け\n髪の毛がさかだち　青白い光を放つ時\n王者はその風格を　はじめて世に示す\n心に愁（うれ）いもなく　悲しみもなく\n解放された　自由な魂を持つもののみが\n真昼の太陽のように　輝くのだ\n地上に存在する　あらゆるものを照らし\n雷電のように　力強く　裁く時だ\nしかし　月は満ちれば欠け\n太陽も　午後には影を増す\n刻々と　天地が動き　姿を変えるように\n人の世も形を変え　運命も移り変わる\n盛運の光を放つのは　わずか一時（ひととき）\n時が過ぎれば　危険が迫る\nすみやかに　悪を排除しよう","a":"君は　ものごとがよく見え\n強い力に恵まれた人だ\nチャンスを逃さず　行動しよう","L":["運命の人に出合って\n十日の間　共に暮らしても間違いはない\n二人の意気が合って　大切にされる","すだれを降ろしたように暗く\n日中に　北斗七星が見える\nそのまま進めば　疑われるだけだが\nまごころを尽くして\n説得すれば　幸運に恵まれる","たれ幕を降ろしたように暗く\n日中に　名もない星まで見える\n右腕を折られたように\n力を発揮できないが　間違いはない","すだれを降ろしたように　暗く\n日中に　北斗七星を見る\n同じ心を持つ　主人に出合えば\n幸運に恵まれる","愚かな主人が　へり下り\n賢人を招けば　喜びと名誉を受ける\n暗い中にも　幸運が授かる","屋根とすだれで家を隠す\n戸口からのぞいても　なにも見えない\n三年経っても　戸口を開けず\n一人　家中に孤立する　凶"],"A":""},"56":{"s":"異邦を旅する","u":"火　輝く明るさ　二女","l":"山　内にこもる静けさ　三男","i":"はるかかなたの山々に\n遠く　近く　燃え上がる火が見える\n旅人は　山焼きの火のように\n風にまかせて　異邦を行く\n一人で生きる淋しさに堪えよう","o":"小さいことなら　願いが通る\n心正しく旅すれば　幸運に恵まれる","j":"火が空をこがして　燃え上がるように\n心は　はるかに遠い　宇宙の果てに飛ぶ\n異邦を旅する人の心は\n大空を越えて　故郷を思う\n人の生きる道は\n見知らぬ世界の　旅と同じだ\n美しい風景や　楽しい友を見出して\n共に喜び　語り合うこともあるが\n嵐の夜に宿のあかりも　見つからないで\n暗い森を一人さまようこともある\nさまざまな人に出合い\n次々に　新しいものを見ても\n別れは近く　時は過ぎ去る\n人それぞれに　別の見方があるように\n同じ心を持つ人はいない\n同じ考えを持つ人もなく\n同じ道を行く人もいない\n自分自身を頼りにしないで\nどこに安住の地を求めようというのだ\n夜空に　光り輝く星のように\n人は皆　無限に続く大宇宙の\n遍歴の旅を続ける異邦人だ","a":"人々の間で　明るくふるまっていても\n君は一人自分の道を行く　孤高な人だ\n自分を見つめ　本当の自己を見出そう\n人は皆　この世界での旅人なのだ","L":["小さなことを気にするものは\n旅に出て　自ら不運を招く","旅人が宿についても\n懐中に旅費が十分あり\n忠実な従者を見出せば　安心だ\n心豊かなら　人に好かれる","泊った宿が火事になり\n従者が忠実さを失う　危険が多い\nどこが悪いのか　自らを省みる時だ","旅人が　身を寄せる場を見つけ\n自分を守る武器も手に入れるが\n異国になじまず　警戒心を解かない\n心を許して落着ける所ではない","雉を射て　最初の矢を失うが\nその雉を捧げて　人に仕え\n最後には　名誉ある地位につくだろう","飛ぶ鳥が　巣を焼かれる\n旅人は　最初は笑うが\nやがては　嘆き悲しむことになる\n国境で牛に逃げられ　頼るものもない\n旅人には　異邦人である自覚が必要だ"],"A":""},"57":{"s":"風に従って進む","u":"風　木　柔軟なやさしさ　長女","l":"風　木　柔軟なやさしさ　長女","i":"風が心に　しみ入るように\n大木が　大地に根を張るように\n柔軟な態度と　やさしい思いは\n心の隅々にまで　入りこみ\n宇宙の秩序を　人々に伝える","o":"小さな願いは　通る\n進んで行動すれば　得るものがある\n偉い人の意見を聞くといい","j":"風はどこから来て　どこへ行くのだろう\n形もなく　姿も見えないのに\n稲の穂は　風によって　その実を結び\n松の実は　風に乗って　遠くへ運ばれる\n進んだり　退いたり\n西へ東へ　山を越え　海を渡って\n風の行かないところはない\n強く　弱く　高く　低く\n風の吹かない時はない\n時にはやさしく　時には厳しく\n風は　ものの形を包み\n人々の心に　しみわたる\n今　君の小さな願いを　幸運に乗せて\n風が　運んでくれるだろう\n星が流れ　時は過ぎ去っても\n風が動きをとめることは　ないように\n悠久の自然は　動きをとめない\n山々の間を　白雲が流れ\n四季の到来を告げ　天の動きを語る\n風の声を　聞くことのできる人は\n運命の流れを　知る人だ","a":"風のように心やさしく\n柔軟な態度をとれば\nものごとが　うまくいかないはずはないが\n頭を下げるだけでは　人にあなどられる\n鋭い観察と決断も　必要だ","L":["進んだり　退いたり\n心が迷って　定まらない時には\n男らしい勇気が　必要だ","寝台から降りて　頭を下げる\n行者や巫女を招いて　天に祈れば\n幸運に恵まれ　間違いはない","やたらに　頭を下げて\nへり下って見せても　いいことはない","後悔することはない\n狩に出れば　三種の獲物が手に入る","心正しければ　悔いることはない\nなにをしても　うまくいく\n初めは悪くても　終わりはいい\nものごとを始めるのに\n先立つこと三日　後れること三日\n注意深くふるまえば　幸運に恵まれる","寝台から降りて　頭を下げる\n鋭い斧を失って　決断に迷う\n高い地位につきながら\n心が定まらないようでは\nいいはずがない"],"A":""},"58":{"s":"喜びを分かちあう","u":"湖　澄みわたる喜び　三女","l":"湖　澄みわたる喜び　三女","i":"心に疑いを持たないものは\n澄んだ湖のように　美しい\nかわいい娘は　恐れを知らず\n友と親しみ　言葉を交す\n明るい心から　喜びが生まれる","o":"願いごとが　通る\n心正しければ　得るものがある","j":"澄んだ湖面に　白雲が流れ\nコバルト色の空が　静かに映る\nひっそりと　山あいに光る湖は\n太古の素朴さを　たたえている\n泉の水は　こんこんと湧きだして\nとどまることはない\n水は流れて　移り変わる　しかし\n湖は　いつも姿を変えずに\n永遠の若さを保っている\n輝く陽の光を　反射して\n宝石のように　きらめいている\n人に荒されたことのない　山奥の湖は\n疑うことを知らない　小さな娘の心だ\n無意識のうちに　湧き上がる喜びを\n無邪気な姿で　まき散らしている\n湖のように　澄んだ心を忘れずに\n親しい友と　話し合えば\n喜びと喜びが　重なって\n笑いがひびき　若さが溢れる\n心を開いて　学びあえば\n太古の知慧が　よみがえり\n二つの湖が　地底の水路で結ばれるように\n親しい友と　心の奥で結び合う時に\n人は本当に生きることの喜びを知るのだ","a":"小さな娘のように　かわいらしく\n澄んだ心に　喜びが溢れる\n今の気持を大事にしよう\n親しい友と語って　心を育てるのだ","L":["一人で静かに　言葉もなく\n心の平和の中に　喜びを求めれば\n人に疑われることなく　幸運に恵まれる","まごころをもって\n人と喜びを分かちあうものは\n幸運に恵まれ　後悔することもない","心の喜びに溢れるのではなく\n世俗の喜びに溺れれば　凶","喜びを秤（はかり）にかけて　迷うようでは\n心の平和は得られない\n間違いを正せば　真の喜びに出会う","強い人を喜ばせようと　人々が集まる\n彼らに　まごころを見せれば\n奪いとられるだけだ\n自信過剰なものは　危険に陥る","人を誘って　喜ぶ\n君の心が定まらなければ\n吉凶の判断は　つかない"],"A":""},"59":{"s":"散ったものを集める","u":"風　木　柔軟なやさしさ　長女","l":"水　底知れぬ深さ　二男","i":"冷たい水面に　春風が吹き\n張りつめた氷が溶けて　四方に散る\n風が吹いて　水路が開くように\nかたくなな態度を　改めて\n心を開き　人々を招こう","o":"願いがかなう　祭りごとをして\n先祖の霊を招き　心から祈ろう\n大河を渡る決心をする時だ\n心正しければ　得るものがある","j":"水上に　割れた氷が浮かんで\nあるいは散り　あるいは集まる\nそよ風が　水にしみわたり\nやさしい春の心を　告げる\n冬ごもりの時は終わった\n水路は開かれ　交易が始まる\n舟を浮かべて　旅立つ時だ\n皆で心を一つにして\n未知の世界に　挑戦する日が来た\nかたくなな心を解いて　人々を招き\n盛大な祭りを開こう\n遠くに散った友を集め\n旅先の無事を祈るのだ\n人々の心が四方に散れば\n自分の心も　まとまらない\n警戒を好き　心から天に祈れば\n散らばった人々も　再び集まり\n落着かない心も定まって\n大事を成就することができる","a":"心やさしく　ふるまうのはいいが\n君の心は落ち着かず　警戒心が強すぎる\n自分を信じて　力強く生きよう\n自分自身をよく知ってこそ\n人々のために　身を棄てることができ\nまわりに人が集まるのだ","L":["散ろうとするものを\n力強い馬を走らせて　連れ戻す\n運がよく　まだ大事には至らない","人々が散る時に\n自分の身を寄せる場所を求めれば\n後悔することはない","私欲を棄てれば　悔いはない\n大望を抱くものは　自分を棄てよう","私的な関係を絶ち　自立すれば\n大きな幸運に恵まれる\n人との関係を絶って一人になれば\nさらに多くの人が集まるということは\n普通の人には　思い及ばない","苦しい時に大声で叫べば\n汗と共に　困難が散る\n大声で命令し　富を散らせば\n人々の離散を防いで　後悔に至らない","血を散らして　危険を避ける\n困難な場から　遠くに身を避ければ\n間違いはない"],"A":""},"60":{"s":"節度をもって生きる","u":"水　底知れぬ深さ　二男","l":"湖　澄みわたる喜び　三女","i":"湖の水が溢れて　草木が沈み\n底なし沼のように\n岸辺も明らかではない\nものごとには　それぞれのきまりがある\n限度を越えれば　危険が迫る","o":"願いごとは通る　しかし\nものごとの限度を越えてはいけない","j":"岸辺の葦に足を踏み入れれば\nずるずると　水にひきこまれる\n水量の増した湖沼は　危険だ\n無限に広がる宇宙にも\nどこかで　とどまる場所があり\n登りきった太陽も　やがて傾き\n一日の時を刻むのだ\n四季が　正しく過ぎ去るように\nものの動きには　限りがある\n運命の流れにも　きまりがあり\nどんな悪運も　いつかはとまる　しかし\n幸運にも　限りはある\n竹に節があるように\nそれぞれの人が　それぞれの場にあって\n自分の分を守る時\n争いもやみ　願いごとがかなう\n自分の時を読み　自分の場を知ることだ\n人の欲望には　限りがない\n節度を守って　出すぎてはいけない\n水は絶え間なく　流れるが\nこれを容れる器には　限りがある\n自分の器をよく見つめ\n自ら足ることを知るものこそ\nこの世を十分に生きるものだ","a":"なにをやっても楽しい時だが\n君はまだ　自分の限度を知らない\n運がいいからと調子に乗り\n分に過ぎたことを望んでも　通らない","L":["部屋の扉を開かず　中庭から出ない\n世の中に出るのに　慎重であれば\n間違いはない","門から外に出ない　凶\n出るべき時を失って\n出るに出られない状態になる\n節度も度を越してはよくない","自分の限界を越えれば　苦労が多い\n自ら招いた不幸で\n人を責めることはできない","無理なく　節度を守る\n願いごとが　かなう","自らを節するものは\n人もこれに従う\n進んで行動すれば\n人々に　喜んで迎えられる","苦労して　節度をやっと守るのでは\n心正しくても　悪いことがある\nこれを改めれば　後悔することはない"],"A":""},"61":{"s":"まごころを知る","u":"風　木　柔軟なやさしさ　長女","l":"湖　澄みわたる喜び　三女","i":"湖上に　舟を浮かべれば\nそよ風を受けて　流れるように進む\n無心に心を開き　風にまかせれば\n宇宙の果てまで　行きつける\n人の生きる道（タオ）は　尽きることがない","o":"豚と魚を供えれば　幸運に恵まれる\n大河を渡れば　得るものがある\n心正しければ　すべてよし","j":"鼎に盛って供えられる　豚と魚は\n貧しい人々の供儀の品だ\nまことの心を知るものには\n天もこれに応じて　幸運を授ける\n心に思うことのない人は\n風に乗り　四方　八方に自由自在\nどこにでも行くことができる\n木舟のように　心の中をくりぬいて\n心を空にすれば　水に浮かべても沈まない\nどんな大河も　渡り切ることができる\n人々のために　身を棄て\n喜んで　天の摂理に従える人は\nなにをしても　心の正しさを失わない\n一人よがりの考えは　やめることだ\n鳥が卵の殻を破って　誕生し\n空高く舞い上がるように\n自分の穀を破って　すべてを棄て\n身を軽くして　風の流れに乗れば\nまごころが天に通じて\n永遠の真理を　知ることができる\n心正しく生きることは\n時の流れを信じ　人を信じ\n宇宙を心として　自由に飛ぶことだ","a":"君は　風のように柔軟な態度で\nいつも喜びに満ちている\nいつも　そのように　ふるまえば\nまごころは　相手に通じる\n君の誠意と努力が実を結ぶ時だ","L":["盲目的に　人を信じてはいけない\n相手の心に誠があれば　いいことがある","鶴がものかげで鳴けば\nその子も　声を合わせる\n自分の好むものは　人も好きなものだ\n二人で分けあえば　心が通じる　吉","進んだり　退いたり\n泣いたり　笑ったり\n相手があれば　心はさまざまに揺れる","満月も近く　相手を失った馬は\n一人道を進む　間違いはない\n心の誠に従って　一人正しく道を行く","まごころと共に　人々と手を結ぶ\n相手ができれば　自分の気持が揺れるが\nまごころに従えば　間違いはない","鶏がときを作り　声が天までとどく\n心正しくても　凶\n飛べない鶏が天まで昇ろうとして\nただ口先だけで鳴いても　心は通じない"],"A":""},"62":{"s":"行き過ぎを慎む","u":"雷　荒れ狂う力　長男","l":"山　内にこもる静けさ　三男","i":"山の上に　雷鳴がとどろき\nあたりにこだまして　ひびきわたる\n天のお告げを　身を低くして聞く\nすべての行為を慎む時だが\n慎みすぎて　消極的であってはいけない","o":"願いごとは通る\n心正しければ　得るものがある\n小さいことならいいが\n大きいことは　成就しない\n鳥が飛び過ぎながら　一声叫ぶ\n上に昇れば悪く　下に降りればいい\n飛びすぎなければ　すばらしいことがある","j":"鳥のように　翼を広げ\n大空にはばたくのもいい　しかし\nあまり　飛び過ぎてはいけない\n羽根をもつ鳥も\n日暮れには　巣に帰る\n山に雷鳴のとどろく時は\nからだをかがめて　静かに身を守ろう\n昇ることだけに気をとられ\n降りることを知らないものは\n雷に打たれて　その身を亡ぼす\n言葉少なく　出過ぎないことだ\n姿勢を低くして　華美な行動を慎もう\nしかし　自分のの力でやれることまで\nやめてはいけない\n慎むことは　あきらめることではない\n次にくるチャンスに備えて\n小さなことを　整える時だ\n大事を決行する　時ではない","a":"気ばかりあせって　心は動かない\n上ばかりを見ずに　落着いて行動しよう\n大きな希望を持つのはいいが\n今はへり下って　実力をつける時だ","L":["力不足なものが　鳥のように飛ぶ\n昇るばかりでは　災難に遭う","祖母を通り過ぎて　祖父に会い\n主人を通りこして　従者に会う\n進みすぎて　目的を果せないが\n間違いではない","進もうとして　人に邪魔され\n半殺しの目に遇う　凶\n注意しすぎるぐらいで　ちょうどいい","行き過ぎなければ　間違いはない\n人と出会っても　身を避けよう\n進んで動けば危険　必ず悪いことがある\n自分の身を正しく守り　動かないことだ","黒雲が空を覆うが　雨にはならない\n隠れているものに　白羽の矢を立てる\n大事を成就するのに　賢人の助けがいる","邪魔するものもなく\n鳥が翼を広げて　天に昇りつめれば\n身の置きどころがない\n自ら招いた　災難だ　誰のせいでもない"],"A":""},"63":{"s":"完成して進展せず","u":"水　底知れぬ深さ　二男","l":"火　輝く明るさ　二女","i":"火と水が　交わって\n混沌の中から　秩序が生まれる\n造化の神の　仕事が終わり\nすべてが完成した時こそ\n気を許さずに　自分を守ろう","o":"小さな願いは　通る\n心正しければ　得るものがある\n初めはよくても　終わりに乱れる","j":"火の上に湯わかしを　かけて\n水を煮たてれば　蒸気が上がる\n天地に気が満ちて　ものごとが完成する\n水がこぼれれば　火は消え\n火が強すぎれば　水は蒸発する\nものごとが　最後まで行きつけば\nあらゆる動きが　止まって\nすべては終わる\n燃えつきた火　消え去った水\n後に　なにが残るだろうか\nこれ以上　どこに進み\nなにをすれば　いいのだろうか\n文化が進んで　爛熟すれば\nどこかに　退廃の気配が見える\n一つの時代が　終わり\n一つの世紀が　過ぎて\nあらゆるものが　それぞれの場にあって\n満ち足りて　気が緩む\n太陽も昇りきれば　後は沈むだけだ\n完成の時こそ　人は気を配り\n慎重に　ものごとを進めるべきだ","a":"心の底では　ものごとがよく見えて\nなんでもよくわかっているくせに\n表面では　なにも知らないふりをする\n君は世慣れた　立派なおとなだが\nそのまま進めば　先にのびられない\n素朴な初心を　忘れてはいけない","L":["河を渡ろうとする車の輪を止める\n狐が泳ぐのに　重い尾をかかげるが\n油断して　尾が水に濡れる\nものごとを成就するには\n慎重であれば　間違いはない","女性が　乗物の覆いを失うが\n追うことはない　七日すれば戻る","三年かかって　敵を討つ\n愚かなものを　使ってはいけない","河を渡るのに　舟に穴があく\nぼろ布を用意して　穴をふさぎ\n一日中警戒を怠れない","東隣りの家では　牛を殺して\n盛大な祭りごとをするが\n西隣りの家の　素朴な祭りに及ばない\n高位にあっても　おごらずに\nまごころを忘れなければ\n大きな幸運に恵まれる","狐が河を渡って　首まで溺れる　危険！"],"A":""},"64":{"s":"宇宙は循環する","u":"火　輝く明るさ　二女","l":"水　底知れぬ深さ　二男","i":"形あるものは　壊れ\n再び　新しい形が生まれる\n人の世は　生滅を繰り返し\n宇宙は　終わりなく　循環する\n新生の日の　夜明けは近い","o":"願いごとが　通る\n小狐が尾をかかげて　河を渡ろうとして\nもう一歩のところで　尾を水にとられる\nなにごとも成就できず　得るものはない","j":"昇るべき火は　上に\n降りるべき水は　下に\nそれぞれの性質に沿って　場を守る\nしかし　上と下とは交わらず\n天と地とも和合しない\n子狐は　もう一歩の所で\n重い尾を水に濡らして\n河を渡り切ることができない\nあと一息で完成するものが\n壊れてしまう\nすべては新しく始めるより他はない\n日が沈み　ものの形も夕闇に消える\n月もなく　星もない\n暗黒の夜が　すべてを包む\n地上の生物は　声もなく\n深い眠りにつく\n今は　なにもできない\n宇宙が　静かに　回転し\n混沌の中に　自己が目覚めて\n東の空に　曙光の最初の一矢が輝くまで\nただ　休息の中で　再生の日を待とう\n落着いて　身辺を整理して\n新しい日を迎えるのだ","a":"輝くように明るい君も　運命には勝てない\n今は　ものごとが移り変わる時だ\nこれまでのように　進めなくても\n落着いて　なりゆきにまかせるのだ","L":["狐が河を渡ろうとしても\n重い尾を　水に濡らして果たせない\n身の程をわきまえなければ　恥をかく","河を渡る車の輪を止める\n心正しければ　幸運に恵まれる","まだ準備ができていない\nそのまま　進めば　凶　しかし\n大河を渡ることは　できる","心正しければ　後悔することはない\n気力を奮い起こして　敵を討ち\n三年努力すれば　ことは成就する","心正しければ　幸運に恵まれ\n後悔することはない\nまごころを持って光を放つ人は\n最後には　福を授かる","酒を楽しみ　心に余裕を持って\n運命の流れに　身をまかせよう　しかし\n酒色に溺れるなら　すべてを失う"],"A":""}};
+const UNRAW=`1|快晴|天の力そのもののように、気力・実力ともに充実した時です。思い描いたことを形にする勢いがあり、リーダーとして先頭に立つ場面も増えるでしょう。ただし、強さは独り善がりと紙一重。周りの声に耳を傾け、行き過ぎに気をつければ、大きな成果につながります。|創造の一年。新しいことを始め、自分が先頭に立つ年になります。前半は力を蓄え、後半に大きく飛躍する流れ。勢いに乗りすぎて独走しないことが、年末まで運を保つ鍵です。
+2|曇り|自分から動くより、受け止めて育てることで運が開く時です。大地のように人を支え、よい導き手に従うと、思った以上の実りが得られます。先を急いで主導権を握ろうとすると迷いが出ます。地道さとやさしさが最大の武器です。|育てる一年。表に立つより、支える側で力を発揮する年です。家族・仲間・土台づくりに力を注ぐと、年の後半に豊かな実りがあります。焦らず、コツコツと。
+3|雨|芽が固い地面を割って出ようとする、産みの苦しみの時です。物事は始まったばかりで思うように進まず、混乱もあります。けれど、これは成長の前触れ。焦らず足場を固め、信頼できる協力者を集めれば、やがて大きく伸びていきます。|産みの苦しみの一年。新しいことが始まるが、前半は思うように進まない年です。仲間を集め、土台づくりに徹すれば、後半から少しずつ形になります。焦りは禁物。
+4|霧|霧の中にいるように、先がよく見えない時です。経験や知識が足りず、判断を誤りやすい状態ですが、それは学ぶチャンスでもあります。素直に教えを請い、信頼できる人の助言を受け入れれば、霧は少しずつ晴れていきます。|学びの一年。わからないことが多い年ですが、それだけ伸びしろがあります。師や先輩、専門家に学ぶ姿勢で過ごすと、年末には見える景色が大きく変わっています。
+5|曇り|雨雲が空を覆い、恵みの雨を待つ時です。望むものは必ずやって来ますが、今はまだその時ではありません。焦って動くと危険に踏み込みます。食べて、休んで、力を養いながら、ゆったりと待つことが吉につながります。|待つ一年。すぐに結果は出ませんが、準備した分だけ後で報われる年です。前半は充電と準備、後半にチャンスが巡ってきます。体調を整え、心の余裕を大切に。
+6|雷雨|意見の食い違いや争いごとが起きやすい時です。自分が正しいと思っても、最後まで争えば双方が傷つきます。途中で歩み寄る勇気が大切。大きな勝負や新しい冒険は控え、信頼できる第三者に間に入ってもらうとよいでしょう。|争いを避ける一年。対立や行き違いが起きやすい年です。勝ち負けにこだわらず、早めに折り合いをつけることで運が守られます。契約ごとや大きな勝負は慎重に。
+7|曇りのち晴れ|多くの人をまとめて事に当たる時です。目的と規律がはっきりしていれば、チームは力を発揮します。経験ある人を立て、役割分担を明確にすることが成功の鍵。私情で動かず、筋の通った大義を掲げましょう。|組織の一年。人をまとめる役目が回ってくる年です。ルールと役割をはっきりさせれば成果が出ます。信頼できる参謀を持ち、統率力を磨きましょう。
+8|晴れ|人と人が親しみ、助け合う時です。よい仲間や協力者との縁が結ばれやすく、一人では難しいことも力を合わせれば成し遂げられます。ただし、ためらって出遅れると輪から外れてしまいます。迷ったら早めに飛び込みましょう。|ご縁の一年。仲間・パートナー・協力者に恵まれる年です。良いと思った縁には早めに飛び込むこと。人の輪の中で運が大きく開きます。
+9|曇り|雲は厚いのに雨が降らない、もどかしい時です。小さな障害に足止めされ、思い通りに進みません。でも無理に押し切る必要はありません。今は小さく蓄え、内側を整える時期。時が来れば自然に雨は降ります。|小さく蓄える一年。大きな飛躍より、少しずつ積み重ねる年です。思い通りに進まない時期も、準備と蓄えに充てれば、翌年の大きな実りにつながります。
+10|晴れ時々曇り|虎の尾を踏むような、緊張をはらんだ時です。手強い相手や危うい状況に向き合いますが、礼儀を尽くし、柔らかく慎重に進めば無事に通り抜けられます。身の程をわきまえ、出過ぎないことが大切です。|慎重に歩む一年。目上や手強い相手と向き合う場面が多い年です。礼を尽くして丁寧に進めば道は開けます。背伸びや強引さは禁物。
+11|快晴|天と地の気が交わり、何事もスムーズに通じる安泰の時です。人間関係も仕事も順調で、物事が自然に良い方向へ流れます。ただ、泰平は永遠ではありません。好調なうちに次への備えを始め、感謝を忘れないことが大切です。|安泰の一年。人と心が通い合い、物事が順調に運ぶ年です。良い流れのうちに次の準備を。年の後半は油断せず、守りも固めておきましょう。
+12|曇り|天と地が背を向け、物事が通じにくい閉塞の時です。努力が報われず、人とも気持ちが通いにくい状態ですが、無理に動くとかえって傷が深くなります。今は表に出ず、力を蓄え、時が変わるのを静かに待ちましょう。|忍耐の一年。前半は思うように通じない年ですが、閉塞は必ず開けます。無理をせず力を蓄え、後半の好転に備えましょう。
+13|晴れ|志を同じくする仲間と手を結ぶ時です。私心を捨て、広く公平に人と交われば、大きなことも成し遂げられます。身内だけで固まらず、外に開かれた心を持つことが成功の鍵。共同での取り組みに大吉です。|仲間の一年。同じ志を持つ人と出会い、共に大きなことを成す年です。身内だけでなく、広く人と交わることで運が広がります。
+14|快晴|太陽が天高く輝き、多くのものを手にする盛運の時です。実力が認められ、物心ともに豊かさに恵まれます。ただし、それは天の助けあってのこと。謙虚さを忘れず、得たものを人と分かち合えば、幸運は長く続きます。|大いに恵まれる一年。実力が認められ、物心ともに豊かな年です。おごらず、分かち合う心を持つことで、盛運が長く続きます。
+15|晴れ|高い山が地の下にへりくだるように、謙虚さが運を開く時です。控えめに振る舞い、手柄を人に譲る人ほど、最後には大きな信頼と成果を得ます。自分を低くするほど、周りが自然と引き上げてくれるでしょう。|謙虚さが実る一年。目立たなくても、控えめで誠実な姿勢が高く評価される年です。人を立てるほど、自分にも良いことが返ってきます。
+16|晴れ|春雷が大地を揺らし、万物が喜び動き出す時です。気持ちが高まり、楽しいことや新しい計画が次々と生まれます。準備をしっかりしておけば、物事は順調に進みます。ただし浮かれすぎは禁物。楽しみつつも足元を固めて。|喜びの一年。楽しいことが増え、やる気に満ちた年です。準備を整えて動けば計画は順調に進みます。浮かれすぎず、節度ある楽しみ方を。
+17|晴れ|時の流れや、良き人に従うことで道が開ける時です。自分の考えに固執せず、状況に合わせて柔軟に動けば、自然と良い方向へ導かれます。ただし流されるのではなく、従う相手を見極めることが大切です。|流れに乗る一年。変化の波に柔軟に乗ることで運が開ける年です。信頼できる人について行くと吉。従う相手と方向はしっかり見極めて。
+18|雨のち晴れ|長い間放っておいた問題が表に出る時です。器の中に虫がわくように乱れていても、原因をよく調べ、思い切って立て直せば大きく好転します。前後をよく考えて計画的に改めることが大切です。|立て直しの一年。古い問題や停滞と向き合う年です。原因を整理し、思い切って改めれば、年の後半には新しい流れが生まれます。
+19|快晴|春に向かって勢いが増していく時です。運気は上向きで、積極的に臨めば多くのことが実ります。人を思いやり、心を通わせながら進みましょう。ただし盛りはいつか衰えるもの。好調なうちに先を見すえておくことです。|勢いが来る一年。運気が上り調子で、積極的に動くほど実りがある年です。ただ、秋以降は陰りも。好調なうちに次の準備を。
+20|曇り|高い所から全体を見渡すように、物事をよく観察する時です。すぐに動くより、情勢を見極め、自分の内面を見つめ直すことが大切。また、自分も人から見られています。行いを正し、手本となる生き方を心がけましょう。|見つめる一年。動くよりも観察し、学び、自分を見つめ直す年です。じっくり見極めたことが、翌年以降の大きな判断に生きてきます。
+21|雷雨|口の中に挟まったものを噛み砕くように、障害をはっきり取り除く時です。あいまいにしていた問題や、邪魔をしているものに向き合い、決着をつけることで物事が通じます。思い切りと公正さが求められます。|決着の一年。障害や懸案をはっきり片づけることで道が開ける年です。あいまいにせず、筋を通して決着をつけましょう。
+22|晴れ時々曇り|山の下で火が照らすように、美しく飾り整える時です。外見や見せ方を整えるのは良いことですが、中身が伴わなければ意味がありません。小さなことなら順調ですが、大きな決断は慎重に。|彩りの一年。見た目や環境を整えることで気分も運も上がる年です。ただ、中身の充実を忘れずに。大きな賭けより、小さな楽しみを。
+23|雨|下から少しずつ剥がれ落ちていく、衰えの時です。無理に動くと損をします。今は静かに身を守り、嵐が過ぎるのを待ちましょう。すべてが失われるわけではなく、最後に残った大切なものが、次の再生の種になります。|守りの一年。新しいことは控え、大切なものを守る年です。手放すものは手放し、残った種を大事に育てれば、次の年に再生の芽が出ます。
+24|曇りのち晴れ|冬至に一陽が戻ってくるように、再出発の時です。暗い時期は終わり、運気は少しずつ上向き始めています。焦らずに一歩ずつ、小さく始めて育てていきましょう。戻ってきた人や物、懐かしい縁にも福があります。|一陽来復の一年。冬至占で出ると特に縁起のよい卦です。運気が底を打ち、少しずつ上がっていく年。小さく始めたことが、年末には確かな形になります。
+25|晴れ|作為を捨て、自然の流れに任せる時です。打算や下心なく、誠実に目の前のことに取り組めば、思いがけない良い結果が得られます。反対に、欲をかいたり無理をしたりすると、思わぬ災いを招きます。|自然体の一年。計算や駆け引きを手放すほどうまくいく年です。予想外の出来事も起こりますが、流れに逆らわなければ良い方向へ。
+26|晴れ|大きな力を蓄える時です。知識、経験、財産、人脈など、これまで積み上げてきたものが実を結びます。外に出て働けば吉。大きな挑戦もできる時ですが、はじめは慎重に、足元を固めてから進みましょう。|蓄えの一年。学び・貯蓄・人脈など、大きな力を蓄える年です。前半は足止めがあっても、後半には大きく飛躍できる力が育っています。
+27|曇り|口から入るもの、口から出るものを慎む時です。食事や生活習慣で体を整え、言葉を選んで心を整えることが大切。自分をどう養うか、また人をどう養うかが問われています。正しく養えば吉です。|養生の一年。心身を整え、自分を大切に養う年です。食事・睡眠・言葉づかいを見直すと運気が上がります。人を育てる役目にも吉。
+28|大雨|梁がたわむほど負担が大きすぎる非常時です。今のままでは持ちこたえられません。一人で抱え込まず、助けを求め、思い切ったやり方で状況を変える必要があります。非常時だからこそ大胆な決断が道を開きます。|大きな負担の一年。責任や重荷が増える年です。抱え込まず助けを求めることが大切。思い切った決断で重荷を下ろすと、新しい道が開けます。
+29|大雨|険しい穴が重なるような、困難の続く時です。苦しい状況ですが、水が流れ続けるように、誠意と信念を持って粘り強く進めば、必ず抜け出せます。無理な冒険は避け、今できることを一つずつ確実に。|試練の一年。困難が重なりやすい年ですが、それを乗り越える力も育ちます。誠実さと粘り強さで、一つずつ乗り越えましょう。
+30|晴れ|火が何かについて明るく燃えるように、良いものに付き従う時です。才能が輝き、注目を集めます。ただ、火は燃えるものがなければ消えてしまいます。良い人や組織、正しい道とつながることで光が長く続きます。|輝きの一年。才能や魅力が光り、注目を集める年です。良い人・良い場とつながることで輝きが長く続きます。熱くなりすぎに注意。
+31|晴れ|若い男女が心を通わせるように、感じ合い、響き合う時です。直感が冴え、人の気持ちも自然と伝わってきます。素直に心を開けば、良い縁や協力が得られます。恋愛や縁談には特に吉です。|感応の一年。心が通い合う出会いや縁に恵まれる年です。恋愛・結婚・パートナーシップに吉。素直な気持ちを大切に。
+32|晴れ|変わらないことに価値がある時です。今の道を地道に続けることで、確かな成果が得られます。目新しさを求めて方針を変えるより、これまでの努力を積み重ねることが大切。長く続く関係や仕事に吉です。|継続の一年。今していることを続けるほど実りが増す年です。方針をころころ変えず、地道に積み重ねましょう。長いお付き合いに吉。
+33|曇り|陰の勢いが増し、身を引くべき時です。退くことは負けではなく、身を守るための賢い選択。執着を手放し、上手に退けば次のチャンスに備えられます。大きなことは控え、小さなことを確実に。|退く一年。無理に前へ出ず、上手に距離をとることで身を守る年です。手放す勇気が、次の飛躍の準備になります。
+34|晴れ|勢いが盛んで、力がみなぎる時です。何でもできそうな気がしますが、力任せに突き進むと壁にぶつかります。正しい道を守り、強さを上手にコントロールすれば、大きな成果につながります。|勢いの一年。パワーに満ちた年ですが、強引さは禁物。正攻法で進めば大きな成果が得られます。勢い任せの判断に注意。
+35|快晴|太陽が地平線から昇るように、順調に前進する時です。努力が認められ、昇進や評価アップのチャンスがあります。明るく積極的に進めば、多くの人が応援してくれます。損得にこだわらず前へ。|昇る一年。評価が上がり、活躍の場が広がる年です。朝日のように明るく積極的に動けば、多くの人が応援してくれます。
+36|雨|太陽が地中に沈み、明るさが傷つく時です。才能や正しさが認められにくく、つらい思いをするかもしれません。今は無理に光らず、内に力を秘めて耐えましょう。闇は永遠には続きません。|内に秘める一年。目立つと叩かれやすい年です。才能を内に秘め、静かに力を蓄えましょう。夜明けは必ずやって来ます。
+37|晴れ|家庭や身内の秩序を整える時です。外の世界より、まず内側を大切に。家族や仲間との関係を整え、それぞれが役割を果たせば、自然と運が良くなります。小さな決まりごとが大きな安心を生みます。|家庭の一年。家族や身内、チームの内側を整える年です。足元が整うほど外の運も上がります。家族との時間を大切に。
+38|曇り|火は上へ、沢は下へと、互いにそむき合う時です。意見が合わず、すれ違いが起きやすい状態です。大きなことをまとめるのは難しいですが、小さなことなら進められます。違いを認め合う心が大切です。|すれ違いの一年。意見や気持ちが食い違いやすい年です。違いを認め合えば、むしろ新しい発見があります。大事は急がず、小さく進めて。
+39|雪|前に険しい川、後ろに高い山という、行き詰まりの時です。無理に進めば傷つきます。いったん立ち止まり、自分を省み、力のある人の助けを求めましょう。困難を通して、自分を磨く時期でもあります。|足止めの一年。思うように進めない年ですが、立ち止まることで見えるものがあります。頼れる人に相談し、無理をしないことが大切です。
+40|雨のち晴れ|固く凍っていたものが雪解けのように解けていく時です。困難やわだかまりから解放され、物事が動き出します。やるべきことは早めに片づけ、許すべきことは許して、身軽になって進みましょう。|解放の一年。悩みや重荷から解き放たれる年です。早めに動き、古いわだかまりを手放せば、心も運も軽やかになります。
+41|曇りのち晴れ|下を減らして上を益すように、今の損が後の得につながる時です。出費や手間がかかりますが、それは先への投資。無駄を省き、真心をもって人に尽くせば、やがて大きな恵みとなって返ってきます。|損して得とる一年。先に出すもの・与えるものが多い年ですが、それが後の大きな益になります。無駄を省き、真心で尽くしましょう。
+42|快晴|上から下へ恵みが降り注ぐ、増える時です。支援や追い風を受け、物事がどんどん発展していきます。積極的に動いてよい時。得たものを人のために使うと、さらに大きく増えていきます。|増える一年。支援や追い風に恵まれ、何事も発展していく年です。積極的に挑戦を。人のために動くほど運が増えます。
+43|雷雨|堤防が決壊するように、たまっていたものを断ち切る決断の時です。最後に残った問題をはっきり片づける必要がありますが、力ずくはいけません。筋道を立て、公明正大に進めることが大切です。|決断の一年。長年の懸案に決着をつける年です。感情的にならず、筋道を立ててきっぱりと。決断の後に新しい道が開けます。
+44|曇り|思いがけない出会いがある時です。魅力的な人や話が突然現れますが、相手が強すぎたり、裏があったりすることも。深入りせず、少し距離をとって様子を見ることが大切です。|出会いの一年。思わぬ出会いや話が舞い込む年です。良い縁もあれば、注意すべき縁も。すぐに飛びつかず、見極めてから。
+45|晴れ|人や物が自然と集まってくる時です。人の輪が広がり、会合や祭りのように盛り上がります。中心となるリーダーのもとに集まると力が発揮されます。思わぬトラブルへの備えも忘れずに。|集まる一年。人・情報・お金が集まってくる年です。人の輪の中心にいると運が開けます。にぎわいの中でも、備えを忘れずに。
+46|快晴|地中から木が伸びるように、少しずつ着実に昇っていく時です。努力が順調に実り、評価や地位が上がります。一足飛びではなく、一段ずつ確実に。力のある人に会うと、さらに引き上げてもらえます。|成長の一年。一段ずつ着実に上っていく年です。焦らず積み重ねるほど、年末には大きく伸びています。目上の引き立てにも恵まれます。
+47|雨|沢の水が枯れ、困窮する時です。何を言っても信じてもらえず、苦しい思いをするかもしれません。弁解より黙って誠実に努力を続けること。苦しみの中で本当の強さが育ち、やがて道が開けます。|困難を越える一年。苦しい時期がありますが、心の強さが試され、育つ年です。言い訳より行動で示しましょう。後半に光が見えます。
+48|曇り|町は変わっても井戸は変わらないように、変わらない価値を大切にする時です。目新しいことより、日々の積み重ねや基本の手入れが大切。人々を潤す井戸のように、地道な働きが周りの役に立ちます。|基本の一年。日々の積み重ね、変わらない価値を大事にする年です。地道な手入れと努力が、周りを潤し、自分にも返ってきます。
+49|晴れ|古いものを改め、新しくする変革の時です。機が熟したら思い切って変わりましょう。周りもその変化を信じてついてきます。ただし時期を誤らないこと。準備が整ってからの改革が成功の鍵です。|変革の一年。古いものを改め、新しい自分に変わる年です。転職・引っ越し・方針転換に吉。機が熟すのを待ってから実行を。
+50|快晴|三本足の鼎で煮炊きするように、新しいものを生み出し、安定させる時です。協力者と力を合わせ、新しい体制や事業を確立できます。才能ある人を迎え、しっかりした土台を築きましょう。|確立の一年。新しい体制や仕組みが整い、安定する年です。協力者との三本の柱で、大きなものを築けます。
+51|雷雨|雷が轟き、驚かされる時です。突然の出来事に動揺するかもしれませんが、慌てず落ち着いて対応すれば、あとで笑って振り返れます。驚きの中にこそ、目を覚まさせる大切なメッセージがあります。|驚きの一年。思いがけない出来事が起きる年ですが、それが目覚めのきっかけに。落ち着いて対処すれば、後で笑い話になります。
+52|曇り|山が重なり、動かない時です。止まるべき時には止まることが大切。無理に動かず、心を静めて自分を見つめ直しましょう。動かないことで見えてくるもの、守れるものがあります。|止まる一年。無理に動かず、心を静めて自分を見つめ直す年です。休むこと、立ち止まることが、次の動きの力になります。
+53|晴れ|山の上の木が少しずつ育つように、順を追って進む時です。焦らず段階を踏めば、物事は確実に実ります。近道をせず、一歩ずつ。結婚や長期の計画に特に吉です。|一歩ずつの一年。段階を踏んで、着実に進む年です。焦りは禁物ですが、年末には確かな前進を実感できます。結婚にも吉。
+54|雨|順序を飛ばして事を急ぐと、立場が不安定になる時です。衝動的な行動や、身の丈に合わない関係は後で苦労します。今は控えめに、自分の立場をわきまえて過ごしましょう。|控えめに過ごす一年。急いで物事を決めると後悔しやすい年です。衝動的な決断は避け、順序を大切に。待てば良い時が来ます。
+55|快晴|太陽が真上に輝く、盛運の絶頂の時です。物事が大きく豊かに広がります。ただ、日は南中すれば傾くもの。今のうちに為すべきことを為し、衰えの時にも備えておきましょう。|絶頂の一年。華やかで実り多い年ですが、ピークの後も見すえて。今やるべきことを全力で。蓄えも忘れずに。
+56|曇り|旅人のように落ち着かない、仮の立場の時です。安定は得にくいですが、謙虚に、身軽に、小さなことを確実に進めれば吉。旅先で礼儀を守るように、どこでも誠実に振る舞いましょう。|旅の一年。移動・転勤・引っ越しなど、落ち着かない年です。謙虚で身軽に動けば、各地で良い出会いがあります。
+57|晴れ時々曇り|風が隙間に入り込むように、柔軟に従う時です。力のある人の意見に従い、情報を集めて進めば、物事は通ります。ただし迷いやすいので、決めるべき時はきっぱり決めることも大切です。|柔軟の一年。風のように柔らかく、状況に合わせて動くと運が開ける年です。迷ったら信頼できる人の助言を。優柔不断には注意。
+58|晴れ|喜びに満ちた時です。人と語り合い、笑い合うことで運が開きます。楽しい雰囲気が良い結果を呼びます。ただし、口先だけの喜びや快楽に溺れないこと。誠実な喜びを分かち合いましょう。|喜びの一年。楽しい出来事や会話に恵まれる年です。人と分かち合うほど喜びが増えます。甘い誘いには気をつけて。
+59|晴れ|風が氷を解かし、散らしていく時です。わだかまりや停滞が解けて、物事が動き出します。散らばったものを、大きな志や目的のもとにまとめ直しましょう。遠出や新しい環境にも吉です。|ほどける一年。わだかまりが解け、新しい流れが生まれる年です。遠出や環境の変化にも吉。散らばったものをまとめ直す意識を。
+60|晴れ時々曇り|竹の節のように、ほどよい区切りと節度を持つ時です。ルールや限度を守ることで物事が通ります。ただし、厳しすぎる節制は長続きしません。無理のない、心地よい節度を見つけましょう。|節度の一年。お金・時間・人間関係にほどよい区切りをつける年です。無理のない節約やルールづくりが、運気を安定させます。
+61|快晴|真心が誰にでも通じる時です。誠実な気持ちは、言葉を越えて相手に届きます。約束を守り、心からの信頼を築けば、大きなことも成し遂げられます。|真心の一年。誠実さが人の心を動かし、信頼が大きな力になる年です。大切な約束、告白、契約に吉。
+62|曇り|鳥が低く飛ぶように、少し控えめにすべき時です。大きなことは控え、小さなことを丁寧に。高望みせず、身の丈に合った行動を心がければ吉です。|控えめの一年。大きな挑戦より、小さなことを丁寧に積み重ねる年です。高望みせず、足元を大切に。
+63|晴れのち曇り|すべてが整った完成の時です。目標が達成され、物事が一段落します。けれど完成は崩れの始まりでもあります。気を抜かず、守りを固め、整った状態を保つことに力を注ぎましょう。|完成の一年。目標が達成され、物事が整う年です。ただ、その後の油断に注意。守りと維持に力を注ぎましょう。
+64|曇りのち晴れ|まだ完成していない、これからの時です。未完成だからこそ、大きな可能性があります。最後まで気を抜かず、一つずつ整えていけば、やがて物事は成就します。易の最後の卦は、終わりではなく新しい始まりを告げています。|可能性の一年。まだ完成していないからこそ、伸びしろの大きい年です。最後まで丁寧に詰めれば、来年以降に大きく花開きます。`;
+const UN={};UNRAW.split('\n').forEach(l=>{const p=l.split('|');UN[+p[0]]={w:p[1],t:p[2],y:p[3]}});
+const DOMRAW=`1|主導権をとって大きな企画を進める好機。ただし独断は禁物、周囲の声も聞いて。|積極的に近づいてよいが、押しが強すぎると引かれる。相手を立てて。|収入・事業運は強い。大きな投資は勢い任せにせず計画的に。|遠方・出張・目上への訪問に吉。予定を詰め込みすぎない。
+2|補佐役・裏方で力を発揮する時。上司や先輩の方針に沿って着実に。|包み込む受け身の姿勢が吉。追うより相手の動きを待って。|地道な貯蓄が吉。不動産・土地に縁。派手な投資は避ける。|西南方向、身近な人との旅は吉。一人で先走る移動は迷いやすい。
+3|立ち上げ期の苦労。すぐ結果を求めず、協力者探しと基盤づくりを。|想いはあるのに進展しにくい。焦らず、間に人を立てると動き出す。|資金繰りが苦しくなりやすい。新しい出費や借入は慎重に。|予定が狂いやすい。延期や余裕ある日程を。初めての場所は下調べを。
+4|経験不足が出やすい。わからないことは素直に聞き、師や専門家を頼る。|相手の気持ちがまだ見えない。思い込みで動かず、ゆっくり知り合う時。|情報不足で判断を誤りやすい。よく知らない儲け話には乗らない。|道に迷いやすい。案内人やガイドがいれば吉、行き当たりばったりは不向き。
+5|今は待ちの時。根回しと準備を進めれば、時が来て一気に動ける。|返事や進展を待つ時。急かさず、食事など楽しい時間を重ねて。|入金や回収は遅れるが必ず来る。焦って動かず待つ。|天候や交通の待ち時間が出やすい。時間に余裕を持てば楽しめる。
+6|意見の対立や契約トラブルに注意。書面を確認し、早めの歩み寄りを。|口論・すれ違いが起きやすい。勝ち負けにこだわらず一歩引いて。|金銭トラブル・訴訟の暗示。貸し借りや保証人は避ける。|同行者ともめやすい。大きな旅、海や川を渡る移動は控えめに。
+7|チームを率いる役目。ルールと役割分担をはっきりさせれば成功。|恋より務めが優先になりがち。信頼できる人の紹介は吉。|計画的な資金運用が吉。統制のない出費は凶。|団体旅行・引率は吉。段取りとリーダー次第。
+8|協力・提携に吉。良い相手にはためらわず早めに加わる。|親しみが深まる良縁。迷っているなら早めに気持ちを伝えて。|人の縁から利益が生まれる。共同出資は信頼できる相手と。|仲間・家族との旅は吉。出発を遅らせると機を逃す。
+9|小さな障害で足止め。大きく動かず、少しずつ成果を積み重ねる。|あと一歩で進まないもどかしさ。押さず、優しさで少しずつ。|小さく貯める時。大きな買い物は先送りが吉。|天候不順や予定変更に注意。近場・短期なら吉。
+10|目上や手強い相手との交渉。礼儀正しく、慎重に進めれば通る。|相手が格上・難しい相手。丁寧さと控えめさで近づけば望みあり。|リスクのある取引は慎重に。身の丈を越えないこと。|危ない場所に注意。マナーを守り、慎重に動けば無事。
+11|上下の意思疎通がよく、物事が順調。好調なうちに次の手を準備。|心が通い合う好調期。結婚・同居の話も進みやすい。|安定して豊か。今のうちに蓄えと守りも固めて。|順調で快適な旅。人との交流も楽しめる。
+12|話が通じず停滞。無理に動かず、力を蓄える時。|気持ちが通じにくい・すれ違い。今は深追いしない。|収入減・停滞。新しい投資は見送る。|交通の乱れ・予定の不調。急がない移動は控える。
+13|共同プロジェクトや連携に吉。公平な態度で広く協力者を募る。|仲間・友人から恋に発展しやすい。グループでの交流が吉。|共同事業は公正なルールで。身内びいきは失敗のもと。|仲間との旅・遠出に吉。大きな移動も成功しやすい。
+14|実力が認められ大きな成果。謙虚さを忘れなければ盛運が続く。|魅力が輝き、人気が集まる時。おごらず誠実に。|金運大吉。収入・資産が増える。分け合う心で長続き。|晴天のような旅。どこへ行っても恵まれる。
+15|控えめな姿勢が信頼を呼ぶ。手柄を譲ると後で大きく返ってくる。|謙虚で誠実な人が選ばれる。焦らず相手を立てて。|派手さはないが堅実に増える。|控えめなプランが吉。思わぬ親切に出会う。
+16|やる気が高まり、計画を実行に移すのに吉。準備は念入りに。|楽しいデート・イベントに吉。浮かれすぎに注意。|娯楽費がかさみやすい。楽しみつつ予算を決めて。|レジャー・イベント・音楽の旅に吉。事前の予約で順調。
+17|流れに乗る、良い上司に従うのが吉。転職・異動の話にも縁。|相手に合わせることで関係が深まる。ただし流されすぎない。|時流に合ったものに利がある。人任せにしすぎない。|誘われた旅は吉。相手のプランに乗ると楽しい。
+18|古い問題やミスが表に出る。原因を洗い出し、立て直せば好転。|過去のわだかまりが出る。向き合って解決すれば関係が新しくなる。|放置した支出・負債を見直す時。整理すれば改善。|計画の不備が出やすい。出発前の確認・点検をしっかり。
+19|勢いが来る時。積極的に動いて吉。ただ好調は長くは続かない前提で。|自分から近づいてよい好機。思いやりをもって。|収入アップの兆し。勢いがあるうちに手を打つ。|人に会いに行く旅に吉。早めの日程がよい。
+20|情勢を見極める時。すぐ動かず観察と情報収集を。|相手をよく見る時期。外見より内面を見極めて。|投資は様子見。相場をよく観察して。|見学・観光・視察に吉。名所や神社仏閣で学びあり。
+21|邪魔をする問題をはっきり処理すれば前進。決断が必要。|間に入る障害（第三者・誤解）を取り除けば進展。|契約・支払いのトラブルははっきり決着を。|トラブル対応に追われやすい。問題は早めに片づけて進む。
+22|見せ方・デザインに吉。ただ中身の充実を忘れずに。|外見の魅力で惹かれ合う。飾らない本音も大切に。|見栄の出費に注意。小さな買い物は吉。|美しい景色・芸術の旅に吉。短い旅がよい。
+23|足元が崩れやすい。新しいことは控え、守りに徹する。|関係が冷えやすい。無理に動かず時を待つ。|損失に注意。投資・大きな買い物は見送る。|移動中のトラブル・事故に注意。急がない旅は延期を。
+24|再スタート・復帰に吉。小さく始めて少しずつ広げる。|復縁・再会の兆し。焦らずゆっくり温め直す。|回復の兆し。少しずつ戻ってくる。|帰郷・再訪の旅に吉。行ったことのある場所がよい。
+25|計算せず誠実に取り組めば、自然に結果が出る。下心は失敗のもと。|駆け引きせず自然体で。打算的な恋は災いのもと。|思わぬ出費に注意。ギャンブル・投機は不向き。|予定外の出来事が起きやすい。流れに任せる心で。
+26|実力を蓄え、大きな仕事に挑める時。学びへの投資も吉。|じっくり育てる恋。急がず信頼を積み重ねる。|蓄財に吉。大きな資産づくりができる。|学びの旅・研修に吉。初めは足止めがあっても後で順調。
+27|言葉と体調管理が大切な時。口は災いのもと。|言葉づかいに気をつけて。食事のデートは吉。|食費・生活費の見直しを。人に頼るお金は不向き。|グルメの旅・保養に吉。食べすぎ・飲みすぎに注意。
+28|負担が大きすぎる。抱え込まず助けを求め、思い切った手を。|年齢差や常識外れの関係。無理を重ねると崩れる。|背伸びした出費・借入は限界に注意。|無理な日程・荷物の詰め込みはやめる。余裕を持って。
+29|困難が重なる時。誠実に粘り強く。新しい冒険は控える。|悩みが深くなる時期。一人で抱えず、信じる心を保つ。|お金の苦労。危ない話・借金は避ける。|水辺や悪天候、トラブルに注意。延期が無難。
+30|才能が輝き注目される。良い人・組織につくと吉。|華やかで情熱的。燃え上がって冷めやすいので節度を。|見た目にお金が出やすい。勢いの浪費に注意。|明るく楽しい旅。南方向や都会、文化の地に吉。
+31|相手の気持ちを感じ取ることが成功の鍵。直感が冴える。|恋愛大吉。心が通い合い、良縁・結婚にも吉。|人の縁から利益。感情的な出費には注意。|出会いのある旅に吉。軽はずみな行動は控えめに。
+32|今の仕事を続けるのが吉。転職・方針転換は控える。|長く続く安定した関係。結婚生活にも吉。|コツコツ型の積み立てが吉。投機は不向き。|いつもの場所・定番の旅が吉。思いつきの遠出は不向き。
+33|一歩引くべき時。撤退・縮小の判断が身を守る。|距離を置いた方がよい関係。追わない。|損切り・手仕舞いの時。新しい投資は不向き。|避難・静養の旅なら吉。人混みは避けて。
+34|勢いはあるが強引さは禁物。正攻法で進めば吉。|押しが強くなりやすい。相手のペースも大切に。|勢いの大きな出費に注意。正しい計画なら吉。|元気に動ける時。無理な行程・スピードの出しすぎに注意。
+35|昇進・評価アップの好機。積極的に前へ。|明るく進展する恋。日の当たる場所でのデートに吉。|収入アップ。正当な努力が報われる。|朝の出発・東方向に吉。順調な旅。
+36|才能が認められにくい時。目立たず実力を蓄える。|想いが伝わりにくい。秘密の関係に注意。|損をしやすい。守りを固め、人に見せない。|夜道・暗い場所に注意。今は控えた方がよい。
+37|内部の体制・チームワークを整える時。社内の調和が吉。|家庭的な関係に吉。結婚・家族への紹介も良い。|家計を整えると豊かに。家族のための出費は吉。|家族旅行に吉。遠出より身近な場所がよい。
+38|意見が食い違いやすい。大きなことは見送り、小さな調整を。|気持ちのすれ違い。違いを認め合えば修復できる。|共同でのお金は食い違いに注意。少額なら可。|同行者と意見が分かれやすい。別行動も一案。
+39|行き詰まり。無理に進まず、頼れる人に相談を。|障害が多い恋。今は引いて時を待つ。|お金が回らず停滞。新しい出費は控える。|足止め・交通トラブルに注意。延期が賢明。
+40|懸案が解決に向かう。動くなら早めに。|わだかまりが解ける。仲直りに吉。|借金・負担から解放へ。早めの返済が吉。|解放感のある旅に吉。早めに出発すると順調。
+41|先に与えることで後に得をする。無駄を削ると効率アップ。|尽くすことで実る恋。見返りを求めすぎない。|出費が先に立つが、後の益につながる。節約も吉。|費用は控えめに、質素な旅が吉。
+42|支援・追い風を受けて発展。新事業にも吉。|相手から恵みを受ける。進展に吉。|利益が増える。人に施すとさらに増える。|遠出・大きな旅に吉。得るものが多い。
+43|決断の時。根回ししてから、公明正大にきっぱりと。|白黒はっきりさせたくなる時。感情的にならず冷静に。|決済・整理の時。強引な取引は不向き。|急に決めた旅は事故に注意。慎重に。
+44|思いがけない出会いや話。深入りせず様子を見る。|突然の出会い。魅力的でも長く続けにくい相手かも。|うまい話には裏がある。即決は不向き。|旅先で偶然の出会い。長居・深入りは控えめに。
+45|人が集まり盛り上がる。イベント・会議に吉。|集まりの場で出会いがある。|お金が集まる。人の集まる所に利がある。|祭り・参拝・団体旅行に吉。
+46|少しずつ着実に昇る。昇進・成長に吉。|ゆっくり育つ恋。段階を踏んで。|少しずつ増える。積み立てに吉。|南方向・山や高い所への旅に吉。
+47|苦しく評価されにくい時。弁解より黙々と努力を。|苦しい恋。言葉が通じにくい。今は耐える時。|お金が足りない。出費を抑え、援助を待つ。|お金や体力が足りなくなりやすい。無理な旅は不向き。
+48|今の場所で地道に。変わらない価値を磨き、手入れを。|変わらない誠実さが通じる。派手さはなくても安定。|安定した収入源。手入れの費用を惜しまない。|近場・いつもの場所に吉。水場・温泉に縁。
+49|改革・転職・方針転換に吉。機が熟してから実行。|関係が変わる時。新しい段階へ。|お金の流れを見直す・切り替える時。|引っ越し・移転に吉。古いものを手放して。
+50|新体制・新事業の確立に吉。協力者と三本の柱を立てて。|安定した関係を築ける。家族や仲人の協力が吉。|財が安定。食に関わる事業にも吉。|新しい拠点への移動・会食の旅に吉。
+51|突然の変化や驚き。慌てず対応すれば後で笑える。|急な展開に驚く。落ち着いて受け止めて。|突然の出費・変動。慌てて売買しない。|予定の急変に注意。冷静さを保てば無事。東方向。
+52|止まるべき時。現状維持で充電を。|進展は止まる。今は動かず見守る。|動かさない時。貯蓄・保有が吉。|移動は見合わせが無難。山・静養なら可。
+53|一歩ずつ順を追って進めば成功。近道は不向き。|段階を踏む恋。結婚に吉。|段階的に増える。長期の積み立てに吉。|順を追った計画的な旅に吉。
+54|順序を飛ばした進め方は失敗のもと。立場をわきまえて。|衝動的な恋・不安定な関係に注意。|損を招きやすい。衝動買いは不向き。|急な思いつきの旅は不向き。
+55|絶頂期。今のうちに為すべきことを。衰えにも備えて。|華やかに盛り上がる。ピークの後も見すえて。|金運は最高潮。散財に注意し、蓄えを。|盛大な旅・イベントに吉。昼の行動がよい。
+56|落ち着かない仮の立場。謙虚に小さな仕事を。|一時的な縁・遠距離。深入りに注意。|出費がかさむ。身の回りの管理を。|旅そのものの卦。一人旅・仮住まいに縁。謙虚に、持ち物に注意。
+57|柔軟に従い、情報を集めて。力ある人の助言が吉。|迷いやすい。優しさは吉だが、優柔不断に注意。|小さな利益。商売・取引に縁。|風まかせになりやすい。行き先を決めてから。南東方向。
+58|話し合い・営業・接客に吉。楽しい雰囲気が成果を呼ぶ。|楽しい恋。口先だけでなく誠意を。|楽しみの出費。飲食・交際費に注意。|楽しい旅。西方向・水辺・会食に吉。
+59|停滞が解けて動き出す。散った力を大義でまとめ直す。|わだかまりが解ける。ただ気持ちが離れやすいので注意。|散財しやすい。お金の流れを整える。|海外・船旅・遠出に吉。気分転換に最適。
+60|節度とルールを守る。区切りをつけて。|ほどよい距離感が吉。束縛しすぎない。|節約に吉。ただし極端な倹約は逆効果。|予算・日程を区切った旅に吉。
+61|誠実さが信頼を生む。約束を守れば大きく通る。|真心が通じ合う。告白・約束に吉。|信用がお金を生む。誠実な取引に吉。|大きな旅・海外も吉。心を同じくする人と。
+62|大きなことは控え、小さなことを丁寧に。|少し控えめに。高望みしない。|小さな出費は可、大きな出費は不向き。|空の移動より地上の移動が吉。近場に。
+63|完成・達成。ここからは守りと維持に力を注ぐ。|成就・結婚に吉。その後の慢心に注意。|整った状態。新しい投資より守り。|予定通りに整う。帰り道・終盤の油断に注意。
+64|まだ未完成。最後の詰めを丁寧に。これから伸びる。|これから育つ恋。焦らず最後まで。|これから整う。早まった判断は不向き。|準備不足に注意。最後まで気を抜かずに。`;
+const TH=['仕事','恋愛','お金','旅行・移動','冬至占'],DOM={},TJ=4;
+DOMRAW.split('\n').forEach(l=>{const p=l.split('|');DOM[+p[0]]=p.slice(1).concat(UN[+p[0]].y)});
+const MON=['1〜2月','3〜4月','5〜6月','7〜8月','9〜10月','11〜12月'];
+const HEX={},BYNUM={};
+{const L=RAW.split('\n');for(let i=0;i<L.length;i+=7){const h=L[i].split('|');const o={no:+h[0],name:h[1],kana:h[2],up:h[3][0],lo:h[3][1],key:h[4],text:h[5],score:+h[6],lines:[]};for(let j=1;j<=6;j++){const p=L[i+j].split('|');o.lines.push({k:p[0],r:p[1],s:+p[2]})}
+const bits=TRG[o.lo].b+TRG[o.up].b;HEX[bits]=o;BYNUM[o.no]=o}}
+const POS=[["初爻","物事の始まり・足元","まだ表に出ていない準備段階。動き出す前の心構えが問われます。時期を問うなら、すぐではなく準備が整ってから。"],["二爻","内側の中心・現場","内卦の中心で、身近な人・家庭・現場の力。協力者を得やすく、穏やかに進めれば通りやすい位置。"],["三爻","内から外への境目","内卦の終わりで、行き過ぎや焦りが出やすい不安定な位置。慎重さが鍵。"],["四爻","外への入り口・上の人の近く","外の世界に踏み出す所。上に立つ人の側近の位置で、進むか控えるかの判断が問われます。"],["五爻","中心・最も力のある位置","君位。全体の中心で、決断と実行の時。正しく臨めば最も成果が出やすい位置。"],["上爻","終わり・極まり","物事が極まり、行き過ぎや終わり、次への転換を示します。引き際や区切りを考える時。"]];
+const NUM=["初","二","三","四","五","上"];
+const yaoName=(i,y)=>{const t=y?"九":"六";return i===0?"初"+t:i===5?"上"+t:t+NUM[i]};
+const $=id=>document.getElementById(id);
+const tl=n=>`https://tankyuu.net/eki/iching${n}.html`;
+const jl=n=>`https://joe.g1.xrea.com/kaisetsu/k${String(n).padStart(2,'0')}.html`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+/* state: lines[0]=初爻 … lines[5]=上爻, 1=表(陽) */
+let st={lines:[1,1,1,1,0,1],chg:3,sample:true,th:3};
+const key=l=>l.join('');
+const get=l=>HEX[key(l)];
+const inv=l=>l.map(x=>1-x);
+function hexSVG(lines,chg,w){const bh=12,gap=9,H=6*bh+5*gap;let s=`<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="卦の図">`;for(let i=5;i>=0;i--){const y=(5-i)*(bh+gap),c=i===chg?'var(--accent)':'var(--ink)';if(lines[i])s+=`<rect x="0" y="${y}" width="${w}" height="${bh}" rx="2" fill="${c}"/>`;else{const g=w*.14,hw=(w-g)/2;s+=`<rect x="0" y="${y}" width="${hw}" height="${bh}" rx="2" fill="${c}"/><rect x="${hw+g}" y="${y}" width="${hw}" height="${bh}" rx="2" fill="${c}"/>`}}return s+'</svg>'}
+const COIN={1:{n:'1円玉',a:'#f4f5f7',b:'#a4a8ae',ink:'#5d6168',e:'sprout'},5:{n:'5円玉',a:'#f5dc90',b:'#ad862b',ink:'#5e4512',e:'ine',hole:1},10:{n:'10円玉',a:'#f3b884',b:'#a35522',ink:'#5a2a10',e:'temple'},50:{n:'50円玉',a:'#f7f5f0',b:'#a29d92',ink:'#55514a',e:'kiku',hole:1},100:{n:'100円玉',a:'#f7f5f0',b:'#aaa59b',ink:'#5b5750',e:'sakura'},500:{n:'500円玉',a:'#f4e3ae',b:'#a68c42',ink:'#5a4718',e:'kiri'}};
+let cs={base:100,chg:10};try{const s=JSON.parse(localStorage.getItem('eki-coin-set')||'null');if(s&&s.base===10&&s.chg===100)cs=s}catch(e){}
+function emblem(e,ink,hole){const st=`fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"`;
+if(e==='sakura')return `<g ${st}>${[0,72,144,216,288].map(a=>`<ellipse cx="24" cy="15.5" rx="4.2" ry="7" transform="rotate(${a} 24 24)"/>`).join('')}</g><circle cx="24" cy="24" r="2.4" fill="${ink}"/>`;
+if(e==='kiku')return `<g ${st} stroke-width="1.1">${Array.from({length:16},(_,i)=>`<ellipse cx="24" cy="11.5" rx="1.8" ry="4.2" transform="rotate(${i*22.5} 24 24)"/>`).join('')}</g>`;
+if(e==='ine')return `<g ${st}><path d="M16 38 Q12 24 22 12"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${15.5-i*.3+i*1.2}" cy="${33-i*5}" rx="1.6" ry="3" transform="rotate(${-30+i*8} ${15.5+i*.9} ${33-i*5})"/>`).join('')}<path d="M32 38 Q36 24 26 12"/>${[0,1,2,3,4].map(i=>`<ellipse cx="${32.5-i*.9}" cy="${33-i*5}" rx="1.6" ry="3" transform="rotate(${30-i*8} ${32.5-i*.9} ${33-i*5})"/>`).join('')}</g>`;
+if(e==='temple')return `<g ${st}><path d="M11 22 L24 14 L37 22 Z"/><path d="M14 22 V32 M34 22 V32 M19 22 V32 M29 22 V32"/><path d="M10 32 H38"/><path d="M6 26 H11 M37 26 H42"/></g><circle cx="24" cy="12.5" r="1.3" fill="${ink}"/>`;
+if(e==='kiri')return `<g ${st}><path d="M24 34 Q15 33 13 26 Q20 25 24 34 Q33 33 35 26 Q28 25 24 34 Q22 27 24 22 Q26 27 24 34"/><path d="M24 21 V12 M17 23 V15 M31 23 V15"/></g>${[12,14.5,17,19.5].map(y=>`<circle cx="24" cy="${y}" r="1.1" fill="${ink}"/><circle cx="17" cy="${y+3}" r="1" fill="${ink}"/><circle cx="31" cy="${y+3}" r="1" fill="${ink}"/>`).join('')}`;
+return `<g ${st}><path d="M24 36 V20"/><path d="M24 22 Q16 22 15 14 Q23 14 24 22 Q32 22 33 14 Q25 14 24 22"/></g>`}
+function coinSVG(up,cu,y){const k=y||(cu?cs.chg:cs.base),C=COIN[k],id='g'+k;
+const face=up?emblem(C.e,C.ink):`<text x="24" y="${C.hole?40:29.5}" text-anchor="middle" font-family="Playfair Display,serif" font-weight="600" font-size="${C.hole?9:String(k).length>2?14:17}" fill="${C.ink}">${k}</text>`;
+const hole=C.hole?`<circle cx="24" cy="24" r="5" style="fill:var(--surface)" stroke="${C.ink}" stroke-opacity=".5"/>`:'';
+return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="${id}" cx="35%" cy="30%"><stop offset="0" stop-color="${C.a}"/><stop offset="1" stop-color="${C.b}"/></radialGradient></defs><circle cx="24" cy="24" r="23" fill="url(#${id})"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="${C.ink}" stroke-opacity=".35"/>${face}${hole}</svg>`}
+function drawSet(){$('coinset').innerHTML=[[100,10],[10,100]].map(([b,c])=>`<button type="button" class="cset" data-b="${b}" data-c="${c}" aria-pressed="${cs.base===b}"><span style="display:flex">${coinSVG(1,0,b)}${coinSVG(1,1,c)}</span><span>${b}円玉×5 ＋ ${c}円玉×1<small>変爻は${c}円玉</small></span></button>`).join('')}
+$('coinset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cs={base:+b.dataset.b,chg:+b.dataset.c};try{localStorage.setItem('eki-coin-set',JSON.stringify(cs))}catch(e){}drawSet();drawBoard(false)});
+function drawBoard(anim){let h='';for(let i=5;i>=0;i--){const n=6-i,y=st.lines[i],c=st.chg===i;
+h+=`<div class="row${c?' chg':''}"><div class="pos"><b>${NUM[i]==="初"?"初爻":NUM[i]==="上"?"上爻":NUM[i]+"爻"}</b>${n}枚目</div>
+<button class="coin${anim?' flip':''}" data-flip="${i}" type="button" aria-label="${n}枚目のコインを裏返す（いま${y?'表':'裏'}）">${coinSVG(y,c)}</button>
+<div class="seg2"><button type="button" data-set="${i}:1" aria-pressed="${!!y}">表<small>絵柄・陽</small></button><button type="button" data-set="${i}:0" aria-pressed="${!y}">裏<small>数字・陰</small></button></div>
+<button class="chk" type="button" data-chg="${i}" aria-pressed="${c}"><i></i>変爻</button></div>`}
+h+=`<div class="row${st.chg<0?' chg':''}" style="grid-template-columns:minmax(0,1fr) auto"><span class="note">色の違うコインがない／変爻なしで占う</span><button class="chk" type="button" data-chg="-1" aria-pressed="${st.chg<0}"><i></i>なし</button></div>`;
+$('board').innerHTML=h}
+function verdictOf(){const V=verdictBase();if(st.th===TJ){const m={5:['大吉の年','追い風の一年','流れはあなたの味方です。新しいことにどんどん挑戦してよい年です。'],4:['吉の年','良い流れの一年','おおむね順調な年。爻の言葉の注意点を守れば、実りの多い一年になります。'],3:['平の年','整える一年','大きな波はないものの、やり方次第で良くも悪くもなる年。基本を大切に。'],2:['慎重の年','守りを固める一年','無理をすると苦労が増える年。足元を固め、準備と充電に充てましょう。'],1:['忍耐の年','力を蓄える一年','今は耐えて蓄える年。ここで育てた力が、次の年の飛躍につながります。']}[V.lv];return{...V,t:m[0],h:m[1],p:m[2]}}return V}
+function verdictBase(){const H=get(st.lines);let v;if(st.chg<0)v=H.score;else{const L=H.lines[st.chg];v=L.s+H.score*.5;if(st.chg===1||st.chg===4)v+=.25}
+if(v>=1.5)return{c:'y',t:'YES',h:'進めてよい',p:'流れはあなたの味方です。準備を整え、自信をもって動きましょう。',lv:5};
+if(v>=.75)return{c:'y',t:'YES寄り',h:'条件を整えれば進めてよい',p:'おおむね良い流れです。爻の言葉の注意点を守り、謙虚に進めましょう。',lv:4};
+if(v>-.5)return{c:'m',t:'保留',h:'決め手なし。時期・方法を見直して',p:'吉とも凶とも言い切れない時。急がず、やり方や時期、関わる人を見直すと答えが変わります。',lv:3};
+if(v>-1.5)return{c:'n',t:'NO寄り',h:'今は控えた方がよい',p:'このまま進むと苦労が多い流れです。いったん止まり、別の道や時期を考えましょう。',lv:2};
+return{c:'n',t:'NO',h:'見合わせる',p:'今回は見送るのが賢明です。無理に進めず、守りと立て直しを優先しましょう。',lv:1}}
+function ji(i){const l=st.lines;return[{role:'之卦（しか）',how:'変爻を陰陽逆転（変爻は観ない）',mean:'中期的な未来、ことのなりゆき',l:st.chg<0?null:l.map((x,j)=>j===st.chg?1-x:x)},
+{role:'錯卦（さっか）',how:'すべてを陰陽逆転',mean:'物事の裏に隠れる動き・本心・問題点',l:inv(l)},
+{role:'綜卦（そうか）',how:'上下を180度回転（1爻↔6爻、2爻↔5爻、3爻↔4爻）',mean:'物事を相手側から見た様子',l:[...l].reverse()},
+{role:'互卦（ごか）',how:'2・3・4爻を下卦、3・4・5爻を上卦に',mean:'中に隠れている卦、解決の糸口',l:[l[1],l[2],l[3],l[2],l[3],l[4]]}]}
+function render(){const H=get(st.lines),V=verdictOf(),q=$('q').value.trim();
+$('big').innerHTML=hexSVG(st.lines,st.chg,170);
+$('qv').innerHTML=(q?`問い：<b>${esc(q)}</b>`:'問いを入力すると、ここに表示されます')+(st.sample?'<span class="sample">例</span>':'')+($('dt').value?`<br>${esc($('dt').value.replace(/-/g,'/'))} に占う`:'');
+$('hname').textContent=`${H.no}　${H.name}`;$('hsub').textContent=BOOK[H.no].s;$('hkana').textContent=`${H.kana}　｜　${H.key}`;
+const u=TRG[H.up],d=TRG[H.lo];
+$('hchips').innerHTML=`<span class="chip">上卦 ${H.up}（${u.n}）</span><span class="chip">下卦 ${H.lo}（${d.n}）</span><span class="chip g">${u.s}／${d.s}</span>`+(st.chg>=0?`<span class="chip g">${yaoName(st.chg,st.lines[st.chg])}が変爻</span>`:'<span class="chip">変爻なし</span>');
+$('verdict').innerHTML=`<div class="v ${V.c}">${V.t}</div><h3>${V.h}</h3><div><p>${V.p}</p><div class="meter">${[1,2,3,4,5].map(n=>`<span class="${n<=V.lv?'on':''}"></span>`).join('')}</div><div class="meter-l"><span>${st.th===TJ?'忍耐の年':'見合わせる'}</span><span>${st.th===TJ?'大吉の年':'進めてよい'}</span></div></div>`+vdom(H);
+if(st.chg<0){$('yao').innerHTML=`<div class="ladder">${ladder(-1)}</div><div><h3 class="ytitle">変爻なし</h3><p>色違いのコインがない場合は、本卦の卦辞だけで判断します。答えは本卦のメッセージを読んでください。之卦は出ません。</p></div>`}
+else{const i=st.chg,L=H.lines[i],y=st.lines[i],P=POS[i];const sei=(i%2===0)===!!y,chu=i===1||i===4,ou=st.lines[i]!==st.lines[(i+3)%6];
+const lab=['凶','注意','中','吉','大吉'][L.s+2];
+$('yao').innerHTML=`<div class="ladder">${ladder(i)}</div><div><h3 class="ytitle">${yaoName(i,y)}<small>${P[0]}・${P[1]}</small></h3>
+<div class="kanbun">${L.k}</div><p><b>読み：</b>${L.r}</p>
+<div class="wline"><h4>ライン ${'①②③④⑤⑥'[i]}（ウィルヘルム版）</h4><div class="poem">${BOOK[H.no].L[i]}</div></div>
+<div class="chips"><span class="chip g">爻の吉凶：${lab}</span><span class="chip">${sei?'位が正しい（正）':'位が正しくない（不正）'}</span>${chu?'<span class="chip">中を得る</span>':''}<span class="chip">${ou?'応あり（'+NUM[(i+3)%6]+'爻と呼応）':'応なし'}</span></div>
+<div class="posbox"><b>${P[0]}の位置</b>　${P[2]}</div><div class="links" style="margin-top:8px"><a href="${tl(H.no)}">${H.name}の爻の解説（tankyuu.net）</a><a href="${jl(H.no)}">${H.name}の爻辞の解説（joe.g1.xrea.com）</a></div></div>`}
+$('hexmsg').innerHTML=`<div class="fc"><div class="wx">${wx(UN[H.no].w)}<div><small>運勢予報</small><b>${UN[H.no].w}</b></div></div><div><h4>運勢</h4><p>${UN[H.no].t}</p></div></div><h3 style="font-size:20px">${H.name}<small style="font-family:var(--f-body);font-size:13px;color:var(--muted);margin-left:8px">${H.kana}</small></h3><p style="margin-top:6px">${H.text}</p><div class="doms">${[['上卦（外・相手・これから）',H.up,u],['下卦（内・自分・いま）',H.lo,d]].map(([h,k,g])=>`<div class="dom"><h4>${h}　${k}・${g.n}（${g.s}）</h4><p>${g.q}。人なら${g.p}、場所なら${g.l}、天気は${g.w}。</p></div>`).join('')}</div>
+<div class="doms">${TH.map((x,i)=>`<div class="dom${i===st.th?' on':''}${i===TJ?' tj':''}"><h4>${i===TJ?'冬至占（来年の運勢）':x}</h4><p>${DOM[H.no][i]}</p></div>`).join('')}</div>
+<h3 style="font-size:18px;margin-top:18px">爻ごとの解説</h3><p class="note">色がついているのが今回の変爻です。</p><div class="alines">${[5,4,3,2,1,0].map(i=>{const Y=H.lines[i];return `<div class="al${i===st.chg?' on':''}"><b>${yaoName(i,st.lines[i])}</b><div><div class="k">${Y.k}</div><p>${Y.r}</p></div><span class="j">${['凶','注意','中','吉','大吉'][Y.s+2]}</span></div>`}).join('')}</div>
+<div class="wb"><h3 style="font-size:18px">${BOOK[H.no].s}</h3><p class="src">易経 ウィルヘルム＝バインズ版の和訳（秋山さと子氏のブックレットに準拠）より</p>
+<div class="wbg"><div class="wbc"><h4>託宣の言葉</h4><div class="poem">${BOOK[H.no].o}</div></div><div class="wbc"><h4>イメージ</h4><div class="poem">${BOOK[H.no].i}</div></div>
+<div class="wbc full"><details><summary>ジャッジメント</summary><div class="poem">${BOOK[H.no].j}</div></details></div>
+<div class="wbc full"><h4>アドバイス</h4><div class="poem">${BOOK[H.no].a}</div></div>
+<div class="wbc"><h4>上卦</h4><p style="margin:0">${BOOK[H.no].u}</p></div><div class="wbc"><h4>下卦</h4><p style="margin:0">${BOOK[H.no].l}</p></div></div></div>
+<div class="links" style="margin-top:12px"><a href="${tl(H.no)}" style="color:var(--accent)">${H.name}の解説（易占探究 tankyuu.net）</a><a href="${jl(H.no)}" style="color:var(--accent)">${H.name}の解説（joe.g1.xrea.com）</a></div>`;
+$('four').innerHTML=ji().map((f,k)=>{if(!f.l)return`<div class="fk"><div class="mini"></div><div class="role">${f.role}</div><h3>なし</h3><p>変爻がないため之卦は出ません。</p></div>`;const X=get(f.l);return`<div class="fk${k===0?' main':''}"><div class="mini">${hexSVG(f.l,k===0?st.chg:-1,64)}</div><div class="role">${f.role}　${f.mean}</div><h3>${X.name}<small>${X.kana}</small></h3><div class="sub">${BOOK[X.no].s}</div><div class="how">${f.how}</div><p><b>${X.key}</b>　${X.text}</p><details><summary style="cursor:pointer;font-size:13px;color:var(--gold);font-weight:700;min-height:32px">託宣の言葉（ウィルヘルム版）</summary><div class="poem">${BOOK[X.no].o}</div></details>${st.th>=0?`<div class="td"><b>${TH[st.th]}：</b>${DOM[X.no][st.th]}</div>`:''}<div class="links"><a href="${tl(X.no)}">解説（tankyuu.net）</a><a href="${jl(X.no)}">解説（joe.g1.xrea.com）</a></div></div>`}).join('');
+}
+function vdom(H){if(st.th===TJ){let s=`<div class="vdom"><div><b>${nextYear()}年の運勢</b><span>${UN[H.no].y}</span></div><div><b>運勢予報</b><span>${UN[H.no].w}</span></div>`;
+if(st.chg>=0){const Z=get(st.lines.map((x,j)=>j===st.chg?1-x:x));s+=`<div><b>転機の時期</b><span>${MON[st.chg]}ごろ（${POS[st.chg][0]}が変爻）。この頃に流れが変わりやすくなります。</span></div><div><b>年の後半（之卦）</b><span>${Z.name}：${UN[Z.no].y}</span></div>`}return s+'</div>'}
+if(st.th<0)return'';const T=TH[st.th];let s=`<div class="vdom"><div><b>${T}（本卦）</b><span>${DOM[H.no][st.th]}</span></div>`;
+if(st.chg>=0){const Z=get(st.lines.map((x,j)=>j===st.chg?1-x:x));s+=`<div><b>なりゆき（之卦）</b><span>${Z.name}：${DOM[Z.no][st.th]}</span></div>`}return s+'</div>'}
+function drawThemes(){$('tjNote').hidden=st.th!==TJ;$('themes').innerHTML=TH.map((x,i)=>`<button type="button" data-th="${i}" aria-pressed="${st.th===i}">${x}</button>`).join('')+`<button type="button" data-th="-1" aria-pressed="${st.th<0}">指定なし</button>`}
+function wx(w){const sun='<circle cx="20" cy="18" r="8" fill="#e9a23b"/>',cl=(x,y,c)=>`<g fill="${c}"><circle cx="${x}" cy="${y}" r="7"/><circle cx="${x+9}" cy="${y-4}" r="9"/><circle cx="${x+18}" cy="${y}" r="7"/><rect x="${x}" y="${y}" width="18" height="7"/></g>`;
+let g;if(w==='快晴'||w==='晴れ')g=sun+(w==='晴れ'?'':'<g stroke="#e9a23b" stroke-width="2.5" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<line x1="20" y1="5" x2="20" y2="1" transform="rotate(${a} 20 18)"/>`).join('')+'</g>');
+else if(/晴/.test(w)&&/曇/.test(w))g=sun+cl(16,28,'#9aa3ad');else if(w==='曇り')g=cl(8,22,'#9aa3ad');else if(w==='霧')g=cl(8,16,'#b5bcc4')+'<g stroke="#9aa3ad" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="30" x2="34" y2="30"/><line x1="10" y1="36" x2="30" y2="36"/></g>';
+else if(w==='雷雨')g=cl(8,16,'#6f7883')+'<path d="M20 24 L15 33 H20 L17 40 L26 29 H21 L24 24Z" fill="#e9a23b"/>';else if(w==='雪')g=cl(8,16,'#9aa3ad')+'<g fill="#7fa7d6"><circle cx="12" cy="32" r="2.2"/><circle cx="20" cy="36" r="2.2"/><circle cx="28" cy="32" r="2.2"/></g>';
+else{g=(/晴/.test(w)?'<circle cx="31" cy="10" r="6" fill="#e9a23b"/>':'')+cl(8,16,w==='大雨'?'#6f7883':'#9aa3ad')+'<g stroke="#4f86c6" stroke-width="2.5" stroke-linecap="round">'+(w==='大雨'?[10,16,22,28,34]:[13,21,29]).map(x=>`<line x1="${x}" y1="28" x2="${x-3}" y2="36"/>`).join('')+'</g>'}
+return `<svg viewBox="0 0 40 42" width="40" height="42" aria-hidden="true">${g}</svg>`}
+function nextYear(){const v=$('dt').value;const d=v?new Date(v+'T00:00'):new Date();return d.getMonth()>=6?d.getFullYear()+1:d.getFullYear()}
+function ladder(c){let s='';for(let i=5;i>=0;i--)s+=`<div class="${i===c?'on':''}"><b>${yaoName(i,st.lines[i])}</b><span>${POS[i][1]}</span></div>`;return s}
+function update(anim){drawBoard(anim);render()}
+$('board').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sample=false;
+if(b.dataset.flip){const i=+b.dataset.flip;st.lines[i]=1-st.lines[i]}
+else if(b.dataset.set){const[i,v]=b.dataset.set.split(':');st.lines[+i]=+v}
+else if(b.dataset.chg){st.chg=+b.dataset.chg}
+update(false);const f=document.querySelector(`[data-${b.dataset.flip?'flip':b.dataset.set?'set':'chg'}="${b.dataset.flip||b.dataset.set||b.dataset.chg}"]`);if(f)f.focus()});
+$('themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.th=+b.dataset.th;if(st.th===TJ&&(st.sample||!$('q').value.trim()))$('q').value=`来年（${nextYear()}年）の私の運勢`;drawThemes();render()});
+$('q').addEventListener('input',()=>{st.sample=false;render()});$('dt').addEventListener('input',render);
+$('read').addEventListener('click',()=>{render();$('result').scrollIntoView({behavior:'smooth',block:'start'})});
+$('shake').addEventListener('click',()=>{st.lines=st.lines.map(()=>Math.random()<.5?1:0);st.chg=Math.floor(Math.random()*6);st.sample=false;update(true)});
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+function summary(){const H=get(st.lines),V=verdictOf(),f=ji();let s=`【易占】${$('dt').value||today()}\n問い：${$('q').value.trim()||'（未入力）'}\n本卦：${H.name}（${H.kana}）${H.key}「${BOOK[H.no].s}」\n`;
+if(st.chg>=0){const L=H.lines[st.chg];s+=`変爻：${yaoName(st.chg,st.lines[st.chg])}「${L.k}」\n　${L.r}\n　${BOOK[H.no].L[st.chg].replace(/\n/g,' ')}\n`}else s+='変爻：なし\n';
+s+=`判定：${V.t}（${V.h}）\n`;if(st.th>=0)s+=`${TH[st.th]}：${DOM[H.no][st.th]}\n`;if(st.th===TJ&&st.chg>=0)s+=`転機の時期：${MON[st.chg]}ごろ\n`;s+=`運勢予報：${UN[H.no].w}\n`;f.forEach(x=>{if(x.l)s+=`${x.role.split('（')[0]}：${get(x.l).name}\n`});return s}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());toast('結果をコピーしました')}catch(e){toast('コピーできませんでした')}});
+const SK='eki-coin-history';
+const loadH=()=>{try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return[]}};
+const saveH=a=>{try{localStorage.setItem(SK,JSON.stringify(a.slice(0,60)));return true}catch(e){return false}};
+function drawHist(){const a=loadH();if(!a.length){$('hist').innerHTML='<div class="empty">まだ保存した占いはありません。結果の「結果を保存」で残せます。</div>';return}
+$('hist').innerHTML=a.map((r,k)=>{const H=HEX[r.l.join('')];if(!H)return'';const c=r.c;return`<div class="rec">${hexSVG(r.l,c,36)}<div><div class="t">${esc(r.q||'（問いなし）')}</div><div class="m">${esc(r.d)}　${(r.th??-1)>=0?TH[r.th]+'　':''}${H.name}${c>=0?'　'+yaoName(c,r.l[c])+'変':''}　→ ${esc(r.v)}</div></div><div class="acts"><button class="small" data-open="${k}" type="button">開く</button><button class="small" data-del="${k}" type="button">削除</button></div></div>`}).join('')}
+$('save').addEventListener('click',()=>{const a=loadH();a.unshift({th:st.th,q:$('q').value.trim(),d:$('dt').value||today(),l:[...st.lines],c:st.chg,v:verdictOf().t,ts:Date.now()});toast(saveH(a)?'保存しました':'このブラウザでは保存できません');drawHist()});
+let armed=-1;
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=loadH();
+if(b.dataset.open){const r=a[+b.dataset.open];st={lines:[...r.l],chg:r.c,sample:false,th:r.th??-1};drawThemes();$('q').value=r.q;$('dt').value=r.d;update(false);$('result').scrollIntoView({behavior:'smooth'})}
+if(b.dataset.del){const k=+b.dataset.del;if(armed!==k){armed=k;b.textContent='本当に削除';return}a.splice(k,1);saveH(a);armed=-1;drawHist()}});
+$('posTbl').innerHTML='<tr><th>位置</th><th>意味</th><th>読み方</th></tr>'+POS.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('');
+$('trgTbl').innerHTML='<tr><th>八卦</th><th>象</th><th>九星</th><th>家族</th><th>性質</th><th>人</th><th>場所</th><th>天気</th></tr>'+Object.entries(TRG).map(([k,t])=>`<tr><td>${k}</td><td>${t.n}</td><td>${t.s}</td><td>${t.f}</td><td>${t.q}</td><td>${t.p}</td><td>${t.l}</td><td>${t.w}</td></tr>`).join('');
+drawSet();drawThemes();$('dt').value=today();$('q').value='1月8日に東京へ行ってもよいか';
+update(false);drawHist();
+}
+</script>
+</body></html>
