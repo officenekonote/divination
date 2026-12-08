@@ -263,6 +263,20 @@ textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);borde
 .numlist .read>b{font-family:var(--f-display);font-size:30px}
 @media(max-width:700px){#cf{grid-template-columns:minmax(0,1fr)!important}}
 .cy.tc.now{background:var(--coral);border-color:var(--coral)}.cy.tc.now b,.cy.tc.now span{color:#fff}
+.chip.tkc{border-color:var(--coral);color:var(--coral)}
+.tkw{background:var(--sunk);border-radius:10px;padding:8px 12px}
+.ty .tt.tk{color:var(--accent);font-weight:500;line-height:1.35}
+.tkr h4{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tkr h4 small{font-size:12px;color:var(--muted);font-weight:400}
+.tkk{font:700 26px/1 var(--f-display);color:var(--accent)}
+.tklist{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.tklist summary{cursor:pointer;padding:12px 18px;font-weight:700}
+.tklist .body{padding:0 18px 16px}
+.tklist h4{font-size:16px;margin:10px 0 8px}
+.tkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.tkg p{margin:2px 0 0;font-size:14px}
+.tkg .kz{font-family:var(--f-display);font-weight:700}
+@media (max-width:640px){.tkg{grid-template-columns:minmax(0,1fr)}}
 </style><style id="ur-nav-css">
 nav.ur-home{display:flex;padding:12px 0 4px;position:relative;z-index:2}
 .ur-home a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--surface,#fff);color:var(--ink,#222);font-size:14px;font-weight:600;text-decoration:none;line-height:1}
@@ -324,6 +338,13 @@ nav.ur-more{display:block;margin:44px auto 8px;padding-top:28px;border-top:1px s
   <p class="energy" id="energy"></p>
   <h3 class="subh">星の詳細</h3>
   <div class="acc" id="acc"></div>
+</section>
+
+<section class="sec" id="tokuSec">
+  <h2>異常干支・三業干支</h2>
+  <p class="note" style="margin-bottom:12px">宿命の干支（年・月・日）に、特別な意味を持つ干支があるかを見ます。日干支にあるときがもっとも強く、年・月の干支はその半分ほどの強さで表れるとされます</p>
+  <div id="toku"></div>
+  <details class="tklist"><summary>異常干支13種・三業干支20種の一覧</summary><div class="body" id="tokuAll"></div></details>
 </section>
 
 <section class="sec" id="fortune">
@@ -547,6 +568,47 @@ const RUN=[
  ,d:'学びや読書に良い日。目上の人の助言が力に。'}];
 const TCT={'子丑':'目上や家系からの援助に頼らず、自分の力で道を切りひらく人。初代運と呼ばれ、ゼロから何かを築き上げる力があります。','寅卯':'現実的で行動力があり、自分の手で実りを得る人。物事を最後までやり遂げる実行力と、強い意志を持っています。','辰巳':'常識の枠におさまらない、スケールの大きな人。波のある人生をくぐり抜けるほど力を増していきます。','午未':'理想が高く、精神的なものを大切にする人。頭の回転が速く、若いころから自立心が強いのが特徴です。','申酉':'行動的で、忙しいほど力を発揮する人。ひとつの場所にとどまらず、多くのことを同時にこなせます。','戌亥':'理想と精神性を大切にする、独自の世界を持つ人。ひらめきや直感に優れ、人がやらないことに挑みます。'};
 
+/* ---- 異常干支・三業干支 ---- */
+const k60=s=>{const a=KAN.indexOf(s[0]),b=SHI.indexOf(s[1]);for(let i=0;i<60;i++)if(i%10===a&&i%12===b)return i;return -1};
+const IJO={
+ '甲戌':['通常','家庭の形にとらわれない個性','ごく普通の家庭像（結婚して子どもを持ち、国内で暮らす）にこだわると波が出やすく、仕事を持つ、海外や個性的な暮らし方を選ぶなど、型にはまらない生き方で安定するとされます。男性に強く出やすい干支です。日干支にあると「日座中殺」にもなります。'],
+ '乙亥':['通常','家庭の形にとらわれない個性','甲戌と同じく、ごく普通の家庭像にこだわると波が出やすく、仕事や趣味の世界を持つ、個性的な暮らし方を選ぶことで安定するとされます。女性に強く出やすい干支です。日干支にあると「日座中殺」にもなります。'],
+ '戊戌':['通常','学ぶほど深まる独自の発想','学問や教養を深めるほど個性が強まり、独特の発想が育ちます。早くから実践の場に出ると地に足がつき、安定しやすいとされます。最初の結婚を大切にすることが鍵です。'],
+ '庚子':['通常','自立で強くなる体','体の内側（内臓）に出やすい干支とされます。守られすぎるより、早めに自立し、自分の足で立つ環境のほうが体も心も強くなります。'],
+ '辛亥':['通常','外見と体に宿る感性','外見や体に縁のある干支です。美容整形などは慎重にし、けがや事故に気をつけましょう。鋭い美意識と感性が持ち味です。'],
+ '丁巳':['通常','一代で築く力','受け継ぐより、自分の力で一から築くことで伸びる干支です。親の財産や家業を継ぐと波が出やすいとされ、一代で成功をつかむ力があります。異常干支の中ではもっとも穏やかです。'],
+ '辛巳':['暗合','鋭い洞察と精神性','物事の本質を見抜く洞察力と、精神的な感性を持ちます。恵まれない環境で育つと個性が強く出るとされます。配偶者やその家族への接し方を大切にすると安定します。'],
+ '壬午':['暗合','ひらめきと直感の人','直感が鋭く、予知夢のようなひらめきを持つことも。波乱の中でこそ力を発揮し、平穏すぎると自分から波を起こしがちです。目を大切にしましょう。'],
+ '丙戌':['暗合','学ぶほど深まる独自の発想','戊戌と同じく、学ぶほど個性が強まる干支です。早めに自立し、地に足のついた暮らしをすると安定します。最初の結婚を大切に。'],
+ '丁亥':['暗合','60干支随一の個性','60干支の中でもっとも個性が強いとされる干支。鋭い直感と先見性、深い精神性を持ちます。周りから独特な人と見られやすいので、思いを言葉にして伝える工夫を。'],
+ '戊子':['暗合','苦労で磨かれる人柄','ごく平凡な環境で育つと個性が強く出やすく、苦労や、親以外の人に育てられた経験があると穏やかに磨かれるとされます。'],
+ '癸巳':['暗合','個性を引き寄せる縁','配偶者や身近な人にも個性的な人が集まりやすい干支です。結婚相手は時間をかけて慎重に選ぶことが、人生を安定させる鍵です。'],
+ '己亥':['暗合','体で感じとる鋭さ','体感の鋭さと手先の器用さを持ちます。波乱の環境で問題を解決する力を発揮し、平穏すぎると神経が疲れやすいとされます。目を大切にしましょう。']};
+const SANGO=[
+ ['不族の業','ふぞくのごう',['甲子','甲辰'],'一族の流れが変わる節目に生まれた人。平凡な家庭像には収まりにくく、自分の代で新しい家の形をつくっていきます。'],
+ ['祇王の業','ぎおうのごう',['乙巳','乙酉'],'結婚生活に試練が出やすいとされます。何度でもやり直せるしなやかな強さを持つので、パートナー選びと、互いに自立した関係づくりを大切に。'],
+ ['不信の業','ふしんのごう',['丙戌','丙辰'],'大事な場面で、身近な人とのすれ違いや裏切りを経験しやすいとされます。その経験から人を見る目と自立心が育ち、大きく伸びていく人です。'],
+ ['徳政の業','とくせいのごう',['丁丑','丁未'],'人に好かれ、頼られすぎて、離れられなくなる苦しさを抱えやすいとされます。断る勇気と、自分を守る境界線を持つことが開運の鍵です。'],
+ ['参籠の業','さんろうのごう',['戊辰','戊戌'],'自分の人生を思い通りに決めにくい時期を経験しやすいとされます。周りの事情に合わせる時期を経て、自分の道を選び取る力が育ちます。'],
+ ['倒柱の業','とうちゅうのごう',['己巳','己酉'],'一家や組織の大黒柱（父親や上司）を倒すほどの力を持つとされます。その強さは、自分が柱となって人を支える方向で生かすと実を結びます。'],
+ ['傷体の業','しょうたいのごう',['庚辰','庚戌'],'けがや手術で体に傷ができやすいとされ、その傷が業を清めるとも言われます。体を動かすことで発散し、運転や作業では安全第一に。'],
+ ['一人行の業','いちにんぎょうのごう',['辛丑','辛未'],'結婚の縁が薄い、続きにくいとされます。ひとりの時間と自分の道を大切にし、互いに自立した大人どうしの関係を築くと安定します。'],
+ ['不子の業','ふしのごう',['壬辰','壬子'],'子どもとの縁が薄いとされます。子どもがいても、ほどよい距離感を保つことで互いが伸びていきます。'],
+ ['倒異の業','とういのごう',['癸酉','癸亥'],'よそから来た人（配偶者や義理の家族など）との関係に波が出やすいとされ、三業干支の中でもっとも強い業です。相手を変えようとせず、違いを尊重することが鍵です。']];
+const IJOI={},SANGOI={};
+for(const k in IJO)IJOI[k60(k)]=IJO[k];
+SANGO.forEach(s=>s[2].forEach(k=>SANGOI[k60(k)]=s));
+const PILN={y:'年',m:'月',d:'日'};
+// 命式の年・月・日干支から異常干支・三業干支を拾う（日干支を最も重く見る）
+function tokushu(P){
+  const out=[];
+  [['d',P.day],['m',P.month],['y',P.year]].forEach(([w,k])=>{
+    if(IJOI[k])out.push({w,k,ty:'ijo',kind:IJOI[k][0],t:IJOI[k][1],d:IJOI[k][2]});
+    if(SANGOI[k])out.push({w,k,ty:'sango',name:SANGOI[k][0],yomi:SANGOI[k][1],d:SANGOI[k][3]});});
+  return out}
+const sangoTag=k=>SANGOI[k]?SANGOI[k][0]:'';
+//module.exports={IJO,SANGO,tokushu,k60};
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()};};
@@ -561,7 +623,7 @@ function taiun(p,r){
   return {fwd,start,list:Array.from({length:10},(_,i)=>{const k=((P.month+(fwd?i+1:-(i+1)))%60+60)%60;
     return {age:start+i*10,k,ms:mainStar(r.me,k%10),ss:subStar(r.me,k%12),tc:r.tcb.includes(k%12)}})}}
 function gogyo(r){const c=[0,0,0,0,0],P=r.P;[P.year,P.month,P.day].forEach(i=>{c[GOGYO[i%10]]++;c[GOGYO[honGen(i%12)]]++});return c}
-function calc(p){const r=sanmei(p);r.tai=taiun(p,r);r.go=gogyo(r);
+function calc(p){const r=sanmei(p);r.tai=taiun(p,r);r.go=gogyo(r);r.toku=tokushu(r.P);
   const all=Object.values(r.main);r.zai=all.filter(n=>n===4||n===5).length;r.kan=all.filter(n=>n===6||n===7).length;return r}
 function period(r,k){return {k,ms:mainStar(r.me,k%10),ss:subStar(r.me,k%12),tc:r.tcb.includes(k%12)}}
 function nowRun(r,t){const P=pillars(t.y,t.m,t.d);return {d:period(r,P.day),m:period(r,P.month),y:period(r,P.year),P}}
@@ -597,14 +659,14 @@ function render(p,isSample){
   $('chart').innerHTML=chart(r);
   $('who').innerHTML=`<b>${p.name?esc(p.name)+' さん':'あなた'}</b>${p.y}年${p.m}月${p.d}日生まれ・${p.sex==='f'?'女性':'男性'}${isSample?'<span class="sample">サンプル表示</span>':''}`;
   $('ttl').textContent=`${C.t}`;
-  $('kw').innerHTML=C.kw.map(k=>`<span class="chip">${k}</span>`).join('')+`<span class="chip">日干 ${KAN[r.me]}（${K[0]}）</span><span class="chip">${TCN[r.tc]}天中殺</span>`;
+  $('kw').innerHTML=C.kw.map(k=>`<span class="chip">${k}</span>`).join('')+`<span class="chip">日干 ${KAN[r.me]}（${K[0]}）</span><span class="chip">${TCN[r.tc]}天中殺</span>`+r.toku.map(h=>`<span class="chip tkc">${PILN[h.w]}干支 ${kz(h.k)}・${h.ty==='ijo'?h.kind+'異常干支':'三業干支'}</span>`).join('');
   $('meishiki').innerHTML=meishiki(r)+`<p class="note">宿命の干支：${kz(r.P.year)}年 ${kz(r.P.month)}月 ${kz(r.P.day)}日／節入り ${r.P.setsu.m}月${r.P.setsu.d}日から${r.P.days}日目</p>`;
   $('msg').textContent='';
   // 五つの主星
   $('cores').innerHTML=['c','n','s','e','w'].map(k=>{const s=STAR[r.main[k]];return `<div class="core"><div class="n st">${s.t[0]}${s.t[1]}</div><h3>${POS[k][0]}・${POS[k][1]}<span class="s">　${POS[k][2]}</span></h3><div class="s">${s.t}｜${s.hon}（${s.g}）</div><p>${POS[k][3]}「${s.kw.join('・')}」の${s.t}。${k==='c'?s.core.split('。')[0]+'。':''}</p></div>`}).join('');
   $('subs').innerHTML=['y','m','d'].map(k=>{const s=JST_[r.sub[k]];return `<div class="core"><div class="n st m">${JPT[r.sub[k]]}</div><h3>${PER[k][0]}<span class="s">　${PER[k][1]}</span></h3><div class="s">${s.t}｜${s.life}・エネルギー${JPT[r.sub[k]]}</div><p>${s.d}</p></div>`}).join('');
   const en=r.energy;$('energy').innerHTML=`エネルギー合計 <b>${en}</b>（3〜36）　${en>=26?'身強：エネルギーが大きく、自分で動き、重責を担うほど満たされるタイプ。じっとしていると不調になりがちです。':en<=15?'身弱：エネルギーが繊細で、人と協力したり環境を選んだりすることで力を発揮するタイプ。無理をしないことが開運の鍵です。':'中庸：エネルギーのバランスがよく、状況に合わせて動き方を変えられるタイプです。'}`;
-  renderAcc(r,p);renderNow();renderTai(r,p);renderRead(r,p);renderStars(r);setupYears(p);report();
+  renderAcc(r,p);renderNow();renderTai(r,p);renderToku(r,p);renderRead(r,p);renderStars(r);setupYears(p);report();
   const share=`私の算命学の中心星は「${C.t}」、${TCN[r.tc]}天中殺でした。 #算命学`, url='https://officenekonote.github.io/uranai/sanmeigaku/';
   $('shX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(share)+'&url='+encodeURIComponent(url);
   $('shL').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(share);
@@ -623,6 +685,7 @@ function renderNow(){
   const lab={d:['今日',kz(N.P.day)+'日'],m:['今月',kz(N.P.month)+'月（節月）'],y:['今年',kz(N.P.year)+'年']}[segSel];
   $('fbody').innerHTML=`<div class="lbl">${lab[0]}の干支 ${lab[1]}</div><div class="pnum"><b>${SNAME[x.ms]}</b><h4>「${R.th}」${segSel==='d'?'日':segSel==='m'?'月':'年'}</h4></div>
    ${x.tc?`<p class="tcw">${lab[0]}は<b>${TCN[r.tc]}天中殺</b>にあたります。新しく始めることや大きな決断は控えめにし、整理や準備、内面を磨くことにあてると穏やかに過ごせます。</p>`:''}
+   ${segSel!=='d'&&sangoTag(x.k)?`<p class="tkw">${lab[0]}の干支 ${kz(x.k)} は<b>${sangoTag(x.k)}</b>。${SANGOI[x.k]?`この期間は「${SANGOI[x.k][0]}」の性質が表れやすいとされます。${SANGOI[x.k][3].split('。')[0]}。`:''}</p>`:''}
    <p>${segSel==='d'?R.d:R.y}</p>${segSel!=='d'?`<p><b>この時期にやるといいこと</b></p><ul>${R.do.map(v=>`<li>${v}</li>`).join('')}</ul>`:''}
    <p>エネルギーの出方は<b>${J.t}</b>（${J.kw}・${JPT[x.ss]}点）。${J.d.split('。')[0]}。</p>
    <p class="note">あなたの日干「${KAN[r.me]}」から見た、${lab[0]}の干「${KAN[x.k%10]}」が${SNAME[x.ms]}、支「${SHI[x.k%12]}」が${J.t}です。</p>`;
@@ -631,7 +694,7 @@ function renderNow(){
 function renderTai(r,p){
   const ty=today().y,c=curTai(r,p,ty);
   $('taiNote').textContent=`${r.tai.fwd?'順行':'逆行'}・${r.tai.start}歳運（数え年）。10年ごとに運気の舞台が切りかわり、その切りかわりが人生の転換期になります。`;
-  $('tai').innerHTML=r.tai.list.map(x=>`<div class="ty${x===c?' now':''}${x.tc?' tc':''}"><div class="ta">${x.age}<small>歳〜</small></div><div class="tk">${kz(x.k)}</div><div class="tm">${SNAME[x.ms]}<br>${JNAME[x.ss]}</div>${x.tc?'<div class="tt">大運天中殺</div>':''}</div>`).join('');
+  $('tai').innerHTML=r.tai.list.map(x=>`<div class="ty${x===c?' now':''}${x.tc?' tc':''}"><div class="ta">${x.age}<small>歳〜</small></div><div class="tk">${kz(x.k)}</div><div class="tm">${SNAME[x.ms]}<br>${JNAME[x.ss]}</div>${x.tc?'<div class="tt">大運天中殺</div>':''}${sangoTag(x.k)?`<div class="tt tk">${sangoTag(x.k)}</div>`:''}</div>`).join('');
   $('taiNow').innerHTML=c?`<p><b>いまの10年（${c.age}〜${c.age+9}歳・${kz(c.k)}）は「${RUN[c.ms].th}」時代。</b>${RUN[c.ms].y.split('。')[0]}。エネルギーの出方は${JNAME[c.ss]}（${JST_[c.ss].kw}）。${c.tc?'この10年は大運天中殺にあたり、常識の枠を越えた大きな動きが出やすい時期。器を広げるつもりで、焦らず取り組みましょう。':''}</p><p class="note">次の転換期は${c.age+10}歳ごろ（数え年）。${SNAME[r.tai.list[r.tai.list.indexOf(c)+1]?.ms??c.ms]}の10年へ移ります。</p>`:`<p>最初の大運は${r.tai.start}歳（数え年）から始まります。それまでは生まれ持った宿命そのままの時期です。</p>`;
 }
 /* 本質を読む：観点ごと */
@@ -647,7 +710,17 @@ function aspects(r,p){
    ['子ども・目下への接し方',`子どもや部下の場所（南）は${S[M.s].t}。${M.s===2||M.s===3?'楽しさや感性を分かち合い、のびのびと表現させる接し方が向いています。':M.s===4||M.s===5?'愛情を注ぎ、生活を整えて見守る接し方が向いています。':M.s===6||M.s===7?'目標や規律を示し、責任を持たせて育てる接し方が向いています。':M.s===8||M.s===9?'学びや体験の機会を与え、知的な刺激で伸ばす接し方が向いています。':'自主性を尊重し、仲間のように対等に接すると信頼が深まります。'}`],
    ['お金・金運',`財の星（禄存星・司禄星）は人体星図に${zai}つ。${zai>=2?'お金を引き寄せる力が強く、人とのつながりから財が生まれます。流れを止めず、生きたお金を使うほど巡りが良くなります。':zai===1?`${S[M.c].t==='禄存星'||S[M.c].t==='司禄星'?'中心に財の星があり、お金との縁は生涯の大切なテーマ。':'財の星がひとつあり、'}${[...Object.values(M)].includes(4)?'人に与えて回す（禄存星）ほど増えるタイプです。':'こつこつ蓄える（司禄星）ほど安定するタイプです。'}`:'財の星がない人は、お金そのものより「好きなこと・得意なこと」を追ううちに結果としてお金がついてくるタイプ。中心星の才能を磨くことが金運アップの近道です。'}`],
    ['健康・体のリズム',`命式の五行は 木${g[0]}・火${g[1]}・土${g[2]}・金${g[3]}・水${g[4]}。いちばん多いのは${GO[mx]}で、${BODY[mx]}に負担がかかりやすい傾向。${zero.length?`${zero.map(i=>GO[i]).join('・')}がないので、${zero.map(i=>BODY[i]).join('、')}のケアも意識して。`:'五行がそろっていてバランスのよい命式です。'}エネルギー合計は${r.energy}。${r.energy>=26?'動くことで健康を保つタイプなので、適度な運動を習慣に。':r.energy<=15?'無理を重ねると疲れが出やすいので、休息と睡眠を大切に。':'忙しい時期と休む時期のメリハリを。'}`],
+   ...(r.toku.length?[['異常干支・三業干支',tokuText(r)]]:[]),
    ['天中殺と運気の流れ',`${TCN[r.tc]}天中殺のあなたは、${TCT[TCN[r.tc]]}大運は${r.tai.start}歳（数え年）から10年ごとに切りかわります。${(()=>{const c=curTai(r,p,today().y);return c?`いまは「${RUN[c.ms].th}」10年（${c.age}〜${c.age+9}歳）。次の転換期は${c.age+10}歳ごろです。`:''})()}${TCN[r.tc]}天中殺なので、${SHI[r.tcb[0]]}年・${SHI[r.tcb[1]]}年の2年間（12年に一度）は、新しく始めるより整えることに向く時期です。`]]}
+function tokuText(r){return r.toku.map(h=>`${PILN[h.w]}干支の${kz(h.k)}は${h.ty==='ijo'?`${h.kind}異常干支「${h.t}」。${h.d}`:`三業干支の「${h.name}」。${h.d}`}`).join('')+(r.toku.some(h=>h.w==='d')?'':'年・月の干支にある場合は、日干支にあるときより穏やかに表れるとされます。')}
+function renderToku(r,p){
+  const hits=r.toku,ty=today().y,c=curTai(r,p,ty);
+  const tai=r.tai.list.filter(x=>sangoTag(x.k)),yrs=Array.from({length:12},(_,i)=>ty+i).filter(y=>SANGOI[((y-4)%60+60)%60]);
+  $('toku').innerHTML=(hits.length?`<div class="reads">${hits.map(h=>`<div class="read tkr"><div class="note">${PILN[h.w]}干支 ${h.w==='d'?'（もっとも強く表れる場所）':'（日干支の半分ほどの強さ）'}</div>
+    <h4><span class="tkk">${kz(h.k)}</span>${h.ty==='ijo'?`${h.kind}異常干支「${h.t}」`:`三業干支　${h.name}<small>（${h.yomi}）</small>`}</h4><p>${h.d}</p></div>`).join('')}</div>`
+    :`<div class="read"><p>あなたの宿命の干支（${kz(r.P.year)}・${kz(r.P.month)}・${kz(r.P.day)}）には、異常干支・三業干支はありません。生まれ持った干支の性質が、素直な形で表れるタイプです。</p></div>`)
+   +`<p class="note" style="margin-top:12px">三業干支は、大運や年運でめぐってきたときも、その期間だけ業の性質が表れるとされます。${tai.length?`大運では ${tai.map(x=>`${x.age}〜${x.age+9}歳（${kz(x.k)}・${sangoTag(x.k)}）`).join('、')} がそれにあたります。`:'あなたの大運には、三業干支はめぐってきません。'}${yrs.length?`これから12年のうち、三業干支の年は ${yrs.map(y=>`${y}年（${SANGOI[((y-4)%60+60)%60][0]}）`).join('、')} です。`:''}</p>`;
+}
 function renderRead(r,p){const C=STAR[r.main.c];
   $('p-read').innerHTML=`<div class="lead"><h3>中心星 ${C.t}・日干 ${KAN[r.me]}（${KANT[r.me][0]}）</h3><p>${C.core}</p></div><div class="reads">${aspects(r,p).map(([h,t])=>`<div class="read"><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>`}
 function renderStars(r){const mine=new Set(Object.values(r.main)),ms=new Set(Object.values(r.sub));
@@ -685,6 +758,7 @@ $('p-about').innerHTML=`<div class="lead"><h3>算命学とは</h3><p>古代中�
  <div class="read"><h4>十二大従星</h4><p>日干と年・月・日の支の関係から出す12の星。人の一生（胎児から死後まで）にたとえられ、初年期・中年期・晩年期のエネルギーと過ごし方を表します。</p></div>
  <div class="read"><h4>天中殺</h4><p>十干と十二支を組み合わせると、10日ごとに2つの支が余ります。その2つが生まれ日の天中殺。12年に2年、12か月に2か月めぐり、新しいことを始めるより整えることに向く時期とされます。</p></div>
  <div class="read"><h4>大運</h4><p>生まれ月の干支から10年ごとに巡る運気。男女と生まれ年の陰陽で順行・逆行が決まり、節入りまでの日数を3で割った年齢から始まります。切りかわりの年は人生の転換期です。</p></div>
+ <div class="read"><h4>異常干支・三業干支</h4><p>異常干支は、干と支の組み合わせに天中殺や暗合（支の中の蔵干と干が結びつくこと）がからむ13の干支で、強い個性や鋭い直感をもたらすとされます。三業干支は、先祖から受け継いだ「業」を表す10組20の干支です。日干支にあるときがもっとも強く表れます。</p></div>
  <div class="read"><h4>このページの計算</h4><p>年は立春、月は各月の節入り（太陽の位置から日本時間で計算）で区切ります。蔵干は節入りからの日数で初元・中元・本元を選ぶ二十八元の表を使っています。流派によって細部が異なることがあります。</p></div>
 </div>`;
 
@@ -705,8 +779,8 @@ function build(Y){
   const y=yearRun(r,Y),c=curTai(r,p,Y),RR=RUN[y.ms];
   const m12=Array.from({length:12},(_,i)=>{const b=(i+2)%12,mm=i<11?i+2:1,yy=i<11?Y:Y+1,s=setsu(yy,mm),ms=((((y.k%10)%5)*2+2+i)%10),k=idx60(ms,b),q=period(r,k);
     return {h:`${mm}月${s.d}日〜<small>${kz(k)}月${q.tc?'・天中殺':''}</small>`,t:`${SNAME[q.ms]}×${JNAME[q.ss]}。「${RUN[q.ms].th}」月。${RUN[q.ms].d}`}});
-  const next=Array.from({length:5},(_,i)=>{const q=yearRun(r,Y+i);return {h:`${Y+i}年<small>${kz(q.k)}${q.tc?'・天中殺':''}</small>`,t:`${SNAME[q.ms]}×${JNAME[q.ss]}。「${RUN[q.ms].th}」年。${RUN[q.ms].y.split('。')[0]}。`}});
-  const tai=r.tai.list.map(x=>({h:`${x.age}〜${x.age+9}歳<small>${kz(x.k)}${x.tc?'・大運天中殺':''}</small>`,t:`${SNAME[x.ms]}×${JNAME[x.ss]}。「${RUN[x.ms].th}」10年。`}));
+  const next=Array.from({length:5},(_,i)=>{const q=yearRun(r,Y+i);return {h:`${Y+i}年<small>${kz(q.k)}${q.tc?'・天中殺':''}${SANGOI[q.k]?'・'+SANGOI[q.k][0]:''}</small>`,t:`${SNAME[q.ms]}×${JNAME[q.ss]}。「${RUN[q.ms].th}」年。${RUN[q.ms].y.split('。')[0]}。`}});
+  const tai=r.tai.list.map(x=>({h:`${x.age}〜${x.age+9}歳<small>${kz(x.k)}${x.tc?'・大運天中殺':''}${sangoTag(x.k)?'・'+sangoTag(x.k):''}</small>`,t:`${SNAME[x.ms]}×${JNAME[x.ss]}。「${RUN[x.ms].th}」10年。`}));
   R.year={Y,k:y.k,lead:`${Y}年は${kz(y.k)}の年。あなたの日干から見ると${SNAME[y.ms]}がめぐる「${RR.th}」年です。${RR.y}`,
     lead2:`${y.tc?`この年は${TCN[r.tc]}天中殺の年にあたります。新しく始めることや大きな決断は慎重にし、これまでを整え、内面を充実させることにあてましょう。`:`エネルギーの出方は${JNAME[y.ss]}（${JST_[y.ss].kw}）。${JST_[y.ss].d.split('。')[0]}。`}${c?`大運では「${RUN[c.ms].th}」10年（${c.age}〜${c.age+9}歳）の中にいます。`:''}`,
     points:RR.do.map(x=>x+'。'),months:m12,next,tai};
@@ -733,7 +807,7 @@ function blocks(){
   const {p,r}=cur,cn=$('cnm').value.trim(),t=today(),out=[],Y=+$('ry').value,y=yearRun(r,Y);
   out.push({h:`<div class="cov"><div><h1>算命学 鑑定書</h1><p>${Y}年版　作成日 ${t.y}/${t.m}/${t.d}${cn?'　鑑定：'+esc(cn):''}</p></div><div class="who">${p.name?esc(p.name)+' 様':''}<small>${p.y}年${p.m}月${p.d}日生まれ・${p.sex==='f'?'女性':'男性'}</small></div></div>`});
   out.push({h:`<div class="covfig">${chart(r,true)}<div><div class="kbig">中心星</div><div class="kname">${SNAME[r.main.c]}</div>${meishiki(r)}<div class="basic" style="margin-top:8px">
-    <b>日干</b><span>${KAN[r.me]}（${KANT[r.me][0]}）</span><b>天中殺</b><span>${TCN[r.tc]}天中殺</span><b>エネルギー</b><span>${r.energy}</span><b>大運</b><span>${r.tai.start}歳運・${r.tai.fwd?'順行':'逆行'}</span><b>${Y}年</b><span>${kz(y.k)}・${SNAME[y.ms]}${y.tc?'（天中殺）':''}</span></div></div></div>`});
+    <b>日干</b><span>${KAN[r.me]}（${KANT[r.me][0]}）</span><b>天中殺</b><span>${TCN[r.tc]}天中殺</span><b>エネルギー</b><span>${r.energy}</span>${r.toku.length?`<b>特殊な干支</b><span>${r.toku.map(h=>`${PILN[h.w]} ${kz(h.k)}（${h.ty==='ijo'?h.kind+'異常':h.name}）`).join('、')}</span>`:''}<b>大運</b><span>${r.tai.start}歳運・${r.tai.fwd?'順行':'逆行'}</span><b>${Y}年</b><span>${kz(y.k)}・${SNAME[y.ms]}${y.tc?'（天中殺）':''}</span></div></div></div>`});
   let brk=true;
   for(const n of $('doc').children){
     if(n.classList.contains('yrs')){for(const x of n.children)out.push({h:`<div class="yrow"><b>${x.querySelector('b').innerHTML}</b><span>${esc(x.querySelector('[contenteditable]').innerText)}</span></div>`});continue}
@@ -813,7 +887,7 @@ $('saveBtn').addEventListener('click',()=>{
 $('copyBtn').addEventListener('click',async()=>{
   if(!cur)return;const {p,r}=cur,M=r.main;
   const lines=[`【算命学】${p.name?p.name+' さん':''}（${p.y}年${p.m}月${p.d}日生まれ）`,`宿命：${kz(r.P.year)}年 ${kz(r.P.month)}月 ${kz(r.P.day)}日／日干 ${KAN[r.me]}（${KANT[r.me][0]}）`,
-   `人体星図：中心 ${SNAME[M.c]}／北 ${SNAME[M.n]}／南 ${SNAME[M.s]}／東 ${SNAME[M.e]}／西 ${SNAME[M.w]}`,`十二大従星：初年 ${JNAME[r.sub.y]}／中年 ${JNAME[r.sub.m]}／晩年 ${JNAME[r.sub.d]}（エネルギー ${r.energy}）`,`${TCN[r.tc]}天中殺／大運 ${r.tai.start}歳運`,STAR[M.c].core];
+   `人体星図：中心 ${SNAME[M.c]}／北 ${SNAME[M.n]}／南 ${SNAME[M.s]}／東 ${SNAME[M.e]}／西 ${SNAME[M.w]}`,`十二大従星：初年 ${JNAME[r.sub.y]}／中年 ${JNAME[r.sub.m]}／晩年 ${JNAME[r.sub.d]}（エネルギー ${r.energy}）`,`${TCN[r.tc]}天中殺／大運 ${r.tai.start}歳運`,...(r.toku.length?[`特殊な干支：${r.toku.map(h=>`${PILN[h.w]}干支 ${kz(h.k)}（${h.ty==='ijo'?h.kind+'異常干支':'三業干支・'+h.name}）`).join('／')}`]:[]),STAR[M.c].core];
   try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='コピーしました';}catch(e){$('msg').textContent='コピーできませんでした';}
 });
 function fill(s){$('name').value=s.name||'';$('sex').value=s.sex||'f';setMain(s.y,s.m,s.d);}
@@ -851,6 +925,9 @@ $('banner').insertAdjacentHTML('afterbegin',bannerSVG());
 const mine=load().find(s=>s.me)||null;
 const start=mine||{name:'',sex:'f',y:1990,m:7,d:24};
 fill(start);render(start,!mine);renderSaved();
+$('tokuAll').innerHTML=`<h4>異常干支（13種）</h4><div class="tkg">${['通常','暗合'].map(kd=>`<div><b>${kd}異常干支</b><p>${Object.entries(IJO).filter(([,v])=>v[0]===kd).map(([k,v])=>`<span class="kz">${k}</span> ${v[1]}`).join('<br>')}</p></div>`).join('')}</div>
+<h4>三業干支（10の業・20種）</h4><div class="tkg">${SANGO.map(s=>`<div><b>${s[0]}<small>（${s[1]}）</small></b><p><span class="kz">${s[2].join('・')}</span>　${s[3].split('。')[0]}。</p></div>`).join('')}</div>
+<p class="note">一覧や解釈は流派によって異なることがあります。</p>`;
 
 }
 </script>
