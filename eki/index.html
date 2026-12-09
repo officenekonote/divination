@@ -68,7 +68,7 @@ button{font:inherit;cursor:pointer;min-height:44px}
 .vdom div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px}
 @media(max-width:520px){.vdom div{grid-template-columns:minmax(0,1fr);gap:0}}
 .fk>*:not(.mini){grid-column:2}.fk .mini{grid-column:1;grid-row:1/span 6}
-@media(max-width:420px){.fk{grid-template-columns:minmax(0,1fr)}.fk>*:not(.mini){grid-column:1}.fk .mini{grid-row:auto}}
+
 .vdom b{color:var(--accent)}
 .doms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 @media(max-width:600px){.doms{grid-template-columns:minmax(0,1fr)}}
@@ -241,6 +241,7 @@ nav.ur-more{display:block;margin:44px auto 8px;padding-top:28px;border-top:1px s
 .ur-more .ur-all{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--accent,#555);font-weight:600;font-size:14px}
 @media print{.ur-home,.ur-more{display:none!important}}
 @media (prefers-reduced-motion:reduce){.ur-card{transition:none}.ur-card:hover{transform:none}}
+@media(max-width:600px){.fk{grid-template-columns:minmax(0,1fr);padding:14px 16px}.fk>*:not(.mini){grid-column:1}.fk .mini{grid-column:1;grid-row:auto;margin-bottom:4px}.fk .mini svg{width:56px}}
 </style></head><body>
 <main class="wrap">
 <nav class="ur-home" aria-label="サイト内"><a href="../">← 占い一覧</a></nav>
